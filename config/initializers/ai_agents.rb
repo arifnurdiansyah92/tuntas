@@ -7,5 +7,6 @@ require 'agents'
 Rails.application.config.after_initialize do
   Llm::Config.initialize!
 rescue StandardError => e
-  Rails.logger.error "Failed to configure the LLM clients: #{e.message}"
+  # Expected before the database exists (db:create / first boot); Llm::Config retries on first use.
+  Rails.logger.warn "Skipped configuring the LLM clients at boot: #{e.message}"
 end
