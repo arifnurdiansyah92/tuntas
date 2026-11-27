@@ -1,9 +1,10 @@
 name: CI
 
+# Manual only: pushes and pull requests do not start this workflow, to save
+# GitHub Actions minutes. Verification runs locally (see docs/local-rig.md);
+# start a run from the Actions tab or with `gh workflow run CI --ref <branch>`.
 on:
-  push:
-    branches: [tuntas]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   javascript:

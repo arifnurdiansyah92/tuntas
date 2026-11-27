@@ -34,6 +34,9 @@ services:
       POSTGRES_PASSWORD: postgres
       REDIS_URL: redis://redis:6379
       SECRET_KEY_BASE: rig-test-key
+      # Keep pnpm's store inside the node_modules volume (same filesystem, so it can
+      # hard-link) instead of a .pnpm-store/ folder in the mounted source tree.
+      npm_config_store_dir: /app/node_modules/.pnpm-store
     depends_on:
       postgres:
         condition: service_healthy
