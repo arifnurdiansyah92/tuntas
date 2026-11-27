@@ -42,6 +42,7 @@ class Attachment < ApplicationRecord
   belongs_to :message
   has_one_attached :file
   before_save :set_extension
+  after_create_commit :enqueue_audio_transcription, if: :audio?
   validate :acceptable_file
   validates :external_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
   enum file_type: { :image => 0, :audio => 1, :video => 2, :file => 3, :location => 4, :fallback => 5, :share => 6, :story_mention => 7,
@@ -80,6 +81,13 @@ class Attachment < ApplicationRecord
   end
 
   private
+
+  # Customer voice notes are transcribed for agents and Captain when the account has it switched on.
+  def enqueue_audio_transcription
+    return unless message&.incoming? && Llm::SpeechToTextService.available_for?(account)
+
+    Messages::AudioTranscriptionJob.perform_later(id)
+  end
 
   def metadata_for_file_type
     case file_type.to_sym
