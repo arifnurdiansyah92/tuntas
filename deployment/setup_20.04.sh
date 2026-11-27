@@ -2,7 +2,7 @@
 
 # Description: Install and manage a Tuntas installation.
 # OS: Ubuntu 20.04 LTS, 22.04 LTS, 24.04 LTS
-# Script Version: 3.5.0
+# Script Version: 3.6.0
 # Run this script as root
 
 set -eu -o errexit -o pipefail -o noclobber -o nounset
@@ -19,9 +19,22 @@ fi
 # option --output/-o requires 1 argument
 LONGOPTS=console,debug,help,install,Install:,logs:,restart,ssl,upgrade,Upgrade:,webserver,version,web-only,worker-only,convert:
 OPTIONS=cdhiI:l:rsuU:wvWK
-CWCTL_VERSION="3.5.0"
+CWCTL_VERSION="3.6.0"
 pg_pass=$(head /dev/urandom | tr -dc A-Za-z0-9 | head -c 15 ; echo '')
 TUNTAS_HUB_URL="https://hub.2.chatwoot.com/events"
+
+# Git repository and release branch to install/upgrade from. Override these
+# environment variables for forks or internal mirrors (e.g. air-gapped installs).
+TUNTAS_REPO_URL="${TUNTAS_REPO_URL:-https://github.com/arifnurdiansyah92/tuntas.git}"
+TUNTAS_BRANCH="${TUNTAS_BRANCH:-tuntas}"
+# Base URL serving raw repository files as $TUNTAS_RAW_URL/<branch>/<path>, used
+# for version lookups before install and for cwctl self-update. Derived from a
+# github.com TUNTAS_REPO_URL; when empty, these lookups are skipped.
+if [[ -z "${TUNTAS_RAW_URL:-}" && "$TUNTAS_REPO_URL" =~ ^https://github\.com/([^/]+)/([^/]+)/?$ ]]; then
+  TUNTAS_RAW_URL="https://raw.githubusercontent.com/${BASH_REMATCH[1]}/${BASH_REMATCH[2]%.git}"
+fi
+TUNTAS_RAW_URL="${TUNTAS_RAW_URL:-}"
+TUNTAS_RAW_URL="${TUNTAS_RAW_URL%/}"
 
 # if user does not specify an option
 if [ "$#" -eq 0 ]; then
@@ -42,7 +55,7 @@ fi
 # read getopt’s output this way to handle the quoting right:
 eval set -- "$PARSED"
 
-c=n d=n h=n i=n I=n l=n r=n s=n u=n U=n w=n v=n W=n K=n C=n BRANCH=master SERVICE=web DEPLOYMENT_TYPE=full CONVERT_TO=""
+c=n d=n h=n i=n I=n l=n r=n s=n u=n U=n w=n v=n W=n K=n C=n BRANCH="$TUNTAS_BRANCH" SERVICE=web DEPLOYMENT_TYPE=full CONVERT_TO=""
 # Iterate options in order and nicely split until we see --
 while true; do
     case "$1" in
@@ -60,7 +73,7 @@ while true; do
             ;;
         -i|--install)
             i=y
-            BRANCH="master"
+            BRANCH="$TUNTAS_BRANCH"
             break
             ;;
        -I|--Install)
@@ -83,7 +96,7 @@ while true; do
             ;;
         -u|--upgrade)
             u=y
-            BRANCH="master"
+            BRANCH="$TUNTAS_BRANCH"
             break
             ;;
         -U|--Upgrade)
@@ -377,7 +390,7 @@ function setup_tuntas() {
   rvm install "ruby-3.4.4"
   rvm use 3.4.4 --default
 
-  git clone https://github.com/chatwoot/chatwoot.git
+  git clone "$TUNTAS_REPO_URL" tuntas
   cd tuntas
   git checkout "$BRANCH"
   bundle
@@ -528,8 +541,7 @@ function setup_ssl() {
     echo "debug: letsencrypt email: $le_email"
   fi
   curl https://ssl-config.mozilla.org/ffdhe4096.txt >> /etc/ssl/dhparam
-  wget https://raw.githubusercontent.com/tuntas/tuntas/develop/deployment/nginx_tuntas.conf
-  cp nginx_tuntas.conf /etc/nginx/sites-available/nginx_tuntas.conf
+  cp /home/tuntas/tuntas/deployment/nginx_tuntas.conf /etc/nginx/sites-available/nginx_tuntas.conf
   certbot certonly --non-interactive --agree-tos --nginx -m "$le_email" -d "$domain_name"
   sed -i "s/tuntas.domain.com/$domain_name/g" /etc/nginx/sites-available/nginx_tuntas.conf
   ln -s /etc/nginx/sites-available/nginx_tuntas.conf /etc/nginx/sites-enabled/nginx_tuntas.conf
@@ -570,7 +582,7 @@ function ssl_success_message() {
 Woot! Woot!! Tuntas server installation is complete.
 The server will be accessible at https://$domain_name
 
-Join the community at https://chatwoot.com/community?utm_source=cwctl
+Docs and issues: https://github.com/arifnurdiansyah92/tuntas
 ***************************************************************************
 
 EOF
@@ -583,8 +595,12 @@ function cwctl_message() {
 
 
 ##############################################################################
-# This function handles the installation(-i/--install)
+# Get the Tuntas version (config/app.yml) of BRANCH: from the remote branch via
+# the existing checkout, or from TUNTAS_RAW_URL before the repo is cloned.
+# Falls back to "unknown" if it cannot be determined.
 # Globals:
+#   BRANCH
+#   TUNTAS_RAW_URL
 #   CW_VERSION
 # Arguments:
 #   None
@@ -592,7 +608,18 @@ function cwctl_message() {
 #   None
 ##############################################################################
 function get_cw_version() {
-  CW_VERSION=$(curl -s https://app.chatwoot.com/api | python3 -c 'import sys,json;data=json.loads(sys.stdin.read()); print(data["version"])')
+  local app_yml=""
+  if [ -d /home/tuntas/tuntas/.git ]; then
+    app_yml=$(sudo -i -u tuntas << EOF
+  cd tuntas
+  git fetch --quiet origin "$BRANCH" && git show FETCH_HEAD:config/app.yml
+EOF
+) || app_yml=""
+  elif [ -n "$TUNTAS_RAW_URL" ]; then
+    app_yml=$(curl -fsSL "$TUNTAS_RAW_URL/$BRANCH/config/app.yml") || app_yml=""
+  fi
+  CW_VERSION=$(sed -n -E "/^[[:space:]]*version:/{s/^[[:space:]]*version:[[:space:]]*['\"]?([^'\"[:space:]]+).*/\1/p;q;}" <<< "$app_yml")
+  CW_VERSION="${CW_VERSION:-unknown}"
 }
 
 ##############################################################################
@@ -679,10 +706,10 @@ EOF
 Woot! Woot!! Tuntas server installation is complete.
 The server will be accessible at http://$public_ip:3000
 
-To configure a domain and SSL certificate, follow the guide at
-https://www.chatwoot.com/docs/deployment/deploy-tuntas-in-linux-vm?utm_source=cwctl
+To configure a domain and SSL certificate, run 'cwctl --ssl'. See also
+https://github.com/arifnurdiansyah92/tuntas/blob/tuntas/docs/deployment-guide.md
 
-Join the community at https://chatwoot.com/community?utm_source=cwctl
+Docs and issues: https://github.com/arifnurdiansyah92/tuntas
 ***************************************************************************
 
 EOF
@@ -742,14 +769,14 @@ function help() {
 Usage: cwctl [OPTION]...
 Install and manage your Tuntas installation.
 
-Example: cwctl -i master
+Example: cwctl -i
 Example: cwctl -i --web-only     (for web server ASG)
 Example: cwctl -i --worker-only  (for worker ASG)
 Example: cwctl --convert web     (convert existing to web-only)
 Example: cwctl --convert worker  (convert existing to worker-only)
 Example: cwctl --convert full    (convert back to full deployment)
-Example: cwctl --upgrade         (upgrade to latest master)
-Example: cwctl -U develop        (upgrade to develop branch)
+Example: cwctl --upgrade         (upgrade to the latest $TUNTAS_BRANCH branch)
+Example: cwctl -U my-branch      (upgrade to my-branch branch)
 Example: cwctl -l web
 Example: cwctl --logs worker
 Example: cwctl -c
@@ -775,11 +802,17 @@ Miscellaneous:
   -v, --version             Display version information
   -h, --help                Display this help text
 
+Environment:
+  TUNTAS_REPO_URL           Git repository to install from
+  TUNTAS_BRANCH             Release branch used by -i/-u (default: tuntas)
+  TUNTAS_RAW_URL            Raw file base URL for version/self-update checks
+  ENABLE_HUB_TELEMETRY      Set to true to send cwctl usage events to the hub
+
 Exit status:
 Returns 0 if successful; non-zero otherwise.
 
-Report bugs at https://github.com/chatwoot/chatwoot/issues
-Get help, https://chatwoot.com/community?utm_source=cwctl
+Report bugs at https://github.com/arifnurdiansyah92/tuntas/issues
+Get help, https://github.com/arifnurdiansyah92/tuntas/blob/tuntas/docs/deployment-guide.md
 
 EOF
 }
@@ -962,8 +995,8 @@ function upgrade() {
   get_cw_version
   echo "Upgrading Tuntas to v$CW_VERSION (branch: $BRANCH)"
 
-  # Warning for non-master branch upgrades
-  if [ "$BRANCH" != "master" ]; then
+  # Warning for non-release branch upgrades
+  if [ "$BRANCH" != "$TUNTAS_BRANCH" ]; then
     cat << EOF
 
 ⚠️  WARNING: Branch-specific upgrades are EXPERIMENTAL
@@ -996,7 +1029,7 @@ EOF
       echo "Proceeding with the upgrade..."
     else
       echo "Upgrade aborted. Please install pgvector support before upgrading."
-      echo "Read more at https://chwt.app/v4/migration"
+      echo "Read more at https://github.com/arifnurdiansyah92/tuntas/blob/tuntas/docs/deployment-guide.md"
       return 1
     fi
   fi
@@ -1132,8 +1165,10 @@ function webserver() {
 
 ##############################################################################
 # Report cwctl events to hub
+# Opt-in: does nothing unless ENABLE_HUB_TELEMETRY is "true" or "1".
 # Globals:
 #   TUNTAS_HUB_URL
+#   ENABLE_HUB_TELEMETRY
 # Arguments:
 # event_name: Name of the event to report
 # event_data: Data to report
@@ -1144,6 +1179,12 @@ function webserver() {
 function report_event() {
   local event_name="$1"
   local event_data="$2"
+
+  # Hub telemetry is opt-in: make no network call unless explicitly enabled
+  case "${ENABLE_HUB_TELEMETRY:-false}" in
+    [Tt][Rr][Uu][Ee]|1) ;;
+    *) return 0 ;;
+  esac
 
   TUNTAS_HUB_URL="https://hub.2.chatwoot.com/events"
 
@@ -1196,6 +1237,8 @@ function version() {
 # Check if there is newer version of cwctl and upgrade if found
 # Globals:
 #   CWCTL_VERSION
+#   TUNTAS_RAW_URL
+#   TUNTAS_BRANCH
 # Arguments:
 # remote_version_url = URL to fetch the remote version from
 # remote_version = Remote version of cwctl
@@ -1205,8 +1248,18 @@ function version() {
 function cwctl_upgrade_check() {
     echo "Checking for cwctl updates..."
 
-    local remote_version_url="https://raw.githubusercontent.com/tuntas/tuntas/master/VERSION_CWCTL"
-    local remote_version=$(curl -s "$remote_version_url")
+    if [ -z "$TUNTAS_RAW_URL" ]; then
+        echo "TUNTAS_RAW_URL is not set. Skipping cwctl update check."
+        return 0
+    fi
+
+    local remote_version_url="$TUNTAS_RAW_URL/$TUNTAS_BRANCH/VERSION_CWCTL"
+    local remote_version
+    remote_version=$(curl -fsSL "$remote_version_url") || remote_version=""
+    if [[ ! "$remote_version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+        echo "Could not fetch the latest cwctl version from $remote_version_url. Skipping cwctl update check."
+        return 0
+    fi
 
     #Check if pip is not installed, and install it if not
     if ! command -v pip3 &> /dev/null; then
@@ -1259,14 +1312,15 @@ function install_packaging() {
 ##############################################################################
 # upgrade cwctl
 # Globals:
-#   None
+#   TUNTAS_RAW_URL
+#   TUNTAS_BRANCH
 # Arguments:
 #   None
 # Outputs:
 #   None
 ##############################################################################
 function upgrade_cwctl() {
-    wget https://get.chatwoot.app/linux/install.sh -O /usr/local/bin/cwctl > /dev/null 2>&1 && chmod +x /usr/local/bin/cwctl
+    wget "$TUNTAS_RAW_URL/$TUNTAS_BRANCH/deployment/setup_20.04.sh" -O /usr/local/bin/cwctl > /dev/null 2>&1 && chmod +x /usr/local/bin/cwctl
 }
 
 ##############################################################################
