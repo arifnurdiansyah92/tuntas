@@ -17,9 +17,7 @@ class Llm::BaseAiService
   private
 
   def resolve_model(feature, account)
-    if feature.blank?
-      return InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || LlmConstants::DEFAULT_MODEL
-    end
+    return InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || LlmConstants::DEFAULT_MODEL if feature.blank?
 
     Llm::FeatureRouter.model_with_installation_default(feature: feature, account: account)
   end
