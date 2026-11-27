@@ -28,6 +28,7 @@ class AutomationRule < ApplicationRecord
   DELAYED_CONVERSATION_ATTRIBUTES = %w[status inbox_id].freeze
 
   belongs_to :account
+  audited associated_with: :account
   has_many :pending_executions, class_name: 'AutomationRulePendingExecution', dependent: :delete_all
   has_many_attached :files
 

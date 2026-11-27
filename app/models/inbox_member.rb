@@ -21,6 +21,8 @@ class InboxMember < ApplicationRecord
 
   belongs_to :user
   belongs_to :inbox
+  delegate :account, to: :inbox
+  audited associated_with: :account
 
   after_create :add_agent_to_round_robin
   after_destroy :remove_agent_from_round_robin

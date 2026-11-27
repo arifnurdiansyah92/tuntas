@@ -17,6 +17,8 @@
 class TeamMember < ApplicationRecord
   belongs_to :user
   belongs_to :team
+  delegate :account, to: :team
+  audited associated_with: :account
   validates :user_id, uniqueness: { scope: :team_id }
 
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]

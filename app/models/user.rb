@@ -85,6 +85,8 @@ class User < ApplicationRecord
   encrypts :otp_backup_codes
 
   has_many :account_users, dependent: :destroy_async
+  # Sign-in and sign-out entries of the account audit logs; changes to users themselves are not audited.
+  has_many :audits, -> { order(:id) }, as: :auditable, class_name: 'AuditLog', inverse_of: false, dependent: nil
   has_many :accounts, through: :account_users
   accepts_nested_attributes_for :account_users
 

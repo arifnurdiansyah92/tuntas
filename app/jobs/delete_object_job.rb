@@ -7,13 +7,29 @@ class DeleteObjectJob < ApplicationJob
     # Pre-purge heavy associations for large objects to avoid
     # timeouts & race conditions due to destroy_async fan-out.
     purge_heavy_associations(object)
-    object.destroy!
+    # the explicit entry from process_post_deletion_tasks replaces the anonymous automatic one
+    if user.present? && object.is_a?(Inbox)
+      Inbox.without_auditing { object.destroy! }
+    else
+      object.destroy!
+    end
     process_post_deletion_tasks(object, user, ip)
   end
 
-  def process_post_deletion_tasks(object, user, ip); end
+  # Inbox and conversation deletions requested from the dashboard are recorded once, with who asked and
+  # from where (the job runs outside the request, so the audit context has to be carried explicitly).
+  def process_post_deletion_tasks(object, user, ip)
+    return unless user.present? && audited_deletion?(object)
+
+    AuditLog.create!(auditable: object, associated: object.account, action: 'destroy', user: user, username: user.uid,
+                     remote_address: ip, audited_changes: object.attributes.except('created_at', 'updated_at'))
+  end
 
   private
+
+  def audited_deletion?(object)
+    object.is_a?(Inbox) || object.is_a?(Conversation)
+  end
 
   def heavy_associations
     {

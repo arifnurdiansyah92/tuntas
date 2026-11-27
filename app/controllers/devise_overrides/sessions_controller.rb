@@ -23,8 +23,15 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
   end
 
   def render_create_success
-    track_user_session unless @impersonation
+    unless @impersonation
+      track_user_session
+      record_session_audit(@resource, 'sign_in')
+    end
     render partial: 'devise/auth', formats: [:json], locals: { resource: @resource }
+  end
+
+  def destroy
+    super { |user| record_session_audit(user, 'sign_out') }
   end
 
   private
@@ -35,6 +42,14 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
       I18n.t('devise_token_auth.sessions.not_confirmed', email: @resource.email),
       error_code: 'user_not_confirmed'
     )
+  end
+
+  # Account audit logs show sign-ins and sign-outs, so record one entry per account of the user.
+  def record_session_audit(user, action)
+    user.account_users.each do |account_user|
+      AuditLog.create!(auditable: user, associated_type: 'Account', associated_id: account_user.account_id,
+                       action: action, user: user, remote_address: request.remote_ip, request_uuid: request.uuid)
+    end
   end
 
   def find_user_for_authentication

@@ -21,6 +21,8 @@
 class Webhook < ApplicationRecord
   belongs_to :account
   belongs_to :inbox, optional: true
+  # the signing secret must never end up in the audit log
+  audited associated_with: :account, except: :secret
 
   include WebhookSecretable
 
