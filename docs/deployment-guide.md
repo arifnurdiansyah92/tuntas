@@ -73,8 +73,8 @@ docker compose -f docker-compose.production.yaml up -d rails sidekiq
   `GET /health`. Pasang reverse proxy HTTPS (nginx/caddy) di depannya; WebSocket `/cable`
   ikut di-proxy (contoh konfigurasi: `deployment/nginx_tuntas.conf`).
 - `sidekiq` memproses semua queue di `config/sidekiq.yml` **dan otomatis mendaftarkan cron**
-  dari `config/schedule.yml` saat boot (termasuk auto-resolve Captain tiap 30 menit, re-sync
-  dokumen tiap 6 jam, reset kuota Captain tiap tanggal 1). Tidak perlu crontab OS.
+  dari `config/schedule.yml` saat boot (antara lain evaluasi SLA dan auto-resolve Captain tiap
+  5 menit, re-sync dokumen tiap 6 jam, reset kuota Captain tiap tanggal 1). Tidak perlu crontab OS.
 - `GET /api` menampilkan versi serta status koneksi Postgres dan Redis.
 
 ### 2.4 Bootstrap akun pertama
@@ -174,7 +174,8 @@ Urutan uji cepat (±15 menit):
 5. **Captain end-to-end**: aktifkan `captain_integration`, isi API key, buat assistant + FAQ,
    hubungkan ke inbox → kirim pesan pelanggan → balasan otomatis muncul (percakapan *pending*).
 6. **Handoff**: balas sebagai agent → status percakapan menjadi *open*.
-7. **Cron**: super admin → Sidekiq → Cron; pastikan entri `captain_*`, `sla`, dsb terdaftar.
+7. **Cron**: super admin → Sidekiq → Cron; pastikan entri `trigger_scheduled_items_job` dan
+   `captain_*` terdaftar.
 8. **Email** (bila SMTP diisi): undang agent baru → email diterima.
 
 ## 6. Catatan pengerasan production

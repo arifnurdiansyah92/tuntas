@@ -75,13 +75,6 @@ remove_orphan_conversations_job:
   class: 'Internal::RemoveOrphanConversationsJob'
   queue: housekeeping
 
-# executed every 30 minutes
-# evaluates pending Captain conversations for auto-resolution or handoff
-captain_pending_conversations_resolution_scheduler_job:
-  cron: '*/30 * * * *'
-  class: 'Captain::InboxPendingConversationsResolutionSchedulerJob'
-  queue: scheduled_jobs
-
 # executed on the 1st of every month at 00:15 UTC
 # Captain response quotas are monthly
 captain_reset_response_usage_job:

@@ -1,7 +1,29 @@
 class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
   queue_as :low
 
+  # Scheduled every 5 minutes; a run that evaluates many conversations with the LLM can take longer, so a run
+  # that finds the inbox still being processed skips it instead of handling the same conversations twice.
+  LOCK_KEY = 'CAPTAIN_PENDING_RESOLUTION_LOCK::%<inbox_id>d'.freeze
+  LOCK_TTL = 30.minutes
+
   def perform(inbox)
+    with_inbox_lock(inbox) { resolve_pending_conversations(inbox) }
+  end
+
+  private
+
+  def with_inbox_lock(inbox)
+    lock_key = format(LOCK_KEY, inbox_id: inbox.id)
+    return unless Redis::Alfred.set(lock_key, 1, nx: true, ex: LOCK_TTL.to_i)
+
+    begin
+      yield
+    ensure
+      Redis::Alfred.delete(lock_key)
+    end
+  end
+
+  def resolve_pending_conversations(inbox)
     @inbox = inbox
     @captain_assistant = CaptainInbox.find_by(inbox_id: inbox.id)&.captain_assistant
     return if @captain_assistant.blank?
@@ -15,8 +37,6 @@ class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
       process_conversation(conversation, inbox, mode)
     end
   end
-
-  private
 
   def account
     @inbox.account

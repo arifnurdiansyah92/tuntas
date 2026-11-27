@@ -43,6 +43,17 @@ RSpec.describe Captain::InboxPendingConversationsResolutionJob, type: :job do
       expect(resolvable_pending_conversation.reload.status).to eq('resolved')
     end
 
+    it 'skips the inbox while an earlier run is still processing it' do
+      lock_key = format(described_class::LOCK_KEY, inbox_id: inbox.id)
+      Redis::Alfred.set(lock_key, 1, ex: 60)
+
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload.status).to eq('pending')
+    ensure
+      Redis::Alfred.delete(lock_key)
+    end
+
     it 'does not resolve recent pending conversations' do
       described_class.perform_now(inbox)
 
