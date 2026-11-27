@@ -140,7 +140,9 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
 
   def permitted_update_params
     # TODO: Move the other conversation attributes to this method and remove specific endpoints for each attribute
-    params.permit(:priority)
+    attributes = [:priority]
+    attributes << :sla_policy_id if Current.account.feature_enabled?('sla')
+    params.permit(attributes)
   end
 
   def attachment_params

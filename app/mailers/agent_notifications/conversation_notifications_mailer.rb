@@ -55,7 +55,32 @@ class AgentNotifications::ConversationNotificationsMailer < ApplicationMailer
     send_mail_with_liquid(to: @agent.email, subject: subject) and return
   end
 
+  def sla_missed_first_response(conversation, agent, sla_policy)
+    sla_missed_mail(conversation, agent, sla_policy, 'first response')
+  end
+
+  def sla_missed_next_response(conversation, agent, sla_policy)
+    sla_missed_mail(conversation, agent, sla_policy, 'next response')
+  end
+
+  def sla_missed_resolution(conversation, agent, sla_policy)
+    sla_missed_mail(conversation, agent, sla_policy, 'resolution time')
+  end
+
   private
+
+  # SLA notifications are raised by background jobs, so the policy may come through as nil (no secondary
+  # actor); fall back to the conversation's own policy.
+  def sla_missed_mail(conversation, agent, sla_policy, target)
+    return unless smtp_config_set_or_development?
+
+    @agent = agent
+    @conversation = conversation
+    @sla_policy = sla_policy || conversation.sla_policy
+    subject = "Conversation [ID - #{@conversation.display_id}] missed SLA for #{target}"
+    @action_url = app_account_conversation_url(account_id: @conversation.account_id, id: @conversation.display_id)
+    send_mail_with_liquid(to: @agent.email, subject: subject) and return
+  end
 
   def liquid_locals
     super.merge({ notification_settings_url: "#{app_account_url(@conversation.account_id)}/profile/settings" })
@@ -66,7 +91,8 @@ class AgentNotifications::ConversationNotificationsMailer < ApplicationMailer
                   user: @agent,
                   conversation: @conversation,
                   inbox: @conversation.inbox,
-                  message: @message
+                  message: @message,
+                  sla_policy: @sla_policy
                 })
   end
 end

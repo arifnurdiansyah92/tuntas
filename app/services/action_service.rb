@@ -6,6 +6,15 @@ class ActionService
     @account = @conversation.account
   end
 
+  # Attaches an SLA policy unless the conversation already has one or its contact is blocked.
+  def add_sla(sla_policy_ids)
+    return if sla_policy_ids.blank? || !@account.feature_enabled?('sla')
+    return if @conversation.sla_policy_id.present? || !@conversation.sla_applicable?
+
+    sla_policy = @account.sla_policies.find_by(id: sla_policy_ids.first)
+    @conversation.update!(sla_policy: sla_policy) if sla_policy.present?
+  end
+
   def mute_conversation(_params)
     @conversation.mute!
   end

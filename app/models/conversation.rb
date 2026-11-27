@@ -141,6 +141,7 @@ class Conversation < ApplicationRecord
   after_create_commit :notify_conversation_creation
   after_create_commit :load_attributes_created_by_db_triggers
   before_destroy :set_unread_count_deletion_data
+  validate :validate_sla_policy_change, if: :will_save_change_to_sla_policy_id?
   after_save :ensure_applied_sla
   after_destroy_commit :notify_conversation_deletion
 
@@ -306,6 +307,16 @@ class Conversation < ApplicationRecord
 
   def ensure_waiting_since
     self.waiting_since = created_at
+  end
+
+  def validate_sla_policy_change
+    return if sla_policy_id.nil?
+
+    if sla_policy_id_in_database.present?
+      errors.add(:sla_policy, 'conversation already has a different sla')
+    elsif !sla_applicable?
+      errors.add(:sla_policy, 'cannot be assigned to conversations with blocked contacts')
+    end
   end
 
   def ensure_applied_sla
