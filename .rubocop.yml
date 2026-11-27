@@ -118,6 +118,20 @@ Rails/FindEach:
 Rails/CompactBlank:
   Enabled: false
 
+# Maintenance scripts, the Docker entrypoint helper (its stdout is eval'ed by the entrypoint) and the test
+# bootstrap talk to the terminal on purpose; Rails.logger would hide their output.
+Rails/Output:
+  Exclude:
+    - 'script/**/*'
+    - 'docker/**/*'
+    - 'spec/rails_helper.rb'
+    - 'spec/support/opensearch_check.rb'
+
+Rails/Exit:
+  Exclude:
+    - 'script/**/*'
+    - 'spec/rails_helper.rb'
+
 Rails/EnvironmentVariableAccess:
   Enabled: false
 

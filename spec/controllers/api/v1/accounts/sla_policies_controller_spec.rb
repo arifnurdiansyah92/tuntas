@@ -16,7 +16,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
         get "/api/v1/accounts/#{account.id}/sla_policies",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'][0]).to include('name' => 'SLA 1')
       end
@@ -27,7 +27,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
         get "/api/v1/accounts/#{account.id}/sla_policies",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'][0]).to include('name' => 'SLA 1')
       end
@@ -51,7 +51,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
             headers: administrator.create_new_auth_token
 
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload']).to include('name' => sla_policy.name)
       end
@@ -63,7 +63,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
             headers: agent.create_new_auth_token
 
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload']).to include('name' => sla_policy.name)
       end
@@ -96,7 +96,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
         end.to change(SlaPolicy, :count).by(1)
 
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload']).to include('name' => 'SLA 2')
       end
@@ -132,7 +132,7 @@ RSpec.describe 'Enterprise SLA API', type: :request do
             headers: administrator.create_new_auth_token
 
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload']).to include('name' => 'SLA 2')
       end

@@ -33,7 +33,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
             as: :json
 
         expect(response).to have_http_status(:success)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response['audit_logs']).to eql([])
       end
 
@@ -46,7 +46,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
             as: :json
 
         expect(response).to have_http_status(:success)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response['audit_logs'][1]['auditable_type']).to eql('Inbox')
         expect(json_response['audit_logs'][1]['action']).to eql('create')
         expect(json_response['audit_logs'][1]['audited_changes']['name']).to eql(inbox.name)

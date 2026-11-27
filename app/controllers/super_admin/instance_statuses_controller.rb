@@ -11,12 +11,12 @@ class SuperAdmin::InstanceStatusesController < SuperAdmin::ApplicationController
 
   def tuntas_edition
     @metrics['Tuntas edition'] = if TuntasApp.enterprise?
-                                     'Enterprise'
-                                   elsif TuntasApp.custom?
-                                     'Custom'
-                                   else
-                                     'Community'
-                                   end
+                                   'Enterprise'
+                                 elsif TuntasApp.custom?
+                                   'Custom'
+                                 else
+                                   'Community'
+                                 end
   end
 
   def instance_meta

@@ -31,7 +31,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
         get "/api/v1/accounts/#{account.id}/applied_slas/metrics",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 1)
         expect(body).to include('number_of_sla_misses' => 1)
@@ -46,7 +46,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
         get "/api/v1/accounts/#{account.id}/applied_slas/metrics",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 1)
         expect(body).to include('number_of_sla_misses' => 1)
@@ -61,7 +61,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { since: 5.days.ago.to_time.to_i.to_s, until: Time.zone.today.to_time.to_i.to_s },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 1)
         expect(body).to include('number_of_sla_misses' => 0)
@@ -77,7 +77,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { agent_ids: [agent2.id] },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 3)
         expect(body).to include('number_of_sla_misses' => 1)
@@ -93,7 +93,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { sla_policy_id: sla_policy1.id },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 2)
         expect(body).to include('number_of_sla_misses' => 1)
@@ -111,7 +111,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { label_list: 'label1' },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body).to include('total_applied_slas' => 2)
         expect(body).to include('number_of_sla_misses' => 1)
@@ -193,7 +193,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
         get "/api/v1/accounts/#{account.id}/applied_slas",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
         expect(body['payload'].size).to eq(1)
         expect(body['payload'].first).to include('applied_sla')
         expect(body['payload'].first['conversation']['id']).to eq(conversation2.display_id)
@@ -208,7 +208,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
         get "/api/v1/accounts/#{account.id}/applied_slas",
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'].size).to eq(1)
         expect(body['payload'].first['conversation']['id']).to eq(conversation1.display_id)
@@ -223,7 +223,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { since: 5.days.ago.to_time.to_i.to_s, until: Time.zone.today.to_time.to_i.to_s },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'].size).to eq(1)
       end
@@ -237,7 +237,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { agent_ids: [agent2.id] },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'].size).to eq(2)
       end
@@ -251,7 +251,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { sla_policy_id: sla_policy1.id },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'].size).to eq(1)
       end
@@ -267,7 +267,7 @@ RSpec.describe 'Applied SLAs API', type: :request do
             params: { label_list: 'label1' },
             headers: administrator.create_new_auth_token
         expect(response).to have_http_status(:success)
-        body = JSON.parse(response.body)
+        body = response.parsed_body
 
         expect(body['payload'].size).to eq(2)
       end

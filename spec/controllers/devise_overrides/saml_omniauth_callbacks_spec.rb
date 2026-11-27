@@ -5,7 +5,7 @@ RSpec.describe 'SAML Omniauth Callbacks', type: :request do
   let(:saml_settings) { create(:account_saml_settings, account: account) }
   let(:email) { 'saml.user@example.com' }
 
-  def set_saml_omniauth_config(for_email)
+  def stub_saml_omniauth(for_email)
     OmniAuth.config.test_mode = true
     OmniAuth.config.mock_auth[:saml] = OmniAuth::AuthHash.new(
       provider: 'saml',
@@ -28,7 +28,7 @@ RSpec.describe 'SAML Omniauth Callbacks', type: :request do
   before do
     account.enable_features!('saml')
     saml_settings
-    set_saml_omniauth_config(email)
+    stub_saml_omniauth(email)
   end
 
   after do

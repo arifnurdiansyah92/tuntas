@@ -20,18 +20,23 @@ class Captain::AssistantMigration::DraftApplier
   private
 
   def validate_faq_candidates!
-    valid = faq_candidates.all? { |candidate| candidate.is_a?(Hash) && candidate['question'].present? && candidate['answer'].present? }
+    valid = faq_candidates.all? { |candidate| valid_faq_candidate?(candidate) }
     raise ArgumentError, 'FAQ document candidates must be question and answer objects' unless valid
 
     known_answers = existing_faq_answers
-    faq_candidates.each do |candidate|
-      question = normalize_question(candidate['question'])
-      if known_answers.key?(question) && known_answers[question] != candidate['answer']
-        raise ArgumentError, "FAQ candidate conflicts with an existing FAQ: #{question}"
-      end
+    faq_candidates.each { |candidate| register_faq_candidate!(known_answers, candidate) }
+  end
 
-      known_answers[question] = candidate['answer'] unless known_answers.key?(question)
-    end
+  def valid_faq_candidate?(candidate)
+    candidate.is_a?(Hash) && candidate['question'].present? && candidate['answer'].present?
+  end
+
+  def register_faq_candidate!(known_answers, candidate)
+    question = normalize_question(candidate['question'])
+    conflicting = known_answers.key?(question) && known_answers[question] != candidate['answer']
+    raise ArgumentError, "FAQ candidate conflicts with an existing FAQ: #{question}" if conflicting
+
+    known_answers[question] = candidate['answer'] unless known_answers.key?(question)
   end
 
   def validate_description!
