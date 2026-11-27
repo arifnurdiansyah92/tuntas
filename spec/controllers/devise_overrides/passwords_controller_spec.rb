@@ -13,7 +13,7 @@ RSpec.describe 'Enterprise Passwords Controller', type: :request do
         post user_password_path, params: params, as: :json
 
         expect(response).to have_http_status(:forbidden)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response['success']).to be(false)
         expect(json_response['errors']).to include(I18n.t('messages.reset_password_saml_user'))
       end
@@ -28,7 +28,7 @@ RSpec.describe 'Enterprise Passwords Controller', type: :request do
         post user_password_path, params: params, as: :json
 
         expect(response).to have_http_status(:ok)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response['message']).to be_present
       end
     end

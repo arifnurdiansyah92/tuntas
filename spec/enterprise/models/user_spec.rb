@@ -3,8 +3,6 @@
 require 'rails_helper'
 
 RSpec.describe User do
-  let!(:user) { create(:user) }
-
   describe 'audit log' do
     before do
       create(:user)

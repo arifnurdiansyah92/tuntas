@@ -20,7 +20,7 @@ RSpec.describe 'Enterprise Audit API', type: :request do
         post new_user_session_url, params: params, as: :json
 
         expect(response).to have_http_status(:unauthorized)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response['success']).to be(false)
         expect(json_response['errors']).to include(I18n.t('messages.login_saml_user'))
       end

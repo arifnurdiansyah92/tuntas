@@ -6,9 +6,7 @@ class DeviseOverrides::PasswordsController < Devise::PasswordsController
 
   def create
     @user = User.from_email(params[:email])
-    if @user&.provider == 'saml'
-      return render json: { success: false, errors: [I18n.t('messages.reset_password_saml_user')] }, status: :forbidden
-    end
+    return render json: { success: false, errors: [I18n.t('messages.reset_password_saml_user')] }, status: :forbidden if @user&.provider == 'saml'
 
     @user&.send_reset_password_instructions
     build_response(I18n.t('messages.reset_password'), 200)

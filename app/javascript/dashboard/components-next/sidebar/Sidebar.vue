@@ -69,7 +69,10 @@ const isFeatureEnabledonAccount = useMapGetter(
 const isCallsAvailable = computed(
   () =>
     (isOnTuntasCloud.value || isEnterprise) &&
-    isFeatureEnabledonAccount.value(accountId.value, FEATURE_FLAGS.CHANNEL_VOICE)
+    isFeatureEnabledonAccount.value(
+      accountId.value,
+      FEATURE_FLAGS.CHANNEL_VOICE
+    )
 );
 
 const hasAdvancedAssignment = computed(() => {

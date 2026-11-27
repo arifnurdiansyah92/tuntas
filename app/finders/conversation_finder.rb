@@ -209,10 +209,8 @@ class ConversationFinder
   end
 
   def conversations_base_query
-    @conversations.includes(
-      :taggings, :inbox, { assignee: { avatar_attachment: [:blob] } }, { contact: { avatar_attachment: [:blob] } }, :team, :contact_inbox,
-      :sla_events, { applied_sla: :sla_policy }
-    )
+    @conversations.includes(:taggings, :inbox, :team, :contact_inbox, :sla_events, { applied_sla: :sla_policy },
+                            assignee: { avatar_attachment: [:blob] }, contact: { avatar_attachment: [:blob] })
   end
 
   def conversations

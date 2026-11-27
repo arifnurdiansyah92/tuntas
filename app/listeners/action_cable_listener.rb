@@ -29,14 +29,6 @@ class ActionCableListener < BaseListener
               })
   end
 
-  # Copilot replies are generated in a background job; deliver them to the agent who owns the thread.
-  def copilot_message_created(event)
-    copilot_message = event.data[:copilot_message]
-    copilot_thread = copilot_message.copilot_thread
-
-    broadcast(copilot_thread.account, [copilot_thread.user.pubsub_token], COPILOT_MESSAGE_CREATED, copilot_message.push_event_data)
-  end
-
   def account_cache_invalidated(event)
     account = event.data[:account]
     tokens = user_tokens(account, account.agents)
@@ -239,4 +231,5 @@ class ActionCableListener < BaseListener
   end
 end
 
+ActionCableListener.include(CopilotBroadcastable)
 ActionCableListener.prepend_mod_with('ActionCableListener')
