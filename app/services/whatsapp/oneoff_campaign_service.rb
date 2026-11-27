@@ -1,4 +1,9 @@
 class Whatsapp::OneoffCampaignService
+  # Receives the provider error of a failed send (providers report it through these message writers).
+  SendError = Struct.new(:external_error, :status) do
+    def save!; end
+  end
+
   pattr_initialize [:campaign!]
 
   def perform
@@ -49,18 +54,34 @@ class Whatsapp::OneoffCampaignService
 
     if contact.phone_number.blank?
       Rails.logger.info "Skipping contact #{contact.name} - no phone number"
-      return
+      return record_recipient(contact, :skipped, error_message: 'Contact has no phone number')
     end
 
     if campaign.template_params.blank?
       Rails.logger.error "Skipping contact #{contact.name} - no template_params found for WhatsApp campaign"
-      return
+      return record_recipient(contact, :skipped, error_message: 'Campaign has no template parameters')
     end
 
     processed_template_params = process_liquid_template_params(contact)
-    return if processed_template_params.nil?
+    return record_recipient(contact, :skipped, error_message: 'Template variables resolved to blank values') if processed_template_params.nil?
 
-    send_whatsapp_template_message(to: contact.phone_number, template_params: processed_template_params)
+    deliver_to(contact, processed_template_params)
+  end
+
+  # Sends the template and records the outcome; the source_id lets WhatsApp receipts find the recipient.
+  def deliver_to(contact, template_params)
+    send_error = SendError.new
+    source_id = send_whatsapp_template_message(to: contact.phone_number, template_params: template_params, error_sink: send_error)
+    if source_id.present?
+      record_recipient(contact, :sent, source_id: source_id, sent_at: Time.current)
+    else
+      record_recipient(contact, :failed, failed_at: Time.current, error_message: send_error.external_error || 'Message could not be sent')
+    end
+  end
+
+  def record_recipient(contact, status, **attributes)
+    CampaignRecipient.find_or_initialize_by(campaign: campaign, contact: contact)
+                     .update!(account_id: campaign.account_id, inbox_id: campaign.inbox_id, status: status, **attributes)
   end
 
   def process_audience(audience_labels)
@@ -84,7 +105,7 @@ class Whatsapp::OneoffCampaignService
     nil
   end
 
-  def send_whatsapp_template_message(to:, template_params:)
+  def send_whatsapp_template_message(to:, template_params:, error_sink: nil)
     processor = Whatsapp::TemplateProcessorService.new(
       channel: channel,
       template_params: template_params
@@ -99,11 +120,12 @@ class Whatsapp::OneoffCampaignService
                             namespace: namespace,
                             lang_code: lang_code,
                             parameters: processed_parameters
-                          }, nil)
+                          }, error_sink)
 
   rescue StandardError => e
     Rails.logger.error "Failed to send WhatsApp template message to #{to}: #{e.message}"
     Rails.logger.error "Backtrace: #{e.backtrace.first(5).join('\n')}"
+    error_sink.external_error = e.message if error_sink
     # continue processing remaining contacts
     nil
   end

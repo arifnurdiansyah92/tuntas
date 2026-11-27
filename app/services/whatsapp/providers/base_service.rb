@@ -41,6 +41,14 @@ class Whatsapp::Providers::BaseService
     end
   end
 
+  # Meta error details of a failed response. Meta often leaves the user-facing text blank, so the message
+  # falls back to the technical details.
+  def parsed_error(response)
+    error = response.parsed_response.is_a?(Hash) ? response.parsed_response['error'].to_h : {}
+    message = error['error_user_msg'].presence || error.dig('error_data', 'details').presence || error['message'].presence
+    { code: error['code'], title: error['error_user_title'].presence || error['type'], message: message }
+  end
+
   def handle_error(response, message)
     Rails.logger.error response.body
     return if message.blank?
