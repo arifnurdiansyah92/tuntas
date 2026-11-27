@@ -423,10 +423,16 @@ class Message < ApplicationRecord
     return if private?
 
     conversation.open!
+    Conversations::ActivityMessageJob.perform_later(
+      conversation,
+      { account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
+        content: I18n.t('conversations.activity.captain.auto_opened_after_agent_reply', locale: conversation.account.locale) }
+    )
   end
 
+  # A pending conversation in an inbox with a Captain assistant is Captain's; a human reply takes it over.
   def captain_pending_conversation?
-    false
+    conversation.pending? && CaptainInbox.exists?(inbox_id: conversation.inbox_id)
   end
 
   def reopen_resolved_conversation

@@ -31,6 +31,7 @@ class Captain::AssistantResponse < ApplicationRecord
   validate :validate_assistant_account
 
   before_validation :ensure_account
+  after_commit :update_embedding, on: %i[create update], if: :embedding_outdated?
 
   SEARCH_RESULT_LIMIT = 5
 
@@ -41,7 +42,21 @@ class Captain::AssistantResponse < ApplicationRecord
     approved.nearest_neighbors(:embedding, embedding, distance: 'cosine').limit(SEARCH_RESULT_LIMIT)
   end
 
+  # Text the FAQ is embedded from (Captain::Llm::ConversationFaqService embeds suggestions the same way).
+  def embedding_text
+    "#{question}\n#{answer}"
+  end
+
   private
+
+  # FAQ search (and Captain's FAQ lookup) only finds responses with an embedding of their current text.
+  def embedding_outdated?
+    (saved_change_to_question? || saved_change_to_answer?) && !saved_change_to_embedding?
+  end
+
+  def update_embedding
+    Captain::Llm::UpdateEmbeddingJob.perform_later(self)
+  end
 
   def ensure_account
     self.account ||= assistant&.account
