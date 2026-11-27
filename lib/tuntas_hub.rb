@@ -2,6 +2,10 @@
 class TuntasHub
   DEFAULT_BASE_URL = 'https://hub.2.chatwoot.com'.freeze
 
+  def self.telemetry_enabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('ENABLE_HUB_TELEMETRY', false))
+  end
+
   def self.base_url
     DEFAULT_BASE_URL
   end
@@ -83,7 +87,7 @@ class TuntasHub
   end
 
   def self.sync_with_hub
-    return unless ENV['ENABLE_HUB_TELEMETRY']
+    return unless telemetry_enabled?
 
     begin
       info = instance_config
@@ -99,7 +103,7 @@ class TuntasHub
   end
 
   def self.register_instance(company_name, owner_name, owner_email)
-    return unless ENV['ENABLE_HUB_TELEMETRY']
+    return unless telemetry_enabled?
 
     info = { company_name: company_name, owner_name: owner_name, owner_email: owner_email, subscribed_to_mailers: true }
     RestClient.post(registration_url, info.merge(instance_config).to_json, { content_type: :json, accept: :json })
@@ -110,7 +114,7 @@ class TuntasHub
   end
 
   def self.send_push(fcm_options)
-    return unless ENV['ENABLE_HUB_TELEMETRY']
+    return unless telemetry_enabled?
 
     send_push_with_response(fcm_options)
   rescue *ExceptionList::REST_CLIENT_EXCEPTIONS => e
@@ -125,7 +129,7 @@ class TuntasHub
   end
 
   def self.emit_event(event_name, event_data)
-    return unless ENV['ENABLE_HUB_TELEMETRY']
+    return unless telemetry_enabled?
 
     info = { event_name: event_name, event_data: event_data }
     RestClient.post(events_url, info.merge(instance_config).to_json, { content_type: :json, accept: :json })

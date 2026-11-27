@@ -21,6 +21,14 @@ describe TuntasHub do
       expect(RestClient).not_to have_received(:post)
     end
 
+    it 'treats ENABLE_HUB_TELEMETRY=false as disabled' do
+      with_modified_env ENABLE_HUB_TELEMETRY: 'false' do
+        allow(RestClient).to receive(:post)
+        expect(described_class.sync_with_hub).to be_nil
+        expect(RestClient).not_to have_received(:post)
+      end
+    end
+
     it 'gets latest version from the hub when telemetry is enabled' do
       version = '1.1.1'
       with_modified_env ENABLE_HUB_TELEMETRY: 'true' do

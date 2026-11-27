@@ -86,7 +86,7 @@ class Notification::PushTestService
   end
 
   def tuntas_hub_enabled?
-    ActiveModel::Type::Boolean.new.cast(ENV.fetch('ENABLE_PUSH_RELAY_SERVER', true))
+    TuntasHub.telemetry_enabled? && ActiveModel::Type::Boolean.new.cast(ENV.fetch('ENABLE_PUSH_RELAY_SERVER', true))
   end
 
   def browser_push_payload(subscription)

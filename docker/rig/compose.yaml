@@ -1,0 +1,46 @@
+# Local verification rig (test environment). Drive it through docker/rig/rig.sh.
+name: tuntas-rig
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    # Durability is irrelevant for throwaway test databases.
+    command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c max_connections=300
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+
+  app:
+    build: .
+    image: tuntas-rig:latest
+    working_dir: /app
+    volumes:
+      - ${RIG_SRC:-../..}:/app
+      - bundle:/bundle
+      - node_modules:/app/node_modules
+    environment:
+      RAILS_ENV: test
+      POSTGRES_HOST: postgres
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: postgres
+      REDIS_URL: redis://redis:6379
+      SECRET_KEY_BASE: rig-test-key
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  postgres:
+  bundle:
+  node_modules:

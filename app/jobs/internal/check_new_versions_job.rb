@@ -11,9 +11,11 @@ class Internal::CheckNewVersionsJob < ApplicationJob
   private
 
   def update_version_info
-    return if @instance_info['version'].blank?
+    # sync_with_hub returns nil while hub telemetry is off (the default) or unreachable.
+    version = @instance_info&.dig('version')
+    return if version.blank?
 
-    ::Redis::Alfred.set(::Redis::Alfred::LATEST_TUNTAS_VERSION, @instance_info['version'])
+    ::Redis::Alfred.set(::Redis::Alfred::LATEST_TUNTAS_VERSION, version)
   end
 end
 
