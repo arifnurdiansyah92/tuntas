@@ -27,10 +27,10 @@ class Captain::Llm::ContactNotesService
 
   def generate_notes
     model = Llm::FeatureRouter.resolve(feature: 'assistant', account: @assistant.account).fetch(:model)
-    chat = RubyLLM.chat(model: model)
-                  .with_temperature(0.2)
-                  .with_params(response_format: { type: 'json_object' })
-                  .with_instructions(system_prompt)
+    chat = Llm::Config.chat(model: model)
+                      .with_temperature(0.2)
+                      .with_params(response_format: { type: 'json_object' })
+                      .with_instructions(system_prompt)
 
     response = chat.ask("<conversation_transcript>\n#{transcript}\n</conversation_transcript>")
     parse_notes(response.content)
@@ -57,7 +57,11 @@ class Captain::Llm::ContactNotesService
     @transcript ||= @conversation.messages
                                  .where(message_type: [:incoming, :outgoing], private: false)
                                  .order(:created_at)
-                                 .filter_map { |message| "#{message.incoming? ? 'Customer' : 'Agent'}: #{message.content}" if message.content.present? }
+                                 .filter_map do |message|
+      if message.content.present?
+        "#{message.incoming? ? 'Customer' : 'Agent'}: #{message.content}"
+      end
+    end
                                  .join("\n")
   end
 

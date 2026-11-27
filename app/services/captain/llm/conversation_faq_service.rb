@@ -43,10 +43,10 @@ class Captain::Llm::ConversationFaqService
 
   def generate_candidates
     model = Llm::FeatureRouter.resolve(feature: 'conversation_faq_generation', account: conversation.account).fetch(:model)
-    chat = RubyLLM.chat(model: model)
-                  .with_temperature(0.2)
-                  .with_params(response_format: { type: 'json_object' })
-                  .with_instructions(Captain::Llm::ConversationFaqPromptsService.generator(language_english_name))
+    chat = Llm::Config.chat(model: model)
+                      .with_temperature(0.2)
+                      .with_params(response_format: { type: 'json_object' })
+                      .with_instructions(Captain::Llm::ConversationFaqPromptsService.generator(language_english_name))
 
     response = instrument_llm_call(
       account_id: conversation.account_id,
@@ -119,10 +119,10 @@ class Captain::Llm::ConversationFaqService
 
   def same_faq?(question, answer, existing_question, existing_answer)
     model = Llm::FeatureRouter.resolve(feature: 'conversation_faq_matching', account: conversation.account).fetch(:model)
-    chat = RubyLLM.chat(model: model)
-                  .with_temperature(0)
-                  .with_params(response_format: { type: 'json_object' })
-                  .with_instructions(Captain::Llm::ConversationFaqPromptsService.matcher)
+    chat = Llm::Config.chat(model: model)
+                      .with_temperature(0)
+                      .with_params(response_format: { type: 'json_object' })
+                      .with_instructions(Captain::Llm::ConversationFaqPromptsService.matcher)
 
     payload = {
       candidate: { question: question, answer: answer },

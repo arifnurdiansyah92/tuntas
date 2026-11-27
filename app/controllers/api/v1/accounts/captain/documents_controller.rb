@@ -114,15 +114,6 @@ class Api::V1::Accounts::Captain::DocumentsController < Api::V1::Accounts::Capta
   end
 
   def document_limit_exceeded?
-    limit = plan_document_limit
-    limit.present? && documents_scope.count >= limit.to_i
-  end
-
-  def plan_document_limit
-    limits = JSON.parse(InstallationConfig.find_by(name: 'CAPTAIN_CLOUD_PLAN_LIMITS')&.value.presence || '{}')
-    plan = Current.account.custom_attributes['plan_name'].to_s.downcase
-    limits.dig(plan, 'documents')
-  rescue JSON::ParserError
-    nil
+    Current.account.usage_limits.dig(:captain, :documents, :current_available).zero?
   end
 end

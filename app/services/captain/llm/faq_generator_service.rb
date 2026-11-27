@@ -15,10 +15,10 @@ class Captain::Llm::FaqGeneratorService
 
   def chat
     model = Llm::FeatureRouter.resolve(feature: 'document_faq_generation', account: @document.account).fetch(:model)
-    RubyLLM.chat(model: model)
-           .with_temperature(0.2)
-           .with_params(response_format: { type: 'json_object' })
-           .with_instructions(Captain::Llm::SystemPromptsService.faq_generator(@document.account.locale_english_name))
+    Llm::Config.chat(model: model)
+               .with_temperature(0.2)
+               .with_params(response_format: { type: 'json_object' })
+               .with_instructions(Captain::Llm::SystemPromptsService.faq_generator(@document.account.locale_english_name))
   end
 
   def parse_response(content)

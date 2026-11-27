@@ -39,10 +39,10 @@ class Captain::Llm::AssistantChatService
   end
 
   def build_chat(model)
-    chat = RubyLLM.chat(model: model)
-                  .with_temperature(temperature)
-                  .with_params(response_format: { type: 'json_object' })
-                  .with_instructions(system_prompt)
+    chat = Llm::Config.chat(model: model)
+                      .with_temperature(temperature)
+                      .with_params(response_format: { type: 'json_object' })
+                      .with_instructions(system_prompt)
     chat = chat.on_end_message { |message| record_generation(chat, message) }
     @assistant.send(:agent_tools).reduce(chat) { |current_chat, tool| current_chat.with_tool(tool) }
   end

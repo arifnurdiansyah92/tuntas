@@ -7,10 +7,10 @@ class Captain::Llm::AssistantFalsePromiseService
   end
 
   def detect(message_history:, assistant_response:)
-    chat = RubyLLM.chat(model: DETECTOR_MODEL)
-                  .with_temperature(0)
-                  .with_schema(Captain::AssistantFalsePromiseSchema)
-                  .with_instructions(Captain::Llm::SystemPromptsService.false_promise_detector)
+    chat = Llm::Config.chat(model: DETECTOR_MODEL)
+                      .with_temperature(0)
+                      .with_schema(Captain::AssistantFalsePromiseSchema)
+                      .with_instructions(Captain::Llm::SystemPromptsService.false_promise_detector)
 
     response = chat.ask(detection_prompt(message_history, assistant_response))
     result = response.content

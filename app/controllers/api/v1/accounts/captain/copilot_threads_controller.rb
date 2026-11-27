@@ -39,10 +39,7 @@ class Api::V1::Accounts::Captain::CopilotThreadsController < Api::V1::Accounts::
   end
 
   def copilot_credits_exhausted?
-    limit = Current.account.limits.to_h['captain_responses']
-    return false if limit.blank?
-
-    Current.account.custom_attributes['captain_responses_usage'].to_i >= limit.to_i
+    Current.account.usage_limits.dig(:captain, :responses, :current_available).zero?
   end
 
   def enqueue_response(thread, assistant)

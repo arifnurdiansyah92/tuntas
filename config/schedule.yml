@@ -89,6 +89,13 @@ captain_pending_conversations_resolution_scheduler_job:
   class: 'Captain::InboxPendingConversationsResolutionSchedulerJob'
   queue: scheduled_jobs
 
+# executed on the 1st of every month at 00:15 UTC
+# Captain response quotas are monthly
+captain_reset_response_usage_job:
+  cron: '15 0 1 * *'
+  class: 'Captain::ResetResponseUsageJob'
+  queue: scheduled_jobs
+
 # executed every 6 hours
 # schedules Captain document re-syncs for accounts with auto-sync enabled
 captain_document_schedule_syncs_job:

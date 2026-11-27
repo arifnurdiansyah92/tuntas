@@ -6,10 +6,10 @@ class Captain::Llm::AssistantActionClassifierService
 
   def classify(message_history:, assistant_response:)
     model = Llm::FeatureRouter.resolve(feature: 'assistant', account: @assistant.account).fetch(:model)
-    chat = RubyLLM.chat(model: model)
-                  .with_temperature(0)
-                  .with_schema(Captain::AssistantActionSchema)
-                  .with_instructions(Captain::Llm::SystemPromptsService.action_classifier(custom_instructions))
+    chat = Llm::Config.chat(model: model)
+                      .with_temperature(0)
+                      .with_schema(Captain::AssistantActionSchema)
+                      .with_instructions(Captain::Llm::SystemPromptsService.action_classifier(custom_instructions))
 
     response = chat.ask(classification_prompt(message_history, assistant_response))
     result = response.content

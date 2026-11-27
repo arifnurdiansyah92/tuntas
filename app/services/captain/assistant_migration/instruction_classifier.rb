@@ -59,7 +59,7 @@ class Captain::AssistantMigration::InstructionClassifier
 
   def build_chat(schema)
     model = Llm::FeatureRouter.resolve(feature: 'assistant', account: @assistant.account).fetch(:model)
-    RubyLLM.chat(model: model).with_temperature(0).with_schema(schema)
+    Llm::Config.chat(model: model).with_temperature(0).with_schema(schema)
   end
 
   def classification_input

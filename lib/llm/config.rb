@@ -4,19 +4,34 @@ module Llm::Config
   DEFAULT_MODEL = 'gpt-4.1-mini'.freeze
 
   class << self
-    def initialized?
-      @initialized ||= false
+    # Applies the installation's Captain credentials (CAPTAIN_OPEN_AI_API_KEY / CAPTAIN_OPEN_AI_ENDPOINT /
+    # CAPTAIN_OPEN_AI_MODEL) to RubyLLM and the Agents SDK. Cheap when nothing changed, and re-applied as
+    # soon as a super admin edits them, so web and worker processes never need a restart.
+    def initialize!
+      settings = [system_api_key, openai_api_base, installation_model]
+      return if @applied_settings == settings
+
+      configure_ruby_llm(*settings)
+      configure_agents(*settings)
+      @applied_settings = settings
     end
 
-    def initialize!
-      return if @initialized
-
-      configure_ruby_llm
-      @initialized = true
+    def initialized?
+      !@applied_settings.nil?
     end
 
     def reset!
-      @initialized = false
+      @applied_settings = nil
+    end
+
+    def chat(...)
+      initialize!
+      RubyLLM.chat(...)
+    end
+
+    def embed(...)
+      initialize!
+      RubyLLM.embed(...)
     end
 
     def with_api_key(api_key, api_base: nil)
@@ -29,14 +44,36 @@ module Llm::Config
       yield context
     end
 
+    # API base URL for the OpenAI-compatible endpoint. CAPTAIN_OPEN_AI_ENDPOINT is the server root
+    # (default https://api.openai.com/), so the /v1 API path is appended unless it is already there.
+    # nil when no endpoint is configured (the providers' own default applies).
+    def openai_api_base
+      endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence
+      return if endpoint.blank?
+
+      endpoint = endpoint.chomp('/')
+      endpoint.end_with?('/v1') ? endpoint : "#{endpoint}/v1"
+    end
+
     private
 
-    def configure_ruby_llm
+    def configure_ruby_llm(api_key, api_base, _model)
       RubyLLM.configure do |config|
-        config.openai_api_key = system_api_key if system_api_key.present?
-        config.openai_api_base = openai_endpoint.chomp('/') if openai_endpoint.present?
+        config.openai_api_key = api_key.presence
+        config.openai_api_base = api_base
         config.model_registry_file = Rails.root.join('config/llm_models.json').to_s
         config.logger = Rails.logger
+      end
+    end
+
+    def configure_agents(api_key, api_base, model)
+      return if api_key.blank?
+
+      Agents.configure do |config|
+        config.openai_api_key = api_key
+        config.openai_api_base = api_base if api_base.present?
+        config.default_model = model.presence || LlmConstants::DEFAULT_MODEL
+        config.debug = false
       end
     end
 
@@ -44,8 +81,8 @@ module Llm::Config
       InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_API_KEY')&.value
     end
 
-    def openai_endpoint
-      InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value
+    def installation_model
+      InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value
     end
   end
 end

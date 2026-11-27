@@ -33,6 +33,7 @@ class Account < ApplicationRecord
   has_associated_audits
   include CacheKeys
   include CaptainFeaturable
+  include AccountUsageLimits
   include AccountEmailRateLimitable
   include AccountSettingsSchema
 
@@ -169,39 +170,11 @@ class Account < ApplicationRecord
     super.presence || ENV.fetch('MAILER_SENDER_EMAIL') { GlobalConfig.get('MAILER_SUPPORT_EMAIL')['MAILER_SUPPORT_EMAIL'] }
   end
 
-  def usage_limits
-    {
-      agents: TuntasApp.max_limit.to_i,
-      inboxes: TuntasApp.max_limit.to_i,
-      captain: captain_usage_limits
-    }
-  end
-
-  def captain_usage_limits
-    {
-      documents: captain_usage_entry('captain_documents_usage'),
-      responses: captain_usage_entry('captain_responses_usage')
-    }
-  end
-
+  # Self-hosted installs always serve the API; on Tuntas Cloud it is a per-account feature.
   def api_and_webhooks_enabled?
-    true
-  end
+    return true unless TuntasApp.tuntas_cloud?
 
-  # tracked for usage reporting; cloud billing enforcement is not part of this fork
-  def increment_response_usage
-    internal_attributes['captain_responses_usage'] = internal_attributes.fetch('captain_responses_usage', 0) + 1
-    save!
-  end
-
-  def captain_usage_entry(usage_key)
-    consumed = internal_attributes.fetch(usage_key, 0).to_i
-    limit = TuntasApp.max_limit.to_i
-    {
-      total_count: limit,
-      consumed: consumed,
-      current_available: [limit - consumed, 0].max
-    }
+    feature_enabled?('api_and_webhooks')
   end
 
   def locale_english_name

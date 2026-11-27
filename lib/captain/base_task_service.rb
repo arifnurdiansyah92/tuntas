@@ -10,12 +10,12 @@ class Captain::BaseTaskService
   TOKEN_LIMIT = 400_000
   GPT_MODEL = Llm::Config::DEFAULT_MODEL
 
-  # Prepend enterprise module to subclasses when they're defined.
-  # This ensures the enterprise perform wrapper is applied even when
-  # subclasses define their own perform method, since prepend puts
-  # the module before the class in the ancestor chain.
+  # Prepend the usage wrapper to subclasses when they're defined, so it applies
+  # even though subclasses define their own perform (prepend puts the module
+  # before the class in the ancestor chain).
   def self.inherited(subclass)
     super
+    subclass.prepend(Captain::TaskUsageTracking)
     subclass.prepend_mod_with('Captain::BaseTaskService')
   end
 
@@ -32,9 +32,7 @@ class Captain::BaseTaskService
   end
 
   def api_base
-    endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
-    endpoint = endpoint.chomp('/')
-    "#{endpoint}/v1"
+    Llm::Config.openai_api_base || "#{LlmConstants::OPENAI_API_ENDPOINT}/v1"
   end
 
   def make_api_call(messages:, model: nil, feature: nil, schema: nil, tools: [])

@@ -12,10 +12,10 @@ class Captain::Documents::ScheduleSyncsJob < ApplicationJob
       next unless account.feature_enabled?('captain_document_auto_sync')
       next if plan_name.present? && account_plan(account) != plan_name.to_s.downcase
 
-      interval_hours = sync_intervals[account_plan(account)]
-      next if interval_hours.blank?
+      interval = account.captain_document_sync_interval
+      next if interval.blank?
 
-      schedule_account_syncs(account, interval_hours.to_i.hours)
+      schedule_account_syncs(account, interval)
     end
   end
 
@@ -23,12 +23,6 @@ class Captain::Documents::ScheduleSyncsJob < ApplicationJob
 
   def account_plan(account)
     account.custom_attributes['plan_name'].to_s.downcase
-  end
-
-  def sync_intervals
-    @sync_intervals ||= JSON.parse(InstallationConfig.find_by(name: 'CAPTAIN_DOCUMENT_AUTO_SYNC_INTERVALS')&.value.presence || '{}')
-  rescue JSON::ParserError
-    {}
   end
 
   def config_limit(name, default)

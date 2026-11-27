@@ -26,7 +26,7 @@ class Captain::Copilot::ChatService
     @messages << { role: 'user', content: input } if input.present?
     response = request_chat_completion
     persist_message(response) if copilot_thread.present? && response.present?
-    increment_response_usage
+    account.increment_response_usage
     response
   end
 
@@ -109,9 +109,9 @@ class Captain::Copilot::ChatService
 
   def build_chat
     model = Llm::FeatureRouter.resolve(feature: 'copilot', account: account).fetch(:model)
-    RubyLLM.chat(model: model)
-           .with_temperature(DEFAULT_TEMPERATURE)
-           .with_params(response_format: { type: 'json_object' })
+    Llm::Config.chat(model: model)
+               .with_temperature(DEFAULT_TEMPERATURE)
+               .with_params(response_format: { type: 'json_object' })
   end
 
   def parse_response(content)
@@ -128,11 +128,5 @@ class Captain::Copilot::ChatService
       message_type: :assistant,
       message: response
     )
-  end
-
-  def increment_response_usage
-    usage = account.custom_attributes['captain_responses_usage'].to_i + 1
-    account.custom_attributes['captain_responses_usage'] = usage
-    account.save!
   end
 end

@@ -41,6 +41,7 @@ class Captain::Assistant::AgentRunnerService
   private
 
   def build_runner
+    Llm::Config.initialize!
     agents = build_agents
     runner = Agents::Runner.with_agents(*agents)
     add_usage_metadata_callback(runner)

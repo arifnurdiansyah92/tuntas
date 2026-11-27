@@ -8,6 +8,6 @@ class Captain::Llm::EmbeddingService
   end
 
   def get_embedding(content)
-    RubyLLM.embed(content, model: self.class.embedding_model).vectors
+    Llm::Config.embed(content, model: self.class.embedding_model).vectors
   end
 end

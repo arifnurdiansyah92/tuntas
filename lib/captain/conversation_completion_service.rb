@@ -85,6 +85,6 @@ class Captain::ConversationCompletionService
   end
 
   def api_base
-    InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence
+    Llm::Config.openai_api_base
   end
 end

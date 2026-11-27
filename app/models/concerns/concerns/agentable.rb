@@ -2,7 +2,6 @@ module Concerns::Agentable
   extend ActiveSupport::Concern
 
   DEFAULT_TEMPERATURE = 0.5
-  CAPTAIN_V2_DEFAULT_MODEL = 'gpt-5.2'.freeze
 
   def agent
     Agents::Agent.new(
@@ -49,15 +48,10 @@ module Concerns::Agentable
     (value.presence || DEFAULT_TEMPERATURE).to_f
   end
 
+  # Same routing as everywhere else (and as shown in the super admin): the account's assistant model
+  # override, else the V2 default, else the llm.yml default.
   def agent_model
-    return Llm::Models.default_model_for('assistant') if account.blank?
-    return CAPTAIN_V2_DEFAULT_MODEL if account.feature_enabled?('captain_integration_v2')
-
-    account_override = account.captain_models&.dig('assistant')
-    return account_override if account_override.present?
-
-    installation_model = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value
-    installation_model.presence || Llm::Models.default_model_for('assistant')
+    Llm::FeatureRouter.resolve(feature: 'assistant', account: account)[:model]
   end
 
   def template_name

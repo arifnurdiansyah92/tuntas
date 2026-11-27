@@ -53,10 +53,7 @@ class Captain::MessageHookService
   end
 
   def quota_exceeded?
-    limit = account.limits.to_h['captain_responses']
-    return false if limit.blank?
-
-    account.custom_attributes['captain_responses_usage'].to_i >= limit.to_i
+    account.usage_limits.dig(:captain, :responses, :current_available).zero?
   end
 
   def handle_quota_exceeded

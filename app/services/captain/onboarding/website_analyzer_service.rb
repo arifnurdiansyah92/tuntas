@@ -38,10 +38,10 @@ class Captain::Onboarding::WebsiteAnalyzerService
   end
 
   def extract_business_info(content)
-    chat = RubyLLM.chat(model: ANALYSIS_MODEL)
-                  .with_temperature(ANALYSIS_TEMPERATURE)
-                  .with_params(response_format: { type: 'json_object' })
-                  .with_instructions(system_prompt)
+    chat = Llm::Config.chat(model: ANALYSIS_MODEL)
+                      .with_temperature(ANALYSIS_TEMPERATURE)
+                      .with_params(response_format: { type: 'json_object' })
+                      .with_instructions(system_prompt)
 
     parse_business_info(chat.ask(content).content)
   end
