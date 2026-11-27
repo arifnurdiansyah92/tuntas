@@ -1,0 +1,26 @@
+# Keep LF line endings in the repository AND in every working tree, including
+# Windows checkouts with core.autocrlf=true. Docker images are built from the
+# working tree, and CRLF breaks the shebangs of docker/entrypoints/*.sh and
+# bin/* inside Linux containers.
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.mp3 binary
+*.mp4 binary
+*.mov binary
+*.ogg binary
+*.wav binary
+*.onnx binary
+*.zip binary
+*.gz binary
