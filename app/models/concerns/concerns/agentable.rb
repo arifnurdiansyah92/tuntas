@@ -48,10 +48,8 @@ module Concerns::Agentable
     (value.presence || DEFAULT_TEMPERATURE).to_f
   end
 
-  # Same routing as everywhere else (and as shown in the super admin): the account's assistant model
-  # override, else the V2 default, else the llm.yml default.
   def agent_model
-    Llm::FeatureRouter.resolve(feature: 'assistant', account: account)[:model]
+    Llm::FeatureRouter.model_with_installation_default(feature: 'assistant', account: account)
   end
 
   def template_name

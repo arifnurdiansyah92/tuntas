@@ -22,6 +22,15 @@ module Llm::FeatureRouter
       route(feature_key, captain_v2_assistant_model(account, feature_key) || Llm::Models.default_model_for(feature_key), :default)
     end
 
+    # Like resolve, but the installation model (CAPTAIN_OPEN_AI_MODEL) replaces the built-in default; an
+    # account override and the Captain V2 assistant default still come first.
+    def model_with_installation_default(feature:, account: nil)
+      route = resolve(feature: feature, account: account)
+      return route[:model] unless route[:source] == :default && captain_v2_assistant_model(account, route[:feature]).nil?
+
+      InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || route[:model]
+    end
+
     private
 
     def feature_key!(feature)

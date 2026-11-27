@@ -16,19 +16,12 @@ class Llm::BaseAiService
 
   private
 
-  # The installation model (CAPTAIN_OPEN_AI_MODEL) replaces built-in defaults; account overrides and the
-  # Captain V2 assistant default still win over it.
   def resolve_model(feature, account)
-    installation_model = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence
-    return installation_model || LlmConstants::DEFAULT_MODEL if feature.blank?
+    if feature.blank?
+      return InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || LlmConstants::DEFAULT_MODEL
+    end
 
-    route = Llm::FeatureRouter.resolve(feature: feature, account: account)
-    builtin_default = route[:source] == :default && !captain_v2_assistant?(feature, account)
-    builtin_default && installation_model ? installation_model : route[:model]
-  end
-
-  def captain_v2_assistant?(feature, account)
-    feature.to_s == 'assistant' && account&.feature_enabled?('captain_integration_v2')
+    Llm::FeatureRouter.model_with_installation_default(feature: feature, account: account)
   end
 
   def sanitize_json_response(content)
