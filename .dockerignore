@@ -15,3 +15,15 @@ vendor/bundle
 .DS_Store
 *.swp
 *~
+coverage
+.pnpm-store
+tests/playwright/node_modules
+local
+# Local editor / AI-agent state (gitignored, never part of an image)
+.claude
+.codex
+.cursor
+.idea
+.vscode
+.windsurf
+CLAUDE.local.md
