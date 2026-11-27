@@ -259,6 +259,20 @@ class Conversation < ApplicationRecord
     "#{ENV.fetch('FRONTEND_URL', nil)}/survey/responses/#{uuid}"
   end
 
+  # SLAs never apply to conversations with blocked contacts: their SLA data is hidden and no
+  # new policy can be attached.
+  def sla_applicable?
+    !contact&.blocked?
+  end
+
+  # SLA fields for conversation payloads; empty unless the account uses SLAs.
+  def sla_push_data
+    return {} unless account.feature_enabled?('sla')
+    return { sla_policy_id: nil, applied_sla: nil, sla_events: [] } unless sla_applicable?
+
+    { sla_policy_id: sla_policy_id, applied_sla: applied_sla&.push_event_data, sla_events: sla_events.map(&:push_event_data) }
+  end
+
   def dispatch_conversation_updated_event(previous_changes = nil)
     dispatcher_dispatch(CONVERSATION_UPDATED, previous_changes)
   end

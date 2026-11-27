@@ -147,12 +147,7 @@ Rails.application.routes.draw do
               resources :inbox_limits, only: [:create, :update, :destroy]
             end
           end
-          resources :campaigns, only: [:index, :create, :show, :update, :destroy] do
-            if TuntasApp.enterprise?
-              get 'analytics/metrics', to: 'campaigns/analytics#metrics'
-              get 'analytics/contacts', to: 'campaigns/analytics#contacts'
-            end
-          end
+          resources :campaigns, only: [:index, :create, :show, :update, :destroy]
           resources :dashboard_apps, only: [:index, :show, :create, :update, :destroy]
           namespace :channels do
             resource :twilio_channel, only: [:create]
@@ -190,7 +185,6 @@ Rails.application.routes.draw do
               post :destroy_custom_attributes
               get :attachments
               get :inbox_assistant
-              get :reporting_events if TuntasApp.enterprise?
             end
           end
 
@@ -240,7 +234,6 @@ Rails.application.routes.draw do
               resources :labels, only: [:create, :index]
               resources :notes
               get :attachments, to: 'attachments#index'
-              post :call, on: :member, to: 'calls#create' if TuntasApp.enterprise?
             end
           end
           resources :data_imports, only: [:index, :show, :create] do
@@ -260,9 +253,6 @@ Rails.application.routes.draw do
               get :metrics
               get :download
             end
-            member do
-              patch :update if TuntasApp.enterprise?
-            end
           end
           resources :applied_slas, only: [:index] do
             collection do
@@ -270,23 +260,6 @@ Rails.application.routes.draw do
               get :download
             end
           end
-          resources :reporting_events, only: [:index] if TuntasApp.enterprise?
-
-          if TuntasApp.enterprise?
-            resources :calls, only: [:index]
-            resources :whatsapp_calls, only: [:show] do
-              member do
-                post :accept
-                post :reject
-                post :terminate
-                post :upload_recording
-              end
-              collection do
-                post :initiate
-              end
-            end
-          end
-
           resources :custom_attribute_definitions, only: [:index, :show, :create, :update, :destroy]
           resources :custom_filters, only: [:index, :show, :create, :update, :destroy]
           resource :branded_email_layout, only: [:show, :update]
@@ -302,15 +275,6 @@ Rails.application.routes.draw do
             get :health, on: :member
             post :register_webhook, on: :member
             post :reset_secret, on: :member
-            if TuntasApp.enterprise?
-              resource :conference, only: %i[create destroy], controller: 'conference' do
-                get :token, on: :member
-              end
-              post :enable_whatsapp_calling, on: :member
-              post :disable_whatsapp_calling, on: :member
-              post :set_inbound_calls, on: :member
-            end
-
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do
               post :analyze, on: :collection
             end
@@ -560,27 +524,10 @@ Rails.application.routes.draw do
     end
   end
 
-  if TuntasApp.enterprise?
-    namespace :enterprise, defaults: { format: 'json' } do
-      namespace :api do
-        namespace :v1 do
-          resources :accounts do
-            member do
-              post :checkout
-              post :subscription
-              post :select_billing_currency
-              get :limits
-              post :toggle_deletion
-              post :topup_checkout
-              get :topup_options
-            end
-          end
-        end
-      end
-
-      post 'webhooks/stripe', to: 'webhooks/stripe#process_payload'
-    end
-  end
+  # Usage limits for the dashboard (Captain usage meters); served at the path the frontend's
+  # enterprise account client calls. Cloud billing endpoints are not part of this fork.
+  get 'enterprise/api/v1/accounts/:id/limits', to: 'api/v1/accounts#limits', defaults: { format: 'json' },
+                                               as: :enterprise_api_v1_account_limits
 
   # Captain document crawling callback (kept under the legacy path for webhook compatibility)
   post 'enterprise/webhooks/firecrawl', to: 'webhooks/firecrawl#process_payload', as: :enterprise_webhooks_firecrawl
@@ -688,13 +635,6 @@ Rails.application.routes.draw do
   namespace :twilio do
     resources :callback, only: [:create]
     resources :delivery_status, only: [:create]
-
-    if TuntasApp.enterprise?
-      post 'voice/call/:phone', to: 'voice#call_twiml', as: :voice_call
-      post 'voice/status/:phone', to: 'voice#status', as: :voice_status
-      post 'voice/conference_status/:phone', to: 'voice#conference_status', as: :voice_conference_status
-      post 'voice/recording_status/:phone', to: 'voice#recording_status', as: :voice_recording_status
-    end
   end
 
   get 'microsoft/callback', to: 'microsoft/callbacks#show'

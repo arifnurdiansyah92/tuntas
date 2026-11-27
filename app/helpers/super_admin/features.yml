@@ -16,12 +16,6 @@ custom_branding:
   icon: 'icon-paint-brush-line'
   config_key: 'custom_branding'
   enterprise: true
-agent_capacity:
-  name: 'Agent Capacity'
-  description: 'Set limits to auto-assigning conversations to your agents.'
-  enabled: <%= (TuntasHub.pricing_plan != 'community') %>
-  icon: 'icon-hourglass-line'
-  enterprise: true
 audit_logs:
   name: 'Audit Logs'
   description: 'Track and trace account activities with ease with detailed audit logs.'
@@ -33,12 +27,6 @@ disable_branding:
   description: 'Disable branding on live-chat widget and external emails.'
   enabled: <%= (TuntasHub.pricing_plan != 'community') %>
   icon: 'icon-sailbot-fill'
-  enterprise: true
-voice_calls:
-  name: 'Voice Calls'
-  description: 'Enable voice calling capabilities for your agents and customers.'
-  enabled: <%= (TuntasHub.pricing_plan != 'community') %>
-  icon: 'icon-voice-line'
   enterprise: true
 
 # ------- Product Features ------- #

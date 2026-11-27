@@ -4,13 +4,10 @@ module SuperAdmin::FeaturesHelper
   end
 
   def self.plan_details
-    plan = TuntasHub.pricing_plan
-    quantity = TuntasHub.pricing_plan_quantity
-
-    if plan == 'premium'
-      "You are currently on the <span class='font-semibold'>#{plan}</span> plan with <span class='font-semibold'>#{quantity} agents</span>."
+    if TuntasApp.enterprise?
+      'Enterprise edition: every feature is included, with no agent seat limits. Turn features on per account under Accounts.'
     else
-      "You are currently on the <span class='font-semibold'>#{plan}</span> edition plan."
+      'Community edition (<code>DISABLE_ENTERPRISE</code> is set): premium features are turned off.'
     end
   end
 end

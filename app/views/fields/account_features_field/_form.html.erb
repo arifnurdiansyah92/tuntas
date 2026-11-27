@@ -1,0 +1,23 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute, t('super_admin.account_features.label') %>
+</div>
+
+<div class="field-unit__field space-y-6">
+  <% [[t('super_admin.account_features.regular'), field.regular_features],
+      [t('super_admin.account_features.premium'), field.premium_features]].each do |heading, features| %>
+    <fieldset class="space-y-2">
+      <legend class="font-medium text-n-slate-12"><%= heading %></legend>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <% features.each do |(name, display_name), enabled| %>
+          <label class="flex items-center gap-2 font-normal" for="enabled_features_<%= name %>">
+            <%= check_box_tag "enabled_features[feature_#{name}]", '1', enabled, id: "enabled_features_#{name}" %>
+            <%= display_name.presence || name.humanize %>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
+  <% end %>
+  <% field.preserved_features.each do |name| %>
+    <%= hidden_field_tag "enabled_features[feature_#{name}]", '1', id: nil %>
+  <% end %>
+</div>

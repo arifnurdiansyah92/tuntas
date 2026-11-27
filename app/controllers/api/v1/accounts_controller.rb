@@ -49,6 +49,20 @@ class Api::V1::AccountsController < Api::BaseController
     end
   end
 
+  # Self-hosted usage view (no billing plans): agent seats and Captain document/response usage.
+  def limits
+    usage_limits = @account.usage_limits
+    render json: {
+      id: @account.id,
+      limits: {
+        agents: { allowed: usage_limits[:agents], consumed: @account.users.count },
+        conversation: {},
+        captain: usage_limits[:captain],
+        non_web_inboxes: {}
+      }
+    }
+  end
+
   def cache_keys
     expires_in 10.seconds, public: false, stale_while_revalidate: 5.minutes
     render json: { cache_keys: @account.cache_keys }, status: :ok

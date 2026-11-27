@@ -5,29 +5,34 @@ module Llm::FeatureRouter
 
   class << self
     def resolve(feature:, account: nil)
-      feature_key = feature.to_s
-      raise UnknownFeatureError, "Unknown LLM feature: #{feature_key}" unless Llm::Models.feature?(feature_key)
+      feature_key = feature_key!(feature)
+      account_model = account_model_override(account, feature_key)
+      return route(feature_key, account_model, :account_override) if account_model.present?
 
-      model, source = model_and_source(account, feature_key)
+      resolve_default(feature: feature_key, account: account)
+    end
 
-      {
-        feature: feature_key,
-        provider: provider_for(model, source),
-        model: model,
-        source: source
-      }
+    # The route a feature takes when the account has no override of its own: the installation setting
+    # (where one applies) or the built-in default.
+    def resolve_default(feature:, account: nil)
+      feature_key = feature_key!(feature)
+      installation_model = installation_model_override(feature_key)
+      return route(feature_key, installation_model, :installation_override) if installation_model.present?
+
+      route(feature_key, captain_v2_assistant_model(account, feature_key) || Llm::Models.default_model_for(feature_key), :default)
     end
 
     private
 
-    def model_and_source(account, feature_key)
-      account_model = account_model_override(account, feature_key)
-      return [account_model, :account_override] if account_model.present?
+    def feature_key!(feature)
+      feature_key = feature.to_s
+      raise UnknownFeatureError, "Unknown LLM feature: #{feature_key}" unless Llm::Models.feature?(feature_key)
 
-      installation_model = installation_model_override(feature_key)
-      return [installation_model, :installation_override] if installation_model.present?
+      feature_key
+    end
 
-      [captain_v2_assistant_model(account, feature_key) || Llm::Models.default_model_for(feature_key), :default]
+    def route(feature_key, model, source)
+      { feature: feature_key, provider: provider_for(model, source), model: model, source: source }
     end
 
     def account_model_override(account, feature_key)

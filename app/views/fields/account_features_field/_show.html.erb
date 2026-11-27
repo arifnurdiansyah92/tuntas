@@ -1,0 +1,13 @@
+<div class="space-y-4">
+  <% [[t('super_admin.account_features.regular'), field.regular_features],
+      [t('super_admin.account_features.premium'), field.premium_features]].each do |heading, features| %>
+    <div>
+      <p class="font-medium text-n-slate-12"><%= heading %></p>
+      <ul class="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
+        <% features.each do |(name, display_name), enabled| %>
+          <li class="<%= enabled ? 'text-n-slate-12' : 'text-n-slate-10 line-through' %>"><%= display_name.presence || name.humanize %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</div>

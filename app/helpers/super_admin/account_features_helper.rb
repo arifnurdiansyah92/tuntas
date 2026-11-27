@@ -21,6 +21,12 @@ module SuperAdmin::AccountFeaturesHelper
     features.except(*internal_features)
   end
 
+  # Flags whose feature is not part of Tuntas yet (features.yml `unavailable: true`): never offered in the
+  # super admin, so saving the account form also switches them off.
+  def self.unavailable_features
+    account_features.select { |feature| feature['unavailable'] }.pluck('name')
+  end
+
   def self.filter_deprecated_features(features)
     deprecated_features = account_features.select { |f| f['deprecated'] }.pluck('name')
     features.except(*deprecated_features)
@@ -34,7 +40,7 @@ module SuperAdmin::AccountFeaturesHelper
 
   def self.partition_features(features)
     filtered = filter_internal_features(features)
-    filtered = filter_deprecated_features(filtered)
+    filtered = filter_deprecated_features(filtered).except(*unavailable_features)
     display_names = feature_display_names
 
     regular, premium = filtered.partition { |key, _value| account_premium_features.exclude?(key) }

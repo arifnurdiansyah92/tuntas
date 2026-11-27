@@ -40,16 +40,14 @@ class TuntasHub
     "#{billing_base_url}?installation_identifier=#{installation_identifier}"
   end
 
+  # Tuntas has no paid plans: the enterprise edition (the default, see TuntasApp.enterprise?) has
+  # every feature available without a license, and agent seats are unlimited.
   def self.pricing_plan
-    return 'community' unless TuntasApp.enterprise?
-
-    InstallationConfig.find_by(name: 'INSTALLATION_PRICING_PLAN')&.value || 'community'
+    TuntasApp.enterprise? ? 'enterprise' : 'community'
   end
 
   def self.pricing_plan_quantity
-    return 0 unless TuntasApp.enterprise?
-
-    InstallationConfig.find_by(name: 'INSTALLATION_PRICING_PLAN_QUANTITY')&.value || 0
+    0
   end
 
   def self.support_config

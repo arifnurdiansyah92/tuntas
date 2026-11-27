@@ -11,10 +11,12 @@ module TuntasApp
     100_000
   end
 
+  # Tuntas ships its premium features (SLA, audit logs, SAML SSO, custom roles, Captain) as
+  # clean-room rewrites inside app/, so every installation runs as the enterprise edition with
+  # all of them available — there is no license or pricing plan to unlock. Per-account feature
+  # flags decide what each account uses. DISABLE_ENTERPRISE=true runs the community edition.
   def self.enterprise?
-    return if ENV.fetch('DISABLE_ENTERPRISE', false)
-
-    @enterprise ||= root.join('enterprise').exist?
+    !ActiveModel::Type::Boolean.new.cast(ENV.fetch('DISABLE_ENTERPRISE', false))
   end
 
   def self.tuntas_cloud?
@@ -22,7 +24,7 @@ module TuntasApp
   end
 
   def self.self_hosted_enterprise?
-    enterprise? && !tuntas_cloud? && GlobalConfig.get_value('INSTALLATION_PRICING_PLAN') == 'enterprise'
+    enterprise? && !tuntas_cloud?
   end
 
   def self.custom?
@@ -33,14 +35,10 @@ module TuntasApp
     ENV.fetch('HELPCENTER_URL', nil) || ENV.fetch('FRONTEND_URL', nil)
   end
 
+  # Overlay namespaces resolved by prepend_mod_with / include_mod_with. Upstream's enterprise/
+  # overlay does not exist in this fork; premium code lives in app/ directly.
   def self.extensions
-    if custom?
-      %w[enterprise custom]
-    elsif enterprise?
-      %w[enterprise]
-    else
-      %w[]
-    end
+    custom? ? %w[custom] : %w[]
   end
 
   def self.advanced_search_allowed?
