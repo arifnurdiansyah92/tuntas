@@ -21,9 +21,10 @@ bundle exec rubocop -a             # lint Ruby
 pnpm test                          # JS tests (vitest)
 bundle exec rspec spec/path/to/file_spec.rb[:LINE]   # Ruby test (single file/line)
 bundle exec rails db:seed          # seed minimal data
+docker/rig/rig.sh ci               # everything CI runs, in Docker (see docs/local-rig.md)
 ```
 
-Note: this Windows host has Node/pnpm and Docker but **no Ruby toolchain** — run Rails/RSpec work inside WSL or Docker.
+Note: this Windows host has Node/pnpm and Docker but **no Ruby toolchain** — run Rails/RSpec work through the Docker rig (`docker/rig/`, from a WSL-native copy; see docs/local-rig.md). The GitHub CI workflow is manual-only (`workflow_dispatch`) to save Actions minutes: verify locally, and don't re-enable push/PR triggers.
 
 ## Architecture
 
@@ -32,6 +33,7 @@ Rails monolith + Vue 3 SPA, PostgreSQL (pgvector image), Redis, Sidekiq (priorit
 - **Multi-tenancy**: `Account` is the tenant root; users attach via `account_users`. Per-account feature flags are bitset columns mapped by position in `config/features.yml` — never reorder or remove entries; new flags append at the end with `column: feature_flags_ext_1`.
 - **Channel layer**: each messaging channel is a `Channel::*` model (`app/models/channel/`) paired with an `Inbox`. Inbound provider events arrive at `app/controllers/webhooks/*`; outbound sends live in `app/services/`. Conversations hold Messages; contact identity is merged across channels via `ContactInbox`.
 - **API surface** (`config/routes.rb`): `/api/v1` & `/api/v2` (dashboard), `/platform/api/v1` (instance-level provisioning of accounts/users/bots — the multi-tenant automation entry point), `/public/api/v1` (client-side), plus separate Vite entrypoints for the embeddable widget SDK (`window.$tuntas`), help-center portal, and CSAT survey pages.
-- **Extension mechanism** (GitLab-style): `prepend_mod_with` / `include_mod_with` (see `config/initializers/01_inject_enterprise_edition_module.rb`) resolve overlay modules from the directories returned by `TuntasApp.extensions` — put new premium-feature rewrites in a `custom/` tree and inject through these hooks instead of editing core classes.
+- **Edition & premium features**: `TuntasApp.enterprise?` is true unless `DISABLE_ENTERPRISE` is set — the clean-room premium rewrites (SLA, audit logs, SAML, custom roles, Captain) live directly in `app/`/`lib/` and per-account feature flags gate them; `TuntasHub.pricing_plan` is always `enterprise` (no licensing). Flags for features the fork does not ship carry `unavailable: true` in `config/features.yml`. MIT specs restored from upstream sit under `spec/enterprise/` when their path collides with a core spec.
+- **Extension mechanism** (GitLab-style): `prepend_mod_with` / `include_mod_with` (see `config/initializers/01_inject_enterprise_edition_module.rb`) resolve overlay modules from the directories returned by `TuntasApp.extensions` (only a `custom/` tree, if present) — use it for installation-specific customizations.
 - **Frontend**: `app/javascript/dashboard` (agent app), `widget`, `portal`, `shared`. Message bubbles are being migrated to `components-next/`. Branding at runtime flows from `InstallationConfig` (`config/installation_config.yml`) through `shared/composables/useBranding` — user-visible product-name strings must come from there, never hardcoded.
 - **i18n**: edit only `en.yml` (backend) / `en.json` (frontend). Other locales are a frozen snapshot from upstream (no Crowdin pipeline on this fork).
