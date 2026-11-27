@@ -18,6 +18,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     )
 
     @agent = builder.perform
+    assign_custom_role(@agent, new_agent_params[:custom_role_id]) if new_agent_params.key?(:custom_role_id)
   rescue AgentBuilder::LimitExceededError => e
     render_payment_required(e.message)
   end
@@ -25,6 +26,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   def update
     @agent.update!(agent_params.slice(:name).compact)
     @agent.current_account_user.update!(agent_params.slice(*account_user_attributes).compact)
+    assign_custom_role(@agent, agent_params[:custom_role_id]) if agent_params.key?(:custom_role_id)
   end
 
   def destroy
@@ -60,7 +62,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def allowed_agent_params
-    [:name, :email, :role, :availability, :auto_offline]
+    [:name, :email, :role, :availability, :auto_offline, :custom_role_id]
   end
 
   def agent_params
@@ -68,7 +70,15 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def new_agent_params
-    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline)
+    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline, :custom_role_id)
+  end
+
+  # Assigning a role needs the custom_roles feature; clearing a stale one is always allowed.
+  def assign_custom_role(agent, custom_role_id)
+    return if custom_role_id.present? && !Current.account.feature_enabled?('custom_roles')
+
+    custom_role = Current.account.custom_roles.find(custom_role_id) if custom_role_id.present?
+    agent.current_account_user.update!(custom_role: custom_role)
   end
 
   def agents

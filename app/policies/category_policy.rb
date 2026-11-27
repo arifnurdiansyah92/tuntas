@@ -4,27 +4,33 @@ class CategoryPolicy < ApplicationPolicy
   end
 
   def update?
-    @account_user.administrator?
+    knowledge_base_manager?
   end
 
   def show?
-    @account_user.administrator?
+    knowledge_base_manager?
   end
 
   def edit?
-    @account_user.administrator?
+    knowledge_base_manager?
   end
 
   def create?
-    @account_user.administrator?
+    knowledge_base_manager?
   end
 
   def destroy?
-    @account_user.administrator?
+    knowledge_base_manager?
   end
 
   def reorder?
-    @account_user.administrator?
+    knowledge_base_manager?
+  end
+
+  private
+
+  def knowledge_base_manager?
+    @account_user.administrator? || custom_role_permits?('knowledge_base_manage')
   end
 end
 

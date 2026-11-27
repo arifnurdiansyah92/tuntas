@@ -58,7 +58,11 @@ class AccountUser < ApplicationRecord
     ::Agents::DestroyJob.perform_later(account, user)
   end
 
+  # A custom role replaces the built-in role's permissions (Conversations::PermissionFilterService and
+  # ConversationPolicy apply it the same way).
   def permissions
+    return custom_role.permissions + ['custom_role'] if custom_role.present?
+
     administrator? ? ['administrator'] : ['agent']
   end
 

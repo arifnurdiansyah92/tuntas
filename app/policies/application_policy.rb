@@ -56,4 +56,11 @@ class ApplicationPolicy
       scope
     end
   end
+
+  private
+
+  # Agents with a custom role get the capabilities its permissions grant (CustomRole::PERMISSIONS).
+  def custom_role_permits?(permission)
+    @account_user&.custom_role.present? && @account_user.custom_role.permissions.include?(permission)
+  end
 end
