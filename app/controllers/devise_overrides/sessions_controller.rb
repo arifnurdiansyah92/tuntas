@@ -13,6 +13,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
   def create
     return handle_mfa_verification if mfa_verification_request?
     return handle_sso_authentication if sso_authentication_request?
+    return render_error(:unauthorized, I18n.t('messages.login_saml_user')) if saml_user_password_login?
 
     user = find_user_for_authentication
     return handle_mfa_required(user) if user&.mfa_enabled?
@@ -42,6 +43,14 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
       I18n.t('devise_token_auth.sessions.not_confirmed', email: @resource.email),
       error_code: 'user_not_confirmed'
     )
+  end
+
+  # SAML-provisioned users sign in through their identity provider (which hands back an sso_auth_token),
+  # never with a password.
+  def saml_user_password_login?
+    return false if params[:email].blank?
+
+    User.from_email(params[:email].strip.downcase)&.provider == 'saml'
   end
 
   # Account audit logs show sign-ins and sign-outs, so record one entry per account of the user.
