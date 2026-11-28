@@ -73,4 +73,27 @@ RSpec.describe Llm::Config do
       expect(RubyLLM.config.openai_api_base).to eq('https://llm.example.id/v1')
     end
   end
+
+  describe 'instructions' do
+    let(:completion) do
+      { id: 'chatcmpl-1', object: 'chat.completion', model: 'cc/claude-sonnet-5-5',
+        choices: [{ index: 0, message: { role: 'assistant', content: 'Halo Kak!' }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: 12, completion_tokens: 3, total_tokens: 15 } }
+    end
+
+    # Gateways such as 9router drop OpenAI's newer "developer" role without an error, so the model would answer
+    # without the assistant's instructions.
+    it 'sends them to the endpoint with the system role' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'gateway-key')
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_ENDPOINT', value: 'https://llm.example.id')
+      roles = []
+      stub_request(:post, 'https://llm.example.id/v1/chat/completions')
+        .with { |request| roles.concat(JSON.parse(request.body)['messages'].pluck('role')) }
+        .to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: completion.to_json)
+
+      described_class.chat(model: 'cc/claude-sonnet-5-5').with_instructions('Kamu adalah Sena.').ask('Halo')
+
+      expect(roles).to eq(%w[system user])
+    end
+  end
 end

@@ -81,6 +81,10 @@ module Llm::Config
       RubyLLM.configure do |config|
         config.openai_api_key = api_key.presence
         config.openai_api_base = api_base
+        # RubyLLM sends instructions with OpenAI's newer "developer" role by default. OpenAI-compatible gateways
+        # (9router, for one) drop that role without an error, so every assistant and AI feature would answer without
+        # its instructions. All of them, and OpenAI itself, accept the "system" role.
+        config.openai_use_system_role = true
         config.model_registry_file = Rails.root.join('config/llm_models.json').to_s
         config.logger = Rails.logger
       end
