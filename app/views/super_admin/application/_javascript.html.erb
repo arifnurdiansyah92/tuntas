@@ -20,6 +20,9 @@ by providing a `content_for(:javascript)` block.
   <% end %>
 <% end %>
 
+<%# The support chat needs a support inbox (TUNTAS_SUPPORT_*); without one it would 404 on every page. %>
+<% support = TuntasHub.support_config %>
+<% if support[:support_website_token].present? && support[:support_script_url].present? %>
 <script>
 window.tuntasSettings = {
   hideMessageBubble: true,
@@ -33,18 +36,19 @@ window.tuntasSettings = {
   s.parentNode.insertBefore(g,s);
   g.onload=function(){
     window.tuntasSDK.run({
-      websiteToken: '<%= TuntasHub.support_config[:support_website_token] %>',
-      baseUrl: '<%= TuntasHub.support_config[:support_script_url] %>'
+      websiteToken: '<%= support[:support_website_token] %>',
+      baseUrl: '<%= support[:support_script_url] %>'
     })
   }
 })(document,"script");
 
 window.addEventListener('tuntas:ready', function() {
   window.$tuntas.setUser('<%= TuntasHub.installation_identifier %>', {
-    identifier_hash: '<%= TuntasHub.support_config[:support_identifier_hash] %>',
+    identifier_hash: '<%= support[:support_identifier_hash] %>',
     email: '<%= SuperAdmin.first.email %>',
     name: '<%= SuperAdmin.first.name %>'
   });
 })
 
 </script>
+<% end %>
