@@ -42,12 +42,12 @@ RSpec.describe Captain::Llm::ConversationFaqService do
         described_class.new(captain_assistant, conversation).generate_suggestions
       end
 
-      it 'uses the conversation FAQ default ahead of the legacy global installation model' do
+      # Super admin → Settings → Tuntas AI → Model is the chat model of every feature (a custom endpoint rarely
+      # serves the feature defaults).
+      it 'uses the installation model ahead of the conversation FAQ default' do
         create(:installation_config, name: 'CAPTAIN_OPEN_AI_MODEL', value: 'gpt-4.1-mini')
 
-        expect(RubyLLM).to receive(:chat).with(
-          model: Llm::Models.default_model_for('conversation_faq_generation')
-        ).and_return(mock_chat)
+        expect(RubyLLM).to receive(:chat).with(model: 'gpt-4.1-mini').and_return(mock_chat)
 
         described_class.new(captain_assistant, conversation).generate_suggestions
       end

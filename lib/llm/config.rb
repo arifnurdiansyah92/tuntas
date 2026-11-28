@@ -24,14 +24,23 @@ module Llm::Config
       @applied_settings = nil
     end
 
-    def chat(...)
+    def chat(model: nil, **options)
       initialize!
-      RubyLLM.chat(...)
+      RubyLLM.chat(model: model, **registry_options(model).merge(options))
     end
 
-    def embed(...)
+    def embed(text, model: nil, **options)
       initialize!
-      RubyLLM.embed(...)
+      RubyLLM.embed(text, model: model, **registry_options(model).merge(options))
+    end
+
+    # Tuntas reaches every model through its one OpenAI-compatible endpoint. A model that RubyLLM's registry
+    # does not list under OpenAI (a gateway's own name, such as "cc/claude-sonnet-5-5") is sent there as it is,
+    # instead of failing with ModelNotFoundError or going to a provider Tuntas has no key for.
+    def registry_options(model)
+      return {} if model.blank? || openai_model?(model)
+
+      { provider: :openai, assume_model_exists: true }
     end
 
     def with_api_key(api_key, api_base: nil)
@@ -60,6 +69,13 @@ module Llm::Config
     end
 
     private
+
+    def openai_model?(model)
+      RubyLLM.models.find(model.to_s, :openai)
+      true
+    rescue RubyLLM::ModelNotFoundError
+      false
+    end
 
     def configure_ruby_llm(api_key, api_base, _model)
       RubyLLM.configure do |config|

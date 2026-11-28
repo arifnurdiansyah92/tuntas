@@ -155,6 +155,27 @@ RSpec.describe Captain::Tools::FaqLookupTool, type: :model do
       end
     end
 
+    context 'when the endpoint offers no embedding model' do
+      let!(:opening_hours) do
+        create(:captain_assistant_response, assistant: assistant, question: 'Jam berapa toko buka?',
+                                            answer: 'Setiap hari pukul 08.00-21.00 WIB.')
+      end
+
+      before do
+        embedding_service = instance_double(Captain::Llm::EmbeddingService)
+        allow(Captain::Llm::EmbeddingService).to receive(:new).and_return(embedding_service)
+        allow(embedding_service).to receive(:get_embedding)
+          .and_raise(RubyLLM::BadRequestError.new(nil, 'No credentials for provider: openai'))
+      end
+
+      it 'finds FAQs by keyword instead of failing the reply' do
+        result = tool.perform(tool_context, query: 'jam buka toko')
+
+        expect(result).to include('Question: Jam berapa toko buka?', 'Answer: Setiap hari pukul 08.00-21.00 WIB.')
+        expect(tool_context.state.dig(:cw_metadata, :faq_ids)).to eq([opening_hours.id])
+      end
+    end
+
     context 'when no FAQs found' do
       before do
         # Return empty result set

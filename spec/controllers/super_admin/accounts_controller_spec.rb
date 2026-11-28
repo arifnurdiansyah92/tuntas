@@ -87,13 +87,25 @@ RSpec.describe 'Super Admin accounts API', type: :request do
         document = Nokogiri::HTML(response.body)
         editor_select = document.at_css('select[name="account[captain_models][editor]"]')
         completion_select = document.at_css('select[name="account[captain_models][conversation_completion]"]')
-        default_model_id = Llm::Models.default_model_for('editor')
-        default_model = Llm::Models.model_config(default_model_id)['display_name']
 
         expect(response.body).to include('Customer features', 'Internal features')
-        expect(editor_select.at_css('option[value=""]').text.squish).to eq("Use default: #{default_model} (#{default_model_id})")
+        # The installation model is the default of every chat feature.
+        expect(editor_select.at_css('option[value=""]').text.squish).to eq('Use installation model: GPT-5.1 (gpt-5.1)')
         expect(completion_select.at_css('option[value=""]').text.squish).to eq('Use installation model: GPT-5.1 (gpt-5.1)')
         expect(completion_select.css('option').pluck('value')).to eq([''] + Llm::Models.models_for('conversation_completion'))
+      end
+
+      it 'keeps the speech-to-text default when an installation chat model is set', if: TuntasApp.enterprise? do
+        allow(TuntasApp).to receive(:self_hosted_enterprise?).and_return(true)
+        InstallationConfig.find_or_initialize_by(name: 'CAPTAIN_OPEN_AI_MODEL').update!(value: 'gpt-5.1')
+        sign_in(super_admin, scope: :super_admin)
+
+        get "/super_admin/accounts/#{account.id}/edit"
+
+        default_id = Llm::Models.default_model_for('audio_transcription')
+        default_name = Llm::Models.model_config(default_id)['display_name']
+        select = Nokogiri::HTML(response.body).at_css('select[name="account[captain_models][audio_transcription]"]')
+        expect(select.at_css('option[value=""]').text.squish).to eq("Use default: #{default_name} (#{default_id})")
       end
 
       it 'shows the Captain V2 assistant default in the model selector', if: TuntasApp.enterprise? do

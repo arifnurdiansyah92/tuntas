@@ -2,6 +2,9 @@ module Llm::FeatureRouter
   class UnknownFeatureError < StandardError; end
 
   CAPTAIN_V2_ASSISTANT_MODEL = 'gpt-5.2'.freeze
+  # Features that need a model of their own kind (speech-to-text, embeddings): the installation chat model
+  # never replaces theirs.
+  NON_CHAT_FEATURES = %w[audio_transcription help_center_search].freeze
 
   class << self
     def resolve(feature:, account: nil)
@@ -12,8 +15,8 @@ module Llm::FeatureRouter
       resolve_default(feature: feature_key, account: account)
     end
 
-    # The route a feature takes when the account has no override of its own: the installation setting
-    # (where one applies) or the built-in default.
+    # The route a feature takes when the account has no override of its own: the installation model (every
+    # chat feature on self-hosted installs), else the Captain V2 assistant default or the built-in default.
     def resolve_default(feature:, account: nil)
       feature_key = feature_key!(feature)
       installation_model = installation_model_override(feature_key)
@@ -26,6 +29,7 @@ module Llm::FeatureRouter
     # account override and the Captain V2 assistant default still come first.
     def model_with_installation_default(feature:, account: nil)
       route = resolve(feature: feature, account: account)
+      return route[:model] if NON_CHAT_FEATURES.include?(route[:feature])
       return route[:model] unless route[:source] == :default && captain_v2_assistant_model(account, route[:feature]).nil?
 
       InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || route[:model]
@@ -50,8 +54,9 @@ module Llm::FeatureRouter
       return model if Llm::Models.valid_model_for?(feature_key, model)
     end
 
+    # Super admin → Settings → Tuntas AI → Model: the chat model for every feature unless the account overrides it.
     def installation_model_override(feature_key)
-      return unless feature_key == 'conversation_completion'
+      return if NON_CHAT_FEATURES.include?(feature_key)
       return unless TuntasApp.self_hosted_enterprise?
 
       InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence

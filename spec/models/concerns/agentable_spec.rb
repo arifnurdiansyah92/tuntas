@@ -179,12 +179,28 @@ RSpec.describe Concerns::Agentable do
       expect(dummy_instance.send(:agent_model)).to eq('gpt-4.1-nano')
     end
 
-    it 'returns the Captain V2 default when Captain V2 is enabled' do
-      create(:installation_config, name: 'CAPTAIN_OPEN_AI_MODEL', value: 'gpt-4.1-nano')
+    it 'returns the Captain V2 default when Captain V2 is enabled and no installation model is set' do
       account.enable_features!('captain_integration_v2')
 
       expect(dummy_instance.send(:agent_model)).to eq('gpt-5.2')
       expect(account.reload.captain_models).to be_nil
+    end
+
+    # A custom endpoint rarely serves gpt-5.2, so the model the super admin picked wins over the V2 default.
+    it 'keeps the installation model when Captain V2 is enabled' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_MODEL', value: 'gpt-4.1-nano')
+      account.enable_features!('captain_integration_v2')
+
+      expect(dummy_instance.send(:agent_model)).to eq('gpt-4.1-nano')
+    end
+
+    it 'lets the agent use a gateway model name the RubyLLM registry does not know' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_MODEL', value: 'cc/claude-sonnet-5-5')
+
+      dummy_instance.agent
+
+      expect(Agents::Agent).to have_received(:new)
+        .with(hash_including(model: 'cc/claude-sonnet-5-5', provider: :openai, assume_model_exists: true))
     end
 
     it 'returns the assistant feature default model when account is nil' do

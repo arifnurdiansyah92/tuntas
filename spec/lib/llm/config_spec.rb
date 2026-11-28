@@ -29,6 +29,36 @@ RSpec.describe Llm::Config do
     end
   end
 
+  describe '.registry_options' do
+    it 'leaves models the registry knows under OpenAI to RubyLLM' do
+      expect(described_class.registry_options('gpt-4.1')).to eq({})
+      expect(described_class.registry_options(nil)).to eq({})
+    end
+
+    it 'sends a gateway model name to the OpenAI-compatible endpoint as it is' do
+      expect(described_class.registry_options('cc/claude-sonnet-5-5')).to eq(provider: :openai, assume_model_exists: true)
+    end
+  end
+
+  describe '.chat and .embed' do
+    before { create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'test-key') }
+
+    it 'builds a chat for a model name the registry does not know' do
+      chat = described_class.chat(model: 'cc/claude-sonnet-5-5')
+
+      expect(chat.model.id).to eq('cc/claude-sonnet-5-5')
+      expect(chat.model.provider).to eq('openai')
+    end
+
+    it 'passes the same options to embeddings' do
+      allow(RubyLLM).to receive(:embed)
+
+      described_class.embed('halo', model: 'gateway-embed')
+
+      expect(RubyLLM).to have_received(:embed).with('halo', model: 'gateway-embed', provider: :openai, assume_model_exists: true)
+    end
+  end
+
   describe '.initialize!' do
     it 're-applies the credentials when they change' do
       create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'first-key')

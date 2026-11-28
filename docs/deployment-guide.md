@@ -125,11 +125,11 @@ Di kode dan konfigurasi, fitur ini tetap bernama `captain` (flag `captain_*`, co
 | API Key | `CAPTAIN_OPEN_AI_API_KEY` | **Wajib** | Semua fitur LLM: balasan assistant, embedding FAQ, copilot, transkripsi. Server tanpa key (mis. Ollama): isi nilai apa saja |
 | API Endpoint | `CAPTAIN_OPEN_AI_ENDPOINT` | Opsional | Endpoint OpenAI-compatible (proxy/gateway/self-hosted). Isi **root server** (mis. `https://llm.perusahaan.co.id`); path `/v1` ditambahkan otomatis (endpoint yang sudah berakhiran `/v1` juga diterima). Kosong = OpenAI |
 | Model | `CAPTAIN_OPEN_AI_MODEL` | Opsional* | Model chat untuk semua fitur Tuntas AI (override per akun: Accounts → **Tuntas AI models**). Kosong = default tiap fitur di `config/llm.yml`, yaitu model OpenAI |
-| Embedding Model | `CAPTAIN_EMBEDDING_MODEL` | Opsional* | Model embedding (default `text-embedding-3-small`). Harus menghasilkan vektor **1536 dimensi** — ukuran kolom pgvector di database |
+| Embedding Model | `CAPTAIN_EMBEDDING_MODEL` | Opsional* | Model embedding (default `text-embedding-3-small`). Harus menghasilkan vektor **1536 dimensi** — ukuran kolom pgvector di database. Endpoint tanpa model embedding: FAQ tetap ditemukan lewat pencarian kata kunci (bukan semantik) |
 | FireCrawl API Key | `CAPTAIN_FIRECRAWL_API_KEY` | Opsional | Crawl website multi-halaman via Firecrawl (tanpa ini, crawl satu halaman tetap jalan) |
 
 \* Wajib dipilih bila endpoint bukan OpenAI: nama model default (`gpt-4.1`, `text-embedding-3-small`, …)
-tidak ada di server lain.
+tidak ada di server lain. Nama model khas gateway (mis. `cc/claude-sonnet-5-5`) dikirim apa adanya ke endpoint.
 
 **Test connection** (di bawah API Endpoint) memanggil `GET <endpoint>/v1/models` dengan API key dan
 endpoint yang sedang diketik — belum perlu disimpan. Bila berhasil, kolom Model dan Embedding Model

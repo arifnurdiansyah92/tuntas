@@ -87,6 +87,33 @@ RSpec.describe Llm::FeatureRouter do
       )
     end
 
+    context 'with an installation model on self-hosted Enterprise' do
+      before do
+        allow(TuntasApp).to receive(:self_hosted_enterprise?).and_return(true)
+        InstallationConfig.find_or_initialize_by(name: 'CAPTAIN_OPEN_AI_MODEL').update!(value: 'cc/claude-sonnet-5-5')
+      end
+
+      it 'uses it for every chat feature' do
+        %w[assistant copilot editor label_suggestion conversation_faq_generation].each do |feature|
+          expect(described_class.resolve(feature: feature, account: account))
+            .to include(model: 'cc/claude-sonnet-5-5', provider: 'openai', source: :installation_override)
+        end
+      end
+
+      it 'puts it ahead of the Captain V2 assistant default' do
+        account.enable_features!('captain_integration_v2')
+
+        expect(described_class.resolve(feature: 'assistant', account: account)).to include(model: 'cc/claude-sonnet-5-5')
+      end
+
+      it 'keeps the speech-to-text default' do
+        expect(described_class.resolve(feature: 'audio_transcription', account: account))
+          .to include(model: 'gpt-4o-mini-transcribe', source: :default)
+        expect(described_class.model_with_installation_default(feature: 'audio_transcription', account: account))
+          .to eq('gpt-4o-mini-transcribe')
+      end
+    end
+
     it 'resolves GPT-5.2 as the assistant default when Captain V2 is enabled without storing an account override' do
       account.enable_features!('captain_integration_v2')
 

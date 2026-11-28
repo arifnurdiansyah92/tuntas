@@ -197,7 +197,7 @@
   locked: false
 - name: CAPTAIN_EMBEDDING_MODEL
   display_title: 'Embedding Model (optional)'
-  description: 'Embedding model Tuntas AI uses to search documents and FAQs. It must return 1536-dimension vectors (the database column size). Default: text-embedding-3-small; pick one the endpoint offers when it is not OpenAI.'
+  description: 'Embedding model Tuntas AI uses to search documents and FAQs. It must return 1536-dimension vectors (the database column size). Default: text-embedding-3-small; pick one the endpoint offers when it is not OpenAI. Without a working embedding model, FAQs are found by keyword instead.'
   locked: false
 - name: CAPTAIN_FIRECRAWL_API_KEY
   display_title: 'FireCrawl API Key (optional)'

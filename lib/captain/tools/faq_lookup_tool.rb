@@ -20,11 +20,9 @@ class Captain::Tools::FaqLookupTool < Captain::Tools::BasePublicTool
 
   private
 
+  # Semantic search, or a keyword match when the endpoint offers no embedding model (see AssistantResponse.search).
   def search_responses(query)
-    embedding = Captain::Llm::EmbeddingService.new.get_embedding(query)
-    assistant.responses.approved
-             .nearest_neighbors(:embedding, embedding, distance: 'cosine')
-             .limit(RESULT_LIMIT).to_a
+    assistant.responses.search(query, limit: RESULT_LIMIT).to_a
   end
 
   def record_metadata(state, responses)
