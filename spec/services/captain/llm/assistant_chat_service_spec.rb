@@ -93,6 +93,38 @@ RSpec.describe Captain::Llm::AssistantChatService do
     end
   end
 
+  describe 'tools' do
+    let(:conversation) { create(:conversation, account: account, status: :pending) }
+    let(:wrapped_tools) { [] }
+
+    before do
+      allow(mock_chat).to receive(:with_tool) do |tool|
+        wrapped_tools << tool
+        mock_chat
+      end
+      allow(mock_chat).to receive(:ask).and_return(mock_response)
+    end
+
+    # A plain RubyLLM chat calls a tool with its arguments only; the Agents tools also need the tool context.
+    it 'gives the assistant tools the conversation as their tool context' do
+      service = described_class.new(assistant: assistant, conversation: conversation)
+      service.generate_response(message_history: [{ role: 'user', content: 'Saya mau bicara dengan CS' }])
+
+      expect(wrapped_tools).to all(be_a(Agents::ToolWrapper))
+      handoff = wrapped_tools.find { |tool| tool.name.include?('handoff') }
+      expect(handoff.call({ 'reason_category' => 'customer_request' })).to include('Conversation handed off')
+      expect(conversation.reload.status).to eq('open')
+      expect(service.handed_off?).to be(true)
+    end
+
+    it 'reports no handoff when the reply did not use the handoff tool' do
+      service = described_class.new(assistant: assistant, conversation: conversation)
+      service.generate_response(message_history: [{ role: 'user', content: 'Halo' }])
+
+      expect(service.handed_off?).to be(false)
+    end
+  end
+
   describe 'image analysis' do
     context 'when user sends a message with an image attachment' do
       let(:message_history) do

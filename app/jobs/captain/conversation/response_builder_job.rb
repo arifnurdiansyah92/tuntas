@@ -30,6 +30,7 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     response = v1_chat_service.generate_response(message_history: history)
     text = response['response'].to_s
 
+    return v1_handoff('tool', handed_off: true) if v1_chat_service.handed_off?
     return v1_handoff('response') if handoff_token?(text)
     return unless @conversation.reload.pending?
     return v1_handoff('classifier') if classifier_requests_handoff?(history, text)
@@ -89,12 +90,16 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
   # The handoff message must be created before bot_handoff!: its commit callback
   # clears waiting_since (bot_response), after which bot_handoff! stamps the
   # handoff time so a later human reply is tracked as a reply to the customer.
-  def v1_handoff(source, reason: 'handoff')
+  # handed_off: the handoff tool already handed over while the reply was generated (as in V2, that reply is
+  # dropped), so only tell the customer, without counting a response credit.
+  def v1_handoff(source, reason: 'handoff', handed_off: false)
     Rails.logger.info(
       "Captain response builder handoff account_id=#{@account.id} " \
       "conversation_id=#{@conversation.display_id} source=#{source} reason=#{reason}"
     )
-    create_assistant_message(I18n.t('conversations.captain.handoff'))
+    create_assistant_message(@assistant.handoff_message, preserve_waiting_since: handed_off)
+    return if handed_off
+
     @conversation.bot_handoff!
     MessageTemplates::Template::OutOfOffice.perform_if_applicable(@conversation) unless @conversation.campaign_id?
   end
@@ -136,7 +141,7 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
 
   def handle_v2_handoff(runner)
     if runner.handoff_completed?
-      create_assistant_message(I18n.t('conversations.captain.handoff'), preserve_waiting_since: true)
+      create_assistant_message(@assistant.handoff_message, preserve_waiting_since: true)
     else
       Captain::ConversationEvents.handed_off(
         conversation: @conversation, assistant: @assistant, source: 'tool', reason_category: :tool_failure, at: Time.zone.now

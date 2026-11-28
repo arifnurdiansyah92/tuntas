@@ -95,6 +95,12 @@ class Captain::Assistant < ApplicationRecord
     config['feature_citation'].present?
   end
 
+  # What the customer reads when Tuntas AI hands the conversation to a human: the message set on the
+  # assistant (in the customer's language), else the standard one.
+  def handoff_message
+    config['handoff_message'].presence || I18n.t('conversations.captain.handoff')
+  end
+
   # Maps a trusted {citation_index => document_id} run mapping to the URLs that
   # may be shown to customers. Non-public links (PDFs, unresolvable or private
   # hosts) and unknown documents are dropped.

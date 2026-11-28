@@ -149,6 +149,7 @@ RSpec.describe Captain::Tools::HandoffTool, type: :model do
           expect(result).to include('Conversation handed off')
           expect(conversation.reload.status).to eq('open')
           expect(tool_context.state).not_to have_key(:captain_v2_handoff_tool_completed)
+          expect(tool_context.state[:handoff_completed]).to be true
         end
       end
 

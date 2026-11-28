@@ -46,6 +46,7 @@ class Captain::Tools::HandoffTool < Captain::Tools::BasePublicTool
     end
 
     finalize_handoff(conversation, reason, reason_category)
+    state[:handoff_completed] = true
     handoff_result_message(reason)
   end
 

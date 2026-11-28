@@ -21,6 +21,11 @@ class Captain::Llm::AssistantChatService
     end
   end
 
+  # Whether the handoff tool handed the conversation to a human while the reply was generated.
+  def handed_off?
+    tool_state[:handoff_completed].present?
+  end
+
   private
 
   def session_instrumentation_params(model)
@@ -44,7 +49,37 @@ class Captain::Llm::AssistantChatService
                       .with_params(response_format: { type: 'json_object' })
                       .with_instructions(system_prompt)
     chat = chat.on_end_message { |message| record_generation(chat, message) }
-    @assistant.send(:agent_tools).reduce(chat) { |current_chat, tool| current_chat.with_tool(tool) }
+    @assistant.send(:agent_tools).reduce(chat) { |current_chat, tool| current_chat.with_tool(wrap_tool(tool)) }
+  end
+
+  # The assistant's tools are Agents tools that take a tool context (the conversation, the contact and shared
+  # state). A plain RubyLLM chat calls tools without one, so wrap them the way the Agents runner does.
+  def wrap_tool(tool)
+    Agents::ToolWrapper.new(tool, tool_run_context)
+  end
+
+  def tool_run_context
+    @tool_run_context ||= Agents::RunContext.new({ state: initial_tool_state })
+  end
+
+  def tool_state
+    tool_run_context.context[:state]
+  end
+
+  # The same state the V2 agent runner gives its tools.
+  def initial_tool_state
+    state = { account_id: @assistant.account_id, assistant_id: @assistant.id, assistant_config: @assistant.config }
+    return state if @conversation.blank?
+
+    state[:conversation] = Captain::Assistant::AgentRunnerService::CONVERSATION_STATE_ATTRIBUTES
+                           .index_with { |attribute| @conversation.public_send(attribute) }
+    state[:channel_type] = @conversation.inbox.channel_type
+    contact = @conversation.contact
+    if contact.present?
+      state[:contact] = Captain::Assistant::AgentRunnerService::CONTACT_STATE_ATTRIBUTES
+                        .index_with { |attribute| contact.public_send(attribute) }
+    end
+    state
   end
 
   def record_generation(chat, message)
