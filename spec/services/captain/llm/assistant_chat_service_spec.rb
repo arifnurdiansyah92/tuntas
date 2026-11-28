@@ -125,6 +125,28 @@ RSpec.describe Captain::Llm::AssistantChatService do
     end
   end
 
+  describe 'response parsing' do
+    before { allow(mock_chat).to receive(:ask).and_return(mock_response) }
+
+    def reply_for(content)
+      allow(mock_response).to receive(:content).and_return(content)
+      described_class.new(assistant: assistant, conversation: conversation)
+                     .generate_response(message_history: [{ role: 'user', content: 'Halo' }])
+    end
+
+    it 'accepts a reply under another key than "response"' do
+      expect(reply_for('{"reply": "Untuk pemula, coba Kintamani."}')['response']).to eq('Untuk pemula, coba Kintamani.')
+    end
+
+    it 'reads JSON wrapped in a code fence' do
+      expect(reply_for("```json\n{\"response\": \"Bisa, pakai QRIS.\"}\n```")['response']).to eq('Bisa, pakai QRIS.')
+    end
+
+    it 'never shows the reasoning as the reply' do
+      expect(reply_for('{"reasoning": "the FAQ says so"}')['response']).to be_nil
+    end
+  end
+
   describe 'image analysis' do
     context 'when user sends a message with an image attachment' do
       let(:message_history) do

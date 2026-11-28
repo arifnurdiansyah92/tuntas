@@ -70,6 +70,15 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
         expect(account.reload.usage_limits[:captain][:responses][:consumed]).to eq(0)
       end
 
+      it 'hands off instead of sending an empty reply' do
+        allow(mock_llm_chat_service).to receive(:generate_response).and_return({ 'reasoning' => 'nothing to say' })
+
+        described_class.perform_now(conversation, assistant)
+
+        expect(conversation.reload.status).to eq('open')
+        expect(conversation.messages.outgoing.pluck(:content)).to eq([I18n.t('conversations.captain.handoff')])
+      end
+
       it "uses the assistant's own handoff message when it has one" do
         assistant.update!(config: assistant.config.merge('handoff_message' => 'Baik, saya teruskan ke tim CS ya.'))
         allow(mock_llm_chat_service).to receive(:generate_response).and_return({ 'response' => 'conversation_handoff' })

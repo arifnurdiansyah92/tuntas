@@ -31,7 +31,7 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     text = response['response'].to_s
 
     return v1_handoff('tool', handed_off: true) if v1_chat_service.handed_off?
-    return v1_handoff('response') if handoff_token?(text)
+    return v1_handoff('response') if handoff_reply?(text)
     return unless @conversation.reload.pending?
     return v1_handoff('classifier') if classifier_requests_handoff?(history, text)
 
@@ -48,8 +48,9 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     @v1_chat_service ||= Captain::Llm::AssistantChatService.new(assistant: @assistant, conversation: @conversation)
   end
 
-  def handoff_token?(text)
-    text.include?(HANDOFF_TOKEN)
+  # An empty reply (never sent to the customer) or the legacy handoff token: hand over to a human.
+  def handoff_reply?(text)
+    text.blank? || text.include?(HANDOFF_TOKEN)
   end
 
   def classifier_requests_handoff?(history, text)

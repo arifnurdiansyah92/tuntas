@@ -2,6 +2,7 @@ class Captain::Llm::AssistantChatService
   include Integrations::LlmInstrumentation
 
   DEFAULT_TEMPERATURE = 0.5
+  RESPONSE_KEYS = %w[reply answer message content text output].freeze
 
   def initialize(assistant:, conversation: nil, source: nil)
     @assistant = assistant
@@ -150,10 +151,20 @@ class Captain::Llm::AssistantChatService
 
   def parse_response(response)
     content = response.content
-    return content if content.is_a?(Hash)
+    parsed = content.is_a?(Hash) ? content : JSON.parse(content.to_s.strip.delete_prefix('```json').delete_suffix('```'))
+    return { 'response' => content.to_s } unless parsed.is_a?(Hash)
 
-    JSON.parse(content)
+    with_response_key(parsed)
   rescue JSON::ParserError
     { 'response' => content }
+  end
+
+  # Models do not always keep to the "response" key the prompt asks for (some answer {"reply": ...} after
+  # a tool call). Never "reasoning": that one is not for the customer.
+  def with_response_key(parsed)
+    return parsed if parsed['response'].present?
+
+    key = RESPONSE_KEYS.find { |candidate| parsed[candidate].is_a?(String) && parsed[candidate].present? }
+    key ? parsed.merge('response' => parsed[key]) : parsed
   end
 end
