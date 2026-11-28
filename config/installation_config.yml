@@ -181,49 +181,49 @@
   type: secret
 # End of Microsoft Email Channel Config
 
-# MARK: Captain Config
+# MARK: Captain Config (shown to users as "Tuntas AI")
 - name: CAPTAIN_OPEN_AI_API_KEY
-  display_title: 'OpenAI API Key'
-  description: 'The API key used to authenticate requests to OpenAI services for Captain AI.'
+  display_title: 'API Key'
+  description: 'API key for the OpenAI-compatible endpoint Tuntas AI uses. For a server that needs no key (such as Ollama), enter any value.'
   locked: false
   type: secret
 - name: CAPTAIN_OPEN_AI_MODEL
-  display_title: 'OpenAI Model'
-  description: 'The OpenAI model configured for use in Captain AI. Default: gpt-4.1-mini'
+  display_title: 'Model'
+  description: "Chat model for every Tuntas AI feature. Leave it empty to use each feature's default OpenAI model (config/llm.yml); pick one when the endpoint is not OpenAI. Per-account overrides are under Accounts."
   locked: false
 - name: CAPTAIN_OPEN_AI_ENDPOINT
-  display_title: 'OpenAI API Endpoint (optional)'
-  description: 'The OpenAI endpoint configured for use in Captain AI. Default: https://api.openai.com/'
+  display_title: 'API Endpoint (optional)'
+  description: 'Root URL of an OpenAI-compatible API, for example https://openrouter.ai/api/ or http://localhost:11434/ (Ollama). /v1 is added unless the URL already ends with it. Default: https://api.openai.com/'
   locked: false
 - name: CAPTAIN_EMBEDDING_MODEL
   display_title: 'Embedding Model (optional)'
-  description: 'The embedding model configured for use in Captain AI. Default: text-embedding-3-small'
+  description: 'Embedding model Tuntas AI uses to search documents and FAQs. It must return 1536-dimension vectors (the database column size). Default: text-embedding-3-small; pick one the endpoint offers when it is not OpenAI.'
   locked: false
 - name: CAPTAIN_FIRECRAWL_API_KEY
   display_title: 'FireCrawl API Key (optional)'
-  description: 'The FireCrawl API key for the Captain AI service'
+  description: 'FireCrawl API key Tuntas AI uses to crawl websites added as documents.'
   locked: false
   type: secret
 - name: CAPTAIN_CLOUD_PLAN_LIMITS
-  display_title: 'Captain Cloud Plan Limits'
-  description: 'The limits for the Captain AI service for different plans'
+  display_title: 'Tuntas AI Cloud Plan Limits'
+  description: 'The limits for the Tuntas AI service for different plans'
   value:
   type: code
 - name: CAPTAIN_DOCUMENT_AUTO_SYNC_INTERVALS
-  display_title: 'Captain Document Auto Sync Intervals'
-  description: 'JSON map of plan-wise Captain document auto-sync intervals in hours. Use null to disable auto-sync for a plan.'
+  display_title: 'Tuntas AI Document Auto Sync Intervals'
+  description: 'JSON map of plan-wise Tuntas AI document auto-sync intervals in hours. Use null to disable auto-sync for a plan.'
   value:
   locked: false
   type: code
 - name: CAPTAIN_DOCUMENT_AUTO_SYNC_PER_ACCOUNT_BATCH_LIMIT
-  display_title: 'Captain Document Auto Sync Per Account Batch Limit'
-  description: 'Maximum syncable Captain documents to enqueue per account in one scheduler run. Defaults to 50.'
+  display_title: 'Tuntas AI Document Auto Sync Per Account Batch Limit'
+  description: 'Maximum syncable Tuntas AI documents to enqueue per account in one scheduler run. Defaults to 50.'
   value: 50
   locked: false
   type: number
 - name: CAPTAIN_DOCUMENT_AUTO_SYNC_GLOBAL_BATCH_LIMIT
-  display_title: 'Captain Document Auto Sync Global Batch Limit'
-  description: 'Maximum syncable Captain documents to enqueue globally in one scheduler run. Defaults to 1000.'
+  display_title: 'Tuntas AI Document Auto Sync Global Batch Limit'
+  description: 'Maximum syncable Tuntas AI documents to enqueue globally in one scheduler run. Defaults to 1000.'
   value: 1000
   locked: false
   type: number
@@ -266,7 +266,7 @@
   value:
   description: 'Config to store stripe plans for cloud'
 - name: CAPTAIN_TOPUP_OPTIONS
-  display_title: 'Captain Topup Options'
+  display_title: 'Tuntas AI Topup Options'
   value: {}
   description: 'Currency-keyed AI credit top-up packages, e.g. {"usd":[{"credits":1000,"amount":20.0}],"brl":[{"credits":1000,"amount":100.0}]}'
   type: code

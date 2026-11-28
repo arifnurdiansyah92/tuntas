@@ -14,11 +14,18 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
     'whatsapp_embedded' => %w[WHATSAPP_APP_ID WHATSAPP_APP_SECRET WHATSAPP_CONFIGURATION_ID WHATSAPP_API_VERSION],
     'notion' => %w[NOTION_CLIENT_ID NOTION_CLIENT_SECRET],
     'google' => %w[GOOGLE_OAUTH_CLIENT_ID GOOGLE_OAUTH_CLIENT_SECRET GOOGLE_OAUTH_REDIRECT_URI ENABLE_GOOGLE_OAUTH_LOGIN],
-    'captain' => %w[CAPTAIN_OPEN_AI_API_KEY CAPTAIN_OPEN_AI_MODEL CAPTAIN_OPEN_AI_ENDPOINT CAPTAIN_EMBEDDING_MODEL
+    # Shown as "Tuntas AI". Endpoint before the models: the connection check sits between them.
+    'captain' => %w[CAPTAIN_OPEN_AI_API_KEY CAPTAIN_OPEN_AI_ENDPOINT CAPTAIN_OPEN_AI_MODEL CAPTAIN_EMBEDDING_MODEL
                     CAPTAIN_FIRECRAWL_API_KEY],
     'saml' => %w[ENABLE_SAML_SSO_LOGIN],
     'custom_branding' => %w[INSTALLATION_NAME LOGO_THUMBNAIL LOGO LOGO_DARK BRAND_NAME BRAND_URL WIDGET_BRAND_URL
                             TERMS_URL PRIVACY_URL DISPLAY_MANIFEST]
+  }.freeze
+  # Model fields that become dropdowns once the connection check lists the endpoint's models, with the label
+  # of their empty (use the default) option.
+  LLM_MODEL_FIELDS = {
+    'CAPTAIN_OPEN_AI_MODEL' => "Default (each feature's built-in model)",
+    'CAPTAIN_EMBEDDING_MODEL' => "Default (#{LlmConstants::DEFAULT_EMBEDDING_MODEL})"
   }.freeze
 
   before_action :set_config
@@ -57,6 +64,8 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
 
   def set_config
     @config = params[:config] || 'general'
+    @config_title = SuperAdmin::FeaturesHelper.config_display_name(@config)
+    @llm_model_fields = @config == 'captain' ? LLM_MODEL_FIELDS : {}
   end
 
   def allowed_configs
@@ -66,7 +75,7 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
   end
 
   def success_notice
-    message = "#{@config.titleize} settings updated successfully"
+    message = "#{@config_title} settings updated successfully"
     return message unless restart_required_config_saved?
 
     "#{message.delete_suffix('.')}. Restart Tuntas web and worker processes to apply this change everywhere."

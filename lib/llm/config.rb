@@ -48,10 +48,14 @@ module Llm::Config
     # (default https://api.openai.com/), so the /v1 API path is appended unless it is already there.
     # nil when no endpoint is configured (the providers' own default applies).
     def openai_api_base
-      endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence
+      api_base_for(InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value)
+    end
+
+    # The same rule for an endpoint that is not saved yet (the super admin connection check).
+    def api_base_for(endpoint)
+      endpoint = endpoint.to_s.strip.chomp('/')
       return if endpoint.blank?
 
-      endpoint = endpoint.chomp('/')
       endpoint.end_with?('/v1') ? endpoint : "#{endpoint}/v1"
     end
 

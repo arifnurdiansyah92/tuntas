@@ -1,7 +1,7 @@
 # Panduan Deploy Tuntas
 
 Panduan ini mencakup **deploy dengan Docker Compose** (jalur yang direkomendasikan, untuk
-staging maupun production), konfigurasi fitur premium dan Captain AI, uji asap setelah deploy,
+staging maupun production), konfigurasi fitur premium dan Tuntas AI, uji asap setelah deploy,
 serta catatan pengerasan production. Tuntas adalah monolit Rails 7 + SPA Vue 3 dengan
 PostgreSQL (pgvector), Redis, Sidekiq, dan ActionCable.
 
@@ -10,8 +10,8 @@ PostgreSQL (pgvector), Redis, Sidekiq, dan ActionCable.
 | Komponen | Versi / Image | Catatan |
 |---|---|---|
 | Docker + Docker Compose | terbaru | Jalur deploy yang direkomendasikan |
-| PostgreSQL | `pgvector/pgvector:pg16` | Ekstensi **vector** wajib (embedding Captain) |
-| Redis | `redis:alpine` | Cache, Sidekiq, ActionCable, lock Captain |
+| PostgreSQL | `pgvector/pgvector:pg16` | Ekstensi **vector** wajib (embedding Tuntas AI) |
+| Redis | `redis:alpine` | Cache, Sidekiq, ActionCable, lock Tuntas AI |
 | Node | 24.x | Hanya untuk build di luar Docker — `docker/Dockerfile` sudah memakai `node:24-alpine` |
 | Ruby | 3.4.4 | Hanya untuk deploy non-Docker (lihat bagian 7) |
 
@@ -73,8 +73,8 @@ docker compose -f docker-compose.production.yaml up -d rails sidekiq
   `GET /health`. Pasang reverse proxy HTTPS (nginx/caddy) di depannya; WebSocket `/cable`
   ikut di-proxy (contoh konfigurasi: `deployment/nginx_tuntas.conf`).
 - `sidekiq` memproses semua queue di `config/sidekiq.yml` **dan otomatis mendaftarkan cron**
-  dari `config/schedule.yml` saat boot (antara lain evaluasi SLA dan auto-resolve Captain tiap
-  5 menit, re-sync dokumen tiap 6 jam, reset kuota Captain tiap tanggal 1). Tidak perlu crontab OS.
+  dari `config/schedule.yml` saat boot (antara lain evaluasi SLA dan auto-resolve Tuntas AI tiap
+  5 menit, re-sync dokumen tiap 6 jam, reset kuota Tuntas AI tiap tanggal 1). Tidak perlu crontab OS.
 - `GET /api` menampilkan versi serta status koneksi Postgres dan Redis.
 
 ### 2.4 Bootstrap akun pertama
@@ -86,7 +86,7 @@ docker compose -f docker-compose.production.yaml up -d rails sidekiq
 ## 3. Edisi, fitur premium, dan feature flag
 
 Tuntas selalu berjalan sebagai **edisi enterprise**: SLA, audit log, SAML SSO, custom role, dan
-Captain AI adalah bagian dari kode Tuntas — tanpa lisensi, tanpa batas jumlah agent. Set
+Tuntas AI adalah bagian dari kode Tuntas — tanpa lisensi, tanpa batas jumlah agent. Set
 `DISABLE_ENTERPRISE=true` hanya bila ingin menjalankan edisi community (fitur premium mati).
 
 Fitur diaktifkan **per akun** di super admin → **Accounts** → pilih akun → **Edit** → bagian
@@ -98,62 +98,71 @@ Fitur diaktifkan **per akun** di super admin → **Accounts** → pilih akun →
 | `audit_logs` | Log audit akun (Settings → Audit Logs) |
 | `custom_roles` | Role kustom untuk agent (izin percakapan, kontak, laporan, help center) |
 | `saml` | SAML SSO per akun (Settings → Security); user SAML tidak bisa login/reset dengan password |
-| `captain_integration` | Captain AI di akun (assistant, copilot, FAQ, dokumen) |
+| `captain_integration` | Tuntas AI di akun (assistant, copilot, FAQ, dokumen) |
 | `captain_integration_v2` | Runtime V2: agent runner multi-skenario, sitasi, analitik outcome |
 | `custom_tools` | Custom HTTP tools untuk assistant |
-| `captain_document_auto_sync` | Re-sync otomatis dokumen Captain (lihat 4.4) |
+| `captain_document_auto_sync` | Re-sync otomatis dokumen Tuntas AI (lihat 4.4) |
 | `whatsapp_campaign` | Campaign WhatsApp beserta analitik pengirimannya |
 
-Pada form yang sama tersedia **Limits** (batas agent dan kuota Captain per akun) serta
-**Captain models** (override model per fitur AI).
+Pada form yang sama tersedia **Limits** (batas agent dan kuota Tuntas AI per akun) serta
+**Tuntas AI models** (override model per fitur AI).
 
 Belum tersedia di Tuntas (flag-nya disembunyikan dari super admin): voice/calls, companies (CRM),
 agent capacity policies / balanced assignment, CSAT review notes, required conversation attributes,
 dan semantic search help center.
 
-## 4. Konfigurasi Captain AI
+## 4. Konfigurasi Tuntas AI
 
-Captain butuh **API key** di level instalasi dan flag `captain_integration` per akun. Captain
+Tuntas AI butuh **API key** di level instalasi dan flag `captain_integration` per akun. Tuntas AI
 **opt-in per akun** karena isi percakapan dikirim ke penyedia LLM yang dikonfigurasi.
 
-### 4.1 Kredensial dan endpoint (super admin → Settings → Captain)
+### 4.1 Kredensial dan endpoint (super admin → Settings → Tuntas AI)
 
-| Nama | Wajib? | Fungsi |
-|---|---|---|
-| `CAPTAIN_OPEN_AI_API_KEY` | **Wajib** | Semua fitur LLM: balasan assistant, embedding FAQ, copilot, transkripsi |
-| `CAPTAIN_OPEN_AI_ENDPOINT` | Opsional | Endpoint OpenAI-compatible (proxy/gateway/self-hosted). Isi **root server** (mis. `https://llm.perusahaan.co.id`); path `/v1` ditambahkan otomatis (endpoint yang sudah berakhiran `/v1` juga diterima) |
-| `CAPTAIN_OPEN_AI_MODEL` | Opsional | Model default instalasi (dipakai antara lain oleh evaluator auto-resolve) |
-| `CAPTAIN_EMBEDDING_MODEL` | Opsional | Model embedding (default `text-embedding-3-small`, dimensi 1536) |
-| `CAPTAIN_FIRECRAWL_API_KEY` | Opsional | Crawl website multi-halaman via Firecrawl (tanpa ini, crawl satu halaman tetap jalan) |
+Di kode dan konfigurasi, fitur ini tetap bernama `captain` (flag `captain_*`, config `CAPTAIN_*`).
 
+| Di halaman | Config | Wajib? | Fungsi |
+|---|---|---|---|
+| API Key | `CAPTAIN_OPEN_AI_API_KEY` | **Wajib** | Semua fitur LLM: balasan assistant, embedding FAQ, copilot, transkripsi. Server tanpa key (mis. Ollama): isi nilai apa saja |
+| API Endpoint | `CAPTAIN_OPEN_AI_ENDPOINT` | Opsional | Endpoint OpenAI-compatible (proxy/gateway/self-hosted). Isi **root server** (mis. `https://llm.perusahaan.co.id`); path `/v1` ditambahkan otomatis (endpoint yang sudah berakhiran `/v1` juga diterima). Kosong = OpenAI |
+| Model | `CAPTAIN_OPEN_AI_MODEL` | Opsional* | Model chat untuk semua fitur Tuntas AI (override per akun: Accounts → **Tuntas AI models**). Kosong = default tiap fitur di `config/llm.yml`, yaitu model OpenAI |
+| Embedding Model | `CAPTAIN_EMBEDDING_MODEL` | Opsional* | Model embedding (default `text-embedding-3-small`). Harus menghasilkan vektor **1536 dimensi** — ukuran kolom pgvector di database |
+| FireCrawl API Key | `CAPTAIN_FIRECRAWL_API_KEY` | Opsional | Crawl website multi-halaman via Firecrawl (tanpa ini, crawl satu halaman tetap jalan) |
+
+\* Wajib dipilih bila endpoint bukan OpenAI: nama model default (`gpt-4.1`, `text-embedding-3-small`, …)
+tidak ada di server lain.
+
+**Test connection** (di bawah API Endpoint) memanggil `GET <endpoint>/v1/models` dengan API key dan
+endpoint yang sedang diketik — belum perlu disimpan. Bila berhasil, kolom Model dan Embedding Model
+menjadi dropdown berisi model dari endpoint tersebut (tetap bisa diketik manual lewat *Type a model
+name instead*); bila gagal, alasannya tampil (key ditolak, URL salah, timeout, dll.). Lalu **Submit**.
 Perubahan di halaman ini **langsung berlaku** di web dan worker — tidak perlu restart.
 
-Untuk data yang tidak boleh keluar negeri, arahkan `CAPTAIN_OPEN_AI_ENDPOINT` ke gateway
-OpenAI-compatible di dalam negeri/on-premise. Gateway harus melayani nama model yang dipakai
-Captain (mis. `gpt-4.1`, `gpt-4.1-mini`, `text-embedding-3-small`; lihat `config/llm.yml`) —
-gateway seperti LiteLLM dapat memetakan nama tersebut ke model lokal.
+Untuk data yang tidak boleh keluar negeri, arahkan API Endpoint ke gateway OpenAI-compatible di
+dalam negeri/on-premise, lalu pilih model chat dan embedding yang tersedia di gateway lewat
+**Test connection**. Bila Model dikosongkan, gateway harus melayani nama model default per fitur
+(lihat `config/llm.yml`) — gateway seperti LiteLLM dapat memetakan nama tersebut ke model lokal.
 
 ### 4.2 Setup fungsional di dashboard
 
-1. Buat **Assistant** (menu Captain) → hubungkan ke **Inbox**.
+1. Buat **Assistant** (menu Tuntas AI) → hubungkan ke **Inbox**.
 2. Isi pengetahuan: FAQ, crawl dokumen/website, atau upload PDF. FAQ di-embed otomatis di
    background setiap dibuat/diubah.
-3. Percakapan baru pada inbox tersebut berstatus **pending** — Captain membalas otomatis.
-   Begitu agent membalas, percakapan otomatis berstatus **open** (Captain berhenti), dan
-   handoff dari Captain juga memindahkan percakapan ke agent.
+3. Percakapan baru pada inbox tersebut berstatus **pending** — Tuntas AI membalas otomatis.
+   Begitu agent membalas, percakapan otomatis berstatus **open** (Tuntas AI berhenti), dan
+   handoff dari Tuntas AI juga memindahkan percakapan ke agent.
 
 ### 4.3 Kuota
 
 Kuota per akun diatur di super admin → Accounts → Edit → **Limits**:
-`captain_responses` (balasan/tugas Captain per bulan) dan `captain_documents` (jumlah dokumen).
+`captain_responses` (balasan/tugas Tuntas AI per bulan) dan `captain_documents` (jumlah dokumen).
 Kosong = tanpa batas. Setiap balasan assistant, pesan copilot, tugas editor (ringkasan, saran
 label, terjemahan, dll.), dan transkripsi pesan suara memakai satu kredit; pemakaian kembali ke
-0 setiap tanggal 1. Saat kredit habis, Captain otomatis melakukan handoff ke agent.
+0 setiap tanggal 1. Saat kredit habis, Tuntas AI otomatis melakukan handoff ke agent.
 
-### 4.4 Fitur Captain lain
+### 4.4 Fitur Tuntas AI lain
 
 - **Transkripsi pesan suara** — aktifkan *Audio transcription* di Settings akun. Pesan suara
-  pelanggan ditranskrip di background (maks. 25 MB) dan dibaca Captain saat menjawab.
+  pelanggan ditranskrip di background (maks. 25 MB) dan dibaca Tuntas AI saat menjawab.
 - **Terjemahan artikel help center** — tombol *Translate* di daftar artikel (butuh flag
   `captain_tasks`, aktif default).
 - **Re-sync dokumen otomatis** — set installation config `CAPTAIN_DOCUMENT_AUTO_SYNC_INTERVALS`
@@ -171,7 +180,7 @@ Urutan uji cepat (±15 menit):
 3. **Realtime**: buka dua browser, kirim pesan — percakapan muncul tanpa refresh (ActionCable OK).
 4. **Widget/API**: pasang snippet widget di halaman uji (atau buat inbox API); kirim pesan
    sebagai pelanggan, balas sebagai agent.
-5. **Captain end-to-end**: aktifkan `captain_integration`, isi API key, buat assistant + FAQ,
+5. **Tuntas AI end-to-end**: aktifkan `captain_integration`, isi API key, buat assistant + FAQ,
    hubungkan ke inbox → kirim pesan pelanggan → balasan otomatis muncul (percakapan *pending*).
 6. **Handoff**: balas sebagai agent → status percakapan menjadi *open*.
 7. **Cron**: super admin → Sidekiq → Cron; pastikan entri `trigger_scheduled_items_job` dan

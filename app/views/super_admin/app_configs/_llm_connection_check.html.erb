@@ -1,0 +1,102 @@
+<%# Tests the API key and endpoint typed above (saved or not) and fills the model dropdowns below. %>
+<div class="mt-4 flex flex-wrap items-center gap-3">
+  <button type="button" data-llm-check data-url="<%= super_admin_llm_connection_check_path %>">Test connection</button>
+  <span class="text-xs" data-llm-check-status role="status" aria-live="polite"></span>
+</div>
+
+<% content_for :javascript do %>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('[data-llm-check]');
+    if (!button) return;
+
+    const status = document.querySelector('[data-llm-check-status]');
+    // By name: form_with ids differ between field types (secret fields set their own).
+    const valueOf = key => document.querySelector(`[name="app_config[${key}]"]`)?.value || '';
+    const show = (element, visible) => { element.style.display = visible ? '' : 'none'; };
+    const isEmbedding = id => /embed/i.test(id);
+
+    const setStatus = (text, tone) => {
+      status.textContent = text;
+      status.classList.remove('text-n-teal-10', 'text-n-ruby-11', 'text-n-slate-11');
+      status.classList.add({ ok: 'text-n-teal-10', error: 'text-n-ruby-11' }[tone] || 'text-n-slate-11');
+    };
+
+    const addGroup = (select, label, ids) => {
+      if (!ids.length) return;
+      const group = document.createElement('optgroup');
+      group.label = label;
+      ids.forEach(id => group.append(new Option(id, id)));
+      select.append(group);
+    };
+
+    const fillPicker = (picker, models) => {
+      const input = picker.querySelector('input');
+      const select = picker.querySelector('select');
+      const manual = picker.querySelector('[data-llm-model-manual]');
+      const label = picker.closest('.flex')?.querySelector('label');
+      const current = input.value.trim();
+      const embeddings = models.filter(isEmbedding);
+      const others = models.filter(id => !isEmbedding(id));
+      const groups = picker.dataset.embedding === 'true'
+        ? [['Embedding models', embeddings], ['Other models', others]]
+        : [['Chat models', others], ['Embedding models', embeddings]];
+
+      select.replaceChildren(new Option(picker.dataset.defaultLabel, ''));
+      if (current && !models.includes(current)) {
+        select.append(new Option(`${current} (current, not offered by this endpoint)`, current));
+      }
+      groups.forEach(([groupLabel, ids]) => addGroup(select, groupLabel, ids));
+      select.value = current;
+      select.onchange = () => { input.value = select.value; };
+      manual.onclick = () => {
+        show(input, true);
+        show(select, false);
+        show(manual, false);
+        if (label) label.htmlFor = input.id;
+        input.focus();
+      };
+
+      show(input, false);
+      show(select, true);
+      show(manual, true);
+      if (label) label.htmlFor = select.id;
+    };
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      setStatus('Testing the connection…');
+      try {
+        const response = await fetch(button.dataset.url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || '',
+          },
+          body: JSON.stringify({
+            api_key: valueOf('CAPTAIN_OPEN_AI_API_KEY'),
+            endpoint: valueOf('CAPTAIN_OPEN_AI_ENDPOINT'),
+          }),
+        });
+        if (!(response.headers.get('content-type') || '').includes('json')) {
+          throw new Error(`HTTP ${response.status}; reload the page and sign in again if your session expired`);
+        }
+        const result = await response.json();
+        if (!result.ok) {
+          setStatus(result.error, 'error');
+        } else if (!result.models.length) {
+          setStatus(`Connected to ${result.api_base}, but it lists no models. Type the model names below.`, 'ok');
+        } else {
+          document.querySelectorAll('[data-llm-model-picker]').forEach(picker => fillPicker(picker, result.models));
+          setStatus(`Connected to ${result.api_base}: ${result.models.length} models. Pick the models below, then Submit.`, 'ok');
+        }
+      } catch (error) {
+        setStatus(`The connection check could not run (${error.message}).`, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+  </script>
+<% end %>
