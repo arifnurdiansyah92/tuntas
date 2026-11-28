@@ -406,8 +406,8 @@ he:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'שלב מסדי נתונים, מסמכים ודפים ישירות עם Captain.'
-      description: 'חבר את סביבת העבודה שלך ב-Notion כדי לאפשר ל-Captain לגשת וליצור תגובות חכמות באמצעות תוכן ממסדי הנתונים, המסמכים והדפים שלך כדי לספק תמיכת לקוחות הקשרית יותר.'
+      short_description: 'שלב מסדי נתונים, מסמכים ודפים ישירות עם Tuntas AI.'
+      description: 'חבר את סביבת העבודה שלך ב-Notion כדי לאפשר ל-Tuntas AI לגשת וליצור תגובות חכמות באמצעות תוכן ממסדי הנתונים, המסמכים והדפים שלך כדי לספק תמיכת לקוחות הקשרית יותר.'
     shopify:
       name: 'Shopify'
       short_description: 'גש לפרטי הזמנות ונתוני לקוחות מחנות Shopify שלך.'
@@ -420,9 +420,9 @@ he:
     copilot_message_required: הודעה נדרשת
     copilot_error: 'אנא חבר עוזר לתיבת דואר נכנס זו כדי להשתמש ב-Copilot'
     copilot_limit: 'נגמרו לך זיכויי Copilot. אתה יכול לקנות זיכויים נוספים מסעיף החיובים.'
-    upgrade: 'שדרג את התכנית שלך כדי להפעיל את Captain AI'
-    disabled: 'Captain AI מושבת עבור חשבון זה.'
-    api_key_missing: 'מפתח ה-API של Captain AI לא מוגדר.'
+    upgrade: 'שדרג את התכנית שלך כדי להפעיל את Tuntas AI'
+    disabled: 'Tuntas AI מושבת עבור חשבון זה.'
+    api_key_missing: 'מפתח ה-API של Tuntas AI לא מוגדר.'
     copilot:
       using_tool: 'משתמש בכלי %{function_name}'
       completed_tool_call: 'הושלם קריאת כלי %{function_name}'
@@ -593,7 +593,7 @@ he:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

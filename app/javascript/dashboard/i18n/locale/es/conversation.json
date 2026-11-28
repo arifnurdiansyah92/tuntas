@@ -76,7 +76,7 @@
     "REPLY_MESSAGE_NOT_FOUND": "Mensaje no disponible",
     "CAPTAIN_GENERATION": {
       "TITLE": "¿Cómo se generó esta respuesta?",
-      "GENERATED_BY": "Generado por Captain",
+      "GENERATED_BY": "Generado por Tuntas AI",
       "LOADING": "Cargando detalles…",
       "EMPTY": "No hay detalles de generación disponibles para este mensaje.",
       "TIMELINE": "Pasos de generación",
@@ -327,8 +327,8 @@
       },
       "REPORT_MESSAGE": {
         "LABEL": "Reportar mensaje",
-        "TITLE": "Reportar mensaje de Capitán",
-        "DESCRIPTION": "¿Ha encontrado un problema con esta respuesta de IA? Háganos saber qué salió mal y nuestro equipo lo revisará para ayudar a mejorar la precisión del Capitán.",
+        "TITLE": "Reportar mensaje de Tuntas AI",
+        "DESCRIPTION": "¿Ha encontrado un problema con esta respuesta de IA? Háganos saber qué salió mal y nuestro equipo lo revisará para ayudar a mejorar la precisión de Tuntas AI.",
         "PROBLEM_TYPE": "Tipo de problema",
         "PROBLEM_TYPE_PLACEHOLDER": "Seleccione un tipo de problema",
         "DESCRIPTION_LABEL": "Descripción",

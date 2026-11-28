@@ -12,7 +12,7 @@ Tuntas menyatukan seluruh percakapan pelanggan (WhatsApp, Instagram, Facebook, T
 - **Help Center** — portal artikel self-service untuk mengurangi volume pertanyaan berulang.
 - **Campaign** — proactive chat & broadcast terjadwal.
 - **Laporan & CSAT** — laporan agent/inbox/team/label, survey kepuasan pelanggan otomatis, SLA.
-- **Captain AI** — assistant yang menjawab pelanggan dari FAQ & dokumen, copilot untuk agent, transkripsi pesan suara; bisa diarahkan ke gateway LLM OpenAI-compatible milik sendiri.
+- **Tuntas AI** — assistant yang menjawab pelanggan dari FAQ & dokumen, copilot untuk agent, transkripsi pesan suara; bisa diarahkan ke gateway LLM OpenAI-compatible milik sendiri.
 - **Keamanan & Kepatuhan** — SAML SSO, audit log, MFA.
 - **Multi-tenant** — satu instance melayani banyak akun terisolasi (cocok untuk model BPO).
 - **API & Webhook Lengkap** — Platform API untuk provisioning tenant, widget SDK untuk embed.
@@ -32,10 +32,10 @@ Lihat `AGENTS.md` untuk panduan development lengkap, dan `docs/local-rig.md` unt
 
 ## Deployment
 
-Stack produksi: Rails + Sidekiq + PostgreSQL (pgvector) + Redis. Panduan lengkap (Docker Compose, konfigurasi fitur premium & Captain, uji asap, pengerasan): `docs/deployment-guide.md`.
+Stack produksi: Rails + Sidekiq + PostgreSQL (pgvector) + Redis. Panduan lengkap (Docker Compose, konfigurasi fitur premium & Tuntas AI, uji asap, pengerasan): `docs/deployment-guide.md`.
 
 Catatan: telemetry ke hub upstream **nonaktif secara default** — seluruh panggilan keluar di `lib/tuntas_hub.rb` hanya aktif jika env `ENABLE_HUB_TELEMETRY` diset.
 
 ## Lisensi & Atribusi
 
-Tuntas dibangun di atas kode inti [Chatwoot](https://github.com/chatwoot/chatwoot) yang berlisensi MIT — lihat file `LICENSE` (notis copyright asli wajib dipertahankan sesuai ketentuan MIT). Direktori `enterprise/` upstream (berlisensi komersial terpisah) **telah dihapus seluruhnya** dari codebase ini; fitur premium (SLA, SAML SSO, audit log, custom role, Captain AI) ditulis ulang secara mandiri berdasarkan spesifikasi perilaku berlisensi MIT, dan semuanya tersedia tanpa lisensi tambahan.
+Tuntas dibangun di atas kode inti [Chatwoot](https://github.com/chatwoot/chatwoot) yang berlisensi MIT — lihat file `LICENSE` (notis copyright asli wajib dipertahankan sesuai ketentuan MIT). Direktori `enterprise/` upstream (berlisensi komersial terpisah) **telah dihapus seluruhnya** dari codebase ini; fitur premium (SLA, SAML SSO, audit log, custom role, Tuntas AI) ditulis ulang secara mandiri berdasarkan spesifikasi perilaku berlisensi MIT, dan semuanya tersedia tanpa lisensi tambahan.

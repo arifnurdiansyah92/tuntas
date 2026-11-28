@@ -406,8 +406,8 @@ zh_CN:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integrate databases, documents and pages directly with Captain.'
-      description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
+      short_description: 'Integrate databases, documents and pages directly with Tuntas AI.'
+      description: 'Connect your Notion workspace to enable Tuntas AI to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
     shopify:
       name: 'Shopify'
       short_description: '从您的 Shopify 商店访问订单详情和客户数据。'
@@ -420,9 +420,9 @@ zh_CN:
     copilot_message_required: 消息是必填项
     copilot_error: '请为该收件箱连接一个助手以使用 Copilot'
     copilot_limit: '您的 Copilot 积分已用完。您可以从计费部分购买更多积分。'
-    upgrade: '升级您的计划以启用 Captain AI'
-    disabled: '此账户已禁用 Captain AI。'
-    api_key_missing: 'Captain AI API 密钥未配置。'
+    upgrade: '升级您的计划以启用 Tuntas AI'
+    disabled: '此账户已禁用 Tuntas AI。'
+    api_key_missing: 'Tuntas AI API 密钥未配置。'
     copilot:
       using_tool: '使用工具 %{function_name}'
       completed_tool_call: '%{function_name} 工具调用完成'
@@ -578,7 +578,7 @@ zh_CN:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

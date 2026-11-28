@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "ინტეგრაციების ძიება...",
     "NO_RESULTS": "ინტეგრაციები ვერ მოიძებნა თქვენი ძიების მიხედვით",
     "CAPTAIN": {
-      "DISABLED": "Captain თქვენი ანგარიშისთვის ჩართული არ არის.",
+      "DISABLED": "Tuntas AI თქვენი ანგარიშისთვის ჩართული არ არის.",
       "CLICK_HERE_TO_CONFIGURE": "დააჭირეთ აქ კონფიგურაციისთვის",
-      "LOADING_CONSOLE": "კაპიტანის კონსოლის ჩატვირთვა...",
-      "FAILED_TO_LOAD_CONSOLE": "კაპიტანის კონსოლის ჩატვირთვა ვერ მოხერხდა. გთხოვთ, განაახლეთ გვერდი და სცადეთ თავიდან."
+      "LOADING_CONSOLE": "Tuntas AI-ის კონსოლის ჩატვირთვა...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AI-ის კონსოლის ჩატვირთვა ვერ მოხერხდა. გთხოვთ, განაახლეთ გვერდი და სცადეთ თავიდან."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "გამოწერილი მოვლენები",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "კაპიტანი",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "გაიგე მეტი",
     "OVERVIEW": {
       "HEADER": "მიმოხილვა",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "სათამაშო მოედანი",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "საჭიროა სწრაფი შეჯამება, გინდა წარსული საუბრების გადამოწმება ან უკეთესი პასუხის შედგენა? Copilot აქ არის, რომ ყველაფერი დააჩქაროს.",
       "SEND_MESSAGE": "გაგზავნეთ შეტყობინება...",
       "EMPTY_MESSAGE": "პასუხის გენერირებისას მოხდა შეცდომა. გთხოვთ, სცადეთ თავიდან.",
-      "LOADER": "კაპიტანი ფიქრობს",
+      "LOADER": "Tuntas AI ფიქრობს",
       "YOU": "შენ",
       "USE": "გამოიყენე ეს",
       "RESET": "გადაყენება",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "ჩაწერეთ თქვენი შეტყობინება...",
       "HEADER": "სათამაშო მოედანი",
       "DESCRIPTION": "გამოიყენეთ ეს სათამაშო მოედანი, რათა გაუგზავნოთ შეტყობინებები თქვენს ასისტენტს და შეამოწმოთ, პასუხობს თუ არა ის ზუსტად, სწრაფად და იმ ტონით, რასაც ელით.",
-      "CREDIT_NOTE": "აქ გაგზავნილი შეტყობინებები ჩაითვლება თქვენი Captain კრედიტების ფარგლებში."
+      "CREDIT_NOTE": "აქ გაგზავნილი შეტყობინებები ჩაითვლება თქვენი Tuntas AI კრედიტების ფარგლებში."
     },
     "PAYWALL": {
-      "TITLE": "გააუმჯობესეთ Captain AI-ის გამოყენებისთვის",
-      "AVAILABLE_ON": "Captain ხელმისაწვდომი არ არის უფასო გეგმაზე.",
+      "TITLE": "გააუმჯობესეთ Tuntas AI-ის გამოყენებისთვის",
+      "AVAILABLE_ON": "Tuntas AI ხელმისაწვდომი არ არის უფასო გეგმაზე.",
       "UPGRADE_PROMPT": "გააუმჯობესეთ თქვენი გეგმა, რომ მიიღოთ წვდომა ასისტენტებზე, copilote-ზე და სხვა ფუნქციებზე.",
       "UPGRADE_NOW": "ახლავე განაახლეთ",
       "CANCEL_ANYTIME": "თქვენ შეგიძლიათ ნებისმიერ დროს შეცვალოთ ან გააუქმოთ თქვენი გეგმა"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI ხელმისაწვდომია მხოლოდ Enterprise გეგმებში.",
+      "AVAILABLE_ON": "Tuntas AI ხელმისაწვდომია მხოლოდ Enterprise გეგმებში.",
       "UPGRADE_PROMPT": "განაახლეთ თქვენი გეგმა, რათა მიიღოთ წვდომა ჩვენს ასისტენტებზე, კოპილოტზე და სხვა ფუნქციებზე.",
       "ASK_ADMIN": "გთხოვთ, მიმართეთ თქვენს ადმინისტრატორს განახლებისთვის."
     },
     "BANNER": {
-      "RESPONSES": "თქვენ გამოიყენეთ თქვენი პასუხების ლიმიტის 80%-ზე მეტი. Captain AI-ს გამოყენების გაგრძელებისთვის, გთხოვთ განაახლეთ.",
-      "DOCUMENTS": "დოკუმენტების ლიმიტი მიღწეულია. განაახლეთ, რომ გააგრძელოთ Captain AI-ის გამოყენება."
+      "RESPONSES": "თქვენ გამოიყენეთ თქვენი პასუხების ლიმიტის 80%-ზე მეტი. Tuntas AI-ს გამოყენების გაგრძელებისთვის, გთხოვთ განაახლეთ.",
+      "DOCUMENTS": "დოკუმენტების ლიმიტი მიღწეულია. განაახლეთ, რომ გააგრძელოთ Tuntas AI-ის გამოყენება."
     },
     "FORM": {
       "CANCEL": "გაუქმება",
@@ -655,8 +655,8 @@
         "TITLE": "დახმარება არ არის",
         "SUBTITLE": "შექმენით ასისტენტი, რომელიც სწრაფ და ზუსტ პასუხებს მისცემს თქვენს მომხმარებლებს. ის სწავლობს თქვენი დახმარების სტატიებიდან და წარსული საუბრებიდან.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain ასისტენტი",
-          "NOTE": "Captain ასისტენტი უშუალოდ ურთიერთობს მომხმარებლებთან, სწავლობს თქვენი დახმარების დოკუმენტაციიდან და წარსული საუბრებიდან და უზრუნველყოფს სწრაფ, ზუსტ პასუხებს. ის აგვარებს საწყის კითხვებს, სწრაფად იძლევა გადაწყვეტილებებს და საჭიროების შემთხვევაში გადასცემს აგენტს."
+          "TITLE": "Tuntas AI ასისტენტი",
+          "NOTE": "Tuntas AI ასისტენტი უშუალოდ ურთიერთობს მომხმარებლებთან, სწავლობს თქვენი დახმარების დოკუმენტაციიდან და წარსული საუბრებიდან და უზრუნველყოფს სწრაფ, ზუსტ პასუხებს. ის აგვარებს საწყის კითხვებს, სწრაფად იძლევა გადაწყვეტილებებს და საჭიროების შემთხვევაში გადასცემს აგენტს."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain დოკუმენტი",
-          "NOTE": "Captain-ში დოკუმენტი ასისტენტისთვის ცოდნის რესურსის როლს ასრულებს. თქვენი დახმარების ცენტრის ან სახელმძღვანელოების დაკავშირებით, Captain აფასებს შინაარსს და უზრუნველყოფს ზუსტ პასუხებს მომხმარებელთა კითხვებზე."
+          "TITLE": "Tuntas AI დოკუმენტი",
+          "NOTE": "Tuntas AI-ში დოკუმენტი ასისტენტისთვის ცოდნის რესურსის როლს ასრულებს. თქვენი დახმარების ცენტრის ან სახელმძღვანელოების დაკავშირებით, Tuntas AI აფასებს შინაარსს და უზრუნველყოფს ზუსტ პასუხებს მომხმარებელთა კითხვებზე."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "კასტომური ხელსაწყოს წაშლა ვერ მოხერხდა"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "FAQ-ის წაშლისას მოხდა შეცდომა, გთხოვთ, სცადეთ თავიდან."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "დაამატეთ კითხვა და მისი შესაბამისი პასუხი ცოდნის ბაზაში და აირჩიეთ ასისტენტი, რომელთანაც უნდა იყოს დაკავშირებული.",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "ხშირად დასმული კითხვები ეხმარება თქვენს ასისტენტს სწრაფ და ზუსტ პასუხებს გასცეს მომხმარებელთა შეკითხვებს. ისინი შეიძლება ავტომატურად შეიქმნას თქვენი კონტენტიდან ან ხელით დაემატოს.",
         "CLEAR_SEARCH": "აქტიური ფილტრების გასუფთავება",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "კაპიტანის ხშირად დასმული კითხვები",
-          "NOTE": "Captain FAQs ამოიცნობს ხშირ მომხმარებლის კითხვებს — იქნება ისინი თქვენი ცოდნის ბაზაში არარსებული ან ხშირად დასმული — და ქმნის შესაბამის ხშირად დასმულ კითხვებს მხარდაჭერის გაუმჯობესებისთვის. შეგიძლიათ შეამოწმოთ თითოეული წინადადება და გადაწყვიტოთ მისი დამტკიცება თუ უარყოფა."
+          "TITLE": "Tuntas AI-ის ხშირად დასმული კითხვები",
+          "NOTE": "Tuntas AI FAQs ამოიცნობს ხშირ მომხმარებლის კითხვებს — იქნება ისინი თქვენი ცოდნის ბაზაში არარსებული ან ხშირად დასმული — და ქმნის შესაბამის ხშირად დასმულ კითხვებს მხარდაჭერის გაუმჯობესებისთვის. შეგიძლიათ შეამოწმოთ თითოეული წინადადება და გადაწყვიტოთ მისი დამტკიცება თუ უარყოფა."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "ცვლილებების შენახვა",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

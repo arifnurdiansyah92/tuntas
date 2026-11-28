@@ -144,7 +144,7 @@
   display_name: Linear Integration
   enabled: false
 - name: captain_integration
-  display_name: Captain
+  display_name: Tuntas AI
   enabled: false
   premium: true
 - name: custom_roles
@@ -155,7 +155,7 @@
   display_name: Tuntas V4
   enabled: true
 - name: captain_v1_action_classifier
-  display_name: Captain V1 Action Classifier
+  display_name: Tuntas AI V1 Action Classifier
   enabled: false
   premium: true
   tuntas_internal: true
@@ -186,7 +186,7 @@
   display_name: Notion Integration
   enabled: false
 - name: captain_integration_v2
-  display_name: Captain V2
+  display_name: Tuntas AI V2
   enabled: false
   premium: true
 - name: whatsapp_embedded_signup
@@ -204,7 +204,7 @@
   display_name: Assignment V2
   enabled: true
 - name: captain_document_auto_sync
-  display_name: Captain Document Auto Sync
+  display_name: Tuntas AI Document Auto Sync
   enabled: false
   premium: true
 - name: advanced_search
@@ -244,7 +244,7 @@
   premium: true
   unavailable: true
 - name: captain_tasks
-  display_name: Captain Tasks
+  display_name: Tuntas AI Tasks
   enabled: true
 - name: conversation_required_attributes
   display_name: Required Conversation Attributes

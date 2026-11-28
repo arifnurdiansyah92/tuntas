@@ -406,8 +406,8 @@ pt_BR:
       attachment_link_title: 'Conversa (#%{conversation_id}) com %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integre banco de dados, documentos e páginas diretamente com o Capitão.'
-      description: 'Conecte o seu espaço de trabalho Notion para permitir que o Capitão acesse e gere respostas inteligentes usando o conteúdo de seus bancos de dados, documentos e páginas para fornecer suporte ao cliente mais contextual.'
+      short_description: 'Integre banco de dados, documentos e páginas diretamente com o Tuntas AI.'
+      description: 'Conecte o seu espaço de trabalho Notion para permitir que o Tuntas AI acesse e gere respostas inteligentes usando o conteúdo de seus bancos de dados, documentos e páginas para fornecer suporte ao cliente mais contextual.'
     shopify:
       name: 'Shopify'
       short_description: 'Acessar detalhes do pedido e dados de clientes da sua loja Shopify.'
@@ -420,9 +420,9 @@ pt_BR:
     copilot_message_required: A mensagem é obrigatória
     copilot_error: 'Conecte com um assistente a esta caixa de entrada para usar Copilot'
     copilot_limit: 'Você está sem créditos de Copilot. Pode comprar mais créditos na seção de faturamento.'
-    upgrade: 'Atualize seu plano para habilitar o Capitão IA'
-    disabled: 'O Capitão IA está desativado para esta conta.'
-    api_key_missing: 'A chave de API do Capitão IA não está configurada.'
+    upgrade: 'Atualize seu plano para habilitar o Tuntas AI'
+    disabled: 'O Tuntas AI está desativado para esta conta.'
+    api_key_missing: 'A chave de API do Tuntas AI não está configurada.'
     copilot:
       using_tool: 'Usando a ferramenta %{function_name}'
       completed_tool_call: 'Uso da ferramenta %{function_name} concluída'
@@ -583,7 +583,7 @@ pt_BR:
     analytics:
       invalid_configuration: 'Configuração de analytics inválida'
     articles:
-      captain_not_available: 'A tradução requer que o Capitão esteja ativado para esta conta'
+      captain_not_available: 'A tradução requer que o Tuntas AI esteja ativado para esta conta'
       locale_not_available: 'Localidade não disponível neste portal'
       category_not_found: 'Categoria não encontrada neste portal'
       no_articles_found: 'Nenhum artigo encontrado para processar'

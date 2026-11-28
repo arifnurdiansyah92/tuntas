@@ -406,8 +406,8 @@ fr:
       attachment_link_title: 'Conversation (#%{conversation_id}) avec %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Intégrer les bases de données, les documents et les pages directement avec Captain.'
-      description: 'Connectez votre espace de travail Notion pour permettre à Captain d''accéder et de générer des réponses intelligentes en utilisant le contenu de vos bases de données, des documents et des pages pour fournir un support client plus contextuel.'
+      short_description: 'Intégrer les bases de données, les documents et les pages directement avec Tuntas AI.'
+      description: 'Connectez votre espace de travail Notion pour permettre à Tuntas AI d''accéder et de générer des réponses intelligentes en utilisant le contenu de vos bases de données, des documents et des pages pour fournir un support client plus contextuel.'
     shopify:
       name: 'Shopify'
       short_description: 'Accédez aux détails de la commande et aux données client de votre boutique Shopify.'
@@ -420,9 +420,9 @@ fr:
     copilot_message_required: Le message est obligatoire
     copilot_error: 'Veuillez connecter un assistant à cette boîte de réception pour utiliser Copilot'
     copilot_limit: 'Vous êtes à court de crédits Copilot. Vous pouvez acheter plus de crédits dans la section de facturation.'
-    upgrade: 'Passez à la version supérieure pour activer Captain AI'
-    disabled: 'Captain AI est désactivé pour ce compte.'
-    api_key_missing: 'La clé API de Captain AI n’est pas configurée.'
+    upgrade: 'Passez à la version supérieure pour activer Tuntas AI'
+    disabled: 'Tuntas AI est désactivé pour ce compte.'
+    api_key_missing: 'La clé API de Tuntas AI n’est pas configurée.'
     copilot:
       using_tool: 'Utilisation de l’outil %{function_name}'
       completed_tool_call: 'Appel d’outil %{function_name} terminé'
@@ -583,7 +583,7 @@ fr:
     analytics:
       invalid_configuration: 'Configuration analytique invalide'
     articles:
-      captain_not_available: 'La traduction nécessite que Captain soit activé pour ce compte'
+      captain_not_available: 'La traduction nécessite que Tuntas AI soit activé pour ce compte'
       locale_not_available: 'Locale non disponible dans ce portail'
       category_not_found: 'Catégorie introuvable dans ce portail'
       no_articles_found: 'Aucun article à traiter'

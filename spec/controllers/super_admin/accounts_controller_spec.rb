@@ -38,9 +38,9 @@ RSpec.describe 'Super Admin accounts API', type: :request do
         completion_card = routing_panel.css('.rounded-md').find { |card| card.text.include?('conversation_completion') }
 
         expect(response).to have_http_status(:success)
-        expect(document.at_css('#captain_models').text.squish).to eq('Captain models')
+        expect(document.at_css('#captain_models').text.squish).to eq('Tuntas AI models')
         expect(summaries).to include('View model routing')
-        expect(summaries).not_to include('All features', 'Captain models')
+        expect(summaries).not_to include('All features', 'Tuntas AI models')
         expect(routing_panel.text.squish).to include('Customer features', 'Internal features')
         expect(completion_card.text.squish).to include('Inactive conversation completion evaluator', 'GPT-5.2', 'Account override')
         expect(response.body).to include('Editor', 'OpenAI', 'openai', 'gpt-4.1', 'Label suggestion', 'Default')

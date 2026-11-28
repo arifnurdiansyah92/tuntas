@@ -324,7 +324,7 @@
     "ACTIVE": "Aktibo",
     "COMPANIES": "Mga Kumpanya",
     "ALL_COMPANIES": "Lahat ng Kumpanya",
-    "CAPTAIN": "Kapitan",
+    "CAPTAIN": "Tuntas AI",
     "CALLS": "Calls",
     "CAPTAIN_ASSISTANTS": "Mga Katulong",
     "CAPTAIN_OVERVIEW": "Pangkalahatan",
@@ -413,7 +413,7 @@
     },
     "DOCS": "Basahin ang mga dokumento",
     "SECURITY": "Seguridad",
-    "CAPTAIN_AI": "Kapitan",
+    "CAPTAIN_AI": "Tuntas AI",
     "CONVERSATION_WORKFLOW": "Daloy ng Usapan"
   },
   "DATA_IMPORTS": {
@@ -528,11 +528,11 @@
     }
   },
   "CAPTAIN_SETTINGS": {
-    "TITLE": "Mga Setting ng Kapitan",
-    "DESCRIPTION": "I-configure ang iyong mga AI na modelo at mga tampok para sa Kapitan. Ang Kapitan ay sumusunod sa credit-based na pagsingil, sisingilin ka ng mga credit para sa bawat aksyon na ginagawa ng Kapitan batay sa napiling modelo.",
-    "LOADING": "Ikinakarga ang pagsasaayos ng Captain...",
-    "LINK_TEXT": "Alamin pa tungkol sa Captain Credits",
-    "NOT_ENABLED": "Hindi naka-enable ang Captain para sa iyong account. Mangyaring i-upgrade ang iyong plano upang ma-access ang mga tampok ng Captain.",
+    "TITLE": "Mga Setting ng Tuntas AI",
+    "DESCRIPTION": "I-configure ang iyong mga AI na modelo at mga tampok para sa Tuntas AI. Ang Tuntas AI ay sumusunod sa credit-based na pagsingil, sisingilin ka ng mga credit para sa bawat aksyon na ginagawa ng Tuntas AI batay sa napiling modelo.",
+    "LOADING": "Ikinakarga ang pagsasaayos ng Tuntas AI...",
+    "LINK_TEXT": "Alamin pa tungkol sa Tuntas AI Credits",
+    "NOT_ENABLED": "Hindi naka-enable ang Tuntas AI para sa iyong account. Mangyaring i-upgrade ang iyong plano upang ma-access ang mga tampok ng Tuntas AI.",
     "MODEL_CONFIG": {
       "TITLE": "Pagsasaayos ng Modelo",
       "DESCRIPTION": "Pumili ng mga AI model para sa iba't ibang mga tampok.",
@@ -573,8 +573,8 @@
       }
     },
     "API": {
-      "SUCCESS": "Matagumpay na na-update ang mga setting ng Captain.",
-      "ERROR": "Nabigong i-update ang mga setting ng Captain. Pakisubukang muli."
+      "SUCCESS": "Matagumpay na na-update ang mga setting ng Tuntas AI.",
+      "ERROR": "Nabigong i-update ang mga setting ng Tuntas AI. Pakisubukang muli."
     }
   },
   "BILLING_SETTINGS": {
@@ -604,12 +604,12 @@
       "BUTTON_TXT": "Pumunta sa portal ng pagsingil"
     },
     "CAPTAIN": {
-      "TITLE": "Kapitan",
-      "DESCRIPTION": "Pamahalaan ang paggamit at mga kredito para sa Captain AI.",
+      "TITLE": "Tuntas AI",
+      "DESCRIPTION": "Pamahalaan ang paggamit at mga kredito para sa Tuntas AI.",
       "BUTTON_TXT": "Bumili ng karagdagang kredito",
       "DOCUMENTS": "Mga Dokumento",
       "RESPONSES": "Responses",
-      "UPGRADE": "Hindi available ang Captain sa libreng plano, mag-upgrade na upang magkaroon ng access sa mga assistant, copilot at iba pa.",
+      "UPGRADE": "Hindi available ang Tuntas AI sa libreng plano, mag-upgrade na upang magkaroon ng access sa mga assistant, copilot at iba pa.",
       "REFRESH_CREDITS": "I-refresh"
     },
     "CHAT_WITH_US": {
@@ -621,7 +621,7 @@
     "TOPUP": {
       "BUY_CREDITS": "Bumili ng karagdagang kredito",
       "MODAL_TITLE": "Bumili ng AI Credits",
-      "MODAL_DESCRIPTION": "Bumili ng karagdagang kredito para sa Captain AI.",
+      "MODAL_DESCRIPTION": "Bumili ng karagdagang kredito para sa Tuntas AI.",
       "CREDITS": "KREDITO",
       "ONE_TIME": "isang beses",
       "POPULAR": "Pinaka Popular",

@@ -423,8 +423,8 @@ en:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integrate databases, documents and pages directly with Captain.'
-      description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
+      short_description: 'Integrate databases, documents and pages directly with Tuntas AI.'
+      description: 'Connect your Notion workspace to enable Tuntas AI to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
     shopify:
       name: 'Shopify'
       short_description: 'Access order details and customer data from your Shopify store.'
@@ -436,10 +436,10 @@ en:
   captain:
     copilot_message_required: Message is required
     copilot_error: 'Please connect an assistant to this inbox to use Copilot'
-    copilot_limit: 'This account has used all of its Captain responses for this month. Ask your administrator to raise the limit.'
-    upgrade: 'Upgrade your plan to enable Captain AI'
-    disabled: 'Captain AI is disabled for this account.'
-    api_key_missing: 'Captain AI API key is not configured.'
+    copilot_limit: 'This account has used all of its Tuntas AI responses for this month. Ask your administrator to raise the limit.'
+    upgrade: 'Upgrade your plan to enable Tuntas AI'
+    disabled: 'Tuntas AI is disabled for this account.'
+    api_key_missing: 'Tuntas AI API key is not configured.'
     copilot:
       using_tool: 'Using tool %{function_name}'
       completed_tool_call: 'Completed %{function_name} tool call'
@@ -600,7 +600,7 @@ en:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'
@@ -613,6 +613,10 @@ en:
       subject: 'Finish setting up %{custom_domain}'
     ssl_status:
       custom_domain_not_configured: 'Custom domain is not configured'
+  activerecord:
+    attributes:
+      account:
+        captain_models: 'Tuntas AI models'
   super_admin:
     account_features:
       label: 'Features'
@@ -624,8 +628,8 @@ en:
       defaults: 'Installation defaults'
       keys:
         agents: 'Agents'
-        captain_responses: 'Captain responses'
-        captain_documents: 'Captain documents'
+        captain_responses: 'Tuntas AI responses'
+        captain_documents: 'Tuntas AI documents'
     account_suspension:
       categories:
         spam: 'Spam'
@@ -642,7 +646,7 @@ en:
         reason: 'Reason'
         empty: 'No suspension history recorded.'
     captain_model_overrides:
-      label: 'Captain models'
+      label: 'Tuntas AI models'
       form:
         helper_text: 'Leave a model blank to use the default routing for that AI feature.'
         customer_features: 'Customer features'

@@ -4,7 +4,7 @@ class Api::V1::Accounts::Captain::MessageReportsController < Api::V1::Accounts::
   def create
     message = Current.account.messages.find(params[:message_id])
     authorize_conversation_access!(message.conversation)
-    return render json: { error: 'Only Captain responses can be reported' }, status: :unprocessable_entity unless captain_message?(message)
+    return render json: { error: 'Only Tuntas AI responses can be reported' }, status: :unprocessable_entity unless captain_message?(message)
 
     report = Captain::MessageReport.create!(
       account_id: Current.account.id,

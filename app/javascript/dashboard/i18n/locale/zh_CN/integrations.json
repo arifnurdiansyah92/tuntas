@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Search integrations...",
     "NO_RESULTS": "No integrations found matching your search",
     "CAPTAIN": {
-      "DISABLED": "您的账户未启用 Captain。",
+      "DISABLED": "您的账户未启用 Tuntas AI。",
       "CLICK_HERE_TO_CONFIGURE": "点击此处配置",
-      "LOADING_CONSOLE": "正在加载 Captain 控制台……",
-      "FAILED_TO_LOAD_CONSOLE": "加载 Captain 控制台失败。请刷新页面并重试。"
+      "LOADING_CONSOLE": "正在加载 Tuntas AI 控制台……",
+      "FAILED_TO_LOAD_CONSOLE": "加载 Tuntas AI 控制台失败。请刷新页面并重试。"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "订阅事件",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Captain",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "了解更多",
     "OVERVIEW": {
       "HEADER": "概览",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "试验场",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "需要快速摘要、回顾过往对话，或是优化回复内容？Copilot 可助您一臂之力，全面提升工作效率。",
       "SEND_MESSAGE": "发送消息...",
       "EMPTY_MESSAGE": "生成响应时出错。请重试。",
-      "LOADER": "Captain 正在思考",
+      "LOADER": "Tuntas AI 正在思考",
       "YOU": "您",
       "USE": "使用此",
       "RESET": "重置",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "输入您的消息...",
       "HEADER": "试验场",
       "DESCRIPTION": "使用此试验场向您的助手发送消息，并检查其是否能够准确、快速地以您期望的语气做出回应。",
-      "CREDIT_NOTE": "这里发送的消息将计入您的 Captain 积分。"
+      "CREDIT_NOTE": "这里发送的消息将计入您的 Tuntas AI 积分。"
     },
     "PAYWALL": {
-      "TITLE": "升级以使用 Captain AI",
-      "AVAILABLE_ON": "Captain 在免费计划中不可用。",
+      "TITLE": "升级以使用 Tuntas AI",
+      "AVAILABLE_ON": "Tuntas AI 在免费计划中不可用。",
       "UPGRADE_PROMPT": "升级您的计划以获取我们的助手、副驾驶等功能。",
       "UPGRADE_NOW": "立即升级",
       "CANCEL_ANYTIME": "您可以随时更改或取消您的计划"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI 仅适用于企业计划。",
+      "AVAILABLE_ON": "Tuntas AI 仅适用于企业计划。",
       "UPGRADE_PROMPT": "升级您的计划以获取我们的助手、副驾驶等功能。",
       "ASK_ADMIN": "请联系您的管理员进行升级。"
     },
     "BANNER": {
-      "RESPONSES": "您已使用超过 80% 的回复限制。要继续使用 Captain AI，请升级。",
-      "DOCUMENTS": "文档限制已满。升级以继续使用 Captain AI。"
+      "RESPONSES": "您已使用超过 80% 的回复限制。要继续使用 Tuntas AI，请升级。",
+      "DOCUMENTS": "文档限制已满。升级以继续使用 Tuntas AI。"
     },
     "FORM": {
       "CANCEL": "取消",
@@ -655,8 +655,8 @@
         "TITLE": "没有可用的文档",
         "SUBTITLE": "文档用于为您的助手生成常见问题。您可以导入文档以为您的助手提供上下文。",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "助理队长",
-          "NOTE": "助理队长直接与客户互动，从您的帮助文档和过去的对话中学习，并提供即时、准确的回复。它处理初始查询，快速解决问题，在需要时再转接给客服人员。"
+          "TITLE": "Tuntas AI 助理",
+          "NOTE": "Tuntas AI 助理直接与客户互动，从您的帮助文档和过去的对话中学习，并提供即时、准确的回复。它处理初始查询，快速解决问题，在需要时再转接给客服人员。"
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain 文档",
-          "NOTE": "在 Captain 中的文档作为助理的知识资源。通过连接您的帮助中心或指南，Captain 可以分析内容并为客户询问提供准确的回答。"
+          "TITLE": "Tuntas AI 文档",
+          "NOTE": "在 Tuntas AI 中的文档作为助理的知识资源。通过连接您的帮助中心或指南，Tuntas AI 可以分析内容并为客户询问提供准确的回答。"
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Failed to delete custom tool"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "查看计费",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "请联系您的管理员进行升级。"
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "删除常见问题时出错，请重试"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "将问题及其对应的答案添加到知识库，并选择应关联的助手。",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "常见问题帮助您的助手为客户提供快速准确的答案。它们可以从您的内容自动生成，也可以手动添加。",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain 常见问题",
-          "NOTE": "Captain FAQs 检测常见的客户问题——无论是知识库中缺失的问题还是经常被问到的问题——并生成相关的常见问题以改善支持。您可以查看每个建议，并决定是否批准或拒绝它。"
+          "TITLE": "Tuntas AI 常见问题",
+          "NOTE": "Tuntas AI FAQs 检测常见的客户问题——无论是知识库中缺失的问题还是经常被问到的问题——并生成相关的常见问题以改善支持。您可以查看每个建议，并决定是否批准或拒绝它。"
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "保存更改",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

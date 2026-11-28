@@ -406,8 +406,8 @@ it:
       attachment_link_title: 'Conversazione (#%{conversation_id}) con %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integra database, documenti e pagine direttamente con Captain.'
-      description: 'Collega il tuo workspace Notion per consentire a Captain di accedere e generare risposte intelligenti utilizzando i contenuti dai tuoi database, documenti, e pagine per fornire assistenza clienti più contestuale.'
+      short_description: 'Integra database, documenti e pagine direttamente con Tuntas AI.'
+      description: 'Collega il tuo workspace Notion per consentire a Tuntas AI di accedere e generare risposte intelligenti utilizzando i contenuti dai tuoi database, documenti, e pagine per fornire assistenza clienti più contestuale.'
     shopify:
       name: 'Shopify'
       short_description: 'Integra ordini e clienti dal tuo store Shopify.'
@@ -420,9 +420,9 @@ it:
     copilot_message_required: Messaggio richiesto
     copilot_error: 'Connetti un assistente a questa Inbox per usare Copilot'
     copilot_limit: 'Hai terminato i crediti Copilot. Puoi acquistare altri crediti dalla sezione fatturazione.'
-    upgrade: 'Aggiorna il piano per attivare Captain AI'
-    disabled: 'Captain AI è disattivato per questo account.'
-    api_key_missing: 'La chiave API di Captain AI non è configurata.'
+    upgrade: 'Aggiorna il piano per attivare Tuntas AI'
+    disabled: 'Tuntas AI è disattivato per questo account.'
+    api_key_missing: 'La chiave API di Tuntas AI non è configurata.'
     copilot:
       using_tool: 'Utilizzando tool %{function_name}'
       completed_tool_call: 'Tool %{function_name} utilizzato'
@@ -583,7 +583,7 @@ it:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'La traduzione richiede che Captain sia abilitato per questo account'
+      captain_not_available: 'La traduzione richiede che Tuntas AI sia abilitato per questo account'
       locale_not_available: 'Lingua non disponibile in questo portale'
       category_not_found: 'Categoria non trovata in questo portale'
       no_articles_found: 'Nessun articolo trovato da elaborare'

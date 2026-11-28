@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Search integrations...",
     "NO_RESULTS": "No integrations found matching your search",
     "CAPTAIN": {
-      "DISABLED": "Captain ei ole teie kontol aktiveeritud.",
+      "DISABLED": "Tuntas AI ei ole teie kontol aktiveeritud.",
       "CLICK_HERE_TO_CONFIGURE": "Klõpsake siin seadistamiseks",
-      "LOADING_CONSOLE": "Laaditakse Captain Console’i...",
-      "FAILED_TO_LOAD_CONSOLE": "Captain Console’i laadimine ebaõnnestus. Palun värskenda lehte ja proovi uuesti."
+      "LOADING_CONSOLE": "Laaditakse Tuntas AI Console’i...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AI Console’i laadimine ebaõnnestus. Palun värskenda lehte ja proovi uuesti."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Tellitud sündmused",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Kapten",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "Lisateave",
     "OVERVIEW": {
       "HEADER": "Ülevaade",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Mänguväljak",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "Vajad kiiret kokkuvõtet, soovid vaadata varasemaid vestlusi või koostada paremat vastust? Copilot aitab sul asju kiiremini teha.",
       "SEND_MESSAGE": "Saada sõnum...",
       "EMPTY_MESSAGE": "Vastus ei õnnestunud genereerida. Palun proovi uuesti.",
-      "LOADER": "Captain mõtleb",
+      "LOADER": "Tuntas AI mõtleb",
       "YOU": "Sina",
       "USE": "Kasuta seda",
       "RESET": "Lähtesta",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Sisesta oma sõnum...",
       "HEADER": "Mänguväljak",
       "DESCRIPTION": "Kasuta seda mänguväljakut, et saata assistendile sõnumeid ja kontrollida, kas ta vastab täpselt, kiiresti ja soovitud tooniga.",
-      "CREDIT_NOTE": "Siin saadetud sõnumid arvestatakse Captaini krediitide hulka."
+      "CREDIT_NOTE": "Siin saadetud sõnumid arvestatakse Tuntas AIi krediitide hulka."
     },
     "PAYWALL": {
-      "TITLE": "Uuenda, et kasutada Captain AI-d",
-      "AVAILABLE_ON": "Captain ei ole tasuta plaanis saadaval.",
+      "TITLE": "Uuenda, et kasutada Tuntas AI-d",
+      "AVAILABLE_ON": "Tuntas AI ei ole tasuta plaanis saadaval.",
       "UPGRADE_PROMPT": "Uuendage oma plaani, et saada ligipääs meie assistentidele, copiloti ja muule.",
       "UPGRADE_NOW": "Uuenda kohe",
       "CANCEL_ANYTIME": "Saate oma plaani igal ajal muuta või tühistada"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI on saadaval ainult ettevõtte plaanides.",
+      "AVAILABLE_ON": "Tuntas AI on saadaval ainult ettevõtte plaanides.",
       "UPGRADE_PROMPT": "Uuendage oma plaani, et saada ligipääs meie assistentidele, copiloti ja muule.",
       "ASK_ADMIN": "Palun pöörduge uuenduse saamiseks oma administraatori poole."
     },
     "BANNER": {
-      "RESPONSES": "Olete kasutanud üle 80% oma vastuste piirist. Captain AI kasutamise jätkamiseks palun uuendage.",
-      "DOCUMENTS": "Dokumendi limiit on täis. Captain AI kasutamise jätkamiseks uuendage."
+      "RESPONSES": "Olete kasutanud üle 80% oma vastuste piirist. Tuntas AI kasutamise jätkamiseks palun uuendage.",
+      "DOCUMENTS": "Dokumendi limiit on täis. Tuntas AI kasutamise jätkamiseks uuendage."
     },
     "FORM": {
       "CANCEL": "Tühista",
@@ -655,8 +655,8 @@
         "TITLE": "Assistente pole saadaval",
         "SUBTITLE": "Looge assistent, kes pakub teie kasutajatele kiireid ja täpseid vastuseid. See saab õppida teie abimaterjalidest ja varasematest vestlustest.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Assistent",
-          "NOTE": "Captain Assistent suhtleb otse klientidega, õpib teie abidokumentidest ja varasematest vestlustest ning pakub koheseid ja täpseid vastuseid. See käsitleb esialgseid päringuid, pakkudes kiireid lahendusi enne vajadusel agendile suunamist."
+          "TITLE": "Tuntas AI Assistent",
+          "NOTE": "Tuntas AI Assistent suhtleb otse klientidega, õpib teie abidokumentidest ja varasematest vestlustest ning pakub koheseid ja täpseid vastuseid. See käsitleb esialgseid päringuid, pakkudes kiireid lahendusi enne vajadusel agendile suunamist."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Document",
-          "NOTE": "Dokument Captainis on abimehe teadmiste allikas. Ühendades oma abikeskuse või juhendid, saab Captain sisu analüüsida ja pakkuda täpseid vastuseid kliendipäringutele."
+          "TITLE": "Tuntas AI Document",
+          "NOTE": "Dokument Tuntas AIis on abimehe teadmiste allikas. Ühendades oma abikeskuse või juhendid, saab Tuntas AI sisu analüüsida ja pakkuda täpseid vastuseid kliendipäringutele."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Failed to delete custom tool"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "KKK kustutamisel tekkis viga, palun proovige uuesti."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Lisage küsimus ja sellele vastav vastus teadmistebaasi ning valige assistent, kellega see peaks olema seotud.",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "KKK-d aitavad teie assistendil pakkuda klientide küsimustele kiireid ja täpseid vastuseid. Neid saab automaatselt teie sisu põhjal genereerida või käsitsi lisada.",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain KKK",
-          "NOTE": "Captain KKK tuvastab levinud kliendiküsimused—nii need, mis puuduvad teadmistebaasist kui ka korduma kippuvad—ja loob asjakohased KKK-d toe parandamiseks. Saad iga ettepaneku üle vaadata ja otsustada, kas see kinnitada või tagasi lükata."
+          "TITLE": "Tuntas AI KKK",
+          "NOTE": "Tuntas AI KKK tuvastab levinud kliendiküsimused—nii need, mis puuduvad teadmistebaasist kui ka korduma kippuvad—ja loob asjakohased KKK-d toe parandamiseks. Saad iga ettepaneku üle vaadata ja otsustada, kas see kinnitada või tagasi lükata."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "Salvesta muudatused",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

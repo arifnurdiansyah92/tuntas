@@ -406,8 +406,8 @@ bn:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'ডাটাবেস, ডকুমেন্ট এবং পেজগুলো সরাসরি Captain-এর সাথে সংযুক্ত করুন।.'
-      description: 'আপনার Notion ওয়ার্কস্পেস সংযুক্ত করুন যাতে Captain আপনার ডাটাবেস, ডকুমেন্ট এবং পেজের কনটেন্ট ব্যবহার করে আরও প্রাসঙ্গিক গ্রাহক সহায়তার জন্য বুদ্ধিমান উত্তর তৈরি ও প্রদান করতে পারে।.'
+      short_description: 'ডাটাবেস, ডকুমেন্ট এবং পেজগুলো সরাসরি Tuntas AI-এর সাথে সংযুক্ত করুন।.'
+      description: 'আপনার Notion ওয়ার্কস্পেস সংযুক্ত করুন যাতে Tuntas AI আপনার ডাটাবেস, ডকুমেন্ট এবং পেজের কনটেন্ট ব্যবহার করে আরও প্রাসঙ্গিক গ্রাহক সহায়তার জন্য বুদ্ধিমান উত্তর তৈরি ও প্রদান করতে পারে।.'
     shopify:
       name: 'Shopify'
       short_description: 'আপনার Shopify স্টোর থেকে অর্ডার বিবরণ এবং গ্রাহকের তথ্য দেখুন।.'
@@ -420,9 +420,9 @@ bn:
     copilot_message_required: বার্তা আবশ্যক
     copilot_error: 'Copilot ব্যবহার করতে এই ইনবক্সে একটি সহকারী সংযুক্ত করুন'
     copilot_limit: 'আপনার Copilot ক্রেডিট শেষ হয়ে গেছে। বিলিং বিভাগ থেকে আরও ক্রেডিট কিনতে পারেন।.'
-    upgrade: 'Captain AI সক্রিয় করতে আপনার প্ল্যান আপগ্রেড করুন'
-    disabled: 'এই অ্যাকাউন্টের জন্য Captain AI নিষ্ক্রিয় করা হয়েছে।.'
-    api_key_missing: 'Captain AI API কী কনফিগার করা হয়নি।.'
+    upgrade: 'Tuntas AI সক্রিয় করতে আপনার প্ল্যান আপগ্রেড করুন'
+    disabled: 'এই অ্যাকাউন্টের জন্য Tuntas AI নিষ্ক্রিয় করা হয়েছে।.'
+    api_key_missing: 'Tuntas AI API কী কনফিগার করা হয়নি।.'
     copilot:
       using_tool: 'টুল %{function_name} ব্যবহার করা হচ্ছে'
       completed_tool_call: '%{function_name} টুল কল সম্পন্ন হয়েছে'
@@ -583,7 +583,7 @@ bn:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

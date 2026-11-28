@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "ইন্টিগ্রেশন খুঁজুন...",
     "NO_RESULTS": "আপনার অনুসন্ধানের সাথে মিলে যাওয়া কোনো ইন্টিগ্রেশন পাওয়া যায়নি",
     "CAPTAIN": {
-      "DISABLED": "আপনার অ্যাকাউন্টে Captain সক্রিয় নয়।",
+      "DISABLED": "আপনার অ্যাকাউন্টে Tuntas AI সক্রিয় নয়।",
       "CLICK_HERE_TO_CONFIGURE": "কনফিগার করতে এখানে ক্লিক করুন",
-      "LOADING_CONSOLE": "Captain কনসোল লোড হচ্ছে...",
-      "FAILED_TO_LOAD_CONSOLE": "Captain কনসোল লোড করতে ব্যর্থ হয়েছে। অনুগ্রহ করে রিফ্রেশ করে আবার চেষ্টা করুন।"
+      "LOADING_CONSOLE": "Tuntas AI কনসোল লোড হচ্ছে...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AI কনসোল লোড করতে ব্যর্থ হয়েছে। অনুগ্রহ করে রিফ্রেশ করে আবার চেষ্টা করুন।"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "সাবস্ক্রাইব করা ইভেন্ট",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "ক্যাপ্টেন",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "আরও জানুন",
     "OVERVIEW": {
       "HEADER": "সারাংশ",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "প্লেগ্রাউন্ড",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "দ্রুত সারসংক্ষেপ দরকার, পূর্ববর্তী কথোপকথন পরীক্ষা করতে চান, অথবা একটি ভালো উত্তর খসড়া করতে চান? কপিলট এখানে দ্রুততা আনার জন্য।",
       "SEND_MESSAGE": "বার্তা পাঠান...",
       "EMPTY_MESSAGE": "প্রতিক্রিয়া তৈরি করতে ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      "LOADER": "Captain চিন্তা করছে",
+      "LOADER": "Tuntas AI চিন্তা করছে",
       "YOU": "আপনি",
       "USE": "এটি ব্যবহার করুন",
       "RESET": "রিসেট",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "আপনার বার্তা টাইপ করুন...",
       "HEADER": "প্লেগ্রাউন্ড",
       "DESCRIPTION": "এই প্লেগ্রাউন্ড ব্যবহার করে আপনার সহকারীকে বার্তা পাঠান এবং পরীক্ষা করুন এটি সঠিক, দ্রুত এবং প্রত্যাশিত স্বরে প্রতিক্রিয়া দেয় কিনা।",
-      "CREDIT_NOTE": "এখানে পাঠানো বার্তাগুলো আপনার ক্যাপ্টেন ক্রেডিটের মধ্যে গণনা হবে।"
+      "CREDIT_NOTE": "এখানে পাঠানো বার্তাগুলো আপনার Tuntas AI ক্রেডিটের মধ্যে গণনা হবে।"
     },
     "PAYWALL": {
-      "TITLE": "Captain AI ব্যবহারের জন্য আপগ্রেড করুন।",
-      "AVAILABLE_ON": "Captain ফ্রি প্ল্যানে উপলব্ধ নয়।",
+      "TITLE": "Tuntas AI ব্যবহারের জন্য আপগ্রেড করুন।",
+      "AVAILABLE_ON": "Tuntas AI ফ্রি প্ল্যানে উপলব্ধ নয়।",
       "UPGRADE_PROMPT": "আমাদের সহকারী, কপিলট এবং আরও অনেক কিছু ব্যবহারের জন্য আপনার প্ল্যান আপগ্রেড করুন।",
       "UPGRADE_NOW": "এখনই আপগ্রেড করুন",
       "CANCEL_ANYTIME": "আপনি যেকোনো সময় আপনার প্ল্যান পরিবর্তন বা বাতিল করতে পারেন।"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI শুধুমাত্র এন্টারপ্রাইজ প্ল্যানে উপলব্ধ।.",
+      "AVAILABLE_ON": "Tuntas AI শুধুমাত্র এন্টারপ্রাইজ প্ল্যানে উপলব্ধ।.",
       "UPGRADE_PROMPT": "আমাদের সহকারী, কপিলট এবং আরও অনেক কিছু ব্যবহারের জন্য আপনার প্ল্যান আপগ্রেড করুন।",
       "ASK_ADMIN": "অনুগ্রহ করে আপগ্রেডের জন্য আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
     },
     "BANNER": {
-      "RESPONSES": "আপনি আপনার প্রতিক্রিয়া সীমার ৮০% এর বেশি ব্যবহার করেছেন। Captain AI ব্যবহার চালিয়ে যেতে, অনুগ্রহ করে আপগ্রেড করুন।",
-      "DOCUMENTS": "ডকুমেন্ট সীমা পূর্ণ হয়েছে। Captain AI ব্যবহার চালিয়ে যেতে আপগ্রেড করুন।"
+      "RESPONSES": "আপনি আপনার প্রতিক্রিয়া সীমার ৮০% এর বেশি ব্যবহার করেছেন। Tuntas AI ব্যবহার চালিয়ে যেতে, অনুগ্রহ করে আপগ্রেড করুন।",
+      "DOCUMENTS": "ডকুমেন্ট সীমা পূর্ণ হয়েছে। Tuntas AI ব্যবহার চালিয়ে যেতে আপগ্রেড করুন।"
     },
     "FORM": {
       "CANCEL": "বাতিল করুন",
@@ -655,8 +655,8 @@
         "TITLE": "কোনো সহকারী উপলব্ধ নেই।",
         "SUBTITLE": "একটি সহকারী তৈরি করুন যা আপনার ব্যবহারকারীদের দ্রুত এবং সঠিক উত্তর প্রদান করবে। এটি আপনার সাহায্য প্রবন্ধ এবং পূর্ববর্তী কথোপকথন থেকে শিখতে পারে।",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain সহকারী",
-          "NOTE": "Captain সহকারী সরাসরি গ্রাহকদের সাথে যোগাযোগ করে, আপনার সাহায্য ডকুমেন্ট এবং পূর্ববর্তী কথোপকথন থেকে শিখে, এবং তাৎক্ষণিক, সঠিক উত্তর প্রদান করে। এটি প্রাথমিক প্রশ্নগুলি পরিচালনা করে দ্রুত সমাধান দেয়, প্রয়োজনে একজন এজেন্টের কাছে হস্তান্তর করে।"
+          "TITLE": "Tuntas AI সহকারী",
+          "NOTE": "Tuntas AI সহকারী সরাসরি গ্রাহকদের সাথে যোগাযোগ করে, আপনার সাহায্য ডকুমেন্ট এবং পূর্ববর্তী কথোপকথন থেকে শিখে, এবং তাৎক্ষণিক, সঠিক উত্তর প্রদান করে। এটি প্রাথমিক প্রশ্নগুলি পরিচালনা করে দ্রুত সমাধান দেয়, প্রয়োজনে একজন এজেন্টের কাছে হস্তান্তর করে।"
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "ক্যাপ্টেন ডকুমেন্ট",
-          "NOTE": "ক্যাপ্টেনে একটি ডকুমেন্ট সহকারী জন্য জ্ঞান সম্পদ হিসেবে কাজ করে। আপনার হেল্প সেন্টার বা গাইড সংযুক্ত করে, ক্যাপ্টেন বিষয়বস্তু বিশ্লেষণ করতে পারে এবং গ্রাহকের প্রশ্নের জন্য সঠিক উত্তর প্রদান করে।"
+          "TITLE": "Tuntas AI ডকুমেন্ট",
+          "NOTE": "Tuntas AI-এ একটি ডকুমেন্ট সহকারী জন্য জ্ঞান সম্পদ হিসেবে কাজ করে। আপনার হেল্প সেন্টার বা গাইড সংযুক্ত করে, Tuntas AI বিষয়বস্তু বিশ্লেষণ করতে পারে এবং গ্রাহকের প্রশ্নের জন্য সঠিক উত্তর প্রদান করে।"
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "কাস্টম টুল মুছে ফেলা যায়নি"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "FAQ মুছে ফেলতে একটি ত্রুটি হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "একটি প্রশ্ন এবং তার সংশ্লিষ্ট উত্তর জ্ঞানভাণ্ডারে যোগ করুন এবং যে সহকারীটির সাথে এটি যুক্ত হবে তা নির্বাচন করুন।",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "FAQ গুলো আপনার সহকারীকে গ্রাহকদের প্রশ্নের দ্রুত এবং সঠিক উত্তর দিতে সাহায্য করে। এগুলো স্বয়ংক্রিয়ভাবে আপনার বিষয়বস্তু থেকে তৈরি হতে পারে অথবা ম্যানুয়ালি যোগ করা যেতে পারে।",
         "CLEAR_SEARCH": "সক্রিয় ফিল্টারসমূহ মুছুন",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "ক্যাপ্টেন FAQ",
-          "NOTE": "ক্যাপ্টেন FAQ সাধারণ গ্রাহক প্রশ্ন সনাক্ত করে—আপনার জ্ঞানভাণ্ডারে অনুপস্থিত বা প্রায়ই জিজ্ঞাসিত—এবং প্রাসঙ্গিক FAQ তৈরি করে সহায়তা উন্নত করার জন্য। আপনি প্রতিটি প্রস্তাব পর্যালোচনা করে অনুমোদন বা প্রত্যাখ্যান করতে পারেন।"
+          "TITLE": "Tuntas AI FAQ",
+          "NOTE": "Tuntas AI FAQ সাধারণ গ্রাহক প্রশ্ন সনাক্ত করে—আপনার জ্ঞানভাণ্ডারে অনুপস্থিত বা প্রায়ই জিজ্ঞাসিত—এবং প্রাসঙ্গিক FAQ তৈরি করে সহায়তা উন্নত করার জন্য। আপনি প্রতিটি প্রস্তাব পর্যালোচনা করে অনুমোদন বা প্রত্যাখ্যান করতে পারেন।"
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "পরিবর্তন সংরক্ষণ করুন",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

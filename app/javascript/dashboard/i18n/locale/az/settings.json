@@ -324,7 +324,7 @@
     "ACTIVE": "Aktiv",
     "COMPANIES": "Şirkətlər",
     "ALL_COMPANIES": "Bütün Şirkətlər",
-    "CAPTAIN": "Captain",
+    "CAPTAIN": "Tuntas AI",
     "CALLS": "Calls",
     "CAPTAIN_ASSISTANTS": "Köməkçilər",
     "CAPTAIN_OVERVIEW": "Ümumi Baxış",
@@ -413,7 +413,7 @@
     },
     "DOCS": "Sənədləri oxuyun",
     "SECURITY": "Təhlükəsizlik",
-    "CAPTAIN_AI": "Kapitan",
+    "CAPTAIN_AI": "Tuntas AI",
     "CONVERSATION_WORKFLOW": "Söhbət İş Axını"
   },
   "DATA_IMPORTS": {
@@ -528,11 +528,11 @@
     }
   },
   "CAPTAIN_SETTINGS": {
-    "TITLE": "Kapitan Ayarları",
-    "DESCRIPTION": "Kapitan üçün AI modellərinizi və xüsusiyyətlərinizi konfiqurasiya edin. Kapitan kredit əsaslı ödəniş sistemi ilə işləyir, seçilmiş modelə əsasən Kapitanın hər hərəkəti üçün kreditlər hesablanacaq.",
-    "LOADING": "Captain konfiqurasiyası yüklənir...",
-    "LINK_TEXT": "Captain Krediti haqqında daha çox məlumat əldə edin",
-    "NOT_ENABLED": "Captain hesabınız üçün aktiv deyil. Captain xüsusiyyətlərinə daxil olmaq üçün planınızı yüksəldin.",
+    "TITLE": "Tuntas AI Ayarları",
+    "DESCRIPTION": "Tuntas AI üçün AI modellərinizi və xüsusiyyətlərinizi konfiqurasiya edin. Tuntas AI kredit əsaslı ödəniş sistemi ilə işləyir, seçilmiş modelə əsasən Tuntas AI-ın hər hərəkəti üçün kreditlər hesablanacaq.",
+    "LOADING": "Tuntas AI konfiqurasiyası yüklənir...",
+    "LINK_TEXT": "Tuntas AI Krediti haqqında daha çox məlumat əldə edin",
+    "NOT_ENABLED": "Tuntas AI hesabınız üçün aktiv deyil. Tuntas AI xüsusiyyətlərinə daxil olmaq üçün planınızı yüksəldin.",
     "MODEL_CONFIG": {
       "TITLE": "Model Konfiqurasiyası",
       "DESCRIPTION": "Fərqli xüsusiyyətlər üçün AI modellərini seçin.",
@@ -573,8 +573,8 @@
       }
     },
     "API": {
-      "SUCCESS": "Captain parametrləri uğurla yeniləndi.",
-      "ERROR": "Captain parametrlərini yeniləmək alınmadı. Zəhmət olmasa, yenidən cəhd edin."
+      "SUCCESS": "Tuntas AI parametrləri uğurla yeniləndi.",
+      "ERROR": "Tuntas AI parametrlərini yeniləmək alınmadı. Zəhmət olmasa, yenidən cəhd edin."
     }
   },
   "BILLING_SETTINGS": {
@@ -604,12 +604,12 @@
       "BUTTON_TXT": "Ödəniş portalına keçin"
     },
     "CAPTAIN": {
-      "TITLE": "Kapitan",
-      "DESCRIPTION": "Kapitan AI üçün istifadə və kreditləri idarə edin.",
+      "TITLE": "Tuntas AI",
+      "DESCRIPTION": "Tuntas AI AI üçün istifadə və kreditləri idarə edin.",
       "BUTTON_TXT": "Daha çox kredit alın",
       "DOCUMENTS": "Sənədlər",
       "RESPONSES": "Responses",
-      "UPGRADE": "Kapitan pulsuz planda mövcud deyil, köməkçilərə, köməkçi pilot və daha çoxuna giriş əldə etmək üçün indi yüksəldin.",
+      "UPGRADE": "Tuntas AI pulsuz planda mövcud deyil, köməkçilərə, köməkçi pilot və daha çoxuna giriş əldə etmək üçün indi yüksəldin.",
       "REFRESH_CREDITS": "Yenilə"
     },
     "CHAT_WITH_US": {
@@ -621,7 +621,7 @@
     "TOPUP": {
       "BUY_CREDITS": "Daha çox kredit al",
       "MODAL_TITLE": "AI Kreditləri Al",
-      "MODAL_DESCRIPTION": "Captain AI üçün əlavə kreditlər satın alın.",
+      "MODAL_DESCRIPTION": "Tuntas AI üçün əlavə kreditlər satın alın.",
       "CREDITS": "KREDİTLƏR",
       "ONE_TIME": "bir dəfəlik",
       "POPULAR": "Ən Populyar",

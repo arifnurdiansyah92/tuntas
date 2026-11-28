@@ -406,8 +406,8 @@ ne:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'डेटाबेस, कागजात र पृष्ठहरू सिधै Captain सँग एकीकृत गर्नुहोस्।.'
-      description: 'आफ्नो Notion कार्यक्षेत्र जडान गर्नुहोस् ताकि Captain ले तपाईंका डेटाबेस, कागजात र पृष्ठबाट सामग्री प्रयोग गरी बौद्धिक जवाफहरू तयार पार्न र थप सान्दर्भिक ग्राहक सहायता दिन सकोस्।.'
+      short_description: 'डेटाबेस, कागजात र पृष्ठहरू सिधै Tuntas AI सँग एकीकृत गर्नुहोस्।.'
+      description: 'आफ्नो Notion कार्यक्षेत्र जडान गर्नुहोस् ताकि Tuntas AI ले तपाईंका डेटाबेस, कागजात र पृष्ठबाट सामग्री प्रयोग गरी बौद्धिक जवाफहरू तयार पार्न र थप सान्दर्भिक ग्राहक सहायता दिन सकोस्।.'
     shopify:
       name: 'Shopify'
       short_description: 'आफ्नो Shopify स्टोरबाट अर्डर विवरण तथा ग्राहक जानकारी पहुँच गर्नुहोस्।.'
@@ -420,9 +420,9 @@ ne:
     copilot_message_required: सन्देश आवश्यक छ
     copilot_error: 'Please connect an assistant to this inbox to use Copilot'
     copilot_limit: 'तपाईंका Copilot क्रेडिट सकिएका छन्। तपाईं बिलिङ सेक्सनबाट थप क्रेडिट किन्न सक्नुहुन्छ।.'
-    upgrade: 'Captain AI सक्षम गर्न आफ्नो योजना सुधार्नुहोस्'
-    disabled: 'यस खातामा Captain AI अक्षम गरिएको छ।.'
-    api_key_missing: 'Captain AI API कुञ्जी सेटअप गरिएको छैन।.'
+    upgrade: 'Tuntas AI सक्षम गर्न आफ्नो योजना सुधार्नुहोस्'
+    disabled: 'यस खातामा Tuntas AI अक्षम गरिएको छ।.'
+    api_key_missing: 'Tuntas AI API कुञ्जी सेटअप गरिएको छैन।.'
     copilot:
       using_tool: 'उपकरण %{function_name} प्रयोग गर्दै'
       completed_tool_call: '%{function_name} उपकरण कल पूरा भयो'
@@ -583,7 +583,7 @@ ne:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

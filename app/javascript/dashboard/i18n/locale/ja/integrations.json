@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Search integrations...",
     "NO_RESULTS": "No integrations found matching your search",
     "CAPTAIN": {
-      "DISABLED": "Captainはあなたのアカウントで有効になっていません。",
+      "DISABLED": "Tuntas AIはあなたのアカウントで有効になっていません。",
       "CLICK_HERE_TO_CONFIGURE": "設定するにはここをクリック",
-      "LOADING_CONSOLE": "Captainコンソールを読み込み中...",
-      "FAILED_TO_LOAD_CONSOLE": "Captainコンソールの読み込みに失敗しました。リフレッシュしてもう一度お試しください。"
+      "LOADING_CONSOLE": "Tuntas AIコンソールを読み込み中...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AIコンソールの読み込みに失敗しました。リフレッシュしてもう一度お試しください。"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "購読イベント",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "キャプテン",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "詳細を見る",
     "OVERVIEW": {
       "HEADER": "概要",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "プレイグラウンド",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "簡単な要約が欲しい、過去の会話を確認したい、より良い返信を作成したい？Copilotが処理をスピードアップします。",
       "SEND_MESSAGE": "メッセージを送信...",
       "EMPTY_MESSAGE": "回答の生成中にエラーが発生しました。もう一度お試しください。",
-      "LOADER": "Captainが考え中",
+      "LOADER": "Tuntas AIが考え中",
       "YOU": "あなた",
       "USE": "これを使用",
       "RESET": "リセット",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Type your message...",
       "HEADER": "プレイグラウンド",
       "DESCRIPTION": "このプレイグラウンドを使ってアシスタントへメッセージを送り、正確かつ迅速に、期待したトーンで応答するかを確認してください。",
-      "CREDIT_NOTE": "ここで送信したメッセージはCaptainのクレジットにカウントされます。"
+      "CREDIT_NOTE": "ここで送信したメッセージはTuntas AIのクレジットにカウントされます。"
     },
     "PAYWALL": {
-      "TITLE": "アップグレードしてCaptain AIを利用する",
-      "AVAILABLE_ON": "Captainは無料プランでは利用できません。",
+      "TITLE": "アップグレードしてTuntas AI AIを利用する",
+      "AVAILABLE_ON": "Tuntas AIは無料プランでは利用できません。",
       "UPGRADE_PROMPT": "アシスタント、Copilotなどにアクセスするには、プランをアップグレードしてください。",
       "UPGRADE_NOW": "今すぐアップグレード",
       "CANCEL_ANYTIME": "プランはいつでも変更またはキャンセルできます"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AIはEnterpriseプランでのみ利用可能です。",
+      "AVAILABLE_ON": "Tuntas AI AIはEnterpriseプランでのみ利用可能です。",
       "UPGRADE_PROMPT": "アシスタント、Copilotなどにアクセスするには、プランをアップグレードしてください。",
       "ASK_ADMIN": "管理者にアップグレードを依頼してください。"
     },
     "BANNER": {
-      "RESPONSES": "利用制限の 80% を超過しました。引き続き Captain AI を利用するには、アップグレードしてください。",
-      "DOCUMENTS": "ドキュメントの上限に達しました。Captain AI を引き続き利用するには、アップグレードしてください。"
+      "RESPONSES": "利用制限の 80% を超過しました。引き続き Tuntas AI を利用するには、アップグレードしてください。",
+      "DOCUMENTS": "ドキュメントの上限に達しました。Tuntas AI を引き続き利用するには、アップグレードしてください。"
     },
     "FORM": {
       "CANCEL": "キャンセル",
@@ -655,8 +655,8 @@
         "TITLE": "利用可能なアシスタントがありません",
         "SUBTITLE": "アシスタントを作成して、お客様に迅速かつ正確な回答を提供します。アシスタントは、ヘルプ記事や過去の会話から学習します。",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Assistant",
-          "NOTE": "Captain Assistant engages directly with customers, learns from your help docs and past conversations, and delivers instant, accurate responses. It handles the initial queries, providing quick resolutions before  transferring to an agent when needed."
+          "TITLE": "Tuntas AI Assistant",
+          "NOTE": "Tuntas AI Assistant engages directly with customers, learns from your help docs and past conversations, and delivers instant, accurate responses. It handles the initial queries, providing quick resolutions before  transferring to an agent when needed."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Document",
-          "NOTE": "A document in Captain serves as a knowledge resource for the assistant. By connecting your help center or guides, Captain can analyze the content and provide accurate responses for customer inquiries."
+          "TITLE": "Tuntas AI Document",
+          "NOTE": "A document in Tuntas AI serves as a knowledge resource for the assistant. By connecting your help center or guides, Tuntas AI can analyze the content and provide accurate responses for customer inquiries."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Failed to delete custom tool"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "請求情報を開く",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "管理者にアップグレードを依頼してください。"
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "FAQの削除中にエラーが発生しました。もう一度お試しください。"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "質問とその対応する回答をナレッジベースに追加し、それに関連付けるアシスタントを選択してください。",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "FAQは、アシスタントがお客様からの質問に迅速かつ正確に回答するのに役立ちます。コンテンツから自動的に生成することも、手動で追加することもできます。",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain FAQ",
-          "NOTE": "Captain FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
+          "TITLE": "Tuntas AI FAQ",
+          "NOTE": "Tuntas AI FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "変更を保存",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

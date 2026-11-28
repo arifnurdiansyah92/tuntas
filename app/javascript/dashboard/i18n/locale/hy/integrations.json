@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Որոնել ինտեգրացիաներ...",
     "NO_RESULTS": "Ձեր որոնմանը համապատասխան ինտեգրացիաներ չեն գտնվել",
     "CAPTAIN": {
-      "DISABLED": "Captain-ը ձեր հաշվում ակտիվացված չէ։",
+      "DISABLED": "Tuntas AI-ը ձեր հաշվում ակտիվացված չէ։",
       "CLICK_HERE_TO_CONFIGURE": "Սեղմեք այստեղ կարգավորելու համար",
-      "LOADING_CONSOLE": "Բեռնվում է Captain կոնսոլը...",
-      "FAILED_TO_LOAD_CONSOLE": "Չհաջողվեց բեռնել Captain կոնսոլը։ Խնդրում ենք թարմացնել և փորձել կրկին։"
+      "LOADING_CONSOLE": "Բեռնվում է Tuntas AI կոնսոլը...",
+      "FAILED_TO_LOAD_CONSOLE": "Չհաջողվեց բեռնել Tuntas AI կոնսոլը։ Խնդրում ենք թարմացնել և փորձել կրկին։"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Բաժանորդագրված իրադարձություններ",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Captain",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "Իմանալ ավելին",
     "OVERVIEW": {
       "HEADER": "Ընդհանուր տեսք",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Խաղադաշտ",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "Ցանկանու՞մ եք արագ ամփոփում, ստուգել անցյալ զրույցները կամ կազմել ավելի լավ պատասխան։ Կոպիլոտը այստեղ է՝ արագացնելու գործընթացը։",
       "SEND_MESSAGE": "Ուղարկել հաղորդագրություն...",
       "EMPTY_MESSAGE": "Սխալ է տեղի ունեցել պատասխանի ստեղծման ժամանակ։ Խնդրում ենք փորձել կրկին։",
-      "LOADER": "Captain-ը մտածում է",
+      "LOADER": "Tuntas AI-ը մտածում է",
       "YOU": "Դուք",
       "USE": "Օգտագործել սա",
       "RESET": "Վերականգնել",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Մուտքագրեք ձեր հաղորդագրությունը...",
       "HEADER": "Խաղադաշտ",
       "DESCRIPTION": "Օգտագործեք այս խաղադաշտը՝ հաղորդագրություններ ուղարկելու ձեր օգնականին և ստուգելու, թե արդյոք այն պատասխանում է ճշգրիտ, արագ և սպասվող տոնով։",
-      "CREDIT_NOTE": "Այստեղ ուղարկված հաղորդագրությունները կհաշվվեն ձեր Captain կրեդիտների մեջ։"
+      "CREDIT_NOTE": "Այստեղ ուղարկված հաղորդագրությունները կհաշվվեն ձեր Tuntas AI կրեդիտների մեջ։"
     },
     "PAYWALL": {
-      "TITLE": "Թարմացրեք՝ օգտագործելու համար Captain AI",
-      "AVAILABLE_ON": "Captain հասանելի չէ անվճար պլանում։",
+      "TITLE": "Թարմացրեք՝ օգտագործելու համար Tuntas AI",
+      "AVAILABLE_ON": "Tuntas AI հասանելի չէ անվճար պլանում։",
       "UPGRADE_PROMPT": "Թարմացրեք ձեր պլանը՝ ստանալու համար մեր օգնականներին, copilot-ին և ավելին։",
       "UPGRADE_NOW": "Թարմացնել հիմա",
       "CANCEL_ANYTIME": "Դուք կարող եք ցանկացած պահի փոխել կամ չեղարկել ձեր պլանը"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI-ը հասանելի է միայն Enterprise փաթեթներում։",
+      "AVAILABLE_ON": "Tuntas AI-ը հասանելի է միայն Enterprise փաթեթներում։",
       "UPGRADE_PROMPT": "Թարմացրեք ձեր պլանը՝ ստանալու համար մեր օգնականներին, copilot-ին և ավելին։",
       "ASK_ADMIN": "Խնդրում ենք դիմել ձեր ադմինիստրատորին թարմացման համար։"
     },
     "BANNER": {
       "RESPONSES": "Դուք օգտագործել եք ձեր պատասխանների սահմանաչափի ավելի քան 80%-ը։ Շարունակելու համար խնդրում ենք թարմացնել։",
-      "DOCUMENTS": "Փաստաթղթերի սահմանաչափը լրացել է։ Շարունակելու համար թարմացրեք Captain AI։"
+      "DOCUMENTS": "Փաստաթղթերի սահմանաչափը լրացել է։ Շարունակելու համար թարմացրեք Tuntas AI։"
     },
     "FORM": {
       "CANCEL": "Չեղարկել",
@@ -655,8 +655,8 @@
         "TITLE": "Օգնականներ չկան",
         "SUBTITLE": "Ստեղծեք օգնական՝ ձեր օգտատերերին արագ և ճշգրիտ պատասխաններ տրամադրելու համար։ Այն կարող է սովորել ձեր օգնության հոդվածներից և անցյալ զրույցներից։",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Օգնական",
-          "NOTE": "Captain Օգնականը անմիջականորեն ներգրավվում է հաճախորդների հետ, սովորում է ձեր օգնության փաստաթղթերից և անցյալ զրույցներից, և տրամադրում է արագ, ճշգրիտ պատասխաններ։ Այն կառավարում է սկզբնական հարցումները, ապահովելով արագ լուծումներ, նախքան անհրաժեշտության դեպքում փոխանցել գործակալին։"
+          "TITLE": "Tuntas AI Օգնական",
+          "NOTE": "Tuntas AI Օգնականը անմիջականորեն ներգրավվում է հաճախորդների հետ, սովորում է ձեր օգնության փաստաթղթերից և անցյալ զրույցներից, և տրամադրում է արագ, ճշգրիտ պատասխաններ։ Այն կառավարում է սկզբնական հարցումները, ապահովելով արագ լուծումներ, նախքան անհրաժեշտության դեպքում փոխանցել գործակալին։"
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Փաստաթուղթ",
-          "NOTE": "Captain-ում փաստաթուղթը ծառայում է որպես գիտելիքների աղբյուր օգնականի համար։ Կապելով ձեր օգնության կենտրոնը կամ ուղեցույցները՝ Captain-ը կարող է վերլուծել բովանդակությունը և տրամադրել ճշգրիտ պատասխաններ հաճախորդների հարցումների համար։"
+          "TITLE": "Tuntas AI Փաստաթուղթ",
+          "NOTE": "Tuntas AI-ում փաստաթուղթը ծառայում է որպես գիտելիքների աղբյուր օգնականի համար։ Կապելով ձեր օգնության կենտրոնը կամ ուղեցույցները՝ Tuntas AI-ը կարող է վերլուծել բովանդակությունը և տրամադրել ճշգրիտ պատասխաններ հաճախորդների հարցումների համար։"
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Gagal memadam alat tersuai"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "ՀՏՀ-ն ջնջելիս սխալ է տեղի ունեցել, խնդրում ենք փորձել կրկին։"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Ավելացրեք հարց և նրա համապատասխան պատասխան գիտելիքների բազայում և ընտրեք օգնականին, որի հետ այն պետք է կապվի։",
@@ -1166,7 +1166,7 @@
       "SAVE": "Պահպանել փոփոխությունները",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

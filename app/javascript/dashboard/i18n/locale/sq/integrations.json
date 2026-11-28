@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Kërko integrime...",
     "NO_RESULTS": "Nuk u gjet asnjë integrim që përputhet me kërkimin tuaj",
     "CAPTAIN": {
-      "DISABLED": "Captain nuk është aktivizuar në llogarinë tuaj.",
+      "DISABLED": "Tuntas AI nuk është aktivizuar në llogarinë tuaj.",
       "CLICK_HERE_TO_CONFIGURE": "Klikoni këtu për të konfiguruar",
-      "LOADING_CONSOLE": "Duke ngarkuar Konsolën Captain...",
-      "FAILED_TO_LOAD_CONSOLE": "Ngarkimi i Konsolës Captain dështoi. Ju lutemi rifreskoni dhe provoni përsëri."
+      "LOADING_CONSOLE": "Duke ngarkuar Konsolën Tuntas AI...",
+      "FAILED_TO_LOAD_CONSOLE": "Ngarkimi i Konsolës Tuntas AI dështoi. Ju lutemi rifreskoni dhe provoni përsëri."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Ngjarjet e abonuar",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Kapiten",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "Mëso më shumë",
     "OVERVIEW": {
       "HEADER": "Përmbledhje",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Fushë loje",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "Keni nevojë për një përmbledhje të shpejtë, doni të kontrolloni bisedat e kaluara, apo të hartoni një përgjigje më të mirë? Copilot është këtu për të përshpejtuar punën.",
       "SEND_MESSAGE": "Dërgo mesazh...",
       "EMPTY_MESSAGE": "Ndodhi një gabim gjatë gjenerimit të përgjigjes. Ju lutemi provoni përsëri.",
-      "LOADER": "Kapiteni po mendon",
+      "LOADER": "Tuntas AI po mendon",
       "YOU": "Ju",
       "USE": "Përdor këtë",
       "RESET": "Rivendos",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Shkruani mesazhin tuaj...",
       "HEADER": "Fushë loje",
       "DESCRIPTION": "Përdorni këtë fushë loje për të dërguar mesazhe asistentit tuaj dhe për të kontrolluar nëse përgjigjet saktë, shpejt dhe me tonin që prisni.",
-      "CREDIT_NOTE": "Mesazhet e dërguara këtu do të llogariten në kreditë tuaja të Captain."
+      "CREDIT_NOTE": "Mesazhet e dërguara këtu do të llogariten në kreditë tuaja të Tuntas AI."
     },
     "PAYWALL": {
-      "TITLE": "Përmirëso për të përdorur Captain AI",
-      "AVAILABLE_ON": "Captain nuk është i disponueshëm në planin falas.",
+      "TITLE": "Përmirëso për të përdorur Tuntas AI",
+      "AVAILABLE_ON": "Tuntas AI nuk është i disponueshëm në planin falas.",
       "UPGRADE_PROMPT": "Përmirëso planin tënd për të pasur akses në asistentët tanë, copilot dhe më shumë.",
       "UPGRADE_NOW": "Përmirëso tani",
       "CANCEL_ANYTIME": "Mund të ndryshosh ose anullosh planin tënd në çdo kohë"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI është në dispozicion vetëm në planet Enterprise.",
+      "AVAILABLE_ON": "Tuntas AI është në dispozicion vetëm në planet Enterprise.",
       "UPGRADE_PROMPT": "Përmirëso planin tënd për të pasur akses në asistentët tanë, copilot dhe më shumë.",
       "ASK_ADMIN": "Ju lutemi kontaktoni administratorin tuaj për përmirësimin."
     },
     "BANNER": {
-      "RESPONSES": "Keni përdorur mbi 80% të kufirit të përgjigjeve tuaja. Për të vazhduar përdorimin e Captain AI, ju lutemi përmirësoni.",
-      "DOCUMENTS": "Kufiri i dokumenteve është arritur. Përmirësoni për të vazhduar përdorimin e Captain AI."
+      "RESPONSES": "Keni përdorur mbi 80% të kufirit të përgjigjeve tuaja. Për të vazhduar përdorimin e Tuntas AI, ju lutemi përmirësoni.",
+      "DOCUMENTS": "Kufiri i dokumenteve është arritur. Përmirësoni për të vazhduar përdorimin e Tuntas AI."
     },
     "FORM": {
       "CANCEL": "Anulo",
@@ -655,8 +655,8 @@
         "TITLE": "Nuk ka asistentë në dispozicion",
         "SUBTITLE": "Krijoni një asistent për të dhënë përgjigje të shpejta dhe të sakta për përdoruesit tuaj. Ai mund të mësojë nga artikujt tuaj të ndihmës dhe bisedat e kaluara.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Asistenti Captain",
-          "NOTE": "Asistenti Captain komunikon drejtpërdrejt me klientët, mëson nga dokumentacioni juaj i ndihmës dhe bisedat e kaluara, dhe jep përgjigje të menjëhershme e të sakta. Ai trajton pyetjet fillestare dhe ofron zgjidhje të shpejta përpara se bisedën ta kalojë te një agjent kur është e nevojshme."
+          "TITLE": "Asistenti Tuntas AI",
+          "NOTE": "Asistenti Tuntas AI komunikon drejtpërdrejt me klientët, mëson nga dokumentacioni juaj i ndihmës dhe bisedat e kaluara, dhe jep përgjigje të menjëhershme e të sakta. Ai trajton pyetjet fillestare dhe ofron zgjidhje të shpejta përpara se bisedën ta kalojë te një agjent kur është e nevojshme."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Dokumenti Captain",
-          "NOTE": "Një dokument në Captain shërben si një burim njohurish për asistentin. Duke lidhur qendrën tuaj të ndihmës ose udhëzuesit, Captain mund të analizojë përmbajtjen dhe të ofrojë përgjigje të sakta për pyetjet e klientëve."
+          "TITLE": "Dokumenti Tuntas AI",
+          "NOTE": "Një dokument në Tuntas AI shërben si një burim njohurish për asistentin. Duke lidhur qendrën tuaj të ndihmës ose udhëzuesit, Tuntas AI mund të analizojë përmbajtjen dhe të ofrojë përgjigje të sakta për pyetjet e klientëve."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Dështoi fshirja e mjetit të personalizuar"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "Ndodhi një gabim gjatë fshirjes së FAQ-së, ju lutemi provoni përsëri."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Shtoni një pyetje dhe përgjigjen përkatëse në bazën e njohurive dhe zgjidhni asistentin me të cilin duhet të lidhet.",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "Pyetjet e Shpeshta ndihmojnë asistentin tuaj të japë përgjigje të shpejta dhe të sakta për pyetjet e klientëve tuaj. Ato mund të gjenerohen automatikisht nga përmbajtja juaj ose të shtohen manualisht.",
         "CLEAR_SEARCH": "Pastro filtrat aktivë",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Pyetjet e Shpeshta Captain",
-          "NOTE": "Pyetjet e Shpeshta Captain zbulojnë pyetjet e zakonshme të klientëve—qoftë ato që mungojnë në bazën tuaj të njohurive ose që kërkohen shpesh—dhe gjenerojnë Pyetje të Shpeshta relevante për të përmirësuar mbështetjen. Ju mund të rishikoni çdo sugjerim dhe të vendosni nëse do ta miratoni apo refuzoni."
+          "TITLE": "Pyetjet e Shpeshta Tuntas AI",
+          "NOTE": "Pyetjet e Shpeshta Tuntas AI zbulojnë pyetjet e zakonshme të klientëve—qoftë ato që mungojnë në bazën tuaj të njohurive ose që kërkohen shpesh—dhe gjenerojnë Pyetje të Shpeshta relevante për të përmirësuar mbështetjen. Ju mund të rishikoni çdo sugjerim dhe të vendosni nëse do ta miratoni apo refuzoni."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "Ruaj ndryshimet",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

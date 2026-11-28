@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Search integrations...",
     "NO_RESULTS": "No integrations found matching your search",
     "CAPTAIN": {
-      "DISABLED": "Captain آپ کے اکاؤنٹ پر فعال نہیں ہے۔",
+      "DISABLED": "Tuntas AI آپ کے اکاؤنٹ پر فعال نہیں ہے۔",
       "CLICK_HERE_TO_CONFIGURE": "ترتیب دینے کے لیے یہاں کلک کریں",
-      "LOADING_CONSOLE": "Captain Console لوڈ ہو رہا ہے...",
-      "FAILED_TO_LOAD_CONSOLE": "Captain Console لوڈ کرنے میں ناکامی۔ براہ کرم صفحہ تازہ کریں اور دوبارہ کوشش کریں۔"
+      "LOADING_CONSOLE": "Tuntas AI Console لوڈ ہو رہا ہے...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AI Console لوڈ کرنے میں ناکامی۔ براہ کرم صفحہ تازہ کریں اور دوبارہ کوشش کریں۔"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "سبسکرائب شدہ واقعات",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "کپٹن",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "مزید جانیں",
     "OVERVIEW": {
       "HEADER": "جائزہ",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "پلے گراؤنڈ",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "کیا آپ کو فوری خلاصہ چاہیے، پچھلی بات چیت چیک کرنا چاہتے ہیں، یا بہتر جواب تیار کرنا چاہتے ہیں؟ کوپائلٹ یہاں ہے تاکہ کام تیز ہو جائے۔",
       "SEND_MESSAGE": "پیغام بھیجیں...",
       "EMPTY_MESSAGE": "جواب تیار کرنے میں خرابی ہوئی۔ براہ کرم دوبارہ کوشش کریں۔",
-      "LOADER": "Captain سوچ رہا ہے",
+      "LOADER": "Tuntas AI سوچ رہا ہے",
       "YOU": "آپ",
       "USE": "اسے استعمال کریں",
       "RESET": "ری سیٹ کریں",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "اپنا پیغام ٹائپ کریں...",
       "HEADER": "پلے گراؤنڈ",
       "DESCRIPTION": "اس پلے گراؤنڈ کا استعمال اپنے اسسٹنٹ کو پیغامات بھیجنے اور چیک کرنے کے لیے کریں کہ آیا وہ درست، تیز اور متوقع انداز میں جواب دیتا ہے۔",
-      "CREDIT_NOTE": "یہاں بھیجے گئے پیغامات آپ کے کپٹن کریڈٹس میں شمار ہوں گے۔"
+      "CREDIT_NOTE": "یہاں بھیجے گئے پیغامات آپ کے Tuntas AI کریڈٹس میں شمار ہوں گے۔"
     },
     "PAYWALL": {
-      "TITLE": "Captain AI استعمال کرنے کے لیے اپ گریڈ کریں",
-      "AVAILABLE_ON": "Captain مفت پلان پر دستیاب نہیں ہے۔",
+      "TITLE": "Tuntas AI استعمال کرنے کے لیے اپ گریڈ کریں",
+      "AVAILABLE_ON": "Tuntas AI مفت پلان پر دستیاب نہیں ہے۔",
       "UPGRADE_PROMPT": "ہمارے اسسٹنٹس، کوپائلٹ اور مزید تک رسائی کے لیے اپنا پلان اپ گریڈ کریں۔",
       "UPGRADE_NOW": "ابھی اپ گریڈ کریں",
       "CANCEL_ANYTIME": "آپ کسی بھی وقت اپنا پلان تبدیل یا منسوخ کر سکتے ہیں"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI صرف انٹرپرائز پلانز میں دستیاب ہے۔",
+      "AVAILABLE_ON": "Tuntas AI صرف انٹرپرائز پلانز میں دستیاب ہے۔",
       "UPGRADE_PROMPT": "ہمارے اسسٹنٹس، کوپائلٹ اور مزید تک رسائی کے لیے اپنا پلان اپ گریڈ کریں۔",
       "ASK_ADMIN": "براہ کرم اپ گریڈ کے لیے اپنے ایڈمنسٹریٹر سے رابطہ کریں۔"
     },
     "BANNER": {
-      "RESPONSES": "آپ نے اپنے جواب کی حد کا 80% سے زیادہ استعمال کر لیا ہے۔ Captain AI استعمال جاری رکھنے کے لیے براہ کرم اپ گریڈ کریں۔",
-      "DOCUMENTS": "دستاویز کی حد پوری ہو گئی ہے۔ Captain AI استعمال جاری رکھنے کے لیے اپ گریڈ کریں۔"
+      "RESPONSES": "آپ نے اپنے جواب کی حد کا 80% سے زیادہ استعمال کر لیا ہے۔ Tuntas AI استعمال جاری رکھنے کے لیے براہ کرم اپ گریڈ کریں۔",
+      "DOCUMENTS": "دستاویز کی حد پوری ہو گئی ہے۔ Tuntas AI استعمال جاری رکھنے کے لیے اپ گریڈ کریں۔"
     },
     "FORM": {
       "CANCEL": "منسوخ کریں",
@@ -655,8 +655,8 @@
         "TITLE": "کوئی اسسٹنٹ دستیاب نہیں",
         "SUBTITLE": "ایک اسسٹنٹ بنائیں جو آپ کے صارفین کو تیز اور درست جوابات فراہم کرے۔ یہ آپ کے مدد کے مضامین اور پچھلی گفتگوؤں سے سیکھ سکتا ہے۔",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain اسسٹنٹ",
-          "NOTE": "Captain اسسٹنٹ براہ راست صارفین سے بات چیت کرتا ہے، آپ کے مدد کے دستاویزات اور پچھلی گفتگوؤں سے سیکھتا ہے، اور فوری، درست جوابات فراہم کرتا ہے۔ یہ ابتدائی سوالات کو سنبھالتا ہے، تیز حل فراہم کرتا ہے اور ضرورت پڑنے پر ایجنٹ کو منتقل کر دیتا ہے۔"
+          "TITLE": "Tuntas AI اسسٹنٹ",
+          "NOTE": "Tuntas AI اسسٹنٹ براہ راست صارفین سے بات چیت کرتا ہے، آپ کے مدد کے دستاویزات اور پچھلی گفتگوؤں سے سیکھتا ہے، اور فوری، درست جوابات فراہم کرتا ہے۔ یہ ابتدائی سوالات کو سنبھالتا ہے، تیز حل فراہم کرتا ہے اور ضرورت پڑنے پر ایجنٹ کو منتقل کر دیتا ہے۔"
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain دستاویز",
-          "NOTE": "Captain میں ایک دستاویز اسسٹنٹ کے لیے علم کا ذریعہ ہوتی ہے۔ آپ کے مدد مرکز یا رہنما خطوط کو منسلک کر کے، Captain مواد کا تجزیہ کر سکتا ہے اور صارفین کی پوچھ گچھ کے لیے درست جوابات فراہم کر سکتا ہے۔"
+          "TITLE": "Tuntas AI دستاویز",
+          "NOTE": "Tuntas AI میں ایک دستاویز اسسٹنٹ کے لیے علم کا ذریعہ ہوتی ہے۔ آپ کے مدد مرکز یا رہنما خطوط کو منسلک کر کے، Tuntas AI مواد کا تجزیہ کر سکتا ہے اور صارفین کی پوچھ گچھ کے لیے درست جوابات فراہم کر سکتا ہے۔"
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Failed to delete custom tool"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "FAQ حذف کرنے میں خرابی ہوئی، براہ کرم دوبارہ کوشش کریں۔"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "ایک سوال اور اس کا متعلقہ جواب علم کے ذخیرے میں شامل کریں اور اس اسسٹنٹ کا انتخاب کریں جس سے یہ منسلک ہونا چاہیے۔",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "FAQs آپ کے اسسٹنٹ کو آپ کے صارفین کے سوالات کے تیز اور درست جوابات فراہم کرنے میں مدد دیتی ہیں۔ یہ خودکار طور پر آپ کے مواد سے تیار کی جا سکتی ہیں یا دستی طور پر شامل کی جا سکتی ہیں۔",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "کپٹن FAQ",
-          "NOTE": "کپٹن FAQs عام صارف کے سوالات کا پتہ لگاتا ہے—چاہے وہ آپ کے نالج بیس میں موجود نہ ہوں یا بار بار پوچھے جاتے ہوں—اور متعلقہ FAQs تیار کرتا ہے تاکہ سپورٹ بہتر ہو سکے۔ آپ ہر تجویز کا جائزہ لے سکتے ہیں اور فیصلہ کر سکتے ہیں کہ اسے منظور کرنا ہے یا مسترد۔"
+          "TITLE": "Tuntas AI FAQ",
+          "NOTE": "Tuntas AI FAQs عام صارف کے سوالات کا پتہ لگاتا ہے—چاہے وہ آپ کے نالج بیس میں موجود نہ ہوں یا بار بار پوچھے جاتے ہوں—اور متعلقہ FAQs تیار کرتا ہے تاکہ سپورٹ بہتر ہو سکے۔ آپ ہر تجویز کا جائزہ لے سکتے ہیں اور فیصلہ کر سکتے ہیں کہ اسے منظور کرنا ہے یا مسترد۔"
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "تبدیلیاں محفوظ کریں",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Search integrations...",
     "NO_RESULTS": "No integrations found matching your search",
     "CAPTAIN": {
-      "DISABLED": "Captain ni omogočen na vašem računu.",
+      "DISABLED": "Tuntas AI ni omogočen na vašem računu.",
       "CLICK_HERE_TO_CONFIGURE": "Kliknite tukaj za konfiguracijo",
-      "LOADING_CONSOLE": "Nalaganje konzole Captain...",
-      "FAILED_TO_LOAD_CONSOLE": "Nalaganje konzole Captain ni uspelo. Osvežite stran in poskusite znova."
+      "LOADING_CONSOLE": "Nalaganje konzole Tuntas AI...",
+      "FAILED_TO_LOAD_CONSOLE": "Nalaganje konzole Tuntas AI ni uspelo. Osvežite stran in poskusite znova."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Naročeni dogodki",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Kapitan",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "Izvedi več",
     "OVERVIEW": {
       "HEADER": "Pregled",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Poligon",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "Potrebujete hitro povzetek, želite preveriti pretekle pogovore ali sestaviti boljši odgovor? Copilot je tu, da pospeši delo.",
       "SEND_MESSAGE": "Pošlji sporočilo...",
       "EMPTY_MESSAGE": "Pri generiranju odgovora je prišlo do napake. Prosimo, poskusite znova.",
-      "LOADER": "Kapitan razmišlja",
+      "LOADER": "Tuntas AI razmišlja",
       "YOU": "Vi",
       "USE": "Uporabi to",
       "RESET": "Ponastavi",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Vnesite svoje sporočilo...",
       "HEADER": "Poligon",
       "DESCRIPTION": "Uporabi ta poligon za pošiljanje sporočil svojemu pomočniku in preveri, ali odgovarja natančno, hitro in v pričakovanem tonu.",
-      "CREDIT_NOTE": "Sporočila, poslana tukaj, se bodo štela v vaše Captain kredite."
+      "CREDIT_NOTE": "Sporočila, poslana tukaj, se bodo štela v vaše Tuntas AI kredite."
     },
     "PAYWALL": {
-      "TITLE": "Nadgradite za uporabo Captain AI",
-      "AVAILABLE_ON": "Captain ni na voljo v brezplačnem paketu.",
+      "TITLE": "Nadgradite za uporabo Tuntas AI",
+      "AVAILABLE_ON": "Tuntas AI ni na voljo v brezplačnem paketu.",
       "UPGRADE_PROMPT": "Nadgradite svoj paket, da pridobite dostop do naših pomočnikov, copilot in še več.",
       "UPGRADE_NOW": "Nadgradi zdaj",
       "CANCEL_ANYTIME": "Paket lahko kadarkoli spremenite ali prekličete"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI je na voljo samo v Enterprise paketih.",
+      "AVAILABLE_ON": "Tuntas AI je na voljo samo v Enterprise paketih.",
       "UPGRADE_PROMPT": "Nadgradite svoj paket, da pridobite dostop do naših pomočnikov, copilot in še več.",
       "ASK_ADMIN": "Prosimo, obrnite se na svojega skrbnika za nadgradnjo."
     },
     "BANNER": {
-      "RESPONSES": "Uporabili ste več kot 80 % svojega limita odgovorov. Za nadaljevanje uporabe Captain AI prosimo nadgradite.",
-      "DOCUMENTS": "Dosežen je limit dokumentov. Za nadaljevanje uporabe Captain AI nadgradite."
+      "RESPONSES": "Uporabili ste več kot 80 % svojega limita odgovorov. Za nadaljevanje uporabe Tuntas AI prosimo nadgradite.",
+      "DOCUMENTS": "Dosežen je limit dokumentov. Za nadaljevanje uporabe Tuntas AI nadgradite."
     },
     "FORM": {
       "CANCEL": "Prekliči",
@@ -655,8 +655,8 @@
         "TITLE": "Ni na voljo pomočnikov",
         "SUBTITLE": "Ustvarite asistenta, ki bo vašim uporabnikom zagotavljal hitre in natančne odgovore. Lahko se uči iz vaših pomožnih člankov in preteklih pogovorov.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Assistant",
-          "NOTE": "Captain asistent se neposredno povezuje s strankami, se uči iz vaših pomožnih dokumentov in preteklih pogovorov ter zagotavlja takojšnje, natančne odgovore. Obvladuje začetna vprašanja in nudi hitre rešitve, preden po potrebi prenese zadevo agentu."
+          "TITLE": "Tuntas AI Assistant",
+          "NOTE": "Tuntas AI asistent se neposredno povezuje s strankami, se uči iz vaših pomožnih dokumentov in preteklih pogovorov ter zagotavlja takojšnje, natančne odgovore. Obvladuje začetna vprašanja in nudi hitre rešitve, preden po potrebi prenese zadevo agentu."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain Document",
-          "NOTE": "A document in Captain serves as a knowledge resource for the assistant. By connecting your help center or guides, Captain can analyze the content and provide accurate responses for customer inquiries."
+          "TITLE": "Tuntas AI Document",
+          "NOTE": "A document in Tuntas AI serves as a knowledge resource for the assistant. By connecting your help center or guides, Tuntas AI can analyze the content and provide accurate responses for customer inquiries."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Failed to delete custom tool"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "Pri brisanju pogostih vprašanj je prišlo do napake, prosimo, poskusite znova."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "Dodajte vprašanje in njegov ustrezen odgovor v bazo znanja ter izberite asistenta, s katerim naj bo povezano.",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "Pogosta vprašanja pomagajo vašemu asistentu hitro in natančno odgovarjati na vprašanja vaših strank. Lahko se samodejno ustvarijo iz vaše vsebine ali pa jih dodate ročno.",
         "CLEAR_SEARCH": "Clear active filters",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain FAQ",
-          "NOTE": "Captain FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
+          "TITLE": "Tuntas AI FAQ",
+          "NOTE": "Tuntas AI FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "Shrani spremembe",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

@@ -324,7 +324,7 @@
     "ACTIVE": "Attivi",
     "COMPANIES": "Aziende",
     "ALL_COMPANIES": "Tutte le Aziende",
-    "CAPTAIN": "Captain",
+    "CAPTAIN": "Tuntas AI",
     "CALLS": "Chiamate",
     "CAPTAIN_ASSISTANTS": "Assistenti",
     "CAPTAIN_OVERVIEW": "Panoramica",
@@ -413,7 +413,7 @@
     },
     "DOCS": "Leggi i documenti",
     "SECURITY": "Sicurezza",
-    "CAPTAIN_AI": "Captain",
+    "CAPTAIN_AI": "Tuntas AI",
     "CONVERSATION_WORKFLOW": "Workflow Conversazione"
   },
   "DATA_IMPORTS": {
@@ -528,11 +528,11 @@
     }
   },
   "CAPTAIN_SETTINGS": {
-    "TITLE": "Impostazioni Captain",
-    "DESCRIPTION": "Configura i tuoi modelli AI e le funzionalità di Captain. La fatturazione di Captain si basa sui crediti, che ti verranno scalati per ogni azione di Captain in base al modello selezionato.",
-    "LOADING": "Caricamento configurazione Captain...",
-    "LINK_TEXT": "Scopri di più sui Crediti Captain",
-    "NOT_ENABLED": "Captain non è abilitato per il tuo account. Aggiorna il tuo piano per accedere alle funzionalità Captain.",
+    "TITLE": "Impostazioni Tuntas AI",
+    "DESCRIPTION": "Configura i tuoi modelli AI e le funzionalità di Tuntas AI. La fatturazione di Tuntas AI si basa sui crediti, che ti verranno scalati per ogni azione di Tuntas AI in base al modello selezionato.",
+    "LOADING": "Caricamento configurazione Tuntas AI...",
+    "LINK_TEXT": "Scopri di più sui Crediti Tuntas AI",
+    "NOT_ENABLED": "Tuntas AI non è abilitato per il tuo account. Aggiorna il tuo piano per accedere alle funzionalità Tuntas AI.",
     "MODEL_CONFIG": {
       "TITLE": "Configurazione Modello",
       "DESCRIPTION": "Seleziona modelli AI per le varie funzionalità.",
@@ -573,8 +573,8 @@
       }
     },
     "API": {
-      "SUCCESS": "Impostazioni Captain aggiornate con successo.",
-      "ERROR": "Impossibile aggiornare le impostazioni Captain. Per favore riprova."
+      "SUCCESS": "Impostazioni Tuntas AI aggiornate con successo.",
+      "ERROR": "Impossibile aggiornare le impostazioni Tuntas AI. Per favore riprova."
     }
   },
   "BILLING_SETTINGS": {
@@ -604,12 +604,12 @@
       "BUTTON_TXT": "Vai al portale di fatturazione"
     },
     "CAPTAIN": {
-      "TITLE": "Captain",
-      "DESCRIPTION": "Gestisci utilizzo e crediti per Captain AI.",
+      "TITLE": "Tuntas AI",
+      "DESCRIPTION": "Gestisci utilizzo e crediti per Tuntas AI.",
       "BUTTON_TXT": "Acquista più crediti",
       "DOCUMENTS": "Documenti",
       "RESPONSES": "Risposte",
-      "UPGRADE": "Captain non è disponibile sul piano gratuito, aggiorna ora per ottenere l'accesso agli assistenti, copilot e altro ancora.",
+      "UPGRADE": "Tuntas AI non è disponibile sul piano gratuito, aggiorna ora per ottenere l'accesso agli assistenti, copilot e altro ancora.",
       "REFRESH_CREDITS": "Aggiorna"
     },
     "CHAT_WITH_US": {
@@ -621,7 +621,7 @@
     "TOPUP": {
       "BUY_CREDITS": "Acquista più crediti",
       "MODAL_TITLE": "Acquista Crediti AI",
-      "MODAL_DESCRIPTION": "Acquista crediti aggiuntivi per Captain AI.",
+      "MODAL_DESCRIPTION": "Acquista crediti aggiuntivi per Tuntas AI.",
       "CREDITS": "CREDITI",
       "ONE_TIME": "una tantum",
       "POPULAR": "Più Popolare",

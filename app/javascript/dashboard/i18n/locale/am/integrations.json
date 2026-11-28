@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "አገናኞችን ፈልግ...",
     "NO_RESULTS": "የፈለጉትን አገናኝቶች አልተገኙም",
     "CAPTAIN": {
-      "DISABLED": "Captain በአካውንትዎ ላይ አልተነሳም።",
+      "DISABLED": "Tuntas AI በአካውንትዎ ላይ አልተነሳም።",
       "CLICK_HERE_TO_CONFIGURE": "ለማስተካከል እዚህ ጠቅ ያድርጉ",
-      "LOADING_CONSOLE": "Captain Console እየጫነ ነው...",
-      "FAILED_TO_LOAD_CONSOLE": "Captain Console ለመጫን አልተሳካም። እባክዎን ዳግም ያስመልክቱ እና ይሞክሩ።"
+      "LOADING_CONSOLE": "Tuntas AI Console እየጫነ ነው...",
+      "FAILED_TO_LOAD_CONSOLE": "Tuntas AI Console ለመጫን አልተሳካም። እባክዎን ዳግም ያስመልክቱ እና ይሞክሩ።"
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "ተመዝግቧል የሆኑ ክስተቶች",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "ካፕቴን",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "ተጨማሪ ያውቁ",
     "OVERVIEW": {
       "HEADER": "አጠቃላይ እይታ",
       "WELCOME": {
-        "LABEL": "Captain summary",
+        "LABEL": "Tuntas AI summary",
         "LOADING": "Generating summary…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Time saved",
-          "HINT": "Estimate: Captain replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
         },
         "REOPEN": {
           "LABEL": "Reopen rate",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Captain docs",
-          "DESCRIPTION": "Guides and how-tos for Captain"
+          "TITLE": "Tuntas AI docs",
+          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "መጫወቻ ቦታ",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "ፈጣን ማጠቃለያ ይፈልጋሉ? ያለፉትን ውይይቶች ማረጋገጥ ይፈልጋሉ? ወይም የተሻለ መልስ ማዘጋጀት ይፈልጋሉ? Copilot እዚህ ነው ነገሮችን ለማሳካት።",
       "SEND_MESSAGE": "መልእክት ላክ...",
       "EMPTY_MESSAGE": "መልስ ለመፍጠር ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።",
-      "LOADER": "Captain እየሰራ ነው",
+      "LOADER": "Tuntas AI እየሰራ ነው",
       "YOU": "አንተ",
       "USE": "ይጠቀሙበት",
       "RESET": "እንደገና ማስጀመር",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "መልእክትህን አስጻፍ...",
       "HEADER": "መጫወቻ ቦታ",
       "DESCRIPTION": "ይህን መጫወቻ ቦታ ተጠቅመህ መልእክቶችን ወደ አስማሪህ ላክ እና ትክክለኛ፣ ፈጣን እና በተጠባበቀው ቅኔ እንደሚመለስ አረጋግጥ።",
-      "CREDIT_NOTE": "እዚህ የተላኩ መልእክቶች ወደ ካፕቴን ክሬዲቶችዎ ይቆጠራሉ።"
+      "CREDIT_NOTE": "እዚህ የተላኩ መልእክቶች ወደ Tuntas AI ክሬዲቶችዎ ይቆጠራሉ።"
     },
     "PAYWALL": {
-      "TITLE": "Captain AI እንዲጠቀሙ ያሻሽሉ",
-      "AVAILABLE_ON": "Captain በነፃ እቅድ ላይ አይገኝም።",
+      "TITLE": "Tuntas AI እንዲጠቀሙ ያሻሽሉ",
+      "AVAILABLE_ON": "Tuntas AI በነፃ እቅድ ላይ አይገኝም።",
       "UPGRADE_PROMPT": "እርስዎ እቅድዎን ያሻሽሉ እንዲሁም እርዳኞቻችንን፣ ኮፒሎትን እና ተጨማሪ ነገሮችን ያግኙ።",
       "UPGRADE_NOW": "አሁን ያሻሽሉ",
       "CANCEL_ANYTIME": "እቅድዎን በማንኛውም ጊዜ መቀየር ወይም መሰረዝ ይችላሉ"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "Captain AI በኢንተርፕራይዝ እቅዶች ብቻ ይገኛል።",
+      "AVAILABLE_ON": "Tuntas AI በኢንተርፕራይዝ እቅዶች ብቻ ይገኛል።",
       "UPGRADE_PROMPT": "እባክዎ እቅድዎን ያሻሽሉ እንዲሁም እንደ አስማሚዎቻችን፣ ኮፓይሎት እና ተጨማሪ አገልግሎቶች ያግኙ።",
       "ASK_ADMIN": "እባክዎ ለእቅድ ማሻሻያ ከአስተዳደሩ ጋር ያግኙ።"
     },
     "BANNER": {
-      "RESPONSES": "የመልስ አገዛዝዎን ከ<b>80</b>% በላይ ተጠቅመዋል። Captain AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።",
-      "DOCUMENTS": "የሰነድ አገዛዝ ደረሰ። Captain AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።"
+      "RESPONSES": "የመልስ አገዛዝዎን ከ<b>80</b>% በላይ ተጠቅመዋል። Tuntas AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።",
+      "DOCUMENTS": "የሰነድ አገዛዝ ደረሰ። Tuntas AI ለመቀጠል እባክዎ እቅድዎን ያሻሽሉ።"
     },
     "FORM": {
       "CANCEL": "ሰርዝ",
@@ -655,8 +655,8 @@
         "TITLE": "አሰማሪዎች አልተገኙም",
         "SUBTITLE": "በተጠቃሚዎችዎ ፈጣና ትክክለኛ መልሶች ለማቅረብ አስማሚ ይፍጠሩ። ከእርስዎ የእርዳታ ሰነዶችና ያለፉ ውይይቶች ማማረር ይችላል።",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "የካፕቴን አስማሪ",
-          "NOTE": "Captain Assistant በቀጥታ ከደንበኞች ጋር ይገናኛል፣ ከእርዳታ ሰነዶችዎና ከያለፈው ውይይቶች ይማራል፣ እና ፈጣን፣ ትክክለኛ ምላሾችን ይሰጣል። የመጀመሪያ ጥያቄዎችን ይከታተላል፣ ፈጣን መፍትሄዎችን ሰጥቶ ከዚያ በኋላ በፍላጎት ሲኖር ወደ ወኪል ይላካል።"
+          "TITLE": "የTuntas AI አስማሪ",
+          "NOTE": "Tuntas AI Assistant በቀጥታ ከደንበኞች ጋር ይገናኛል፣ ከእርዳታ ሰነዶችዎና ከያለፈው ውይይቶች ይማራል፣ እና ፈጣን፣ ትክክለኛ ምላሾችን ይሰጣል። የመጀመሪያ ጥያቄዎችን ይከታተላል፣ ፈጣን መፍትሄዎችን ሰጥቶ ከዚያ በኋላ በፍላጎት ሲኖር ወደ ወኪል ይላካል።"
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "No matching documents",
         "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain ሰነድ",
-          "NOTE": "በCaptain ውስጥ ሰነድ እንደ ለማድረግ ምንጭ እንደሚሰራ አገልግሎት አገልግሎት ነው። የእርዳታ ማዕከላችሁን ወይም መምሪያዎችን በመገናኘት፣ Captain ይዘቱን ማብራሪያ ማድረግ እና ለደንበኞች ጥያቄዎች ትክክለኛ ምላሾችን ማቅረብ ይችላል።"
+          "TITLE": "Tuntas AI ሰነድ",
+          "NOTE": "በTuntas AI ውስጥ ሰነድ እንደ ለማድረግ ምንጭ እንደሚሰራ አገልግሎት አገልግሎት ነው። የእርዳታ ማዕከላችሁን ወይም መምሪያዎችን በመገናኘት፣ Tuntas AI ይዘቱን ማብራሪያ ማድረግ እና ለደንበኞች ጥያቄዎች ትክክለኛ ምላሾችን ማቅረብ ይችላል።"
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "ብልጽግና መሣሪያውን ማስወገድ አልተሳካም"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Captain",
-        "AVAILABLE_ON": "Captain Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Upgrade to use tools with Tuntas AI",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Open billing",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Captain Tools are only available in the paid plans.",
+        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
         "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
         "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "FAQ ለማጥፋት ስህተት አጋጥሟል፣ እባክህ እንደገና ይሞክሩ።"
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Captain grouped recurring customer questions into FAQ suggestions.",
+        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
         "ACTION": "Review suggestions"
       },
       "FORM_DESCRIPTION": "ጥያቄ እና ከዚያ ተዛማጅ መልስ ወደ እውቀት ቋት ያክሉ እና ከሚዛመደው አስማሪ ይምረጡ።",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "የተደጋጋሚ ጥያቄዎች አገልጋይዎን ከደንበኞችዎ ጥያቄዎች በፍጥነትና ትክክለኛ መልስ ለማቅረብ ይረዳሉ። እነዚህ ከይዘትዎ በራስሰር ሊፈጠሩ ወይም በእጅ ሊጨምሩ ይችላሉ።",
         "CLEAR_SEARCH": "እየሰሩ ያሉ አሰሳዎችን አጽዳ",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Captain ተደጋጋሚ ጥያቄዎች",
-          "NOTE": "Captain ተደጋጋሚ ጥያቄዎች በደንበኞች መካከል የተለመዱ ጥያቄዎችን ይገነባል—እነሱ ከእርዳታ መረጃ ቤትዎ ውስጥ እንኳን ከሌለው ወይም በተደጋጋሚ የሚጠየቁ ሆነው—እና የሚዛመዱ ተደጋጋሚ ጥያቄዎችን ለድጋፍ ማሻሻል ይፈጥራል። እያንዳንዱን ምክር ማስተካከል ወይም ማቋረጥ መወሰን ይችላሉ።"
+          "TITLE": "Tuntas AI ተደጋጋሚ ጥያቄዎች",
+          "NOTE": "Tuntas AI ተደጋጋሚ ጥያቄዎች በደንበኞች መካከል የተለመዱ ጥያቄዎችን ይገነባል—እነሱ ከእርዳታ መረጃ ቤትዎ ውስጥ እንኳን ከሌለው ወይም በተደጋጋሚ የሚጠየቁ ሆነው—እና የሚዛመዱ ተደጋጋሚ ጥያቄዎችን ለድጋፍ ማሻሻል ይፈጥራል። እያንዳንዱን ምክር ማስተካከል ወይም ማቋረጥ መወሰን ይችላሉ።"
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "ለውጦች አስቀምጥ",
       "DETAILS": {
         "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Captain grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Captain grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
+        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
         "SOURCES": "Source conversations",
         "SOURCE_PROGRESS": "{visible} of {total}",
         "NO_SOURCES": "No accessible source conversations were found.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Clear search"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Captain's knowledge.",
+        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
         "DISMISSED": "Suggestion dismissed.",
         "SAVED": "Suggestion updated."
       },

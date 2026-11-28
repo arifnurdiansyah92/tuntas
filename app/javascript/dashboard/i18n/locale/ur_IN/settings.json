@@ -324,7 +324,7 @@
     "ACTIVE": "فعال",
     "COMPANIES": "کمپنیاں",
     "ALL_COMPANIES": "تمام کمپنیاں",
-    "CAPTAIN": "کپتان",
+    "CAPTAIN": "Tuntas AI",
     "CALLS": "Calls",
     "CAPTAIN_ASSISTANTS": "اسسٹنٹس",
     "CAPTAIN_OVERVIEW": "جائزہ",
@@ -413,7 +413,7 @@
     },
     "DOCS": "دستاویزات پڑھیں",
     "SECURITY": "سیکیورٹی",
-    "CAPTAIN_AI": "کپتان",
+    "CAPTAIN_AI": "Tuntas AI",
     "CONVERSATION_WORKFLOW": "گفتگو کا ورک فلو"
   },
   "DATA_IMPORTS": {
@@ -528,11 +528,11 @@
     }
   },
   "CAPTAIN_SETTINGS": {
-    "TITLE": "کپتان کی ترتیبات",
-    "DESCRIPTION": "Captain کے لیے اپنے AI ماڈلز اور فیچرز کو ترتیب دیں۔ Captain کریڈٹ پر مبنی بلنگ پر عمل کرتا ہے، آپ کو منتخب کردہ ماڈل کی بنیاد پر ہر ایکشن کے لیے کریڈٹس چارج کیے جائیں گے۔.",
-    "LOADING": "کپتان کی ترتیب لوڈ ہو رہی ہے...",
-    "LINK_TEXT": "کپتان کریڈٹس کے بارے میں مزید جانیں",
-    "NOT_ENABLED": "آپ کے اکاؤنٹ کے لیے Captain فعال نہیں ہے۔ Captain فیچرز تک رسائی کے لیے اپنا پلان اپ گریڈ کریں۔.",
+    "TITLE": "Tuntas AI کی ترتیبات",
+    "DESCRIPTION": "Tuntas AI کے لیے اپنے AI ماڈلز اور فیچرز کو ترتیب دیں۔ Tuntas AI کریڈٹ پر مبنی بلنگ پر عمل کرتا ہے، آپ کو منتخب کردہ ماڈل کی بنیاد پر ہر ایکشن کے لیے کریڈٹس چارج کیے جائیں گے۔.",
+    "LOADING": "Tuntas AI کی ترتیب لوڈ ہو رہی ہے...",
+    "LINK_TEXT": "Tuntas AI کریڈٹس کے بارے میں مزید جانیں",
+    "NOT_ENABLED": "آپ کے اکاؤنٹ کے لیے Tuntas AI فعال نہیں ہے۔ Tuntas AI فیچرز تک رسائی کے لیے اپنا پلان اپ گریڈ کریں۔.",
     "MODEL_CONFIG": {
       "TITLE": "ماڈل کی ترتیب",
       "DESCRIPTION": "مختلف فیچرز کے لیے AI ماڈلز منتخب کریں۔.",
@@ -573,8 +573,8 @@
       }
     },
     "API": {
-      "SUCCESS": "Captain کی ترتیبات کامیابی سے اپ ڈیٹ ہو گئیں۔.",
-      "ERROR": "Captain کی ترتیبات کو اپ ڈیٹ کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔."
+      "SUCCESS": "Tuntas AI کی ترتیبات کامیابی سے اپ ڈیٹ ہو گئیں۔.",
+      "ERROR": "Tuntas AI کی ترتیبات کو اپ ڈیٹ کرنے میں ناکامی۔ براہ کرم دوبارہ کوشش کریں۔."
     }
   },
   "BILLING_SETTINGS": {
@@ -604,12 +604,12 @@
       "BUTTON_TXT": "بلنگ پورٹل پر جائیں"
     },
     "CAPTAIN": {
-      "TITLE": "کپتان",
-      "DESCRIPTION": "Captain AI کے استعمال اور کریڈٹس کا انتظام کریں۔.",
+      "TITLE": "Tuntas AI",
+      "DESCRIPTION": "Tuntas AI کے استعمال اور کریڈٹس کا انتظام کریں۔.",
       "BUTTON_TXT": "مزید کریڈٹس خریدیں",
       "DOCUMENTS": "دستاویزات",
       "RESPONSES": "Responses",
-      "UPGRADE": "Captain مفت پلان پر دستیاب نہیں ہے، اسسٹنٹس، کوپائلٹ اور مزید تک رسائی کے لیے ابھی اپ گریڈ کریں۔.",
+      "UPGRADE": "Tuntas AI مفت پلان پر دستیاب نہیں ہے، اسسٹنٹس، کوپائلٹ اور مزید تک رسائی کے لیے ابھی اپ گریڈ کریں۔.",
       "REFRESH_CREDITS": "تازہ کریں"
     },
     "CHAT_WITH_US": {
@@ -621,7 +621,7 @@
     "TOPUP": {
       "BUY_CREDITS": "مزید کریڈٹس خریدیں",
       "MODAL_TITLE": "AI کریڈٹس خریدیں",
-      "MODAL_DESCRIPTION": "Captain AI کے لیے اضافی کریڈٹس خریدیں۔.",
+      "MODAL_DESCRIPTION": "Tuntas AI کے لیے اضافی کریڈٹس خریدیں۔.",
       "CREDITS": "کریڈٹس",
       "ONE_TIME": "ایک بار",
       "POPULAR": "سب سے زیادہ مقبول",

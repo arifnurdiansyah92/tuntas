@@ -23,10 +23,10 @@
     "SEARCH_PLACEHOLDER": "Pesquisar integrações...",
     "NO_RESULTS": "Nenhuma integração encontrada correspondente à sua busca",
     "CAPTAIN": {
-      "DISABLED": "O capitão não está ativado na sua conta.",
+      "DISABLED": "O Tuntas AI não está ativado na sua conta.",
       "CLICK_HERE_TO_CONFIGURE": "Clique aqui para configurar",
-      "LOADING_CONSOLE": "Carregando console do Capitão...",
-      "FAILED_TO_LOAD_CONSOLE": "Falha ao carregar o Console do Capitão. Atualize e tente novamente."
+      "LOADING_CONSOLE": "Carregando console do Tuntas AI...",
+      "FAILED_TO_LOAD_CONSOLE": "Falha ao carregar o Console do Tuntas AI. Atualize e tente novamente."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Eventos Inscritos",
@@ -397,12 +397,12 @@
     }
   },
   "CAPTAIN": {
-    "NAME": "Capitão",
+    "NAME": "Tuntas AI",
     "HEADER_KNOW_MORE": "Saiba mais",
     "OVERVIEW": {
       "HEADER": "Visão geral",
       "WELCOME": {
-        "LABEL": "Resumo do Capitão",
+        "LABEL": "Resumo do Tuntas AI",
         "LOADING": "Gerando resumo…"
       },
       "INBOX_BANNER": {
@@ -435,7 +435,7 @@
         },
         "HOURS_SAVED": {
           "LABEL": "Tempo economizado",
-          "HINT": "Estimativa: cada resposta do Captain equivale a aproximadamente 2 minutos do tempo que um atendente levaria para responder. Este é um valor estimado, não uma medição do tempo real de trabalho."
+          "HINT": "Estimativa: cada resposta do Tuntas AI equivale a aproximadamente 2 minutos do tempo que um atendente levaria para responder. Este é um valor estimado, não uma medição do tempo real de trabalho."
         },
         "REOPEN": {
           "LABEL": "Taxa de reabertura",
@@ -461,8 +461,8 @@
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Documentos do Captain",
-          "DESCRIPTION": "Guias e tutoriais para o Captain"
+          "TITLE": "Documentos do Tuntas AI",
+          "DESCRIPTION": "Guias e tutoriais para o Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Área de testes",
@@ -487,7 +487,7 @@
       "KICK_OFF_MESSAGE": "Precisa de um resumo rápido, quer verificar conversas passadas ou redigir uma resposta melhor? O Copiloto está aqui para acelerar as coisas.",
       "SEND_MESSAGE": "Enviar mensagem...",
       "EMPTY_MESSAGE": "Houve um erro ao gerar a resposta. Por favor, tente novamente.",
-      "LOADER": "Capitão está pensando",
+      "LOADER": "Tuntas AI está pensando",
       "YOU": "Você",
       "USE": "Use isto",
       "RESET": "Reiniciar",
@@ -522,23 +522,23 @@
       "MESSAGE_PLACEHOLDER": "Digite sua mensagem...",
       "HEADER": "Área de testes",
       "DESCRIPTION": "Use este playground para enviar mensagens para seu assistente e verificar se ele responde com precisão, rápido e no tom que você espera.",
-      "CREDIT_NOTE": "As mensagens enviadas aqui usam os créditos do seu Capitão."
+      "CREDIT_NOTE": "As mensagens enviadas aqui usam os créditos do seu Tuntas AI."
     },
     "PAYWALL": {
-      "TITLE": "Atualize para usar o Capitão IA",
-      "AVAILABLE_ON": "O Capitão não está disponível no plano gratuito.",
+      "TITLE": "Atualize para usar o Tuntas AI",
+      "AVAILABLE_ON": "O Tuntas AI não está disponível no plano gratuito.",
       "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
       "UPGRADE_NOW": "Atualizar agora",
       "CANCEL_ANYTIME": "Você pode alterar ou cancelar seu plano a qualquer momento"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "O Capitão IA está disponível apenas nos planos Enterprise.",
+      "AVAILABLE_ON": "O Tuntas AI está disponível apenas nos planos Enterprise.",
       "UPGRADE_PROMPT": "Atualize seu plano para ter acesso aos nossos assistentes, copilotos e muito mais.",
       "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
     },
     "BANNER": {
-      "RESPONSES": "Você usou mais de 80% do seu limite de respostas. Para continuar usando o Capitão AI, faça o upgrade.",
-      "DOCUMENTS": "Limite de documentos atingido. Atualize para continuar usando o Capitão AI."
+      "RESPONSES": "Você usou mais de 80% do seu limite de respostas. Para continuar usando o Tuntas AI AI, faça o upgrade.",
+      "DOCUMENTS": "Limite de documentos atingido. Atualize para continuar usando o Tuntas AI AI."
     },
     "FORM": {
       "CANCEL": "Cancelar",
@@ -655,8 +655,8 @@
         "TITLE": "Não há assistentes disponíveis",
         "SUBTITLE": "Crie um assistente para fornecer respostas rápidas e precisas aos seus usuários. Ele pode aprender com seus artigos de ajuda e conversas passadas.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Assistente Capitão",
-          "NOTE": "O Assistente Capitão interage diretamente com os clientes, aprende com seus documentos de ajuda e conversas anteriores e fornece respostas instantâneas e precisas. Ele lida com as solicitações iniciais, oferecendo resoluções rápidas antes de transferir para um agente quando necessário."
+          "TITLE": "Assistente Tuntas AI",
+          "NOTE": "O Assistente Tuntas AI interage diretamente com os clientes, aprende com seus documentos de ajuda e conversas anteriores e fornece respostas instantâneas e precisas. Ele lida com as solicitações iniciais, oferecendo resoluções rápidas antes de transferir para um agente quando necessário."
         }
       },
       "GUARDRAILS": {
@@ -948,8 +948,8 @@
         "FILTERED_TITLE": "Nenhum documento correspondente",
         "FILTERED_SUBTITLE": "Tente alterar a origem, o status ou o termo de pesquisa.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Documento do Capitão",
-          "NOTE": "Um documento no Capitão serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Capitão pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
+          "TITLE": "Documento do Tuntas AI",
+          "NOTE": "Um documento no Tuntas AI serve como um recurso de conhecimento para o assistente. Ao conectar sua central de ajuda ou guias, o Tuntas AI pode analisar o conteúdo e fornecer respostas precisas para as dúvidas dos clientes."
         }
       }
     },
@@ -988,14 +988,14 @@
         "ERROR_MESSAGE": "Falha ao excluir a ferramenta personalizada"
       },
       "PAYWALL": {
-        "TITLE": "Atualize para usar ferramentas com o Capitão",
-        "AVAILABLE_ON": "As ferramentas do Capitão estão disponíveis apenas nos planos Business e Enterprise. Faça upgrade para o plano Business para utilizar esse recurso.",
+        "TITLE": "Atualize para usar ferramentas com o Tuntas AI",
+        "AVAILABLE_ON": "As ferramentas do Tuntas AI estão disponíveis apenas nos planos Business e Enterprise. Faça upgrade para o plano Business para utilizar esse recurso.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Abrir faturamento",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Ferramentas do Capitão estão disponíveis apenas nos planos pagos.",
+        "AVAILABLE_ON": "Ferramentas do Tuntas AI estão disponíveis apenas nos planos pagos.",
         "UPGRADE_PROMPT": "Por favor, faça o upgrade para um plano pago para utilizar este recurso.",
         "ASK_ADMIN": "Entre em contato com seu administrador para fazer a atualização."
       },
@@ -1111,7 +1111,7 @@
         "ERROR_MESSAGE": "Ocorreu um erro ao excluir a FAQ, por favor tente novamente."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "O Captain agrupou as perguntas recorrentes dos clientes em sugestões de FAQ.",
+        "TITLE": "O Tuntas AI agrupou as perguntas recorrentes dos clientes em sugestões de FAQ.",
         "ACTION": "Revisar sugestões"
       },
       "FORM_DESCRIPTION": "Adicione uma pergunta e sua resposta correspondente à base de conhecimento e selecione o assistente ao qual deve estar associado.",
@@ -1148,8 +1148,8 @@
         "SUBTITLE": "Perguntas Frequentes ajudam seu assistente a fornecer respostas rápidas e precisas para perguntas de seus clientes. Eles podem ser gerados automaticamente a partir do seu conteúdo ou podem ser adicionados manualmente.",
         "CLEAR_SEARCH": "Limpar filtros ativos",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "FAQ do Capitão",
-          "NOTE": "As FAQs do Capitão identificam as perguntas mais comuns dos clientes — tanto as que ainda não existem na sua base de conhecimento quanto as mais recorrentes — e gera FAQs relevantes para melhorar o atendimento. Você pode revisar cada sugestão e decidir se aprova ou rejeita."
+          "TITLE": "FAQ do Tuntas AI",
+          "NOTE": "As FAQs do Tuntas AI identificam as perguntas mais comuns dos clientes — tanto as que ainda não existem na sua base de conhecimento quanto as mais recorrentes — e gera FAQs relevantes para melhorar o atendimento. Você pode revisar cada sugestão e decidir se aprova ou rejeita."
         }
       }
     },
@@ -1166,7 +1166,7 @@
       "SAVE": "Salvar Alterações",
       "DETAILS": {
         "TITLE": "Revisar sugestão de FAQ",
-        "DESCRIPTION": "O Captain agrupou {count} conversa nesta sugestão. Revise as evidências e refine a FAQ antes de aprová-la. | O Captain agrupou {count} conversas nesta sugestão. Revise as evidências e refine a FAQ antes de aprová-la.",
+        "DESCRIPTION": "O Tuntas AI agrupou {count} conversa nesta sugestão. Revise as evidências e refine a FAQ antes de aprová-la. | O Tuntas AI agrupou {count} conversas nesta sugestão. Revise as evidências e refine a FAQ antes de aprová-la.",
         "SOURCES": "Conversas de origem",
         "SOURCE_PROGRESS": "{visible} de {total}",
         "NO_SOURCES": "Nenhuma conversa de origem acessível foi encontrada.",
@@ -1178,7 +1178,7 @@
         "CLEAR_SEARCH": "Limpar busca"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ aprovada e adicionada à base de conhecimento do Captain.",
+        "APPROVED": "FAQ aprovada e adicionada à base de conhecimento do Tuntas AI.",
         "DISMISSED": "Sugestão descartada.",
         "SAVED": "Sugestão atualizada."
       },

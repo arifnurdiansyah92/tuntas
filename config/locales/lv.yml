@@ -406,8 +406,8 @@ lv:
       attachment_link_title: 'Saruna (#%{conversation_id}) ar %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integrate databases, documents and pages directly with Captain.'
-      description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
+      short_description: 'Integrate databases, documents and pages directly with Tuntas AI.'
+      description: 'Connect your Notion workspace to enable Tuntas AI to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
     shopify:
       name: 'Shopify'
       short_description: 'Access order details and customer data from your Shopify store.'
@@ -420,9 +420,9 @@ lv:
     copilot_message_required: Nepieciešams ziņojums
     copilot_error: 'Lai izmantotu Copilot, lūdzu, pievienojiet šai iesūtnei palīgu'
     copilot_limit: 'Jums ir beigušies Copilot kredīti. Vairāk kredītu varat iegādāties norēķinu sadaļā.'
-    upgrade: 'Jauniniet savu plānu, lai iespējotu Captain AI'
-    disabled: 'Captain AI šim kontam ir atspējots.'
-    api_key_missing: 'Captain AI API atslēga nav konfigurēta.'
+    upgrade: 'Jauniniet savu plānu, lai iespējotu Tuntas AI'
+    disabled: 'Tuntas AI šim kontam ir atspējots.'
+    api_key_missing: 'Tuntas AI API atslēga nav konfigurēta.'
     copilot:
       using_tool: 'Tiek izmantots rīks %{function_name}'
       completed_tool_call: 'Pabeigta %{function_name} rīka izsaukšana'
@@ -588,7 +588,7 @@ lv:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

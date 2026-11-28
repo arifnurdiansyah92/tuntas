@@ -406,8 +406,8 @@ ru:
       attachment_link_title: 'Разговор (#%{conversation_id}) с %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Интеграция баз данных, документов и страниц напрямую с Captain.'
-      description: 'Подключите ваше рабочее пространство Notion, чтобы включить Captain для доступа к Ии ответам, используя содержимое из вашей базы данных, документов и страниц, чтобы обеспечить более точную поддержку клиентов.'
+      short_description: 'Интеграция баз данных, документов и страниц напрямую с Tuntas AI.'
+      description: 'Подключите ваше рабочее пространство Notion, чтобы включить Tuntas AI для доступа к Ии ответам, используя содержимое из вашей базы данных, документов и страниц, чтобы обеспечить более точную поддержку клиентов.'
     shopify:
       name: 'Shopify'
       short_description: 'Доступ к информации о заказе и данным о клиентах из магазина Shopify.'
@@ -420,9 +420,9 @@ ru:
     copilot_message_required: Необходимо ввести сообщение
     copilot_error: 'Пожалуйста, подключите ассистента к этому источнику входящих для использования Copilot'
     copilot_limit: 'У вас закончились кредиты для Copilot. Вы можете купить дополнительные кредиты в разделе биллинга.'
-    upgrade: 'Улучшите свой план, чтобы включить Captain AI'
-    disabled: 'Captain AI отключён для этого аккаунта.'
-    api_key_missing: 'API ключ Captain AI не настроен.'
+    upgrade: 'Улучшите свой план, чтобы включить Tuntas AI'
+    disabled: 'Tuntas AI отключён для этого аккаунта.'
+    api_key_missing: 'API ключ Tuntas AI не настроен.'
     copilot:
       using_tool: 'Использование инструмента %{function_name}'
       completed_tool_call: 'Вызов инструмента %{function_name}'
@@ -593,7 +593,7 @@ ru:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Перевод требует включения Captain для этой учетной записи'
+      captain_not_available: 'Перевод требует включения Tuntas AI для этой учетной записи'
       locale_not_available: 'Язык не доступен на этом портале'
       category_not_found: 'Категория не найдена в этом портале'
       no_articles_found: 'Нет статей для обработки'

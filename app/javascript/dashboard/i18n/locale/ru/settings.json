@@ -324,7 +324,7 @@
     "ACTIVE": "Активные",
     "COMPANIES": "Компании",
     "ALL_COMPANIES": "Все компании",
-    "CAPTAIN": "Капитан",
+    "CAPTAIN": "Tuntas AI",
     "CALLS": "Calls",
     "CAPTAIN_ASSISTANTS": "Ассистенты",
     "CAPTAIN_OVERVIEW": "Обзор",
@@ -413,7 +413,7 @@
     },
     "DOCS": "Открыть документацию",
     "SECURITY": "Безопасность",
-    "CAPTAIN_AI": "Капитан",
+    "CAPTAIN_AI": "Tuntas AI",
     "CONVERSATION_WORKFLOW": "Conversation Workflow"
   },
   "DATA_IMPORTS": {
@@ -528,11 +528,11 @@
     }
   },
   "CAPTAIN_SETTINGS": {
-    "TITLE": "Captain Settings",
-    "DESCRIPTION": "Configure your AI models and features for Captain. Captain follows a credit based billing, you will be charged credits for every action Captain takes based on the model selected.",
-    "LOADING": "Loading Captain configuration...",
-    "LINK_TEXT": "Learn more about Captain Credits",
-    "NOT_ENABLED": "Captain is not enabled for your account. Please upgrade your plan to access Captain features.",
+    "TITLE": "Tuntas AI Settings",
+    "DESCRIPTION": "Configure your AI models and features for Tuntas AI. Tuntas AI follows a credit based billing, you will be charged credits for every action Tuntas AI takes based on the model selected.",
+    "LOADING": "Loading Tuntas AI configuration...",
+    "LINK_TEXT": "Learn more about Tuntas AI Credits",
+    "NOT_ENABLED": "Tuntas AI is not enabled for your account. Please upgrade your plan to access Tuntas AI features.",
     "MODEL_CONFIG": {
       "TITLE": "Model Configuration",
       "DESCRIPTION": "Select AI models for different features.",
@@ -573,8 +573,8 @@
       }
     },
     "API": {
-      "SUCCESS": "Captain settings updated successfully.",
-      "ERROR": "Failed to update Captain settings. Please try again."
+      "SUCCESS": "Tuntas AI settings updated successfully.",
+      "ERROR": "Failed to update Tuntas AI settings. Please try again."
     }
   },
   "BILLING_SETTINGS": {
@@ -604,12 +604,12 @@
       "BUTTON_TXT": "Перейти на платёжный портал"
     },
     "CAPTAIN": {
-      "TITLE": "Капитан",
-      "DESCRIPTION": "Управляйте использованием и кредитами для Captain AI.",
+      "TITLE": "Tuntas AI",
+      "DESCRIPTION": "Управляйте использованием и кредитами для Tuntas AI.",
       "BUTTON_TXT": "Купить дополнительные кредиты",
       "DOCUMENTS": "Документы",
       "RESPONSES": "Ответы",
-      "UPGRADE": "Captain недоступен в бесплатном тарифном плане, обновите его, чтобы получить доступ к ассистентам, copilot и другим функциям.",
+      "UPGRADE": "Tuntas AI недоступен в бесплатном тарифном плане, обновите его, чтобы получить доступ к ассистентам, copilot и другим функциям.",
       "REFRESH_CREDITS": "Обновить"
     },
     "CHAT_WITH_US": {
@@ -621,7 +621,7 @@
     "TOPUP": {
       "BUY_CREDITS": "Купить дополнительные кредиты",
       "MODAL_TITLE": "Купить ИИ кредиты",
-      "MODAL_DESCRIPTION": "Купить дополнительные кредиты для Captain AI.",
+      "MODAL_DESCRIPTION": "Купить дополнительные кредиты для Tuntas AI.",
       "CREDITS": "КРЕДИТЫ",
       "ONE_TIME": "один раз",
       "POPULAR": "Самый популярный",

@@ -10,6 +10,7 @@ Tuntas is a sovereign omnichannel customer-experience platform — a **hard fork
 - Root `LICENSE` (MIT, Chatwoot Inc copyright) must be retained verbatim — an MIT requirement.
 - Outbound telemetry in `lib/tuntas_hub.rb` is opt-in via `ENABLE_HUB_TELEMETRY`; keep every hub call behind that guard.
 - The brand rename preserved these identifiers on purpose — do not "fix" them: the `@chatwoot/*` npm scope (real upstream packages we still depend on), `chatwoot.com` / `github.com/chatwoot` URLs in comments (upstream references), and `CW_EDITION`-style internals.
+- The AI feature (upstream "Captain") is branded **Tuntas AI** in every user-visible string: all locales, super admin, API errors, and the names AI prompts use. Its code identifiers keep the upstream name on purpose — `Captain::` classes, `captain_*` feature flags, tables and routes, `CAPTAIN_*` installation configs.
 
 ## Commands
 
@@ -36,4 +37,4 @@ Rails monolith + Vue 3 SPA, PostgreSQL (pgvector image), Redis, Sidekiq (priorit
 - **Edition & premium features**: `TuntasApp.enterprise?` is true unless `DISABLE_ENTERPRISE` is set — the clean-room premium rewrites (SLA, audit logs, SAML, custom roles, Captain) live directly in `app/`/`lib/` and per-account feature flags gate them; `TuntasHub.pricing_plan` is always `enterprise` (no licensing). Flags for features the fork does not ship carry `unavailable: true` in `config/features.yml`. MIT specs restored from upstream sit under `spec/enterprise/` when their path collides with a core spec.
 - **Extension mechanism** (GitLab-style): `prepend_mod_with` / `include_mod_with` (see `config/initializers/01_inject_enterprise_edition_module.rb`) resolve overlay modules from the directories returned by `TuntasApp.extensions` (only a `custom/` tree, if present) — use it for installation-specific customizations.
 - **Frontend**: `app/javascript/dashboard` (agent app), `widget`, `portal`, `shared`. Message bubbles are being migrated to `components-next/`. Branding at runtime flows from `InstallationConfig` (`config/installation_config.yml`) through `shared/composables/useBranding` — user-visible product-name strings must come from there, never hardcoded.
-- **i18n**: edit only `en.yml` (backend) / `en.json` (frontend). Other locales are a frozen snapshot from upstream (no Crowdin pipeline on this fork).
+- **i18n**: edit only `en.yml` (backend) / `en.json` (frontend). Other locales are a frozen snapshot from upstream (no Crowdin pipeline on this fork). Exception: brand renames (Chatwoot → Tuntas, Captain → Tuntas AI) are applied to every locale.

@@ -406,8 +406,8 @@ ja:
       attachment_link_title: 'Conversation (#%{conversation_id}) with %{name}'
     notion:
       name: 'Notion'
-      short_description: 'Integrate databases, documents and pages directly with Captain.'
-      description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
+      short_description: 'Integrate databases, documents and pages directly with Tuntas AI.'
+      description: 'Connect your Notion workspace to enable Tuntas AI to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
     shopify:
       name: 'Shopify'
       short_description: 'Access order details and customer data from your Shopify store.'
@@ -420,9 +420,9 @@ ja:
     copilot_message_required: メッセージは必須です
     copilot_error: 'この受信トレイにアシスタントを接続してCopilotを使用してください'
     copilot_limit: 'Copilot残高がありません。課金セクションからクレジットを追加購入することができます。'
-    upgrade: 'Captain AIを有効にするにはプランをアップグレードしてください。'
-    disabled: 'このアカウントではCaptain AIが無効化されています。'
-    api_key_missing: 'Captain AI APIキーが設定されていません。'
+    upgrade: 'Tuntas AI AIを有効にするにはプランをアップグレードしてください。'
+    disabled: 'このアカウントではTuntas AI AIが無効化されています。'
+    api_key_missing: 'Tuntas AI APIキーが設定されていません。'
     copilot:
       using_tool: 'ツール%{function_name}を使用中'
       completed_tool_call: '%{function_name}ツール呼び出しが完了しました。'
@@ -578,7 +578,7 @@ ja:
     analytics:
       invalid_configuration: 'Invalid analytics configuration'
     articles:
-      captain_not_available: 'Translation requires Captain to be enabled for this account'
+      captain_not_available: 'Translation requires Tuntas AI to be enabled for this account'
       locale_not_available: 'Locale not available in this portal'
       category_not_found: 'Category not found in this portal'
       no_articles_found: 'No articles found to process'

@@ -36,7 +36,7 @@ help_center:
   enabled: true
   icon: 'icon-book-2-line'
 captain:
-  name: 'Captain'
+  name: 'Tuntas AI'
   description: 'Enable AI-powered conversations with your customers.'
   enabled: true
   icon: 'icon-captain'
