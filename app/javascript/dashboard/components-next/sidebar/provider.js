@@ -5,7 +5,8 @@ import { useUISettings } from 'dashboard/composables/useUISettings';
 
 const SidebarControl = Symbol('SidebarControl');
 
-const DEFAULT_WIDTH = 200;
+// 240px: room for full inbox and team names in the default layout (the agent can still drag it narrower or wider).
+const DEFAULT_WIDTH = 240;
 const MIN_WIDTH = 56;
 const COLLAPSED_THRESHOLD = 160;
 const MAX_WIDTH = 320;

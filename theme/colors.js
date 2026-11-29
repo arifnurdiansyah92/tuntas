@@ -226,7 +226,16 @@ export const colors = {
     },
 
     black: '#000000',
-    brand: '#2781F6',
+    // Tuntas green; solid fills and outlines. Text in the brand color uses n-blue-11, which keeps contrast in dark mode.
+    brand: 'rgb(var(--brand) / <alpha-value>)',
+    // The called state (a chat ringing for a human) and the counter display that shows its queue number
+    called: {
+      DEFAULT: 'rgb(var(--called) / <alpha-value>)',
+      surface: 'rgb(var(--called-surface) / <alpha-value>)',
+      border: 'rgb(var(--called-border) / <alpha-value>)',
+      text: 'rgb(var(--called-text) / <alpha-value>)',
+    },
+    display: 'rgb(var(--display) / <alpha-value>)',
     portal: 'var(--dynamic-portal-color)',
     'portal-soft': 'var(--dynamic-portal-color-soft)',
     'portal-faint': 'var(--dynamic-portal-color-faint)',

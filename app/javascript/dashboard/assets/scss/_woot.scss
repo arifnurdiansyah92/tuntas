@@ -3,8 +3,7 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-@import 'shared/assets/fonts/InterDisplay/inter-display';
-@import 'shared/assets/fonts/inter';
+@import 'shared/assets/fonts/geist';
 
 // Next Colors
 @import 'next-colors';
@@ -18,7 +17,7 @@
 html,
 body {
   font-family:
-    'Inter',
+    'Geist',
     -apple-system,
     system-ui,
     BlinkMacSystemFont,
@@ -42,6 +41,27 @@ body {
 
 #app {
   @apply h-full w-full;
+}
+
+// Browser surfaces in the palette: selection, caret, form accents, scrollbars and tabular numbers.
+html {
+  accent-color: rgb(var(--brand));
+  caret-color: rgb(var(--brand));
+  scrollbar-color: rgb(var(--slate-7)) transparent;
+}
+
+::selection {
+  background-color: rgb(var(--blue-5));
+  color: rgb(var(--slate-12));
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+table,
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 .custom-dashed-border {

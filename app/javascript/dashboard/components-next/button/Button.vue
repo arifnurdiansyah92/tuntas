@@ -101,7 +101,7 @@ const STYLE_CONFIG = {
   colors: {
     blue: {
       solid:
-        'bg-n-brand text-white hover:enabled:brightness-110 focus-visible:brightness-110 outline-transparent',
+        'bg-n-brand text-white shadow-sm hover:enabled:bg-n-brand/90 focus-visible:bg-n-brand/90 outline-transparent',
       faded:
         'bg-n-brand/10 text-n-blue-11 hover:enabled:bg-n-brand/20 focus-visible:bg-n-brand/20 outline-transparent',
       outline: 'text-n-blue-11 outline-n-brand',
@@ -133,14 +133,14 @@ const STYLE_CONFIG = {
     },
     slate: {
       solid:
-        'bg-n-button-color dark:hover:enabled:bg-n-solid-2 dark:focus-visible:bg-n-solid-2 hover:enabled:bg-n-alpha-2 focus-visible:bg-n-alpha-2 text-n-slate-12 outline-n-container',
+        'bg-n-button-color shadow-sm dark:hover:enabled:bg-n-slate-4 dark:focus-visible:bg-n-slate-4 hover:enabled:bg-n-slate-3 focus-visible:bg-n-slate-3 text-n-slate-12 outline-n-container',
       faded:
         'bg-n-slate-9/10 text-n-slate-12 hover:enabled:bg-n-slate-9/20 focus-visible:bg-n-slate-9/20 outline-transparent',
       outline:
-        'text-n-slate-11 outline-n-strong hover:enabled:bg-n-slate-9/10 focus-visible:bg-n-slate-9/10',
+        'text-n-slate-12 bg-n-solid-1 shadow-sm outline-n-strong hover:enabled:bg-n-slate-3 focus-visible:bg-n-slate-3',
       link: 'text-n-slate-11 hover:enabled:text-n-slate-12 focus-visible:text-n-slate-12 hover:enabled:underline focus-visible:underline outline-transparent',
       ghost:
-        'text-n-slate-12 hover:enabled:bg-n-alpha-2 focus-visible:bg-n-alpha-2 outline-transparent',
+        'text-n-slate-12 hover:enabled:bg-n-slate-3 focus-visible:bg-n-slate-3 outline-transparent',
     },
     teal: {
       solid:
@@ -158,14 +158,14 @@ const STYLE_CONFIG = {
     regular: {
       xs: 'h-6 px-2',
       sm: 'h-8 px-3',
-      md: 'h-10 px-4',
-      lg: 'h-12 px-5',
+      md: 'h-9 px-4',
+      lg: 'h-10 px-6',
     },
     iconOnly: {
       xs: 'h-6 w-6 p-0',
       sm: 'h-8 w-8 p-0',
-      md: 'h-10 w-10 p-0',
-      lg: 'h-12 w-12 p-0',
+      md: 'h-9 w-9 p-0',
+      lg: 'h-10 w-10 p-0',
     },
     link: {
       xs: 'p-0',
@@ -191,7 +191,7 @@ const STYLE_CONFIG = {
     center: 'justify-center',
     end: 'justify-end',
   },
-  base: 'inline-flex items-center min-w-0 gap-2 transition-all duration-100 ease-out border-0 rounded-lg outline-1 outline disabled:opacity-50',
+  base: 'inline-flex items-center min-w-0 gap-2 whitespace-nowrap transition-all duration-150 ease-out border-0 rounded-lg outline-1 outline focus-visible:ring-[3px] focus-visible:ring-n-brand/30 disabled:opacity-50 disabled:cursor-not-allowed',
 };
 
 const variantClasses = computed(() => {

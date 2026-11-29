@@ -39,10 +39,19 @@ const tailwindConfig = {
   ],
   theme: {
     extend: {
+      // Geist sets all UI text (the former Inter and InterDisplay roles included); Geist Mono is for tabular data only.
       fontFamily: {
-        sans: defaultSansFonts,
-        inter: ['Inter', ...defaultSansFonts],
-        interDisplay: ['InterDisplay', ...defaultSansFonts],
+        sans: ['Geist', ...defaultSansFonts],
+        inter: ['Geist', ...defaultSansFonts],
+        interDisplay: ['Geist', ...defaultSansFonts],
+        mono: [
+          '"Geist Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Consolas',
+          'monospace',
+        ],
       },
       fontWeight: {
         420: '420',

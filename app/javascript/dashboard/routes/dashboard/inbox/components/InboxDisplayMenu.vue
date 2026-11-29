@@ -150,7 +150,7 @@ export default {
             @click.stop="onSortOptionClick(option)"
           >
             <span
-              class="text-xs font-medium hover:text-n-brand truncate min-w-0 dark:hover:text-n-brand"
+              class="text-xs font-medium hover:text-n-blue-11 truncate min-w-0 dark:hover:text-n-blue-11"
               :class="{
                 'text-n-blue-11 dark:text-n-blue-11': activeSort === option.key,
                 'text-n-slate-11': activeSort !== option.key,
