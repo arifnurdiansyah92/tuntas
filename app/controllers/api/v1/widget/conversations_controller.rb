@@ -8,6 +8,8 @@ class Api::V1::Widget::ConversationsController < Api::V1::Widget::BaseController
 
   def create
     ActiveRecord::Base.transaction do
+      # Recorded before the contact update, which can merge this visitor into an existing contact.
+      @contact_inbox.record_identity_source!('pre_chat_form') if pre_chat_contact_details?
       process_update_contact
       @conversation = create_conversation
       conversation.messages.create!(message_params)
@@ -75,6 +77,10 @@ class Api::V1::Widget::ConversationsController < Api::V1::Widget::BaseController
   end
 
   private
+
+  def pre_chat_contact_details?
+    permitted_params[:contact].present? && permitted_params[:contact].values_at(:name, :email, :phone_number).any?(&:present?)
+  end
 
   def send_transcript_email
     return if conversation.contact&.email.blank?

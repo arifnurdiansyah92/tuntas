@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, useTemplateRef, nextTick, unref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import countriesList from 'shared/constants/countries.js';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import {
   getActiveCountryCode,
   getActiveDialCode,
@@ -28,8 +28,11 @@ const searchbarRef = useTemplateRef('searchbarRef');
 
 const placeholder = computed(() => context?.attrs?.placeholder || '');
 const hasErrorInPhoneInput = computed(() => context?.state?.invalid);
+const { t } = useI18n();
 const dropdownFirstItemName = computed(() =>
-  activeCountryCode.value ? 'Clear selection' : 'Select Country'
+  activeCountryCode.value
+    ? t('PRE_CHAT_FORM.FIELDS.PHONE_NUMBER.CLEAR_SELECTION')
+    : t('PRE_CHAT_FORM.FIELDS.PHONE_NUMBER.SELECT_COUNTRY')
 );
 const countries = computed(() => [
   {
@@ -164,35 +167,41 @@ function onSelect() {
 </script>
 
 <template>
-  <div class="relative mt-2 phone-input--wrap">
+  <div class="relative phone-input--wrap">
     <div
-      class="flex items-center justify-start outline-none phone-input rounded-lg box-border bg-n-background dark:bg-n-alpha-2 border-none outline outline-1 outline-offset-[-1px] text-sm w-full text-n-slate-12 focus-within:outline-n-brand focus-within:ring-1 focus-within:ring-n-brand"
-      :class="{
-        'outline-n-ruby-8 dark:outline-n-ruby-8 hover:outline-n-ruby-9 dark:hover:outline-n-ruby-9':
-          hasErrorInPhoneInput,
-        'outline-n-weak': !hasErrorInPhoneInput,
-      }"
+      class="flex items-center w-full h-9 overflow-hidden text-sm border border-solid rounded-lg shadow-sm phone-input bg-n-solid-1 text-n-slate-12 transition-[border-color,box-shadow] duration-150 focus-within:ring-[3px]"
+      :class="
+        hasErrorInPhoneInput
+          ? 'border-n-ruby-9 focus-within:ring-n-ruby-9/20'
+          : 'border-n-strong focus-within:border-[color:var(--widget-color)] focus-within:ring-[color:var(--widget-ring)]'
+      "
     >
-      <div
-        class="flex items-center justify-between h-[2.625rem] px-2 py-2 cursor-pointer bg-n-alpha-1 dark:bg-n-solid-1 ltr:rounded-bl-lg rtl:rounded-br-lg ltr:rounded-tl-lg rtl:rounded-tr-lg min-w-[3.6rem] w-[3.6rem]"
+      <button
+        type="button"
+        class="flex items-center justify-between h-full gap-1 px-2.5 shrink-0 outline-none ltr:border-r rtl:border-l border-solid border-n-strong bg-n-slate-2 text-n-slate-12 hover:bg-n-slate-3 focus-visible:bg-n-slate-3"
+        :aria-label="$t('PRE_CHAT_FORM.FIELDS.PHONE_NUMBER.DROPDOWN_SEARCH')"
+        :aria-expanded="showDropdown"
         @click="toggleCountryDropdown"
       >
-        <h5 v-if="activeCountry.emoji" class="mb-0 text-xl">
-          {{ activeCountry.emoji }}
-        </h5>
-        <FluentIcon v-else icon="globe" class="fluent-icon" size="20" />
-        <FluentIcon icon="chevron-down" class="fluent-icon" size="12" />
-      </div>
+        <span v-if="activeCountry.id" class="text-[13px] font-medium">
+          {{ activeCountry.id }}
+        </span>
+        <span v-else class="i-lucide-globe size-4 text-n-slate-11" />
+        <span class="i-lucide-chevron-down size-3.5 text-n-slate-10" />
+      </button>
       <span
         v-if="activeDialCode"
-        class="py-2 ltr:pl-2 rtl:pr-2 text-base text-n-slate-11"
+        class="ltr:pl-2.5 rtl:pr-2.5 text-sm text-n-slate-11 shrink-0"
       >
         {{ activeDialCode }}
       </span>
       <input
+        :id="context.id"
         :value="phoneNumber"
-        type="phoneInput"
-        class="w-full h-full !py-3 pl-2 pr-3 leading-tight rounded-r !outline-none focus:!ring-0 !bg-transparent dark:!bg-transparent"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel-national"
+        class="w-full h-full px-2.5 text-sm bg-transparent border-0 outline-none reset-base text-n-slate-12 placeholder:text-n-slate-10"
         name="phoneNumber"
         :placeholder="placeholder"
         @input="onChange"
@@ -203,40 +212,36 @@ function onSelect() {
       v-if="showDropdown"
       ref="dropdownRef"
       v-on-clickaway="closeDropdown"
-      class="country-dropdown absolute bg-n-background text-n-slate-12 dark:bg-n-solid-3 z-10 h-48 px-0 pt-0 pb-1 pl-1 pr-1 overflow-y-auto rounded-lg shadow-lg top-12 w-full min-w-24 max-w-[14.8rem]"
+      class="absolute z-10 w-full h-48 p-1 overflow-y-auto border border-solid rounded-lg shadow-md country-dropdown border-n-strong bg-n-solid-1 text-n-slate-12 top-11 min-w-24 max-w-[16rem]"
       @keydown.up="moveSelectionUp"
       @keydown.down="moveSelectionDown"
       @keydown.enter="onSelect"
     >
-      <div
-        class="sticky top-0 bg-n-background text-n-slate-12 dark:bg-n-solid-3"
-      >
+      <div class="sticky top-0 pb-1 bg-n-solid-1">
         <input
           ref="searchbarRef"
           v-model="searchCountry"
           type="text"
           :placeholder="$t('PRE_CHAT_FORM.FIELDS.PHONE_NUMBER.DROPDOWN_SEARCH')"
-          class="w-full h-8 !ring-0 px-3 py-2 mt-1 mb-1 text-sm rounded bg-n-alpha-black2"
+          class="w-full px-2.5 text-sm border border-solid rounded-md outline-none reset-base h-8 border-n-strong bg-n-solid-1 text-n-slate-12 placeholder:text-n-slate-10 focus-visible:border-[color:var(--widget-color)]"
         />
       </div>
       <div
         v-for="(country, index) in items"
         :key="index"
-        class="flex items-center h-8 px-2 py-2 rounded cursor-pointer country-dropdown--item text-n-slate-12 dark:hover:bg-n-solid-2 hover:bg-n-alpha-2"
+        class="flex items-center h-8 gap-2 px-2 rounded-md cursor-pointer country-dropdown--item text-n-slate-12 hover:bg-n-slate-3"
         :class="[
-          country.id === activeCountryCode &&
-            'active bg-n-alpha-1 dark:bg-n-solid-1',
-          index === selectedIndex && 'focus dark:bg-n-solid-2 bg-n-alpha-2',
+          country.id === activeCountryCode && 'active font-medium',
+          index === selectedIndex && 'focus bg-n-slate-3',
         ]"
         @click="onSelectCountry(country)"
       >
-        <span v-if="country.emoji" class="mr-2 text-xl">{{
-          country.emoji
-        }}</span>
         <span class="text-sm leading-5 truncate">
           {{ country.name }}
         </span>
-        <span class="ml-2 text-xs">{{ country.dial_code }}</span>
+        <span class="text-xs ltr:ml-auto rtl:mr-auto text-n-slate-11">
+          {{ country.dial_code }}
+        </span>
       </div>
       <div v-if="items.length === 0">
         <span

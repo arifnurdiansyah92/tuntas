@@ -342,6 +342,17 @@ RSpec.describe 'Conversations API', type: :request do
         expect(response).to have_http_status(:success)
         expect(JSON.parse(response.body, symbolize_names: true)[:id]).to eq(conversation.display_id)
       end
+
+      it 'tells how the website widget identified the visitor' do
+        conversation.contact_inbox.update!(hmac_verified: true, identity_source: 'website_verified')
+        get "/api/v1/accounts/#{account.id}/conversations/#{conversation.display_id}",
+            headers: administrator.create_new_auth_token,
+            as: :json
+
+        meta = response.parsed_body['meta']
+        expect(meta['identity_source']).to eq('website_verified')
+        expect(meta['hmac_verified']).to be(true)
+      end
     end
   end
 

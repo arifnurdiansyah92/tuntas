@@ -207,6 +207,39 @@ RSpec.describe '/api/v1/widget/conversations/toggle_typing', type: :request do
       json_response = response.parsed_body
       expect(json_response['contact']['phone_number']).to be_nil
     end
+
+    it 'records the pre-chat form as the identity source of the session' do
+      post '/api/v1/widget/conversations',
+           headers: { 'X-Auth-Token' => token },
+           params: conversation_params,
+           as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to eq('pre_chat_form')
+    end
+
+    it 'records the pre-chat form even when the details merge the visitor into an existing contact' do
+      existing_contact = create(:contact, account: account, email: 'contact-email@tuntas.id')
+
+      post '/api/v1/widget/conversations',
+           headers: { 'X-Auth-Token' => token },
+           params: conversation_params,
+           as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.contact).to eq(existing_contact)
+      expect(contact_inbox.identity_source).to eq('pre_chat_form')
+    end
+
+    it 'records no identity source when the form only asks for the message' do
+      post '/api/v1/widget/conversations',
+           headers: { 'X-Auth-Token' => token },
+           params: { website_token: web_widget.website_token, contact: { name: nil, email: nil }, message: { content: 'Halo' } },
+           as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to be_nil
+    end
   end
 
   describe 'POST /api/v1/widget/conversations/toggle_typing' do

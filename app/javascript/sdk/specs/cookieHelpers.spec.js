@@ -26,7 +26,7 @@ describe('#getUserString', () => {
         identifier: '12345',
       })
     ).toBe(
-      'avatar_urlhttps://images.tuntas.id/placeholderemailpranav@example.comnamePranavidentifier_hash12345identifier12345'
+      'avatar_urlhttps://images.tuntas.id/placeholderemailpranav@example.comnamePranavidentifier_hash12345phone_numbercustom_attributesidentifier12345'
     );
 
     expect(
@@ -37,7 +37,27 @@ describe('#getUserString', () => {
         },
       })
     ).toBe(
-      'avatar_urlhttps://images.tuntas.id/placeholderemailpranav@example.comnameidentifier_hashidentifier'
+      'avatar_urlhttps://images.tuntas.id/placeholderemailpranav@example.comnameidentifier_hashphone_numbercustom_attributesidentifier'
+    );
+  });
+
+  it('changes when the phone number or custom attributes change', () => {
+    const user = { name: 'Rani', phone_number: '+6281234567890' };
+    const base = getUserString({ user, identifier: '42' });
+
+    expect(
+      getUserString({
+        user: { ...user, phone_number: '+6289876543210' },
+        identifier: '42',
+      })
+    ).not.toBe(base);
+    expect(
+      getUserString({
+        user: { ...user, custom_attributes: { plan: 'premium' } },
+        identifier: '42',
+      })
+    ).toBe(
+      'avatar_urlemailnameRaniidentifier_hashphone_number+6281234567890custom_attributes{"plan":"premium"}identifier42'
     );
   });
 });

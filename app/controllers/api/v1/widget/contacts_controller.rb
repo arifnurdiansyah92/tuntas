@@ -7,6 +7,8 @@ class Api::V1::Widget::ContactsController < Api::V1::Widget::BaseController
   def show; end
 
   def update
+    # The pre-chat form shown before a campaign conversation sends the visitor's details here.
+    @contact_inbox.record_identity_source!('pre_chat_form') if visitor_details?
     identify_contact(@contact)
   end
 
@@ -21,6 +23,7 @@ class Api::V1::Widget::ContactsController < Api::V1::Widget::BaseController
     end
 
     @contact_inbox.update(hmac_verified: true) if should_verify_hmac?
+    @contact_inbox.record_identity_source!(@contact_inbox.hmac_verified? ? 'website_verified' : 'website_unverified')
 
     identify_contact(contact)
   end
@@ -45,6 +48,10 @@ class Api::V1::Widget::ContactsController < Api::V1::Widget::BaseController
 
   def a_different_contact?
     @contact.identifier.present? && @contact.identifier != permitted_params[:identifier]
+  end
+
+  def visitor_details?
+    permitted_params[:identifier].blank? && permitted_params.values_at(:name, :email, :phone_number).any?(&:present?)
   end
 
   # The plain update endpoint is also used for anonymous prechat updates

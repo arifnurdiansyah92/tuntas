@@ -42,8 +42,8 @@
     "FRIDAY": "Friday",
     "SATURDAY": "Saturday"
   },
-  "START_CONVERSATION": "Start Conversation",
-  "END_CONVERSATION": "End Conversation",
+  "START_CONVERSATION": "Start conversation",
+  "END_CONVERSATION": "End conversation",
   "CONTINUE_CONVERSATION": "Continue conversation",
   "YOU": "You",
   "START_NEW_CONVERSATION": "Start a new conversation",
@@ -57,43 +57,56 @@
   "BUBBLE": {
     "LABEL": "Chat with us"
   },
+  "HEADER": {
+    "BACK": "Back",
+    "CLOSE_CHAT": "Close chat",
+    "OPEN_IN_NEW_WINDOW": "Open in a new window"
+  },
   "POWERED_BY": "Powered by Tuntas",
   "EMAIL_PLACEHOLDER": "Please enter your email",
   "CHAT_PLACEHOLDER": "Type your message",
+  "SEND_MESSAGE": "Send message",
+  "ATTACH_FILE": "Attach a file",
+  "REPLY_TO_MESSAGE": "Reply to this message",
+  "AGENT_TYPING": "Typing a reply",
   "TODAY": "Today",
   "YESTERDAY": "Yesterday",
   "PRE_CHAT_FORM": {
     "FIELDS": {
       "FULL_NAME": {
-        "LABEL": "Full Name",
-        "PLACEHOLDER": "Please enter your full name",
-        "REQUIRED_ERROR": "Full Name is required"
+        "LABEL": "Full name",
+        "PLACEHOLDER": "Your full name",
+        "REQUIRED_ERROR": "Enter your full name"
       },
       "EMAIL_ADDRESS": {
-        "LABEL": "Email Address",
-        "PLACEHOLDER": "Please enter your email address",
-        "REQUIRED_ERROR": "Email Address is required",
-        "VALID_ERROR": "Please enter a valid email address"
+        "LABEL": "Email",
+        "PLACEHOLDER": "name{'@'}example.com",
+        "REQUIRED_ERROR": "Enter your email address",
+        "VALID_ERROR": "Enter a valid email address, like name{'@'}example.com"
       },
       "PHONE_NUMBER": {
-        "LABEL": "Phone Number",
-        "PLACEHOLDER": "Please enter your phone number",
-        "REQUIRED_ERROR": "Phone Number is required",
-        "DIAL_CODE_VALID_ERROR": "Please select a country code",
-        "VALID_ERROR": "Please enter a valid phone number",
+        "LABEL": "Phone number",
+        "PLACEHOLDER": "812 3456 7890",
+        "REQUIRED_ERROR": "Enter your phone number",
+        "DIAL_CODE_VALID_ERROR": "Choose your country code",
+        "VALID_ERROR": "Enter a valid phone number",
         "DROPDOWN_EMPTY": "No results found",
-        "DROPDOWN_SEARCH": "Search country"
+        "DROPDOWN_SEARCH": "Search country",
+        "CLEAR_SELECTION": "Clear selection",
+        "SELECT_COUNTRY": "Select a country"
       },
       "MESSAGE": {
         "LABEL": "Message",
-        "PLACEHOLDER": "Please enter your message",
-        "ERROR": "Message too short"
+        "PLACEHOLDER": "How can we help?",
+        "ERROR": "Write your message"
       }
     },
     "CAMPAIGN_HEADER": "Please provide your name and email before starting the conversation",
     "IS_REQUIRED": "is required",
-    "REQUIRED": "Required",
-    "REGEX_ERROR": "Please provide a valid input"
+    "REQUIRED": "This field is required",
+    "REGEX_ERROR": "Enter it in the requested format",
+    "OPTIONAL": "(optional)",
+    "URL_ERROR": "Enter a full link, starting with https://"
   },
   "FILE_SIZE_LIMIT": "File exceeds the {MAXIMUM_FILE_UPLOAD_SIZE} attachment limit",
   "CHAT_FORM": {
@@ -104,7 +117,7 @@
   "EMOJI": {
     "PLACEHOLDER": "Search emojis",
     "NOT_FOUND": "No emoji match your search",
-    "ARIA_LABEL": "Emoji picker"
+    "ARIA_LABEL": "Add an emoji"
   },
   "EMOJI_ICON_PICKER": {
     "SEARCH_EMOJI": "Search emoji…",
@@ -153,6 +166,7 @@
     }
   },
   "FOOTER_REPLY_TO": {
-    "REPLY_TO": "Replying to:"
+    "REPLY_TO": "Replying to:",
+    "CANCEL": "Cancel reply"
   }
 }

@@ -21,14 +21,14 @@ const usersToDisplay = computed(() => props.users.slice(0, props.limit));
     <span
       v-for="(user, index) in usersToDisplay"
       :key="user.id"
-      :class="index ? 'ltr:-ml-4 rtl:-mr-4' : ''"
-      class="inline-block rounded-full text-white shadow-solid"
+      :class="index ? 'ltr:-ml-2 rtl:-mr-2' : ''"
+      class="inline-block text-white rounded-full"
     >
       <Avatar
         :name="user.name"
         :src="user.avatar_url"
-        :size="36"
-        class="[&>span]:outline [&>span]:outline-1 [&>span]:outline-n-background"
+        :size="28"
+        class="[&>span]:outline [&>span]:outline-2 [&>span]:outline-n-solid-1"
         rounded-full
       />
     </span>

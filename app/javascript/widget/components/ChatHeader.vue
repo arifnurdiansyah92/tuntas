@@ -1,7 +1,6 @@
 <script setup>
 import { toRef } from 'vue';
 import { useRouter } from 'vue-router';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import HeaderActions from './HeaderActions.vue';
 import AvailabilityContainer from 'widget/components/Availability/AvailabilityContainer.vue';
 import { useAvailability } from 'widget/composables/useAvailability';
@@ -25,36 +24,43 @@ const onBackButtonClick = () => {
 </script>
 
 <template>
-  <header class="flex justify-between w-full p-5 bg-n-background gap-2">
-    <div class="flex items-center">
+  <header
+    class="flex items-center justify-between w-full gap-2 px-3 py-3 shrink-0 bg-[var(--widget-color)] text-[color:var(--widget-text)]"
+  >
+    <div class="flex items-center min-w-0 gap-2.5">
       <button
         v-if="showBackButton"
-        class="px-2 ltr:-ml-3 rtl:-mr-3"
+        class="widget-header-button"
+        :aria-label="$t('HEADER.BACK')"
+        :title="$t('HEADER.BACK')"
         @click="onBackButtonClick"
       >
-        <FluentIcon icon="chevron-left" size="24" class="text-n-slate-12" />
+        <span class="i-lucide-chevron-left size-5 rtl:rotate-180" />
       </button>
       <img
         v-if="avatarUrl"
-        class="w-8 h-8 ltr:mr-3 rtl:ml-3 rounded-full"
+        class="object-cover rounded-full size-8 shrink-0"
+        :class="{ 'ltr:ml-1.5 rtl:mr-1.5': !showBackButton }"
         :src="avatarUrl"
-        alt="avatar"
+        alt=""
       />
-      <div class="flex flex-col gap-1">
-        <div
-          class="flex items-center text-base font-medium leading-4 text-n-slate-12"
-        >
-          <span v-dompurify-html="title" class="ltr:mr-1 rtl:ml-1" />
-          <div
-            :class="`h-2 w-2 rounded-full
-              ${isOnline ? 'bg-n-teal-10' : 'hidden'}`"
+      <div
+        class="flex flex-col min-w-0"
+        :class="{ 'ltr:pl-1.5 rtl:pr-1.5': !showBackButton && !avatarUrl }"
+      >
+        <div class="flex items-center gap-1.5 text-sm font-semibold leading-5">
+          <span v-dompurify-html="title" class="truncate" />
+          <span
+            v-if="isOnline"
+            class="rounded-full size-2 shrink-0 bg-n-teal-9 ring-2 ring-white/80"
+            aria-hidden="true"
           />
         </div>
         <AvailabilityContainer
           :agents="availableAgents"
           :show-header="false"
           :show-avatars="false"
-          text-classes="text-xs leading-3"
+          text-classes="text-xs leading-4 opacity-90 truncate"
         />
       </div>
     </div>

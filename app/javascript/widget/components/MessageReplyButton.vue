@@ -1,16 +1,15 @@
 <script>
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
-
 export default {
   name: 'MessageReplyButton',
-  components: { FluentIcon },
 };
 </script>
 
 <template>
   <button
-    class="p-1 mb-1 rounded-full text-n-slate-11 bg-n-slate-3 hover:text-n-slate-12"
+    class="inline-flex items-center justify-center mb-1 rounded-md outline-none size-6 text-n-slate-11 hover:bg-n-slate-3 hover:text-n-slate-12 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)]"
+    :aria-label="$t('REPLY_TO_MESSAGE')"
+    :title="$t('REPLY_TO_MESSAGE')"
   >
-    <FluentIcon icon="arrow-reply" size="11" class="flex-shrink-0" />
+    <span class="i-lucide-reply size-3.5 rtl:-scale-x-100" aria-hidden="true" />
   </button>
 </template>

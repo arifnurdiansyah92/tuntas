@@ -10,6 +10,11 @@ describe('#isWidgetColorLighter', () => {
   });
   it('returns false if color is darker', () => {
     expect(isWidgetColorLighter('#000000')).toEqual(false);
+    expect(isWidgetColorLighter('#0E7A5F')).toEqual(false);
+  });
+  it('agrees with the widget text color for light brand colors', () => {
+    // getContrastingTextColor puts black text on this gold, so the launcher icon is dark too
+    expect(isWidgetColorLighter('#F5C518')).toEqual(true);
   });
 });
 

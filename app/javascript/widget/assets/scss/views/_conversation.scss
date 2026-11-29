@@ -32,7 +32,7 @@
   }
 
   .agent-name {
-    @apply text-xs font-medium my-2 ltr:pl-0.5 rtl:pr-0.5;
+    @apply text-xs font-medium mt-1.5 mb-3 ltr:pl-0.5 rtl:pr-0.5;
   }
 
   .has-attachment {
@@ -133,7 +133,7 @@
     }
 
     .chat-bubble {
-      @apply border border-solid border-n-slate-5 dark:border-n-slate-11/50 text-n-black;
+      @apply border border-solid border-n-strong shadow-md text-n-slate-12;
     }
 
     + .chat-bubble-wrap {
@@ -173,7 +173,7 @@
 }
 
 .chat-bubble {
-  @apply shadow-[0_0.25rem_6px_rgba(50,50,93,0.08),0_1px_3px_rgba(0,0,0,0.05)] rounded-[1.25rem] inline-block text-sm leading-[1.5] max-w-full ltr:text-left rtl:text-right py-3 px-4 text-white;
+  @apply shadow-sm rounded-2xl inline-block text-sm leading-[1.5] max-w-full ltr:text-left rtl:text-right py-2.5 px-3.5;
 
   word-break: break-word;
 
@@ -182,27 +182,29 @@
   }
 
   > a {
-    @apply text-n-brand;
+    @apply underline underline-offset-2;
     word-break: break-all;
   }
 
   .link {
-    text-decoration: underline;
+    @apply underline underline-offset-2;
   }
 
+  // The customer's own messages carry the widget color; App.vue sets the readable text color on top of it.
   &.user {
-    @apply ltr:rounded-br-[0.25rem] rtl:rounded-bl-[0.25rem];
+    @apply ltr:rounded-br-[0.25rem] rtl:rounded-bl-[0.25rem] bg-[var(--widget-color)] text-[color:var(--widget-text)];
 
-    > a {
-      @apply text-white;
+    > a,
+    .link {
+      color: inherit;
     }
   }
 
   &.agent {
-    @apply ltr:rounded-bl-[0.25rem] rtl:rounded-br-[0.25rem] text-n-slate-12;
+    @apply ltr:rounded-bl-[0.25rem] rtl:rounded-br-[0.25rem] border border-solid border-n-strong bg-n-solid-1 text-n-slate-12;
 
     .link {
-      @apply text-n-brand;
+      @apply text-n-slate-12;
       word-break: break-word;
     }
   }

@@ -24,7 +24,8 @@ export default {
   },
   methods: {
     startConversation() {
-      if (this.preChatFormEnabled && !this.conversationSize) {
+      // A visitor the website already identified goes straight to the chat once nothing is left to ask.
+      if (this.pendingPreChatFields.length && !this.conversationSize) {
         return this.router.replace({ name: 'prechat-form' });
       }
       return this.router.replace({ name: 'messages' });
@@ -34,7 +35,7 @@ export default {
 </script>
 
 <template>
-  <div class="z-50 flex flex-col justify-end flex-1 w-full p-4 gap-4">
+  <div class="z-50 flex flex-col flex-1 w-full gap-3 p-4">
     <TeamAvailability
       :available-agents="availableAgents"
       :has-conversation="!!conversationSize"

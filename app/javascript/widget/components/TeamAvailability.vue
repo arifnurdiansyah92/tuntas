@@ -2,7 +2,7 @@
 import { IFrameHelper } from 'widget/helpers/utils';
 import { TUNTAS_ON_START_CONVERSATION } from '../constants/sdkEvents';
 import AvailabilityContainer from 'widget/components/Availability/AvailabilityContainer.vue';
-import { useMapGetter } from 'dashboard/composables/store.js';
+import WidgetButton from 'widget/components/WidgetButton.vue';
 
 const props = defineProps({
   availableAgents: { type: Array, default: () => [] },
@@ -10,8 +10,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['startConversation']);
-
-const widgetColor = useMapGetter('appConfig/getWidgetColor');
 
 const startConversation = () => {
   emit('startConversation');
@@ -27,23 +25,16 @@ const startConversation = () => {
 
 <template>
   <div
-    class="flex flex-col gap-3 w-full shadow outline-1 outline outline-n-container rounded-xl bg-n-background dark:bg-n-solid-2 px-5 py-4"
+    class="flex flex-col w-full gap-4 p-4 border border-solid shadow-sm rounded-xl border-n-strong bg-n-solid-1"
   >
     <AvailabilityContainer :agents="availableAgents" show-header show-avatars />
 
-    <button
-      class="inline-flex items-center gap-1 font-medium text-n-slate-12"
-      :style="{ color: widgetColor }"
-      @click="startConversation"
-    >
-      <span>
-        {{
-          hasConversation
-            ? $t('CONTINUE_CONVERSATION')
-            : $t('START_CONVERSATION')
-        }}
-      </span>
-      <i class="i-lucide-chevron-right size-5 mt-px rtl:rotate-180" />
-    </button>
+    <WidgetButton block @click="startConversation">
+      {{
+        hasConversation
+          ? $t('CONTINUE_CONVERSATION')
+          : $t('START_CONVERSATION')
+      }}
+    </WidgetButton>
   </div>
 </template>

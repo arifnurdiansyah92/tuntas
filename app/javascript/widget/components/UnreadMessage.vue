@@ -93,7 +93,10 @@ export default {
 
 <template>
   <div class="chat-bubble-wrap">
-    <button class="chat-bubble agent bg-white" @click="onClickMessage">
+    <button
+      class="chat-bubble agent outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)]"
+      @click="onClickMessage"
+    >
       <div v-if="showSender" class="row--agent-block">
         <Avatar
           :src="avatarUrl"

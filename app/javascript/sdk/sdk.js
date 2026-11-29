@@ -1,17 +1,19 @@
+// Styles the SDK injects into the host page: the launcher bubble and the frame that holds the widget.
+// They follow the widget's shadcn/ui look (zinc neutrals, soft shadows); the inbox's widget color is set inline.
 export const SDK_CSS = `
 :root {
-  --b-100: #F2F3F7;
-  --s-700: #37546D;
+  --b-100: #E4E4E7;
+  --s-700: #18181B;
 }
 
 .woot-widget-holder {
-  box-shadow: 0 5px 40px rgba(0, 0, 0, .16);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
   opacity: 1;
   will-change: transform, opacity;
   transform: translateY(0);
   overflow: hidden !important;
   position: fixed !important;
-  transition: opacity 0.2s linear, transform 0.25s linear;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
   z-index: 2147483000 !important;
 }
 
@@ -33,30 +35,31 @@ export const SDK_CSS = `
   border-radius: 0 !important;
   min-height: 80px !important;
   height: auto;
-  bottom: 94px;
+  bottom: 88px;
   box-shadow: none !important;
-  border: 0;
+  border: 0 !important;
 }
 
 .woot-widget-bubble {
-  background: #1f93ff;
-  border-radius: 100px;
+  background: #0E7A5F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   border-width: 0px;
   bottom: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .16) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .12), 0 4px 6px -4px rgba(0, 0, 0, .12) !important;
   cursor: pointer;
-  height: 64px;
+  height: 56px;
   padding: 0px;
   position: fixed;
   user-select: none;
-  width: 64px;
+  width: 56px;
   z-index: 2147483000 !important;
 }
 
 .woot-widget-bubble:focus-visible {
   outline: 2px solid AccentColor !important;
   outline: 2px solid -webkit-focus-ring-color !important;
-  outline-offset: 2px !important;
+  outline-offset: 3px !important;
 }
 
 .woot-widget-bubble.woot-widget-bubble--flat {
@@ -76,18 +79,12 @@ export const SDK_CSS = `
   margin: 16px !important;
 }
 
-.woot-widget-bubble.woot-widget-bubble--flat.woot--close::before,
-.woot-widget-bubble.woot-widget-bubble--flat.woot--close::after {
-  left: 28px;
-  top: 16px;
-}
-
 .woot-widget-bubble.unread-notification::after {
   content: '';
   position: absolute;
   width: 12px;
   height: 12px;
-  background: #ff4040;
+  background: #EF4444;
   border-radius: 100%;
   top: 0px;
   right: 0px;
@@ -105,18 +102,14 @@ export const SDK_CSS = `
 
 .woot-widget-bubble.woot-widget--expanded div {
   align-items: center;
-  color: #fff;
+  color: inherit;
   display: flex;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   justify-content: center;
   padding-right: 20px;
   width: auto !important;
-}
-
-.woot-widget-bubble.woot-widget--expanded.woot-widget-bubble-color--lighter div{
-  color: var(--s-700);
 }
 
 .woot-widget-bubble.woot-widget--expanded svg {
@@ -134,20 +127,20 @@ export const SDK_CSS = `
 }
 
 .woot-widget-bubble:hover {
-  background: #1f93ff;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .4) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .16), 0 8px 10px -6px rgba(0, 0, 0, .16) !important;
+  filter: brightness(1.06);
 }
 
 .woot-widget-bubble svg {
   all: revert;
   height: 24px !important;
-  margin: 20px !important;
+  margin: 16px !important;
   padding: 0 !important;
   width: 24px !important;
 }
 
-.woot-widget-bubble.woot-widget-bubble-color--lighter path{
-  fill: var(--s-700);
+.woot-widget-bubble.woot-widget-bubble-color--lighter {
+  color: var(--s-700);
 }
 
 @media only screen and (min-width: 667px) {
@@ -164,18 +157,15 @@ export const SDK_CSS = `
 }
 
 .woot--close::before, .woot--close::after {
-  background-color: #fff;
+  background-color: currentColor;
+  border-radius: 2px;
   content: ' ';
   display: inline;
-  height: 24px;
-  left: 32px;
+  height: 20px;
+  left: 27px;
   position: absolute;
-  top: 20px;
+  top: 18px;
   width: 2px;
-}
-
-.woot-widget-bubble-color--lighter.woot--close::before, .woot-widget-bubble-color--lighter.woot--close::after {
-  background-color: var(--s-700);
 }
 
 .woot--close::before {
@@ -198,7 +188,7 @@ export const SDK_CSS = `
   bottom: 20px !important;
 }
 .woot-widget-holder.woot--hide{
-  transform: translateY(40px);
+  transform: translateY(16px);
 }
 .woot-widget-bubble.woot--close {
   transform: translateX(0px) scale(1) rotate(0deg);
@@ -213,7 +203,7 @@ export const SDK_CSS = `
   transform-origin: center;
   will-change: transform, opacity;
   transform: translateX(0) scale(1) rotate(0deg);
-  transition: transform 300ms ease, opacity 100ms ease, visibility 0ms linear 0ms, bottom 0ms linear 0ms;
+  transition: transform 300ms ease, opacity 100ms ease, visibility 0ms linear 0ms, bottom 0ms linear 0ms, box-shadow 150ms ease;
 }
 .woot-widget-bubble.woot--hide {
   transform: translateX(8px) scale(.75) rotate(-30deg);
@@ -243,6 +233,16 @@ export const SDK_CSS = `
 .woot-widget-bubble.woot-widget--expanded.woot-widget-bubble--flat.woot--hide {
   transform: translateX(8px);
   transition: transform 300ms ease, opacity 200ms ease, visibility 0ms linear 500ms, bottom 0ms ease 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woot-widget-holder,
+  .woot-widget-bubble,
+  .woot-widget-bubble.woot--hide,
+  .woot-widget-bubble.woot--close,
+  .woot-widget-bubble.woot--close.woot--hide {
+    transition: none !important;
+  }
 }
 
 @media only screen and (max-width: 667px) {
@@ -286,9 +286,10 @@ export const SDK_CSS = `
 
 @media only screen and (min-width: 667px) {
   .woot-widget-holder {
-    border-radius: 16px;
-    bottom: 104px;
-    height: calc(90% - 64px - 20px);
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 12px;
+    bottom: 88px;
+    height: calc(100% - 128px);
     max-height: 640px !important;
     min-height: 250px !important;
     width: 400px !important;

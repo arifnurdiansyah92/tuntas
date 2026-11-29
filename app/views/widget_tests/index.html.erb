@@ -9,7 +9,10 @@
     @web_widget.hmac_token,
     user_id.to_s
   )
-
+  # The SDK ships as a separately built file (pnpm build:sdk). In development without that build,
+  # load the entrypoint from the Vite dev server instead, so this page works on a plain `bin/vite dev`.
+  sdk_from_vite = Rails.env.development? && !Rails.public_path.join('packs/js/sdk.js').exist?
+  sdk_path = sdk_from_vite ? vite_asset_path('sdk.js') : '/packs/js/sdk.js'
 %>
 <script>
 
@@ -26,10 +29,23 @@ window.tuntasSettings = {
   darkMode: '<%= @dark_mode %>',
 };
 
+// ?prefill=verified or ?prefill=unverified passes a logged-in customer the way a website would.
+<% if %w[verified unverified].include?(params[:prefill]) %>
+window.tuntasSettings.user = {
+  identifier: '<%= user_id %>',
+  <% if params[:prefill] == 'verified' %>identifier_hash: '<%= user_hash %>',<% end %>
+  name: 'Jane Doe',
+  email: 'jane@example.com',
+  phone_number: '+6281234567890',
+  custom_attributes: { plan: 'premium' }
+};
+<% end %>
+
 (function(d,t) {
   var BASE_URL = '';
   var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-  g.src= BASE_URL + "/packs/js/sdk.js";
+  g.src= BASE_URL + "<%= sdk_path %>";
+  <% if sdk_from_vite %>g.type = 'module';<% end %>
   g.async = true;
   s.parentNode.insertBefore(g,s);
   g.onload=function(){

@@ -278,4 +278,74 @@ RSpec.describe '/api/v1/widget/contacts', type: :request do
       end
     end
   end
+
+  describe 'identity source of the widget session' do
+    let(:identifier_hash) { OpenSSL::HMAC.hexdigest('sha256', web_widget.hmac_token, 'customer-42') }
+
+    it 'records a verified website login when set_user passes a valid identifier_hash' do
+      patch '/api/v1/widget/contact/set_user',
+            params: { website_token: web_widget.website_token, identifier: 'customer-42', identifier_hash: identifier_hash, name: 'Rani' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to eq('website_verified')
+      expect(contact_inbox.hmac_verified).to be(true)
+    end
+
+    it 'records an unverified website login when set_user has no identifier_hash' do
+      patch '/api/v1/widget/contact/set_user',
+            params: { website_token: web_widget.website_token, identifier: 'customer-42', name: 'Rani' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to eq('website_unverified')
+      expect(contact_inbox.hmac_verified).to be(false)
+    end
+
+    it 'records the session of the new contact when set_user switches to another identifier' do
+      contact.update!(identifier: 'someone-else')
+
+      patch '/api/v1/widget/contact/set_user',
+            params: { website_token: web_widget.website_token, identifier: 'customer-42', identifier_hash: identifier_hash },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      new_session = Contact.find(response.parsed_body['id']).contact_inboxes.find_by(inbox: web_widget.inbox)
+      expect(new_session.identity_source).to eq('website_verified')
+      expect(contact_inbox.reload.identity_source).to be_nil
+    end
+
+    it 'records the pre-chat form when an anonymous visitor sends their details' do
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, name: 'Dewi', email: 'dewi@example.com' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to eq('pre_chat_form')
+    end
+
+    it 'records nothing for custom attributes alone' do
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, custom_attributes: { plan: 'premium' } },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.identity_source).to be_nil
+    end
+
+    it 'keeps a verified login when the visitor later fills in details' do
+      contact_inbox.update!(identity_source: 'website_verified', hmac_verified: true)
+
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, phone_number: '+6281234567890' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(contact_inbox.reload.identity_source).to eq('website_verified')
+    end
+  end
 end

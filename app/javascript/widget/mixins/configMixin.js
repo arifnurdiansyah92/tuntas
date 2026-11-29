@@ -1,3 +1,5 @@
+import { getPendingPreChatFields } from 'widget/helpers/preChatHelper';
+
 export default {
   computed: {
     useInboxAvatarForBot() {
@@ -42,6 +44,14 @@ export default {
       const hasEnabledFields =
         preChatFields.filter(field => field.enabled).length > 0;
       return this.preChatFormEnabled && hasEnabledFields;
+    },
+    // What the pre-chat form would still ask this visitor; empty when the form is off or everything is known.
+    pendingPreChatFields() {
+      if (!this.preChatFormEnabled) return [];
+      return getPendingPreChatFields(
+        this.preChatFormOptions.preChatFields,
+        this.$store.getters['contacts/getCurrentUser']
+      );
     },
   },
 };

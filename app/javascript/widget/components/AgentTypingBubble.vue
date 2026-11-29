@@ -1,6 +1,15 @@
 <script>
 export default {
   name: 'AgentTypingBubble',
+  data() {
+    return {
+      dotDelays: [
+        '[animation-delay:0ms]',
+        '[animation-delay:150ms]',
+        '[animation-delay:300ms]',
+      ],
+    };
+  },
 };
 </script>
 
@@ -10,12 +19,15 @@ export default {
       <div class="avatar-wrap" />
       <div class="message-wrap mt-2">
         <div
-          class="chat-bubble agent typing-bubble bg-n-background dark:bg-n-solid-3"
+          class="chat-bubble agent typing-bubble"
+          role="status"
+          :aria-label="$t('AGENT_TYPING')"
         >
-          <img
-            src="assets/images/typing.gif"
-            alt="Agent is typing a message"
-            class="!w-full"
+          <span
+            v-for="delay in dotDelays"
+            :key="delay"
+            class="rounded-full size-1.5 bg-n-slate-9 animate-bounce motion-reduce:animate-none"
+            :class="delay"
           />
         </div>
       </div>
@@ -25,6 +37,6 @@ export default {
 
 <style lang="scss" scoped>
 .typing-bubble {
-  @apply max-w-[2.4rem] p-2 ltr:rounded-bl-[1.25rem] rtl:rounded-br-[1.25rem] ltr:rounded-tl-lg rtl:rounded-tr-lg;
+  @apply inline-flex items-center gap-1 px-3.5 py-3;
 }
 </style>

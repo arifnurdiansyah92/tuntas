@@ -1,5 +1,6 @@
 <script>
 import { mapGetters, mapActions } from 'vuex';
+import { getContrastingTextColor } from '@chatwoot/utils';
 import { setHeader } from 'widget/helpers/axios';
 import addHours from 'date-fns/addHours';
 import { IFrameHelper, RNHelper } from 'widget/helpers/utils';
@@ -128,10 +129,9 @@ export default {
     ...mapActions('agent', ['fetchAvailableAgents']),
     setWidgetColorVariable(widgetColor) {
       if (widgetColor) {
-        document.documentElement.style.setProperty(
-          '--widget-color',
-          widgetColor
-        );
+        const { style } = document.documentElement;
+        style.setProperty('--widget-color', widgetColor);
+        style.setProperty('--widget-text', getContrastingTextColor(widgetColor));
       }
     },
     scrollConversationToBottom() {
@@ -142,6 +142,7 @@ export default {
       IFrameHelper.sendMessage({
         event: 'setBubbleLabel',
         label: this.$t('BUBBLE.LABEL'),
+        closeLabel: this.$t('HEADER.CLOSE_CHAT'),
       });
     },
     setIframeHeight(isFixedHeight) {
@@ -187,7 +188,7 @@ export default {
     },
     registerCampaignEvents() {
       emitter.on(ON_CAMPAIGN_MESSAGE_CLICK, () => {
-        if (this.shouldShowPreChatForm) {
+        if (this.pendingPreChatFields.length) {
           this.router.replace({ name: 'prechat-form' });
         } else {
           this.router.replace({ name: 'messages' });
@@ -380,13 +381,13 @@ export default {
   </div>
   <div
     v-else
-    class="flex flex-col justify-end h-full"
+    class="flex flex-col justify-end h-full text-sm text-n-slate-12"
     :class="{
       'is-mobile': isMobile,
       'is-widget-right': isRightAligned,
       'is-bubble-hidden': hideMessageBubble,
       'is-flat-design': isWidgetStyleFlat,
-      'bg-n-slate-2 dark:bg-n-solid-1': !isUnreadOrCampaignView,
+      'bg-n-background': !isUnreadOrCampaignView,
       dark: prefersDarkMode,
     }"
   >

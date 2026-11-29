@@ -2,13 +2,11 @@
 import { mapGetters } from 'vuex';
 import { IFrameHelper, RNHelper } from 'widget/helpers/utils';
 import { popoutChatWindow } from '../helpers/popoutHelper';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import configMixin from 'widget/mixins/configMixin';
 import { CONVERSATION_STATUS } from 'shared/constants/messages';
 
 export default {
   name: 'HeaderActions',
-  components: { FluentIcon },
   mixins: [configMixin],
   props: {
     showPopoutButton: {
@@ -79,7 +77,7 @@ export default {
 
 <!-- eslint-disable-next-line vue/no-root-v-if -->
 <template>
-  <div v-if="showHeaderActions" class="actions flex items-center gap-3">
+  <div v-if="showHeaderActions" class="flex items-center gap-1 actions">
     <button
       v-if="
         canLeaveConversation &&
@@ -87,27 +85,32 @@ export default {
         hasEndConversationEnabled &&
         showEndConversationButton
       "
-      class="button transparent compact"
+      class="widget-header-button"
       :title="$t('END_CONVERSATION')"
+      :aria-label="$t('END_CONVERSATION')"
       @click="resolveConversation"
     >
-      <FluentIcon icon="sign-out" size="22" class="text-n-slate-12" />
+      <span class="i-lucide-log-out size-[18px]" />
     </button>
     <button
       v-if="showPopoutButton"
-      class="button transparent compact new-window--button"
+      class="widget-header-button new-window--button"
+      :title="$t('HEADER.OPEN_IN_NEW_WINDOW')"
+      :aria-label="$t('HEADER.OPEN_IN_NEW_WINDOW')"
       @click="popoutWindow"
     >
-      <FluentIcon icon="open" size="22" class="text-n-slate-12" />
+      <span class="i-lucide-external-link size-[18px]" />
     </button>
     <button
-      class="button transparent compact close-button"
+      class="widget-header-button close-button"
       :class="{
         'rn-close-button': isRNWebView,
       }"
+      :title="$t('HEADER.CLOSE_CHAT')"
+      :aria-label="$t('HEADER.CLOSE_CHAT')"
       @click="closeWindow"
     >
-      <FluentIcon icon="dismiss" size="24" class="text-n-slate-12" />
+      <span class="i-lucide-x size-5" />
     </button>
   </div>
 </template>
@@ -119,7 +122,7 @@ export default {
   }
 
   .rn-close-button {
-    display: block !important;
+    display: inline-flex !important;
   }
 }
 </style>

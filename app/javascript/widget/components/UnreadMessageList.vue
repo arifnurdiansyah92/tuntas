@@ -2,15 +2,12 @@
 import { mapGetters } from 'vuex';
 import configMixin from '../mixins/configMixin';
 import { ON_UNREAD_MESSAGE_CLICK } from '../constants/widgetBusEvents';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import UnreadMessage from 'widget/components/UnreadMessage.vue';
-import { isWidgetColorLighter } from 'shared/helpers/colorHelper';
 import { emitter } from 'shared/helpers/mitt';
 
 export default {
   name: 'Unread',
   components: {
-    FluentIcon,
     UnreadMessage,
   },
   mixins: [configMixin],
@@ -24,14 +21,10 @@ export default {
   computed: {
     ...mapGetters({
       unreadMessageCount: 'conversation/getUnreadMessageCount',
-      widgetColor: 'appConfig/getWidgetColor',
     }),
     sender() {
       const [firstMessage] = this.messages;
       return firstMessage.sender || {};
-    },
-    isBackgroundLighter() {
-      return isWidgetColorLighter(this.widgetColor);
     },
   },
   methods: {
@@ -47,7 +40,10 @@ export default {
 
       if (content) return content;
 
-      if (hasAttachments) return `📑`;
+      if (hasAttachments) {
+        const key = `ATTACHMENTS.${attachments[0].file_type}.CONTENT`;
+        return this.$te(key) ? this.$t(key) : this.$t('ATTACHMENTS.file.CONTENT');
+      }
 
       return '';
     },
@@ -58,11 +54,9 @@ export default {
 <template>
   <div class="unread-wrap" dir="ltr">
     <div class="close-unread-wrap">
-      <button class="button small close-unread-button" @click="closeFullView">
-        <span class="flex items-center">
-          <FluentIcon class="mr-1" icon="dismiss" size="12" />
-          {{ $t('UNREAD_VIEW.CLOSE_MESSAGES_BUTTON') }}
-        </span>
+      <button class="close-unread-button" @click="closeFullView">
+        <span class="i-lucide-x size-3.5" aria-hidden="true" />
+        {{ $t('UNREAD_VIEW.CLOSE_MESSAGES_BUTTON') }}
       </button>
     </div>
     <div class="unread-messages">
@@ -81,21 +75,11 @@ export default {
     <div class="open-read-view-wrap">
       <button
         v-if="unreadMessageCount"
-        class="button clear-button"
+        class="open-messages-button"
         @click="openConversationView"
       >
-        <span
-          class="flex items-center"
-          :class="{
-            '!text-n-slate-12': isBackgroundLighter,
-          }"
-          :style="{
-            color: widgetColor,
-          }"
-        >
-          <FluentIcon class="mr-2" size="16" icon="arrow-right" />
-          {{ $t('UNREAD_VIEW.VIEW_MESSAGES_BUTTON') }}
-        </span>
+        {{ $t('UNREAD_VIEW.VIEW_MESSAGES_BUTTON') }}
+        <span class="i-lucide-arrow-right size-4 rtl:rotate-180" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -117,14 +101,12 @@ export default {
     @apply pb-2;
   }
 
-  .clear-button {
-    transition: all 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    @apply bg-transparent text-n-brand border-none border-0 font-semibold text-base ml-1 py-0 pl-0 pr-2.5 hover:brightness-75 hover:translate-x-1;
+  .open-messages-button {
+    @apply inline-flex items-center gap-1.5 h-8 px-3 mb-1 rounded-lg border border-solid border-n-strong bg-n-solid-1 text-sm font-medium text-n-slate-12 shadow-sm outline-none transition-colors hover:bg-n-slate-3 focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)];
   }
 
   .close-unread-button {
-    transition: all 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
-    @apply bg-n-slate-3 dark:bg-n-slate-12 text-n-slate-12 dark:text-n-slate-1 hover:brightness-95 border-none border-0 font-medium text-xxs rounded-2xl mb-3;
+    @apply inline-flex items-center gap-1 h-7 px-2.5 mb-3 rounded-lg border border-solid border-n-strong bg-n-solid-1 text-xs font-medium text-n-slate-11 shadow-sm outline-none transition-colors hover:bg-n-slate-3 hover:text-n-slate-12 focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)];
   }
 }
 </style>

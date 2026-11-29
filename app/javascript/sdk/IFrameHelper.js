@@ -28,7 +28,11 @@ import {
   TUNTAS_READY,
 } from '../widget/constants/sdkEvents';
 import { SET_USER_ERROR } from '../widget/constants/errorTypes';
-import { getUserCookieName, setCookieWithDomain } from './cookieHelpers';
+import {
+  computeHashForUserData,
+  getUserCookieName,
+  setCookieWithDomain,
+} from './cookieHelpers';
 import {
   getAlertAudio,
   initOnEvents,
@@ -91,6 +95,20 @@ export const IFrameHelper = {
   },
   getAppFrame: () => document.getElementById('tuntas_live_chat_widget'),
   getBubbleHolder: () => document.getElementsByClassName('woot--bubble-holder'),
+  // Identifies the visitor in the widget as the customer the website passed (tuntasSettings.user or
+  // $tuntas.setUser). Runs once the widget has loaded, since the frame cannot receive messages before that.
+  // The user cookie holds a hash of the last details sent, so unchanged details on the next page load send nothing.
+  syncUser: () => {
+    const { identifier, user, hasLoaded, baseDomain } = window.$tuntas;
+    if (!user || !hasLoaded) return;
+
+    const userCookieName = getUserCookieName();
+    const hashToBeStored = computeHashForUserData({ identifier, user });
+    if (Cookies.get(userCookieName) === hashToBeStored) return;
+
+    IFrameHelper.sendMessage('set-user', { identifier, user });
+    setCookieWithDomain(userCookieName, hashToBeStored, { baseDomain });
+  },
   sendMessage: (key, value) => {
     const element = IFrameHelper.getAppFrame();
     element.contentWindow.postMessage(
@@ -178,10 +196,7 @@ export const IFrameHelper = {
         widgetColor: message.config.channelConfig.widgetColor,
       });
       IFrameHelper.toggleCloseButton();
-
-      if (window.$tuntas.user) {
-        IFrameHelper.sendMessage('set-user', window.$tuntas.user);
-      }
+      IFrameHelper.syncUser();
 
       window.playAudioAlert = () => {};
 
@@ -204,7 +219,10 @@ export const IFrameHelper = {
       dispatchWindowEvent({ eventName, data });
     },
     setBubbleLabel(message) {
-      setBubbleText(window.$tuntas.launcherTitle || message.label);
+      setBubbleText(
+        window.$tuntas.launcherTitle || message.label,
+        message.closeLabel
+      );
     },
 
     setAuthCookie({ data: { widgetAuthToken } }) {

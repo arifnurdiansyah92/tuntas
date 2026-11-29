@@ -1,9 +1,6 @@
 <script>
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
-
 export default {
   name: 'FooterReplyTo',
-  components: { FluentIcon },
   props: {
     inReplyTo: {
       type: Object,
@@ -26,17 +23,21 @@ export default {
 
 <template>
   <div
-    class="mb-2.5 rounded-[7px] bg-n-slate-3 px-2 py-1.5 text-sm text-n-slate-11 flex items-center gap-2"
+    class="flex items-center gap-2 py-1.5 mb-2 border border-solid rounded-lg ltr:pl-3 rtl:pr-3 ltr:pr-1 rtl:pl-1 border-n-strong bg-n-solid-1 text-[13px] text-n-slate-11"
   >
     <div class="items-center flex-grow truncate">
-      <strong>{{ $t('FOOTER_REPLY_TO.REPLY_TO') }}</strong>
+      <span class="font-medium text-n-slate-12">
+        {{ $t('FOOTER_REPLY_TO.REPLY_TO') }}
+      </span>
       {{ inReplyTo.content || replyToAttachment }}
     </div>
     <button
-      class="items-end flex-shrink-0 p-1 rounded-md hover:bg-n-slate-5"
+      class="widget-icon-button !size-7"
+      :aria-label="$t('FOOTER_REPLY_TO.CANCEL')"
+      :title="$t('FOOTER_REPLY_TO.CANCEL')"
       @click="$emit('dismiss')"
     >
-      <FluentIcon icon="dismiss" size="12" />
+      <span class="i-lucide-x size-4" aria-hidden="true" />
     </button>
   </div>
 </template>

@@ -64,9 +64,17 @@ const headerText = computed(() =>
 </script>
 
 <template>
-  <div class="flex items-center justify-between gap-2">
-    <div class="flex flex-col gap-1">
-      <div v-if="showHeader" class="font-medium text-n-slate-12">
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex flex-col min-w-0 gap-0.5">
+      <div
+        v-if="showHeader"
+        class="flex items-center gap-2 text-sm font-semibold text-n-slate-12"
+      >
+        <span
+          class="rounded-full size-2 shrink-0"
+          :class="isAvailable ? 'bg-n-teal-9' : 'bg-n-slate-8'"
+          aria-hidden="true"
+        />
         {{ headerText }}
       </div>
 
@@ -79,8 +87,7 @@ const headerText = computed(() =>
         :reply-time="replyTime"
         :is-online="isOnline"
         :is-in-working-hours="isInWorkingHours"
-        :class="textClasses"
-        class="text-n-slate-11"
+        :class="textClasses || 'text-[13px] leading-5 text-n-slate-11'"
       />
     </div>
 

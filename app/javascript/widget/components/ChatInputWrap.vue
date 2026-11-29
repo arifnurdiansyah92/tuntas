@@ -5,7 +5,6 @@ import { mapGetters } from 'vuex';
 import ChatAttachmentButton from 'widget/components/ChatAttachment.vue';
 import ChatSendButton from 'widget/components/ChatSendButton.vue';
 import { useAttachments } from '../composables/useAttachments';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import ResizableTextArea from 'shared/components/ResizableTextArea.vue';
 
 const EmojiPicker = defineAsyncComponent(
@@ -18,7 +17,6 @@ export default {
     ChatAttachmentButton,
     ChatSendButton,
     EmojiPicker,
-    FluentIcon,
     ResizableTextArea,
   },
   props: {
@@ -53,7 +51,6 @@ export default {
 
   computed: {
     ...mapGetters({
-      widgetColor: 'appConfig/getWidgetColor',
       isWidgetOpen: 'appConfig/getIsWidgetOpen',
       shouldShowEmojiPicker: 'appConfig/getShouldShowEmojiPicker',
     }),
@@ -134,11 +131,12 @@ export default {
 
 <template>
   <div
-    class="items-center flex ltr:pl-3 rtl:pr-3 ltr:pr-2 rtl:pl-2 rounded-[7px] transition-all duration-200 bg-n-background !shadow-[0_0_0_1px,0_0_2px_3px]"
-    :class="{
-      '!shadow-[var(--widget-color,#2781f6)]': isFocused,
-      '!shadow-n-strong dark:!shadow-n-strong': !isFocused,
-    }"
+    class="flex items-end gap-1 py-1 border border-solid rounded-lg shadow-sm ltr:pl-3 rtl:pr-3 ltr:pr-1 rtl:pl-1 bg-n-solid-1 transition-[border-color,box-shadow] duration-150"
+    :class="
+      isFocused
+        ? 'border-[color:var(--widget-color)] ring-[3px] ring-[color:var(--widget-ring)]'
+        : 'border-n-strong'
+    "
     @keydown.esc="hideEmojiPicker"
   >
     <ResizableTextArea
@@ -154,26 +152,20 @@ export default {
       @focus="onFocus"
       @blur="onBlur"
     />
-    <div class="relative flex items-center ltr:pl-2 rtl:pr-2">
+    <div class="relative flex items-center h-8 gap-0.5">
       <ChatAttachmentButton
         v-if="showAttachment"
-        class="text-n-slate-12"
         :on-attach="onSendAttachment"
       />
       <button
         v-if="shouldShowEmojiPicker && hasEmojiPickerEnabled"
-        class="flex items-center justify-center min-h-8 min-w-8"
+        class="widget-icon-button"
+        :class="{ '!bg-n-slate-3 !text-n-slate-12': showEmojiPicker }"
         :aria-label="$t('EMOJI.ARIA_LABEL')"
+        :aria-expanded="showEmojiPicker"
         @click="toggleEmojiPicker"
       >
-        <FluentIcon
-          icon="emoji"
-          class="transition-all duration-150"
-          :class="{
-            'text-n-slate-12': !showEmojiPicker,
-            'text-n-brand': showEmojiPicker,
-          }"
-        />
+        <span class="i-lucide-smile size-[18px]" />
       </button>
       <EmojiPicker
         v-if="shouldShowEmojiPicker && showEmojiPicker"
@@ -182,17 +174,13 @@ export default {
         @select="onSelectEmoji"
         @keydown.esc="hideEmojiPicker"
       />
-      <ChatSendButton
-        v-if="showSendButton"
-        :color="widgetColor"
-        @click="handleButtonClick"
-      />
+      <ChatSendButton v-if="showSendButton" @click="handleButtonClick" />
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .user-message-input {
-  @apply border-none outline-none w-full placeholder:text-n-slate-10 resize-none h-8 min-h-8 max-h-60 py-1 px-0 my-2 bg-n-background text-n-slate-12 transition-all duration-200;
+  @apply w-full h-8 py-1.5 px-0 my-0 text-sm leading-5 bg-transparent border-none outline-none resize-none min-h-8 max-h-60 placeholder:text-n-slate-10 text-n-slate-12;
 }
 </style>

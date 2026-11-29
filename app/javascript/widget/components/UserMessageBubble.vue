@@ -1,15 +1,11 @@
 <script>
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
-import { getContrastingTextColor } from '@chatwoot/utils';
 
+// The bubble takes the widget color and its readable text color from the CSS variables App.vue sets.
 export default {
   name: 'UserMessageBubble',
   props: {
     message: {
-      type: String,
-      default: '',
-    },
-    widgetColor: {
       type: String,
       default: '',
     },
@@ -20,11 +16,6 @@ export default {
       formatMessage,
     };
   },
-  computed: {
-    textColor() {
-      return getContrastingTextColor(this.widgetColor);
-    },
-  },
 };
 </script>
 
@@ -32,29 +23,28 @@ export default {
   <div
     v-dompurify-html="formatMessage(message, false)"
     class="chat-bubble user"
-    :style="{ background: widgetColor, color: textColor }"
   />
 </template>
 
 <style lang="scss" scoped>
 .chat-bubble.user {
   :deep(p code) {
-    @apply bg-n-alpha-2 dark:bg-n-alpha-1 text-white;
+    @apply bg-[var(--widget-hover)] text-[color:var(--widget-text)];
   }
 
   :deep(pre) {
-    @apply text-white bg-n-alpha-2 dark:bg-n-alpha-1;
+    @apply text-[color:var(--widget-text)] bg-[var(--widget-hover)];
 
     code {
-      @apply bg-transparent text-white;
+      @apply bg-transparent text-[color:var(--widget-text)];
     }
   }
 
   :deep(blockquote) {
-    @apply bg-transparent border-n-slate-7 ltr:border-l-2 rtl:border-r-2 border-solid;
+    @apply bg-transparent border-[color:var(--widget-hover)] ltr:border-l-2 rtl:border-r-2 border-solid;
 
     p {
-      @apply text-n-slate-5 dark:text-n-slate-12/90;
+      @apply text-[color:var(--widget-text)] opacity-90;
     }
   }
 }

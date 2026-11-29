@@ -1,20 +1,22 @@
 <script>
-import CustomButton from 'shared/components/Button.vue';
-import Spinner from 'shared/components/Spinner.vue';
 import { mapGetters } from 'vuex';
-import { getContrastingTextColor } from '@chatwoot/utils';
 import { isEmptyObject } from 'widget/helpers/utils';
 import { getRegexp } from 'shared/helpers/Validators';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import configMixin from 'widget/mixins/configMixin';
+import {
+  getPendingPreChatFields,
+  STANDARD_FIELD_I18N_KEYS,
+  usesDefaultLabel,
+} from 'widget/helpers/preChatHelper';
 import { FormKit, createInput } from '@formkit/vue';
 import PhoneInput from 'widget/components/Form/PhoneInput.vue';
+import WidgetButton from 'widget/components/WidgetButton.vue';
 
 export default {
   components: {
-    CustomButton,
-    Spinner,
     FormKit,
+    WidgetButton,
   },
   mixins: [configMixin],
   props: {
@@ -38,16 +40,10 @@ export default {
       hasErrorInPhoneInput: false,
       message: '',
       formValues: {},
-      labels: {
-        emailAddress: 'EMAIL_ADDRESS',
-        fullName: 'FULL_NAME',
-        phoneNumber: 'PHONE_NUMBER',
-      },
     };
   },
   computed: {
     ...mapGetters({
-      widgetColor: 'appConfig/getWidgetColor',
       isCreating: 'conversation/getIsCreating',
       isConversationRouting: 'appConfig/getIsUpdatingRoute',
       activeCampaign: 'campaign/getActiveCampaign',
@@ -55,9 +51,6 @@ export default {
     }),
     isCreatingConversation() {
       return this.isCreating || this.isConversationRouting;
-    },
-    textColor() {
-      return getContrastingTextColor(this.widgetColor);
     },
     hasActiveCampaign() {
       return !isEmptyObject(this.activeCampaign);
@@ -80,39 +73,17 @@ export default {
     preChatFields() {
       return this.preChatFormEnabled ? this.options.preChatFields : [];
     },
-    filteredPreChatFields() {
-      const isUserEmailAvailable = this.currentUser.has_email;
-      const isUserPhoneNumberAvailable = this.currentUser.has_phone_number;
-      const isUserIdentifierAvailable = !!this.currentUser.identifier;
-
-      const isUserNameAvailable = !!(
-        isUserIdentifierAvailable ||
-        isUserEmailAvailable ||
-        isUserPhoneNumberAvailable
-      );
-      return this.preChatFields.filter(field => {
-        if (isUserEmailAvailable && field.name === 'emailAddress') {
-          return false;
-        }
-        if (isUserPhoneNumberAvailable && field.name === 'phoneNumber') {
-          return false;
-        }
-        if (isUserNameAvailable && field.name === 'fullName') {
-          return false;
-        }
-        return true;
-      });
-    },
+    // Only what the contact does not have yet: the website's prefill and earlier answers are not asked again.
     enabledPreChatFields() {
-      return this.filteredPreChatFields
-        .filter(field => field.enabled)
-        .map(field => ({
+      return getPendingPreChatFields(this.preChatFields, this.currentUser).map(
+        field => ({
           ...field,
           type:
             field.name === 'phoneNumber'
               ? this.phoneInput
               : this.findFieldType(field.type),
-        }));
+        })
+      );
     },
     conversationCustomAttributes() {
       let conversationAttributes = {};
@@ -141,23 +112,35 @@ export default {
   },
   methods: {
     inputClass(input) {
-      const { state, family: classification, type } = input.context;
-      if (classification === 'box' && type === 'checkbox') {
-        return '';
-      }
+      const { state, type } = input.context;
       if (type === 'phoneInput') {
         this.hasErrorInPhoneInput = state.invalid;
       }
-      return 'mt-1 rounded w-full py-2 px-3';
+      return '';
     },
     isContactFieldRequired(field) {
       return this.preChatFields.find(option => option.name === field).required;
     },
-    getLabel({ label }) {
-      return label;
+    standardFieldKey(name) {
+      return STANDARD_FIELD_I18N_KEYS[name];
     },
-    getPlaceHolder({ placeholder }) {
-      return placeholder;
+    // Inboxes that kept the English default labels get the widget's own translation.
+    getLabel(field) {
+      if (usesDefaultLabel(field)) {
+        return this.$t(
+          `PRE_CHAT_FORM.FIELDS.${this.standardFieldKey(field.name)}.LABEL`
+        );
+      }
+      return field.label;
+    },
+    getPlaceHolder(field) {
+      if (field.placeholder) return field.placeholder;
+      if (field.field_type === 'standard') {
+        return this.$t(
+          `PRE_CHAT_FORM.FIELDS.${this.standardFieldKey(field.name)}.PLACEHOLDER`
+        );
+      }
+      return '';
     },
     getValue({ name, type }) {
       if (type === 'select') {
@@ -165,6 +148,14 @@ export default {
           .values[this.formValues[name]];
       }
       return this.formValues[name] || null;
+    },
+    getRequiredMessage({ name, field_type: fieldType }) {
+      if (fieldType === 'standard') {
+        return this.$t(
+          `PRE_CHAT_FORM.FIELDS.${this.standardFieldKey(name)}.REQUIRED_ERROR`
+        );
+      }
+      return this.$t('PRE_CHAT_FORM.REQUIRED');
     },
     getValidation({ type, name, field_type, regex_pattern }) {
       const regex = regex_pattern ? getRegexp(regex_pattern) : null;
@@ -250,11 +241,11 @@ export default {
 </script>
 
 <template>
-  <!-- hide the default submit button for now -->
+  <!-- The form's own submit button stays hidden; WidgetButton below submits it. -->
   <FormKit
     v-model="formValues"
     type="form"
-    form-class="flex flex-col flex-1 w-full p-6 overflow-y-auto"
+    form-class="prechat-form flex flex-col flex-1 w-full gap-4 p-4 overflow-y-auto [&>*]:shrink-0"
     :incomplete-message="false"
     :submit-attrs="{
       inputClass: 'hidden',
@@ -265,7 +256,7 @@ export default {
     <div
       v-if="shouldShowHeaderMessage"
       v-dompurify-html="formatMessage(headerMessage, false)"
-      class="mb-4 text-base leading-5 text-n-slate-12 [&>p>.link]:text-n-blue-11 [&>p>.link]:hover:underline"
+      class="text-sm leading-5 text-n-slate-11 [&>p>.link]:text-n-slate-12 [&>p>.link]:underline"
     />
     <!-- Why do the v-bind shenanigan? Because Formkit API is really bad.
     If we just pass the options as is even with null or undefined or false,
@@ -285,7 +276,7 @@ export default {
             }
           : undefined
       "
-      label-class="text-sm font-medium text-n-slate-12"
+      label-class="text-sm font-medium leading-5 text-n-slate-12"
       :input-class="context => inputClass(context)"
       :validation-messages="{
         startsWithPlus: $t(
@@ -293,19 +284,35 @@ export default {
         ),
         isValidPhoneNumber: $t('PRE_CHAT_FORM.FIELDS.PHONE_NUMBER.VALID_ERROR'),
         email: $t('PRE_CHAT_FORM.FIELDS.EMAIL_ADDRESS.VALID_ERROR'),
-        required: $t('PRE_CHAT_FORM.REQUIRED'),
+        url: $t('PRE_CHAT_FORM.URL_ERROR'),
+        required: getRequiredMessage(item),
         accepted: $t('PRE_CHAT_FORM.REQUIRED'),
         matches: item.regex_cue
           ? item.regex_cue
           : $t('PRE_CHAT_FORM.REGEX_ERROR'),
       }"
       :has-error-in-phone-input="hasErrorInPhoneInput"
-    />
+    >
+      <template v-if="item.type !== 'checkbox'" #label="context">
+        <label
+          :for="context.id"
+          class="flex items-baseline gap-1.5 py-0 text-sm font-medium leading-5 text-n-slate-12"
+        >
+          {{ context.label }}
+          <span
+            v-if="!isContactFieldRequired(item.name)"
+            class="text-[13px] font-normal text-n-slate-10"
+          >
+            {{ $t('PRE_CHAT_FORM.OPTIONAL') }}
+          </span>
+        </label>
+      </template>
+    </FormKit>
     <FormKit
       v-if="!hasActiveCampaign"
       name="message"
       type="textarea"
-      label-class="text-sm font-medium text-n-slate-12"
+      label-class="text-sm font-medium leading-5 text-n-slate-12"
       :input-class="context => inputClass(context)"
       :label="$t('PRE_CHAT_FORM.FIELDS.MESSAGE.LABEL')"
       :placeholder="$t('PRE_CHAT_FORM.FIELDS.MESSAGE.PLACEHOLDER')"
@@ -315,50 +322,54 @@ export default {
       }"
     />
 
-    <CustomButton
-      class="mt-3 mb-5 font-medium flex items-center justify-center gap-2"
+    <WidgetButton
+      type="submit"
       block
-      :bg-color="widgetColor"
-      :text-color="textColor"
-      :disabled="isCreatingConversation"
+      class="mt-1"
+      :loading="isCreatingConversation"
     >
-      <Spinner v-if="isCreatingConversation" class="p-0" />
       {{ $t('START_CONVERSATION') }}
-    </CustomButton>
+    </WidgetButton>
   </FormKit>
 </template>
 
 <style lang="scss">
-.formkit-outer {
-  @apply mt-2;
+.prechat-form {
+  .formkit-outer {
+    @apply flex flex-col gap-1.5;
 
-  .formkit-inner {
-    input[type='checkbox'] {
-      @apply size-4 outline-none;
-    }
-  }
-
-  &[data-invalid] {
     .formkit-label {
-      @apply text-n-ruby-10;
+      @apply py-0;
     }
-    .formkit-inner input,
-    .formkit-inner textarea,
-    .formkit-inner select {
-      @apply outline-n-ruby-8 dark:outline-n-ruby-8 hover:outline-n-ruby-9 dark:hover:outline-n-ruby-9 focus:outline-n-ruby-9 dark:focus:outline-n-ruby-9;
+
+    .formkit-inner input[type='checkbox'] {
+      @apply size-4 m-0;
+    }
+
+    &[data-invalid] {
+      .formkit-inner input,
+      .formkit-inner textarea,
+      .formkit-inner select {
+        @apply border-n-ruby-9 focus-visible:border-n-ruby-9 focus-visible:ring-n-ruby-9/20;
+      }
     }
   }
-}
 
-[data-invalid] .formkit-message {
-  @apply text-n-ruby-10 block text-xs font-normal my-0.5 w-full;
-}
+  .formkit-wrapper {
+    @apply flex flex-col gap-1.5;
+  }
 
-.formkit-outer[data-type='checkbox'] .formkit-wrapper {
-  @apply flex items-center gap-2 px-0.5;
-}
+  .formkit-outer[data-type='checkbox'] .formkit-wrapper {
+    @apply flex-row items-center gap-2;
+  }
 
-.formkit-messages {
-  @apply list-none m-0 p-0;
+  .formkit-messages {
+    @apply list-none m-0 p-0;
+  }
+
+  [data-invalid] .formkit-message,
+  .formkit-message {
+    @apply flex items-center gap-1 text-[13px] font-medium leading-5 text-n-ruby-11;
+  }
 }
 </style>

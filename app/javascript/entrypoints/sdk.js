@@ -5,17 +5,12 @@ import {
   getDarkMode,
   getWidgetStyle,
 } from '../sdk/settingsHelper';
-import {
-  computeHashForUserData,
-  getUserCookieName,
-  hasUserKeys,
-} from '../sdk/cookieHelpers';
+import { getUserCookieName, hasUserKeys } from '../sdk/cookieHelpers';
 import {
   addClasses,
   removeClasses,
   restoreWidgetInDOM,
 } from '../sdk/DOMHelpers';
-import { setCookieWithDomain } from '../sdk/cookieHelpers';
 import { SDK_SET_BUBBLE_VISIBILITY } from 'shared/constants/sharedFrameEvents';
 
 const runSDK = ({ baseUrl, websiteToken }) => {
@@ -114,26 +109,16 @@ const runSDK = ({ baseUrl, websiteToken }) => {
         throw new Error('Identifier should be a string or a number');
       }
 
-      if (!hasUserKeys(user)) {
+      if (!user || !hasUserKeys(user)) {
         throw new Error(
           'User object should have one of the keys [avatar_url, email, name]'
         );
       }
 
-      const userCookieName = getUserCookieName();
-      const existingCookieValue = Cookies.get(userCookieName);
-      const hashToBeStored = computeHashForUserData({ identifier, user });
-      if (hashToBeStored === existingCookieValue) {
-        return;
-      }
-
       window.$tuntas.identifier = identifier;
       window.$tuntas.user = user;
-      IFrameHelper.sendMessage('set-user', { identifier, user });
-
-      setCookieWithDomain(userCookieName, hashToBeStored, {
-        baseDomain,
-      });
+      // Before the widget has loaded, the loaded event sends the user instead.
+      IFrameHelper.syncUser();
     },
 
     setCustomAttributes(customAttributes = {}) {
@@ -199,6 +184,11 @@ const runSDK = ({ baseUrl, websiteToken }) => {
 
       Cookies.remove('cw_conversation');
       Cookies.remove(getUserCookieName());
+      // A reset logs the customer out: the reloaded widget must not identify them again, and a setUser for the
+      // next customer waits for the reloaded widget instead of messaging the one being replaced.
+      window.$tuntas.identifier = undefined;
+      window.$tuntas.user = undefined;
+      window.$tuntas.hasLoaded = false;
 
       const iframe = IFrameHelper.getAppFrame();
       iframe.src = IFrameHelper.getUrl({
@@ -209,6 +199,19 @@ const runSDK = ({ baseUrl, websiteToken }) => {
       window.$tuntas.resetTriggered = true;
     },
   };
+
+  // A website that already knows its logged-in customer passes them as tuntasSettings.user
+  // ({ identifier, identifier_hash, name, email, phone_number, avatar_url, custom_attributes }), so the widget
+  // starts the chat already knowing who it is. It goes through setUser; an invalid object must not stop the widget.
+  if (tuntasSettings.user) {
+    const { identifier, ...user } = tuntasSettings.user;
+    try {
+      window.$tuntas.setUser(identifier, user);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`Tuntas: tuntasSettings.user ignored. ${error.message}`);
+    }
+  }
 
   IFrameHelper.createFrame({
     baseUrl,

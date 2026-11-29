@@ -2,7 +2,11 @@ import md5 from 'md5';
 import Cookies from 'js-cookie';
 
 const REQUIRED_USER_KEYS = ['avatar_url', 'email', 'name'];
-const ALLOWED_USER_ATTRIBUTES = [...REQUIRED_USER_KEYS, 'identifier_hash'];
+const HASHED_USER_ATTRIBUTES = [
+  ...REQUIRED_USER_KEYS,
+  'identifier_hash',
+  'phone_number',
+];
 
 export const getUserCookieName = () => {
   const SET_USER_COOKIE_PREFIX = 'cw_user_';
@@ -10,12 +14,16 @@ export const getUserCookieName = () => {
   return `${SET_USER_COOKIE_PREFIX}${websiteIdentifier}`;
 };
 
+// The user cookie keeps a hash of this string, so a page load that passes unchanged details sends nothing.
 export const getUserString = ({ identifier = '', user }) => {
-  const userStringWithSortedKeys = ALLOWED_USER_ATTRIBUTES.reduce(
+  const userStringWithSortedKeys = HASHED_USER_ATTRIBUTES.reduce(
     (acc, key) => `${acc}${key}${user[key] || ''}`,
     ''
   );
-  return `${userStringWithSortedKeys}identifier${identifier}`;
+  const customAttributes = user.custom_attributes
+    ? JSON.stringify(user.custom_attributes)
+    : '';
+  return `${userStringWithSortedKeys}custom_attributes${customAttributes}identifier${identifier}`;
 };
 
 export const computeHashForUserData = (...args) => md5(getUserString(...args));

@@ -17,11 +17,7 @@ export default {
   mixins: [configMixin],
   data() {
     return {
-      showPopoutButton: false,
-      scrollPosition: 0,
-      ticking: true,
       disableBranding: window.tuntasWebChannel.disableBranding || false,
-      requestID: null,
     };
   },
   computed: {
@@ -29,9 +25,6 @@ export default {
       appConfig: 'appConfig/getAppConfig',
       availableAgents: 'agent/availableAgents',
     }),
-    portal() {
-      return window.tuntasWebChannel.portal;
-    },
     isHeaderCollapsed() {
       if (!this.hasIntroText) {
         return true;
@@ -54,48 +47,10 @@ export default {
     isOnHomeView() {
       return ['home'].includes(this.$route.name);
     },
-    opacityClass() {
-      if (this.isHeaderCollapsed) {
-        return {};
-      }
-      if (this.scrollPosition > 30) {
-        return { 'opacity-30': true };
-      }
-      if (this.scrollPosition > 25) {
-        return { 'opacity-40': true };
-      }
-      if (this.scrollPosition > 20) {
-        return { 'opacity-60': true };
-      }
-      if (this.scrollPosition > 15) {
-        return { 'opacity-80': true };
-      }
-      if (this.scrollPosition > 10) {
-        return { 'opacity-90': true };
-      }
-      return {};
-    },
-  },
-  mounted() {
-    this.$el.addEventListener('scroll', this.updateScrollPosition);
-  },
-  unmounted() {
-    this.$el.removeEventListener('scroll', this.updateScrollPosition);
-    cancelAnimationFrame(this.requestID);
   },
   methods: {
     closeWindow() {
       IFrameHelper.sendMessage({ event: 'closeWindow' });
-    },
-    updateScrollPosition(event) {
-      this.scrollPosition = event.target.scrollTop;
-      if (!this.ticking) {
-        this.requestID = window.requestAnimationFrame(() => {
-          this.ticking = false;
-        });
-
-        this.ticking = true;
-      }
     },
   },
 };
@@ -103,38 +58,28 @@ export default {
 
 <template>
   <div
-    class="w-full h-full bg-n-slate-2 dark:bg-n-solid-1"
+    class="w-full h-full bg-n-background"
     :class="{ 'overflow-auto': isOnHomeView }"
     @keydown.esc="closeWindow"
   >
     <div class="relative flex flex-col h-full">
-      <div
-        :class="{
-          expanded: !isHeaderCollapsed,
-          collapsed: isHeaderCollapsed,
-          'shadow-[0_10px_15px_-16px_rgba(50,50,93,0.08),0_4px_6px_-8px_rgba(50,50,93,0.04)]':
-            isHeaderCollapsed,
-          ...opacityClass,
-        }"
-      >
-        <ChatHeaderExpanded
-          v-if="!isHeaderCollapsed"
-          :intro-heading="appConfig.welcomeTitle || channelConfig.welcomeTitle"
-          :intro-body="
-            appConfig.welcomeDescription || channelConfig.welcomeTagline
-          "
-          :avatar-url="channelConfig.avatarUrl"
-          :show-popout-button="appConfig.showPopoutButton"
-        />
-        <ChatHeader
-          v-if="isHeaderCollapsed"
-          :title="channelConfig.websiteName"
-          :avatar-url="channelConfig.avatarUrl"
-          :show-popout-button="appConfig.showPopoutButton"
-          :available-agents="availableAgents"
-          :show-back-button="showBackButton"
-        />
-      </div>
+      <ChatHeaderExpanded
+        v-if="!isHeaderCollapsed"
+        :intro-heading="appConfig.welcomeTitle || channelConfig.welcomeTitle"
+        :intro-body="
+          appConfig.welcomeDescription || channelConfig.welcomeTagline
+        "
+        :avatar-url="channelConfig.avatarUrl"
+        :show-popout-button="appConfig.showPopoutButton"
+      />
+      <ChatHeader
+        v-else
+        :title="channelConfig.websiteName"
+        :avatar-url="channelConfig.avatarUrl"
+        :show-popout-button="appConfig.showPopoutButton"
+        :available-agents="availableAgents"
+        :show-back-button="showBackButton"
+      />
       <Banner />
       <router-view />
 

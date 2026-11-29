@@ -1,7 +1,6 @@
 <script>
 import { mapActions, mapGetters } from 'vuex';
-import { getContrastingTextColor } from '@chatwoot/utils';
-import CustomButton from 'shared/components/Button.vue';
+import WidgetButton from 'widget/components/WidgetButton.vue';
 import FooterReplyTo from 'widget/components/FooterReplyTo.vue';
 import ChatInputWrap from 'widget/components/ChatInputWrap.vue';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
@@ -16,7 +15,7 @@ const TRANSCRIPT_COOLDOWN_MS = 15000;
 export default {
   components: {
     ChatInputWrap,
-    CustomButton,
+    WidgetButton,
     FooterReplyTo,
   },
   setup() {
@@ -34,14 +33,9 @@ export default {
   computed: {
     ...mapGetters({
       conversationAttributes: 'conversationAttributes/getConversationParams',
-      widgetColor: 'appConfig/getWidgetColor',
       conversationSize: 'conversation/getConversationSize',
       currentUser: 'contacts/getCurrentUser',
-      isWidgetStyleFlat: 'appConfig/isWidgetStyleFlat',
     }),
-    textColor() {
-      return getContrastingTextColor(this.widgetColor);
-    },
     hideReplyBox() {
       const { allowMessagesAfterResolved } = window.tuntasWebChannel;
       const { status } = this.conversationAttributes;
@@ -136,10 +130,9 @@ export default {
 <template>
   <footer
     v-if="!hideReplyBox"
-    class="relative z-50 mb-1"
+    class="relative z-50 pb-1"
     :class="{
-      'rounded-lg': !isWidgetStyleFlat,
-      'pt-2.5 shadow-[0px_-20px_20px_1px_rgba(0,_0,_0,_0.05)] dark:shadow-[0px_-20px_20px_1px_rgba(0,_0,_0,_0.15)] rounded-t-none':
+      'pt-2.5 shadow-[0px_-20px_20px_1px_rgba(0,_0,_0,_0.05)] dark:shadow-[0px_-20px_20px_1px_rgba(0,_0,_0,_0.15)]':
         hasReplyTo,
     }"
   >
@@ -149,29 +142,22 @@ export default {
       @dismiss="inReplyTo = null"
     />
     <ChatInputWrap
-      class="shadow-sm"
       :on-send-message="handleSendMessage"
       :on-send-attachment="handleSendAttachment"
     />
   </footer>
-  <div v-else>
-    <CustomButton
-      class="font-medium"
-      block
-      :bg-color="widgetColor"
-      :text-color="textColor"
-      @click="startNewConversation"
-    >
+  <div v-else class="flex flex-col items-center gap-1 pb-1">
+    <WidgetButton block @click="startNewConversation">
       {{ $t('START_NEW_CONVERSATION') }}
-    </CustomButton>
-    <CustomButton
+    </WidgetButton>
+    <WidgetButton
       v-if="showEmailTranscriptButton"
-      type="clear"
-      class="font-normal"
-      :disabled="isSendingTranscript || transcriptCooldown"
+      variant="ghost"
+      :loading="isSendingTranscript"
+      :disabled="transcriptCooldown"
       @click="sendTranscript"
     >
       {{ $t('EMAIL_TRANSCRIPT.BUTTON_TEXT') }}
-    </CustomButton>
+    </WidgetButton>
   </div>
 </template>

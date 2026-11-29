@@ -128,4 +128,37 @@ RSpec.describe ContactInbox do
       end
     end
   end
+
+  describe '#record_identity_source!' do
+    let(:contact_inbox) { create(:contact_inbox) }
+
+    it 'records the first source of the session' do
+      contact_inbox.record_identity_source!('pre_chat_form')
+
+      expect(contact_inbox.reload.identity_source).to eq('pre_chat_form')
+    end
+
+    it 'moves to a stronger source' do
+      contact_inbox.update!(identity_source: 'pre_chat_form')
+
+      contact_inbox.record_identity_source!('website_verified')
+
+      expect(contact_inbox.reload.identity_source).to eq('website_verified')
+    end
+
+    it 'keeps a stronger source when a weaker one arrives later' do
+      contact_inbox.update!(identity_source: 'website_verified')
+
+      contact_inbox.record_identity_source!('website_unverified')
+      contact_inbox.record_identity_source!('pre_chat_form')
+
+      expect(contact_inbox.reload.identity_source).to eq('website_verified')
+    end
+
+    it 'rejects values outside the known sources' do
+      contact_inbox.identity_source = 'guess'
+
+      expect(contact_inbox).not_to be_valid
+    end
+  end
 end

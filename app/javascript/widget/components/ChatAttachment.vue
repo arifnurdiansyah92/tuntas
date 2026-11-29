@@ -1,20 +1,18 @@
 <script>
 import FileUpload from 'vue-upload-component';
-import Spinner from 'shared/components/Spinner.vue';
 import {
   checkFileSizeLimit,
   resolveMaximumFileUploadSize,
 } from 'shared/helpers/FileHelper';
 import { ALLOWED_FILE_TYPES } from 'shared/constants/messages';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
-import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 import { DirectUpload } from 'activestorage';
 import { mapGetters } from 'vuex';
 import { emitter } from 'shared/helpers/mitt';
 import { useAttachments } from '../composables/useAttachments';
 
 export default {
-  components: { FluentIcon, FileUpload, Spinner },
+  components: { FileUpload },
   props: {
     onAttach: {
       type: Function,
@@ -159,9 +157,18 @@ export default {
     }"
     @input-file="onFileUpload"
   >
-    <button class="min-h-8 min-w-8 flex items-center justify-center">
-      <FluentIcon v-if="!isUploading.image" icon="attach" />
-      <Spinner v-if="isUploading" size="small" />
+    <button
+      class="widget-icon-button"
+      :aria-label="$t('ATTACH_FILE')"
+      :title="$t('ATTACH_FILE')"
+    >
+      <span
+        class="size-[18px]"
+        :class="
+          isUploading ? 'i-lucide-loader-circle animate-spin' : 'i-lucide-paperclip'
+        "
+        aria-hidden="true"
+      />
     </button>
   </FileUpload>
 </template>
