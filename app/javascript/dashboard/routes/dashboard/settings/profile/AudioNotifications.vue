@@ -11,6 +11,9 @@ import { useI18n } from 'vue-i18n';
 import camelcaseKeys from 'camelcase-keys';
 import { initializeAudioAlerts } from 'dashboard/helper/scriptHelpers';
 import { useStoreGetters } from 'dashboard/composables/store';
+import { CALL_SOUND_URL } from 'dashboard/composables/useQueueCalls';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import NextButton from 'dashboard/components-next/button/Button.vue';
 
 const getters = useStoreGetters();
 const currentUser = computed(() => getters.getCurrentUser.value);
@@ -87,10 +90,44 @@ const handleAudioAlertConditions = (id, value) => {
 const handleAudioToneChange = value => {
   handleAudioConfigChange({ notification_tone: value });
 };
+
+// The ring for chats waiting for an agent (new chats and Tuntas AI handoffs) is on unless the agent turns it off.
+const queueRingEnabled = computed({
+  get: () => uiSettings.value?.call_ring_enabled !== false,
+  set: value => {
+    updateUISettings({ call_ring_enabled: value });
+    useAlert(t('PROFILE_SETTINGS.FORM.API.UPDATE_SUCCESS'));
+  },
+});
+const playQueueRing = () => {
+  new Audio(CALL_SOUND_URL).play().catch(() => {});
+};
 </script>
 
 <template>
   <div id="profile-settings-notifications" class="flex flex-col gap-6">
+    <section
+      class="flex items-start justify-between gap-6 p-4 border rounded-xl border-n-strong bg-n-solid-1 shadow-sm"
+    >
+      <div class="min-w-0">
+        <h3 id="queue-ring-title" class="text-sm font-medium text-n-slate-12">
+          {{ $t(`${i18nKeyPrefix}.QUEUE_RING.TITLE`) }}
+        </h3>
+        <p class="mt-1 text-sm text-n-slate-11 max-w-prose">
+          {{ $t(`${i18nKeyPrefix}.QUEUE_RING.DESCRIPTION`) }}
+        </p>
+        <NextButton
+          class="mt-3"
+          size="sm"
+          variant="outline"
+          color="slate"
+          icon="i-lucide-volume-2"
+          :label="$t(`${i18nKeyPrefix}.QUEUE_RING.TEST`)"
+          @click="playQueueRing"
+        />
+      </div>
+      <Switch v-model="queueRingEnabled" aria-labelledby="queue-ring-title" />
+    </section>
     <AudioAlertTone
       :value="alertTone"
       :label="$t(`${i18nKeyPrefix}.DEFAULT_TONE.TITLE`)"

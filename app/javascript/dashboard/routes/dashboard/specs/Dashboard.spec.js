@@ -22,6 +22,16 @@ vi.mock('dashboard/stores/calls', () => ({
   useCallsStore: () => ({ hasActiveCall: false, hasIncomingCall: false }),
 }));
 
+// The ringer for chats waiting for an agent has its own specs; here it only needs to stay out of the way.
+vi.mock('dashboard/composables/useQueueCalls', async importOriginal => ({
+  ...(await importOriginal()),
+  useQueueCallRinger: vi.fn(),
+}));
+
+vi.mock('dashboard/components-next/Conversation/QueueCallStrip.vue', () => ({
+  default: { name: 'QueueCallStrip', render: () => null },
+}));
+
 const RoutedContent = { template: '<div class="routed-content" />' };
 
 const ROUTES = [

@@ -25,7 +25,9 @@ import CopilotLauncher from 'dashboard/components-next/copilot/CopilotLauncher.v
 import CopilotContainer from 'dashboard/components/copilot/CopilotContainer.vue';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
+import QueueCallStrip from 'dashboard/components-next/Conversation/QueueCallStrip.vue';
 import { useCallsStore } from 'dashboard/stores/calls';
+import { useQueueCallRinger } from 'dashboard/composables/useQueueCalls';
 
 export default {
   components: {
@@ -38,6 +40,7 @@ export default {
     CopilotContainer,
     FloatingCallWidget,
     MobileSidebarLauncher,
+    QueueCallStrip,
   },
   setup() {
     const upgradePageRef = ref(null);
@@ -45,6 +48,8 @@ export default {
     const { accountId } = useAccount();
     const { width: windowWidth } = useWindowSize();
     const callsStore = useCallsStore();
+    // Chats waiting for a human ring until someone opens them, on every dashboard page.
+    useQueueCallRinger();
 
     return {
       uiSettings,
@@ -160,6 +165,7 @@ export default {
           @toggle="toggleMobileSidebar"
         />
         <CopilotContainer />
+        <QueueCallStrip floating />
         <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />
       </template>
       <CommandBar :is-paywalled="isAccountPaywalled" />
