@@ -226,8 +226,12 @@ export const colors = {
     },
 
     black: '#000000',
-    // Tuntas green; solid fills and outlines. Text in the brand color uses n-blue-11, which keeps contrast in dark mode.
-    brand: 'rgb(var(--brand) / <alpha-value>)',
+    // Tuntas ink (cream in dark mode) for solid fills and outlines of primary actions; text and icons on it use
+    // n-brand-foreground. The logo's amber accent lives on the blue/iris scales: amber text and icons use n-blue-11.
+    brand: {
+      DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+      foreground: 'rgb(var(--brand-foreground) / <alpha-value>)',
+    },
     // The called state (a chat ringing for a human) and the counter display that shows its queue number
     called: {
       DEFAULT: 'rgb(var(--called) / <alpha-value>)',

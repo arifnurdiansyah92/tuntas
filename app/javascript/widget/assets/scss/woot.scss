@@ -159,7 +159,7 @@ blockquote {
 }
 
 .button {
-  @apply appearance-none inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg border border-solid border-transparent bg-n-brand text-white text-sm font-medium leading-none shadow-sm cursor-pointer select-none whitespace-nowrap no-underline outline-none transition-[background-color,box-shadow,opacity] duration-150 hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)];
+  @apply appearance-none inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg border border-solid border-transparent bg-n-brand text-n-brand-foreground text-sm font-medium leading-none shadow-sm cursor-pointer select-none whitespace-nowrap no-underline outline-none transition-[background-color,box-shadow,opacity] duration-150 hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-[color:var(--widget-ring)];
 
   &[disabled],
   &:disabled,

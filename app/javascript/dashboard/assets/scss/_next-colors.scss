@@ -2,45 +2,45 @@
 @layer base {
   // NEXT COLORS START
   :root {
-    // slate
-    --slate-1: 252 252 252;
-    --slate-2: 250 250 250;
-    --slate-3: 244 244 245;
-    --slate-4: 239 239 241;
-    --slate-5: 228 228 231;
-    --slate-6: 228 228 231;
-    --slate-7: 212 212 216;
-    --slate-8: 161 161 170;
-    --slate-9: 128 128 137;
-    --slate-10: 113 113 122;
-    --slate-11: 92 92 101;
-    --slate-12: 31 41 51;
+    // slate: the logo's warm neutrals (cream #F5F1EA, border #E6E0D6) up to its ink #0E1412
+    --slate-1: 253 252 249;
+    --slate-2: 250 248 244;
+    --slate-3: 245 241 234;
+    --slate-4: 239 234 225;
+    --slate-5: 230 224 214;
+    --slate-6: 230 224 214;
+    --slate-7: 213 205 191;
+    --slate-8: 169 159 143;
+    --slate-9: 140 131 118;
+    --slate-10: 110 103 92;
+    --slate-11: 87 81 74;
+    --slate-12: 14 20 18;
 
-    --iris-1: 250 253 252;
-    --iris-2: 242 250 247;
-    --iris-3: 230 245 239;
-    --iris-4: 214 238 229;
-    --iris-5: 196 229 217;
-    --iris-6: 172 216 200;
-    --iris-7: 140 198 177;
-    --iris-8: 94 172 145;
-    --iris-9: 14 122 95;
-    --iris-10: 11 108 84;
-    --iris-11: 10 104 81;
-    --iris-12: 9 51 41;
+    --iris-1: 255 253 248;
+    --iris-2: 254 249 238;
+    --iris-3: 252 242 220;
+    --iris-4: 250 233 198;
+    --iris-5: 246 222 172;
+    --iris-6: 240 207 141;
+    --iris-7: 233 189 104;
+    --iris-8: 226 170 60;
+    --iris-9: 229 160 25;
+    --iris-10: 212 145 14;
+    --iris-11: 138 88 0;
+    --iris-12: 74 49 6;
 
-    --blue-1: 250 253 252;
-    --blue-2: 242 250 247;
-    --blue-3: 230 245 239;
-    --blue-4: 214 238 229;
-    --blue-5: 196 229 217;
-    --blue-6: 172 216 200;
-    --blue-7: 140 198 177;
-    --blue-8: 94 172 145;
-    --blue-9: 14 122 95;
-    --blue-10: 11 108 84;
-    --blue-11: 10 104 81;
-    --blue-12: 9 51 41;
+    --blue-1: 255 253 248;
+    --blue-2: 254 249 238;
+    --blue-3: 252 242 220;
+    --blue-4: 250 233 198;
+    --blue-5: 246 222 172;
+    --blue-6: 240 207 141;
+    --blue-7: 233 189 104;
+    --blue-8: 226 170 60;
+    --blue-9: 229 160 25;
+    --blue-10: 212 145 14;
+    --blue-11: 138 88 0;
+    --blue-12: 74 49 6;
 
     --ruby-1: 255 252 253;
     --ruby-2: 255 247 248;
@@ -55,18 +55,18 @@
     --ruby-11: 202 36 77;
     --ruby-12: 100 23 43;
 
-    --amber-1: 254 253 251;
-    --amber-2: 254 251 233;
-    --amber-3: 255 247 194;
-    --amber-4: 255 238 156;
-    --amber-5: 251 229 119;
-    --amber-6: 243 214 115;
-    --amber-7: 233 193 98;
-    --amber-8: 226 163 54;
-    --amber-9: 255 197 61;
-    --amber-10: 255 186 24;
-    --amber-11: 171 100 0;
-    --amber-12: 79 52 34;
+    --amber-1: 255 253 248;
+    --amber-2: 254 249 238;
+    --amber-3: 252 242 220;
+    --amber-4: 250 233 198;
+    --amber-5: 246 222 172;
+    --amber-6: 240 207 141;
+    --amber-7: 233 189 104;
+    --amber-8: 226 170 60;
+    --amber-9: 229 160 25;
+    --amber-10: 212 145 14;
+    --amber-11: 138 88 0;
+    --amber-12: 74 49 6;
 
     --teal-1: 250 254 253;
     --teal-2: 243 251 249;
@@ -107,52 +107,55 @@
     --violet-11: 101 85 183;
     --violet-12: 47 38 95;
 
-    --background-color: 250 250 250;
+    --background-color: 250 248 244;
     --surface-1: 255 255 255;
     --surface-2: 255 255 255;
     --surface-active: 255 255 255;
     --background-input-box: 0, 0, 0, 0.03;
-    --text-blue: 9 51 41;
+    --text-blue: 74 49 6;
     --text-purple: 2 4 49;
     --text-amber: 37 24 1;
-    --border-container: 228 228 231;
-    --border-strong: 228 228 231;
-    --border-weak: 239 239 241;
-    --border-blue-strong: 10 70 55;
+    --border-container: 230 224 214;
+    --border-strong: 230 224 214;
+    --border-weak: 239 234 225;
+    --border-blue-strong: 138 88 0;
     --solid-1: 255 255 255;
     --solid-2: 255 255 255;
     --solid-3: 255 255 255;
     --solid-active: 255 255 255;
-    --solid-amber: 255 228 181;
-    --solid-blue: 214 238 229;
-    --solid-blue-2: 250 253 252;
-    --solid-iris: 230 245 239;
+    --solid-amber: 250 233 198;
+    --solid-blue: 233 238 235;
+    --solid-blue-2: 248 250 249;
+    --solid-iris: 251 241 220;
     --solid-purple: 230 231 255;
     --solid-red: 254 200 201;
-    --solid-amber-button: 255 221 141;
+    --solid-amber-button: 246 222 172;
     --card-color: 255 255 255;
     --overlay: 0, 0, 0, 0.12;
     --overlay-avatar: 255, 255, 255, 0.67;
     --button-color: 255 255 255;
     --button-hover-color: 255, 255, 255, 0.2;
-    --label-background: 244 244 245;
+    --label-background: 245 241 234;
     --label-border: 0, 0, 0, 0.04;
 
-    --alpha-1: 215, 215, 215, 0.22;
-    --alpha-2: 196, 197, 198, 0.22;
+    --alpha-1: 214, 205, 190, 0.22;
+    --alpha-2: 190, 182, 168, 0.22;
     --alpha-3: 255, 255, 255, 0.96;
     --black-alpha-1: 0, 0, 0, 0.12;
     --black-alpha-2: 0, 0, 0, 0.04;
-    --border-blue: 14, 122, 95, 0.5;
+    --border-blue: 229, 160, 25, 0.5;
     --white-alpha: 255, 255, 255, 0.8;
 
-    // Tuntas brand (solid fills; text uses --blue-11) and the called state: a ringing chat, shown on a counter display
-    --brand: 14 122 95;
-    --called: 245 158 11;
-    --called-surface: 255 251 235;
-    --called-border: 253 230 138;
-    --called-text: 180 83 9;
-    --display: 31 41 51;
+    // Tuntas brand from the logo: ink fills primary actions (--brand-foreground is the text on them); the old blue/iris
+    // scales carry the logo's amber accent (text in it uses --blue-11). The called state, a ringing chat shown on the
+    // ink counter display, is the queue display's red.
+    --brand: 14 20 18;
+    --brand-foreground: 250 248 244;
+    --called: 226 72 43;
+    --called-surface: 254 242 238;
+    --called-border: 248 205 191;
+    --called-text: 174 48 21;
+    --display: 14 20 18;
 
     // Voice call widget - light mode
     --call-widget: 33, 34, 38, 0.95;
@@ -162,45 +165,45 @@
   }
 
   .dark {
-    // slate
-    --slate-1: 9 9 11;
-    --slate-2: 17 17 19;
-    --slate-3: 24 24 27;
-    --slate-4: 31 31 35;
-    --slate-5: 39 39 42;
-    --slate-6: 39 39 42;
-    --slate-7: 52 52 58;
-    --slate-8: 63 63 70;
-    --slate-9: 113 113 122;
-    --slate-10: 134 134 143;
-    --slate-11: 161 161 170;
-    --slate-12: 250 250 250;
+    // slate: ink grounds up to the logo's cream text
+    --slate-1: 10 14 13;
+    --slate-2: 14 20 18;
+    --slate-3: 26 33 30;
+    --slate-4: 33 41 37;
+    --slate-5: 43 52 48;
+    --slate-6: 43 52 48;
+    --slate-7: 58 68 63;
+    --slate-8: 74 84 79;
+    --slate-9: 122 118 110;
+    --slate-10: 156 151 141;
+    --slate-11: 189 183 172;
+    --slate-12: 245 241 234;
 
-    --iris-1: 12 19 17;
-    --iris-2: 16 26 23;
-    --iris-3: 15 42 35;
-    --iris-4: 10 55 45;
-    --iris-5: 14 68 55;
-    --iris-6: 22 82 67;
-    --iris-7: 30 101 83;
-    --iris-8: 36 126 103;
-    --iris-9: 14 122 95;
-    --iris-10: 22 138 108;
-    --iris-11: 92 207 168;
-    --iris-12: 190 240 222;
+    --iris-1: 20 17 10;
+    --iris-2: 27 22 12;
+    --iris-3: 42 35 18;
+    --iris-4: 56 44 16;
+    --iris-5: 72 55 18;
+    --iris-6: 92 69 22;
+    --iris-7: 117 86 27;
+    --iris-8: 150 108 30;
+    --iris-9: 229 160 25;
+    --iris-10: 240 177 52;
+    --iris-11: 240 188 87;
+    --iris-12: 250 228 180;
 
-    --blue-1: 12 19 17;
-    --blue-2: 16 26 23;
-    --blue-3: 15 42 35;
-    --blue-4: 10 55 45;
-    --blue-5: 14 68 55;
-    --blue-6: 22 82 67;
-    --blue-7: 30 101 83;
-    --blue-8: 36 126 103;
-    --blue-9: 14 122 95;
-    --blue-10: 22 138 108;
-    --blue-11: 92 207 168;
-    --blue-12: 190 240 222;
+    --blue-1: 20 17 10;
+    --blue-2: 27 22 12;
+    --blue-3: 42 35 18;
+    --blue-4: 56 44 16;
+    --blue-5: 72 55 18;
+    --blue-6: 92 69 22;
+    --blue-7: 117 86 27;
+    --blue-8: 150 108 30;
+    --blue-9: 229 160 25;
+    --blue-10: 240 177 52;
+    --blue-11: 240 188 87;
+    --blue-12: 250 228 180;
 
     --ruby-1: 25 17 19;
     --ruby-2: 30 21 23;
@@ -215,18 +218,18 @@
     --ruby-11: 255 148 157;
     --ruby-12: 254 210 225;
 
-    --amber-1: 22 18 12;
-    --amber-2: 29 24 15;
-    --amber-3: 48 32 8;
-    --amber-4: 63 39 0;
-    --amber-5: 77 48 0;
-    --amber-6: 92 61 5;
-    --amber-7: 113 79 25;
-    --amber-8: 143 100 36;
-    --amber-9: 255 197 61;
-    --amber-10: 255 214 10;
-    --amber-11: 255 202 22;
-    --amber-12: 255 231 179;
+    --amber-1: 20 17 10;
+    --amber-2: 27 22 12;
+    --amber-3: 42 35 18;
+    --amber-4: 56 44 16;
+    --amber-5: 72 55 18;
+    --amber-6: 92 69 22;
+    --amber-7: 117 86 27;
+    --amber-8: 150 108 30;
+    --amber-9: 229 160 25;
+    --amber-10: 240 177 52;
+    --amber-11: 240 188 87;
+    --amber-12: 250 228 180;
 
     --teal-1: 13 21 20;
     --teal-2: 17 28 27;
@@ -267,52 +270,53 @@
     --violet-11: 169 153 236;
     --violet-12: 226 221 254;
 
-    --background-color: 24 24 27;
-    --surface-1: 9 9 11;
-    --surface-2: 17 17 19;
-    --surface-active: 39 39 42;
+    --background-color: 20 27 24;
+    --surface-1: 14 20 18;
+    --surface-2: 20 27 24;
+    --surface-active: 43 52 48;
     --background-input-box: 255, 255, 255, 0.02;
-    --text-blue: 190 240 222;
+    --text-blue: 250 228 180;
     --text-purple: 232 233 254;
     --text-amber: 255 247 234;
-    --border-strong: 39 39 42;
-    --border-weak: 31 31 35;
-    --border-blue-strong: 172 216 200;
-    --solid-1: 17 17 19;
-    --solid-2: 24 24 27;
-    --solid-3: 39 39 42;
-    --solid-active: 39 39 42;
-    --solid-amber: 56 50 41;
-    --solid-blue: 15 42 35;
-    --solid-blue-2: 20 28 25;
-    --solid-iris: 15 42 35;
+    --border-strong: 43 52 48;
+    --border-weak: 33 41 37;
+    --border-blue-strong: 240 188 87;
+    --solid-1: 20 27 24;
+    --solid-2: 26 33 30;
+    --solid-3: 43 52 48;
+    --solid-active: 43 52 48;
+    --solid-amber: 56 44 16;
+    --solid-blue: 28 37 34;
+    --solid-blue-2: 22 29 27;
+    --solid-iris: 42 35 18;
     --solid-purple: 51 51 107;
     --solid-red: 90 33 34;
     --solid-amber-button: 255 221 141;
-    --card-color: 24 24 27;
+    --card-color: 20 27 24;
     --overlay: 0, 0, 0, 0.4;
     --overlay-avatar: 0, 0, 0, 0.05;
-    --button-color: 39 39 42;
+    --button-color: 43 52 48;
     --button-hover-color: 0, 0, 0, 0.15;
-    --label-background: 39 39 42;
+    --label-background: 43 52 48;
     --label-border: 255, 255, 255, 0.03;
 
-    --alpha-1: 39, 39, 42, 0.8;
-    --alpha-2: 161, 161, 170, 0.12;
-    --alpha-3: 24, 24, 27, 0.95;
+    --alpha-1: 43, 52, 48, 0.8;
+    --alpha-2: 189, 183, 172, 0.12;
+    --alpha-3: 20, 27, 24, 0.95;
     --black-alpha-1: 0, 0, 0, 0.3;
     --black-alpha-2: 0, 0, 0, 0.2;
-    --border-blue: 14, 122, 95, 0.5;
+    --border-blue: 229, 160, 25, 0.5;
     --border-container: 255, 255, 255, 0.1;
     --white-alpha: 255, 255, 255, 0.1;
 
-    --brand: 14 122 95;
-    --called: 245 158 11;
-    --called-surface: 41 30 9;
-    --called-border: 92 61 5;
-    --called-text: 251 191 36;
-    // Raised zinc so the counter display stands off the dark ground (black would vanish into it)
-    --display: 39 39 42;
+    --brand: 245 241 234;
+    --brand-foreground: 14 20 18;
+    --called: 255 107 71;
+    --called-surface: 43 23 18;
+    --called-border: 110 45 30;
+    --called-text: 255 141 110;
+    // Raised ink so the counter display stands off the dark ground (the ground itself is ink)
+    --display: 33 41 37;
 
     // Voice call widget - dark mode
     --call-widget: 50, 53, 61, 1;

@@ -1045,7 +1045,7 @@ useEmitter(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, insertContentIntoEditor);
       }
 
       .ProseMirror-copilot svg {
-        @apply fill-n-violet-9 text-n-violet-9 stroke-none;
+        @apply fill-n-blue-11 text-n-blue-11 stroke-none;
       }
     }
   }
@@ -1106,7 +1106,7 @@ useEmitter(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, insertContentIntoEditor);
       @apply h-8 px-3;
 
       &[type='submit'] {
-        @apply bg-n-brand text-white hover:bg-n-brand/90;
+        @apply bg-n-brand text-n-brand-foreground hover:bg-n-brand/90;
       }
 
       &[type='button'] {
@@ -1205,7 +1205,7 @@ useEmitter(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, insertContentIntoEditor);
         }
 
         .ProseMirror-copilot svg {
-          @apply fill-n-violet-9 text-n-violet-9 stroke-none;
+          @apply fill-n-blue-11 text-n-blue-11 stroke-none;
         }
       }
 

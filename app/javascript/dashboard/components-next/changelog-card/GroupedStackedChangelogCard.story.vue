@@ -101,7 +101,7 @@ const resetDemo = () => {
         />
 
         <button
-          class="mt-3 px-3 py-1 text-xs font-medium bg-n-brand text-white rounded hover:bg-n-brand/80 transition"
+          class="mt-3 px-3 py-1 text-xs font-medium bg-n-brand text-n-brand-foreground rounded hover:bg-n-brand/80 transition"
           @click="resetDemo"
         >
           <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->

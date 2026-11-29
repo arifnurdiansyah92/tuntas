@@ -15,7 +15,7 @@
 #  website_url           :string
 #  welcome_tagline       :string
 #  welcome_title         :string
-#  widget_color          :string           default("#0E7A5F")
+#  widget_color          :string           default("#0E1412")
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
 #  account_id            :integer

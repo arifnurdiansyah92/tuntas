@@ -109,7 +109,7 @@ const handleDialogConfirm = async () => {
     slug: state.slug,
     custom_domain: state.domain,
     blob_id: state.avatarBlobId || null,
-    color: '#2781F6', // The default color is set to Tuntas brand color
+    color: '#0E1412', // The default color is the Tuntas ink from the logo
   };
   await createPortal(portal);
 };

@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tuntas">
-  <rect width="512" height="512" rx="96" fill="#0E7A5F"/>
-  <path d="M136 176h240M256 176v208" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tuntas">
+  <rect width="120" height="120" rx="30" fill="#0E1412"/>
+  <g transform="translate(15 6.75) scale(0.75)">
+    <path d="M26 34V62A17 17 0 0 0 60 62V58A17 17 0 0 1 94 58V80" fill="none" stroke="#F5F1EA" stroke-width="16" stroke-linejoin="round"/>
+    <circle cx="94" cy="99" r="9" fill="#E5A019"/>
+  </g>
 </svg>

@@ -251,8 +251,9 @@ onBeforeUnmount(() => {
       <div ref="editor" />
       <div class="flex items-center justify-end absolute end-2 bottom-2">
         <NextButton
-          class="bg-n-iris-9 text-white !rounded-full"
+          class="!rounded-full"
           icon="i-lucide-arrow-up"
+          amber
           solid
           sm
           @click="handleSubmit"

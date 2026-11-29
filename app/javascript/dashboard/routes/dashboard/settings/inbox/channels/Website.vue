@@ -18,7 +18,7 @@ export default {
     return {
       inboxName: '',
       channelWebsiteUrl: '',
-      channelWidgetColor: '#0E7A5F',
+      channelWidgetColor: '#0E1412',
       channelWelcomeTitle: '',
       channelWelcomeTagline: '',
       greetingEnabled: false,

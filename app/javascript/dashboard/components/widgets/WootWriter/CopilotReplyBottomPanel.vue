@@ -41,7 +41,7 @@ const handleSubmit = () => {
     />
     <NextButton
       :label="acceptLabel"
-      class="bg-n-iris-9 text-white"
+      amber
       solid
       sm
       :disabled="isGeneratingContent"

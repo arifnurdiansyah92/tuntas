@@ -104,7 +104,7 @@
 
   // A submit the gem renders without classes still reads as the primary action.
   [type='submit']:not([class]) {
-    @apply inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-n-brand px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-n-brand/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+    @apply inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-n-brand px-4 text-sm font-medium text-n-brand-foreground shadow-sm transition-colors hover:bg-n-brand/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
   }
 }
 
@@ -116,7 +116,7 @@
   }
 
   .sa-btn-primary {
-    @apply bg-n-brand text-white shadow-sm hover:bg-n-brand/90;
+    @apply bg-n-brand text-n-brand-foreground shadow-sm hover:bg-n-brand/90;
   }
 
   .sa-btn-outline {

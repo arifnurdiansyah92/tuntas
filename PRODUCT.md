@@ -37,7 +37,7 @@ A sovereign, self-hosted customer-experience platform: the company runs it on it
 
 ## Brand Commitments
 
-- Names: Tuntas, Tuntas AI. Logos in `public/brand-assets/` (`logo.svg`, `logo_dark.svg`, `logo_thumbnail.svg`); runtime branding comes from InstallationConfig (`INSTALLATION_NAME`, `LOGO`, `LOGO_DARK`, `LOGO_THUMBNAIL`, `BRAND_NAME`).
+- Names: Tuntas, Tuntas AI. Logo "Ligatur" (ink wordmark with an amber dot, `docs/logo`) in `public/brand-assets/` (`logo.svg`, `logo_dark.svg`, `logo_thumbnail.svg`); the UI palette follows it (ink, cream, amber); runtime branding comes from InstallationConfig (`INSTALLATION_NAME`, `LOGO`, `LOGO_DARK`, `LOGO_THUMBNAIL`, `BRAND_NAME`).
 - The user asked for the current shadcn/ui visual language for the product UI (binding visual constraint).
 
 ## Evidence on Hand

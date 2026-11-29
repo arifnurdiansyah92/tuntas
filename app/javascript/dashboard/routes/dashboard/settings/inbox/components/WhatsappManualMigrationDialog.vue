@@ -272,7 +272,7 @@ defineExpose({ open, close });
                   index < currentStep
                     ? 'bg-n-teal-9 text-white'
                     : index === currentStep
-                      ? 'bg-n-blue-9 text-white'
+                      ? 'bg-n-brand text-n-brand-foreground'
                       : 'bg-n-alpha-2 text-n-slate-11 outline outline-1 outline-n-container -outline-offset-1'
                 "
               >

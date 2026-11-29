@@ -41,7 +41,7 @@ export const SDK_CSS = `
 }
 
 .woot-widget-bubble {
-  background: #0E7A5F;
+  background: #0E1412;
   color: #FFFFFF;
   border-radius: 9999px;
   border-width: 0px;
