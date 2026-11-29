@@ -3,11 +3,7 @@ const MINUTE_IN_MILLI_SECONDS = 60000;
 const HOUR_IN_MILLI_SECONDS = MINUTE_IN_MILLI_SECONDS * 60;
 const DAY_IN_MILLI_SECONDS = HOUR_IN_MILLI_SECONDS * 24;
 
-import {
-  dynamicTime,
-  dateFormat,
-  shortTimestamp,
-} from 'shared/helpers/timeHelper';
+import { dateFormat, shortTimeAgo, timeAgo } from 'shared/helpers/timeHelper';
 
 export default {
   name: 'TimeAgo',
@@ -28,20 +24,33 @@ export default {
       type: [String, Number],
       default: '',
     },
+    // Show only the last activity (the creation time stays in the tooltip).
+    lastActivityOnly: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
-      lastActivityAtTimeAgo: dynamicTime(this.lastActivityTimestamp),
-      createdAtTimeAgo: dynamicTime(this.createdAtTimestamp),
+      lastActivityAtTimeAgo: timeAgo(this.lastActivityTimestamp),
+      createdAtTimeAgo: timeAgo(this.createdAtTimestamp),
       timer: null,
     };
   },
   computed: {
     lastActivityTime() {
-      return shortTimestamp(this.lastActivityAtTimeAgo);
+      // Recomputed with the relative text, which the auto refresh timer updates.
+      return (
+        this.lastActivityAtTimeAgo && shortTimeAgo(this.lastActivityTimestamp)
+      );
     },
     createdAtTime() {
-      return shortTimestamp(this.createdAtTimeAgo);
+      return this.createdAtTimeAgo && shortTimeAgo(this.createdAtTimestamp);
+    },
+    displayText() {
+      return this.lastActivityOnly
+        ? this.lastActivityTime
+        : `${this.createdAtTime} • ${this.lastActivityTime}`;
     },
     createdAt() {
       const createdTimeDiff = Date.now() - this.createdAtTimestamp * 1000;
@@ -73,15 +82,15 @@ export default {
   },
   watch: {
     lastActivityTimestamp() {
-      this.lastActivityAtTimeAgo = dynamicTime(this.lastActivityTimestamp);
+      this.lastActivityAtTimeAgo = timeAgo(this.lastActivityTimestamp);
     },
     createdAtTimestamp() {
-      this.createdAtTimeAgo = dynamicTime(this.createdAtTimestamp);
+      this.createdAtTimeAgo = timeAgo(this.createdAtTimestamp);
     },
     conversationId() {
       // Reset display values and timer when the row is recycled to a different conversation.
-      this.lastActivityAtTimeAgo = dynamicTime(this.lastActivityTimestamp);
-      this.createdAtTimeAgo = dynamicTime(this.createdAtTimestamp);
+      this.lastActivityAtTimeAgo = timeAgo(this.lastActivityTimestamp);
+      this.createdAtTimeAgo = timeAgo(this.createdAtTimestamp);
       if (this.isAutoRefreshEnabled) {
         clearTimeout(this.timer);
         this.createTimer();
@@ -99,8 +108,8 @@ export default {
   methods: {
     createTimer() {
       this.timer = setTimeout(() => {
-        this.lastActivityAtTimeAgo = dynamicTime(this.lastActivityTimestamp);
-        this.createdAtTimeAgo = dynamicTime(this.createdAtTimestamp);
+        this.lastActivityAtTimeAgo = timeAgo(this.lastActivityTimestamp);
+        this.createdAtTimeAgo = timeAgo(this.createdAtTimestamp);
         this.createTimer();
       }, this.refreshTime());
     },
@@ -127,6 +136,6 @@ export default {
     }"
     class="ml-auto leading-4 text-xxs text-n-slate-10 hover:text-n-slate-11"
   >
-    <span>{{ `${createdAtTime} • ${lastActivityTime}` }}</span>
+    <span>{{ displayText }}</span>
   </div>
 </template>

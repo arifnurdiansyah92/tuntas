@@ -12,6 +12,7 @@ import { useRouter } from 'vue-router';
 import { useStore } from 'dashboard/composables/store';
 import WootSnackbarBox from './components/SnackbarContainer.vue';
 import { setColorTheme } from './helper/themeHelper';
+import { setDateLocale } from 'shared/helpers/timeHelper';
 import { isOnOnboardingView } from 'v3/helpers/RouteHelper';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useFontSize } from 'dashboard/composables/useFontSize';
@@ -70,6 +71,13 @@ export default {
   },
 
   watch: {
+    // Dates and relative times follow the interface language.
+    '$i18n.locale': {
+      immediate: true,
+      handler(locale) {
+        setDateLocale(locale);
+      },
+    },
     currentAccountId: {
       immediate: true,
       handler() {

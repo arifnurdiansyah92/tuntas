@@ -6,7 +6,10 @@ import {
   messageStamp,
   messageTimestamp,
   relativeDayTimestamp,
+  setDateLocale,
+  shortTimeAgo,
   shortTimestamp,
+  timeAgo,
 } from 'shared/helpers/timeHelper';
 
 beforeEach(() => {
@@ -264,5 +267,47 @@ describe('#hasOneDayPassed', () => {
     const crossYearTimestamp = 1672401600;
 
     expect(hasOneDayPassed(crossYearTimestamp)).toBe(true);
+  });
+});
+
+describe('dates in the interface language', () => {
+  // 28 Nov 2026, 17:13 in the test time zone
+  const timestamp = new Date(2026, 10, 28, 17, 13).getTime() / 1000;
+
+  afterEach(() => setDateLocale('en'));
+
+  it('keeps English by default', () => {
+    expect(messageStamp(timestamp, 'h:mm a')).toEqual('5:13 PM');
+    expect(dateFormat(timestamp, 'MMM d, yyyy')).toEqual('Nov 28, 2026');
+  });
+
+  it('writes Indonesian with the day first and a 24-hour clock', () => {
+    setDateLocale('id');
+    expect(messageStamp(timestamp, 'h:mm a')).toEqual('17.13');
+    expect(dateFormat(timestamp, 'MMM d, yyyy')).toEqual('28 Nov 2026');
+    expect(messageStamp(timestamp, 'LLL d y, h:mm a')).toEqual(
+      '28 Nov 2026, 17.13'
+    );
+  });
+
+  it('says relative times in Indonesian', () => {
+    setDateLocale('id');
+    const thirteenMinutesAgo = new Date(Date.now() - 13 * 60 * 1000);
+    expect(timeAgo(thirteenMinutesAgo)).toEqual('13 menit yang lalu');
+  });
+
+  it('shortens ages per language without parsing English text', () => {
+    const now = 1_800_000_000 * 1000;
+    const ago = seconds => now / 1000 - seconds;
+    expect(shortTimeAgo(ago(20), now)).toEqual('now');
+    expect(shortTimeAgo(ago(5 * 60), now)).toEqual('5m');
+    expect(shortTimeAgo(ago(7 * 3600), now)).toEqual('7h');
+    expect(shortTimeAgo(ago(3 * 86400), now)).toEqual('3d');
+    setDateLocale('id-ID');
+    expect(shortTimeAgo(ago(20), now)).toEqual('baru');
+    expect(shortTimeAgo(ago(5 * 60), now)).toEqual('5mnt');
+    expect(shortTimeAgo(ago(7 * 3600), now)).toEqual('7j');
+    expect(shortTimeAgo(ago(3 * 86400), now)).toEqual('3hr');
+    expect(shortTimeAgo(0, now)).toEqual('');
   });
 });

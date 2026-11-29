@@ -8,6 +8,31 @@ import {
   formatDistanceToNow,
   differenceInDays,
 } from 'date-fns';
+import { id as idLocale } from 'date-fns/locale';
+
+// Dates follow the interface language. English is the default; Indonesian writes the day before the month and uses a
+// 24-hour clock with a dot ("28 Nov 2026, 17.13"). App.vue sets the language whenever the UI locale changes.
+const DATE_LOCALES = { id: idLocale };
+let activeDateLocale = 'en';
+
+export const setDateLocale = locale => {
+  activeDateLocale = String(locale || 'en').split(/[-_]/)[0];
+};
+
+const dateFnsLocale = () => DATE_LOCALES[activeDateLocale];
+
+const toIndonesianPattern = pattern =>
+  pattern
+    .replace(/h{1,2}:mm a/g, 'HH.mm')
+    .replace(/(MMM|LLL) d,? /g, 'd $1 ')
+    .replace(/(MMM|LLL) d$/g, 'd $1');
+
+const formatInLocale = (date, pattern) =>
+  format(
+    date,
+    activeDateLocale === 'id' ? toIndonesianPattern(pattern) : pattern,
+    { locale: dateFnsLocale() }
+  );
 
 /**
  * Formats a Unix timestamp into a human-readable time format.
@@ -17,7 +42,7 @@ import {
  */
 export const messageStamp = (time, dateFormat = 'h:mm a') => {
   const unixTime = fromUnixTime(time);
-  return format(unixTime, dateFormat);
+  return formatInLocale(unixTime, dateFormat);
 };
 
 /**
@@ -29,9 +54,9 @@ export const messageStamp = (time, dateFormat = 'h:mm a') => {
 export const messageTimestamp = (time, dateFormat = 'MMM d, yyyy') => {
   const messageTime = fromUnixTime(time);
   const now = new Date();
-  const messageDate = format(messageTime, dateFormat);
+  const messageDate = formatInLocale(messageTime, dateFormat);
   if (!isSameYear(messageTime, now)) {
-    return format(messageTime, 'LLL d y, h:mm a');
+    return formatInLocale(messageTime, 'LLL d y, h:mm a');
   }
   return messageDate;
 };
@@ -46,20 +71,60 @@ export const messageTimestamp = (time, dateFormat = 'MMM d, yyyy') => {
  */
 export const relativeDayTimestamp = (time, yesterdayLabel) => {
   const date = fromUnixTime(time);
-  if (isToday(date)) return format(date, 'h:mm a');
+  if (isToday(date)) return formatInLocale(date, 'h:mm a');
   if (isYesterday(date)) return yesterdayLabel;
-  if (isThisYear(date)) return format(date, 'MMM d');
-  return format(date, 'MMM d, yyyy');
+  if (isThisYear(date)) return formatInLocale(date, 'MMM d');
+  return formatInLocale(date, 'MMM d, yyyy');
 };
 
 /**
  * Converts a Unix timestamp to a relative time string (e.g., 3 hours ago).
+ * Always English: shortTimestamp and the snooze helpers parse this text. Use timeAgo to show it to people.
  * @param {number} time - Unix timestamp.
  * @returns {string} Relative time string.
  */
 export const dynamicTime = time => {
   const unixTime = fromUnixTime(time);
   return formatDistanceToNow(unixTime, { addSuffix: true });
+};
+
+/**
+ * Relative time in the interface language ("13 minutes ago", "13 menit yang lalu").
+ * @param {number|Date} time - Unix timestamp in seconds, or a Date.
+ * @returns {string} Relative time string.
+ */
+export const timeAgo = time => {
+  const date = time instanceof Date ? time : fromUnixTime(time);
+  return formatDistanceToNow(date, {
+    addSuffix: true,
+    locale: dateFnsLocale(),
+  });
+};
+
+const SHORT_TIME_UNITS = {
+  en: { now: 'now', m: 'm', h: 'h', d: 'd', mo: 'mo', y: 'y' },
+  id: { now: 'baru', m: 'mnt', h: 'j', d: 'hr', mo: 'bln', y: 'thn' },
+};
+
+/**
+ * Compact age of a Unix timestamp in the interface language: 5m / 7h / 3d (en), 5mnt / 7j / 3hr (id).
+ * @param {number} time - Unix timestamp in seconds.
+ * @param {number} [nowMs=Date.now()] - The current time in milliseconds.
+ * @returns {string} Short age, or '' without a timestamp.
+ */
+export const shortTimeAgo = (time, nowMs = Date.now()) => {
+  if (!time) return '';
+  const units = SHORT_TIME_UNITS[activeDateLocale] || SHORT_TIME_UNITS.en;
+  const minutes = Math.floor(Math.max(0, nowMs / 1000 - time) / 60);
+  if (minutes < 1) return units.now;
+  if (minutes < 60) return `${minutes}${units.m}`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}${units.h}`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}${units.d}`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}${units.mo}`;
+  return `${Math.floor(days / 365)}${units.y}`;
 };
 
 /**
@@ -70,7 +135,7 @@ export const dynamicTime = time => {
  */
 export const dateFormat = (time, df = 'MMM d, yyyy') => {
   const unixTime = fromUnixTime(time);
-  return format(unixTime, df);
+  return formatInLocale(unixTime, df);
 };
 
 /**
