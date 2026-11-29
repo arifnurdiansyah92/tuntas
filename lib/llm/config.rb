@@ -78,6 +78,7 @@ module Llm::Config
     end
 
     def configure_ruby_llm(api_key, api_base, _model)
+      RubyLLM::Connection.prepend(Llm::RetryCap) unless RubyLLM::Connection <= Llm::RetryCap
       RubyLLM.configure do |config|
         config.openai_api_key = api_key.presence
         config.openai_api_base = api_base

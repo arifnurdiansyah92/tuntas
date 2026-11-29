@@ -96,4 +96,23 @@ RSpec.describe Llm::Config do
       expect(roles).to eq(%w[system user])
     end
   end
+
+  describe 'an unavailable gateway' do
+    # A gateway whose upstream login had lapsed answered 503 with "Retry-After: 114"; RubyLLM's retry slept that long
+    # on each retry, so the reply hung for minutes before Tuntas AI could hand the chat to a human.
+    it 'fails at once instead of waiting out a long Retry-After' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'gateway-key')
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_ENDPOINT', value: 'https://llm.example.id')
+      stub_request(:post, 'https://llm.example.id/v1/chat/completions').to_return(
+        status: 503, headers: { 'Content-Type' => 'application/json', 'Retry-After' => '114' },
+        body: { error: { message: 'OAuth access token has been revoked.' } }.to_json
+      )
+      still_waiting = Class.new(StandardError)
+
+      expect do
+        Timeout.timeout(10, still_waiting) { described_class.chat(model: 'cc/claude-sonnet-5-5').ask('Halo') }
+      end.to raise_error(RubyLLM::Error)
+      expect(a_request(:post, 'https://llm.example.id/v1/chat/completions')).to have_been_made.once
+    end
+  end
 end
