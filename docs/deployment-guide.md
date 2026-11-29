@@ -150,6 +150,15 @@ dalam negeri/on-premise, lalu pilih model chat dan embedding yang tersedia di ga
 3. Percakapan baru pada inbox tersebut berstatus **pending** — Tuntas AI membalas otomatis.
    Begitu agent membalas, percakapan otomatis berstatus **open** (Tuntas AI berhenti), dan
    handoff dari Tuntas AI juga memindahkan percakapan ke agent.
+4. **Saat gateway LLM mati**, pelanggan tidak menunggu Tuntas AI: balasan yang gagal (koneksi
+   ditolak, server gateway tak terjangkau dalam 5 detik, error 5xx) langsung diserahkan ke agent
+   dengan pesan handoff assistant. Gateway lalu ditandai mati selama waktu yang diminta
+   `Retry-After`-nya (30 detik–5 menit; 1 menit bila tidak ada). Selama itu semua permintaan ke
+   gateway langsung gagal tanpa dikirim, jadi chat berikutnya langsung ke agent. Setelah itu
+   Tuntas AI mencoba lagi. **Test connection** di super admin tetap memanggil gateway kapan saja.
+   Sebagai jaring pengaman, job `captain_unanswered_conversations_handoff_job` (tiap menit)
+   menyerahkan ke agent percakapan *pending* yang pelanggannya sudah menunggu lebih dari 2 menit
+   tanpa balasan, mis. karena job balasan hilang saat worker restart.
 
 ### 4.3 Kuota
 

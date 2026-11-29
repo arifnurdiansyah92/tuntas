@@ -1038,6 +1038,34 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
         described_class.perform_now(conversation, assistant)
       end
     end
+
+    # Right after the gateway failed, it is not asked again (Llm::GatewayStatus), even though it might answer now: the
+    # customer reaches the team at once instead of waiting for another failure.
+    context 'when the AI gateway has just failed' do
+      before do
+        allow(account).to receive(:feature_enabled?).and_return(false)
+        allow(Captain::Llm::AssistantChatService).to receive(:new).and_call_original
+        create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'gateway-key')
+        assistant.update!(config: assistant.config.merge('handoff_message' => 'Baik, saya teruskan ke tim CS ya.'))
+        stub_request(:post, 'https://api.openai.com/v1/chat/completions').to_return(
+          status: 200, headers: { 'Content-Type' => 'application/json' },
+          body: { id: 'chatcmpl-1', object: 'chat.completion', model: 'gpt-4.1-mini',
+                  choices: [{ index: 0, message: { role: 'assistant', content: '{"response":"Halo Kak!"}' }, finish_reason: 'stop' }],
+                  usage: { prompt_tokens: 12, completion_tokens: 3, total_tokens: 15 } }.to_json
+        )
+        Llm::GatewayStatus.mark_down('https://api.openai.com/v1/chat/completions', retry_after: 114)
+      end
+
+      after { Llm::Config.reset! }
+
+      it 'hands the conversation to the team without calling the gateway' do
+        described_class.perform_now(conversation, assistant)
+
+        expect(conversation.reload.status).to eq('open')
+        expect(conversation.messages.outgoing.pluck(:content)).to eq(['Baik, saya teruskan ke tim CS ya.'])
+        expect(a_request(:post, 'https://api.openai.com/v1/chat/completions')).not_to have_been_made
+      end
+    end
   end
 
   describe 'retry mechanisms for image processing' do

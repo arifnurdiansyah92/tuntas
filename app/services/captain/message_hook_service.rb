@@ -10,6 +10,11 @@ class Captain::MessageHookService
   delegate :conversation, :inbox, to: :message
   delegate :account, to: :conversation
 
+  # Tuntas AI stays silent in an inbox where an agent bot or an integration (Dialogflow, for one) answers instead.
+  def self.another_bot_answers?(inbox)
+    inbox.agent_bot.present? || Integrations::Hook.exists?(inbox_id: inbox.id, status: :enabled)
+  end
+
   def perform
     return unless captain_applicable?
 
@@ -35,11 +40,7 @@ class Captain::MessageHookService
   end
 
   def captain_applicable?
-    message.incoming? && assistant.present? && !bot_integration_inbox?
-  end
-
-  def bot_integration_inbox?
-    inbox.agent_bot.present? || Integrations::Hook.exists?(inbox_id: inbox.id, status: :enabled)
+    message.incoming? && assistant.present? && !self.class.another_bot_answers?(inbox)
   end
 
   def captain_v2?

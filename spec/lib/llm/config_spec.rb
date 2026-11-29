@@ -72,6 +72,19 @@ RSpec.describe Llm::Config do
       expect(RubyLLM.config.openai_api_key).to eq('second-key')
       expect(RubyLLM.config.openai_api_base).to eq('https://llm.example.id/v1')
     end
+
+    # The Agents SDK copies only the settings it holds into RubyLLM, so a removed endpoint lived on there and every
+    # AI call kept going to the old gateway until a restart.
+    it 'stops using an endpoint that was removed' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'gateway-key')
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_ENDPOINT', value: 'https://llm.example.id')
+      described_class.initialize!
+
+      InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT').destroy!
+      described_class.initialize!
+
+      expect(RubyLLM.config.openai_api_base).to be_nil
+    end
   end
 
   describe 'instructions' do
@@ -113,6 +126,37 @@ RSpec.describe Llm::Config do
         Timeout.timeout(10, still_waiting) { described_class.chat(model: 'cc/claude-sonnet-5-5').ask('Halo') }
       end.to raise_error(RubyLLM::Error)
       expect(a_request(:post, 'https://llm.example.id/v1/chat/completions')).to have_been_made.once
+    end
+  end
+
+  describe 'an unreachable gateway' do
+    # RubyLLM's one 300-second timeout also bounded connecting, so a gateway whose server was off held each AI reply
+    # for minutes before Tuntas AI could hand the chat to the team.
+    it 'is given up on after five seconds of trying to connect' do
+      create(:installation_config, name: 'CAPTAIN_OPEN_AI_API_KEY', value: 'gateway-key')
+      described_class.initialize!
+
+      connection = RubyLLM::Providers::OpenAI.new(RubyLLM.config).connection.connection
+
+      expect(connection.options.open_timeout).to eq(5)
+    end
+  end
+
+  describe '.with_api_key' do
+    # AI tasks (summaries, reply suggestions, the auto-resolve check) reach the model through a per-call context; a
+    # gateway's own model name failed there with "Unknown model", so every one of them fell back or handed off.
+    it 'reaches a gateway model name the registry does not know' do
+      completion = { id: 'chatcmpl-2', object: 'chat.completion', model: 'cc/claude-sonnet-5-5',
+                     choices: [{ index: 0, message: { role: 'assistant', content: 'Selesai.' }, finish_reason: 'stop' }],
+                     usage: { prompt_tokens: 9, completion_tokens: 2, total_tokens: 11 } }
+      stub_request(:post, 'https://llm.example.id/v1/chat/completions')
+        .to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: completion.to_json)
+
+      reply = described_class.with_api_key('task-key', api_base: 'https://llm.example.id/v1') do |context|
+        context.chat(model: 'cc/claude-sonnet-5-5').ask('Apakah percakapan ini selesai?')
+      end
+
+      expect(reply.content).to eq('Selesai.')
     end
   end
 end

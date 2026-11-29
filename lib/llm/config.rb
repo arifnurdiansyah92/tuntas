@@ -50,7 +50,7 @@ module Llm::Config
         config.openai_api_base = api_base
       end
 
-      yield context
+      yield GatewayContext.new(context)
     end
 
     # API base URL for the OpenAI-compatible endpoint. CAPTAIN_OPEN_AI_ENDPOINT is the server root
@@ -78,7 +78,7 @@ module Llm::Config
     end
 
     def configure_ruby_llm(api_key, api_base, _model)
-      RubyLLM::Connection.prepend(Llm::RetryCap) unless RubyLLM::Connection <= Llm::RetryCap
+      RubyLLM::Connection.prepend(Llm::GatewayConnection) unless RubyLLM::Connection <= Llm::GatewayConnection
       RubyLLM.configure do |config|
         config.openai_api_key = api_key.presence
         config.openai_api_base = api_base
@@ -96,7 +96,8 @@ module Llm::Config
 
       Agents.configure do |config|
         config.openai_api_key = api_key
-        config.openai_api_base = api_base if api_base.present?
+        # Always assigned: Agents copies only the values it holds into RubyLLM, so a removed endpoint would live on.
+        config.openai_api_base = api_base.presence
         config.default_model = model.presence || LlmConstants::DEFAULT_MODEL
         config.debug = false
       end
@@ -108,6 +109,14 @@ module Llm::Config
 
     def installation_model
       InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value
+    end
+  end
+
+  # The per-call RubyLLM context .with_api_key yields to AI tasks (summaries, reply suggestions, the auto-resolve
+  # check). Its chats send a gateway's own model name to the endpoint the way .chat does.
+  class GatewayContext < SimpleDelegator
+    def chat(model: nil, **options, &)
+      __getobj__.chat(model: model, **Llm::Config.registry_options(model).merge(options), &)
     end
   end
 end
