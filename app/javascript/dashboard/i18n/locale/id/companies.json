@@ -1,6 +1,6 @@
 {
   "COMPANIES": {
-    "HEADER": "Companies",
+    "HEADER": "Perusahaan",
     "SORT_BY": {
       "LABEL": "Urutkan berdasarkan",
       "OPTIONS": {
@@ -8,119 +8,119 @@
         "DOMAIN": "Domain",
         "CREATED_AT": "Dibuat pada",
         "LAST_ACTIVITY_AT": "Aktivitas terakhir",
-        "CONTACTS_COUNT": "Contacts count"
+        "CONTACTS_COUNT": "Jumlah kontak"
       }
     },
     "ORDER": {
-      "LABEL": "Order",
+      "LABEL": "Urutan",
       "OPTIONS": {
-        "ASCENDING": "Ascending",
-        "DESCENDING": "Descending"
+        "ASCENDING": "Naik",
+        "DESCENDING": "Turun"
       }
     },
-    "SEARCH_PLACEHOLDER": "Search companies...",
-    "LOADING": "Loading companies...",
-    "UNNAMED": "Unnamed Company",
-    "CONTACTS_COUNT": "{n} contact | {n} contacts",
+    "SEARCH_PLACEHOLDER": "Cari perusahaan...",
+    "LOADING": "Memuat perusahaan...",
+    "UNNAMED": "Perusahaan tanpa nama",
+    "CONTACTS_COUNT": "{n} kontak | {n} kontak",
     "ACTIONS": {
-      "CREATE": "Add company"
+      "CREATE": "Tambah perusahaan"
     },
     "SELECTOR": {
-      "PLACEHOLDER": "Select company",
-      "CREATE_OPTION": "Add \"{name}\""
+      "PLACEHOLDER": "Pilih perusahaan",
+      "CREATE_OPTION": "Tambah \"{name}\""
     },
     "CREATE": {
-      "TITLE": "Add company details",
+      "TITLE": "Tambah detail perusahaan",
       "ACTIONS": {
-        "SAVE": "Add company"
+        "SAVE": "Tambah perusahaan"
       },
       "MESSAGES": {
-        "SUCCESS": "Company created.",
-        "ERROR": "Could not create the company."
+        "SUCCESS": "Perusahaan dibuat.",
+        "ERROR": "Tidak dapat membuat perusahaan."
       }
     },
     "DETAIL": {
-      "LOADING": "Loading company details...",
+      "LOADING": "Memuat detail perusahaan...",
       "EMPTY_STATE": {
-        "TITLE": "Company not found",
-        "SUBTITLE": "This company may have been removed or is no longer available in this account."
+        "TITLE": "Perusahaan tidak ditemukan",
+        "SUBTITLE": "Perusahaan ini mungkin telah dihapus atau tidak lagi tersedia di akun ini."
       },
       "SIDEBAR": {
         "TABS": {
           "ATTRIBUTES": "Atribut",
           "CONTACTS": "Kontak",
-          "HISTORY": "History",
+          "HISTORY": "Riwayat",
           "NOTES": "Catatan"
         }
       },
       "HISTORY": {
-        "EMPTY": "No conversations found for this company's contacts yet."
+        "EMPTY": "Belum ada percakapan dari kontak perusahaan ini."
       },
       "NOTES": {
-        "EMPTY": "No notes found for this company's contacts yet."
+        "EMPTY": "Belum ada catatan dari kontak perusahaan ini."
       },
       "ATTRIBUTES": {
         "SEARCH_PLACEHOLDER": "Cari atribut...",
-        "EMPTY_STATE": "There are no company custom attributes configured yet.",
-        "NO_ATTRIBUTES": "No matching attributes found.",
-        "UNUSED_ATTRIBUTES": "{count} unused attribute | {count} unused attributes",
+        "EMPTY_STATE": "Belum ada atribut kustom perusahaan yang dikonfigurasi.",
+        "NO_ATTRIBUTES": "Tidak ada atribut yang cocok.",
+        "UNUSED_ATTRIBUTES": "{count} atribut belum digunakan | {count} atribut belum digunakan",
         "MESSAGES": {
-          "UPDATE_SUCCESS": "Company attribute updated.",
-          "UPDATE_ERROR": "Could not update company attribute.",
-          "DELETE_SUCCESS": "Company attribute removed.",
-          "DELETE_ERROR": "Could not remove company attribute."
+          "UPDATE_SUCCESS": "Atribut perusahaan diperbarui.",
+          "UPDATE_ERROR": "Tidak dapat memperbarui atribut perusahaan.",
+          "DELETE_SUCCESS": "Atribut perusahaan dihapus.",
+          "DELETE_ERROR": "Tidak dapat menghapus atribut perusahaan."
         }
       },
       "CONTACTS": {
         "LOADING": "Memuat kontak...",
-        "EMPTY": "No contacts are linked to this company yet.",
-        "UNNAMED_CONTACT": "Unnamed contact",
+        "EMPTY": "Belum ada kontak yang terhubung ke perusahaan ini.",
+        "UNNAMED_CONTACT": "Kontak tanpa nama",
         "ACTIONS": {
           "ADD": "Tambahkan kontak",
-          "REMOVE": "Remove contact"
+          "REMOVE": "Hapus kontak"
         },
         "DIALOGS": {
           "ADD": {
-            "DESCRIPTION": "Search for an existing contact and link it to this company.",
-            "SEARCH_PLACEHOLDER": "Search contacts...",
-            "INITIAL": "Start typing to search contacts.",
-            "EMPTY": "No contacts found.",
-            "CONFIRM_TITLE": "Link contact",
-            "CONFIRM_DESCRIPTION": "Confirm the company and contact before linking them.",
+            "DESCRIPTION": "Cari kontak yang sudah ada dan hubungkan ke perusahaan ini.",
+            "SEARCH_PLACEHOLDER": "Cari kontak...",
+            "INITIAL": "Mulai mengetik untuk mencari kontak.",
+            "EMPTY": "Kontak tidak ditemukan.",
+            "CONFIRM_TITLE": "Hubungkan kontak",
+            "CONFIRM_DESCRIPTION": "Konfirmasi perusahaan dan kontak sebelum menghubungkannya.",
             "COMPANY_LABEL": "Perusahaan",
             "CONTACT_LABEL": "Kontak",
-            "CURRENT_COMPANY": "Currently linked to {companyName}",
-            "ADD": "Link contact",
+            "CURRENT_COMPANY": "Saat ini terhubung ke {companyName}",
+            "ADD": "Hubungkan kontak",
             "CANCEL": "Batalkan"
           }
         },
         "MESSAGES": {
-          "ADD_SUCCESS": "Contact linked to company.",
-          "ADD_ERROR": "Could not link contact to company.",
-          "REASSIGN_SUCCESS": "Contact reassigned to company.",
-          "REASSIGN_ERROR": "Could not reassign contact to company.",
-          "REMOVE_SUCCESS": "Contact removed from company.",
-          "REMOVE_ERROR": "Could not remove contact from company."
+          "ADD_SUCCESS": "Kontak dihubungkan ke perusahaan.",
+          "ADD_ERROR": "Tidak dapat menghubungkan kontak ke perusahaan.",
+          "REASSIGN_SUCCESS": "Kontak dipindahkan ke perusahaan ini.",
+          "REASSIGN_ERROR": "Tidak dapat memindahkan kontak ke perusahaan ini.",
+          "REMOVE_SUCCESS": "Kontak dihapus dari perusahaan.",
+          "REMOVE_ERROR": "Tidak dapat menghapus kontak dari perusahaan."
         }
       },
       "AVATAR": {
-        "UPDATING": "Updating company avatar...",
-        "UPLOAD_SUCCESS": "Company avatar updated.",
-        "UPLOAD_ERROR": "Could not update the company avatar.",
-        "DELETE_SUCCESS": "Company avatar removed.",
-        "DELETE_ERROR": "Could not remove the company avatar."
+        "UPDATING": "Memperbarui avatar perusahaan...",
+        "UPLOAD_SUCCESS": "Avatar perusahaan diperbarui.",
+        "UPLOAD_ERROR": "Tidak dapat memperbarui avatar perusahaan.",
+        "DELETE_SUCCESS": "Avatar perusahaan dihapus.",
+        "DELETE_ERROR": "Tidak dapat menghapus avatar perusahaan."
       },
       "PROFILE": {
-        "TITLE": "Edit company details",
-        "CREATED_AT": "Created {date}",
-        "LAST_ACTIVE": "Last active {date}",
-        "DESCRIPTION_PLACEHOLDER": "Add a short description for this company",
+        "TITLE": "Ubah detail perusahaan",
+        "CREATED_AT": "Dibuat {date}",
+        "LAST_ACTIVE": "Terakhir aktif {date}",
+        "DESCRIPTION_PLACEHOLDER": "Tambahkan deskripsi singkat untuk perusahaan ini",
         "ACTIONS": {
-          "SAVE": "Update company"
+          "SAVE": "Perbarui perusahaan"
         },
         "MESSAGES": {
-          "UPDATE_SUCCESS": "Company updated.",
-          "UPDATE_ERROR": "Could not update the company."
+          "UPDATE_SUCCESS": "Perusahaan diperbarui.",
+          "UPDATE_ERROR": "Tidak dapat memperbarui perusahaan."
         },
         "FIELDS": {
           "NAME": "Nama",
@@ -128,26 +128,26 @@
         }
       },
       "DELETE": {
-        "SECTION_TITLE": "Danger zone",
-        "SECTION_DESCRIPTION": "Delete this company and unlink its contacts. The contacts will remain in the account.",
-        "BUTTON": "Delete company",
-        "TITLE": "Delete company?",
-        "DESCRIPTION": "This will remove the company and unlink all associated contacts. Contacts themselves will be preserved.",
-        "DESCRIPTION_WITH_NAME": "This will remove {companyName} and unlink all associated contacts. Contacts themselves will be preserved.",
-        "CONFIRM": "Delete company",
+        "SECTION_TITLE": "Zona berbahaya",
+        "SECTION_DESCRIPTION": "Hapus perusahaan ini dan putuskan hubungan kontaknya. Kontak tetap ada di akun.",
+        "BUTTON": "Hapus perusahaan",
+        "TITLE": "Hapus perusahaan?",
+        "DESCRIPTION": "Perusahaan akan dihapus dan semua kontak terkait diputuskan hubungannya. Kontak itu sendiri tetap tersimpan.",
+        "DESCRIPTION_WITH_NAME": "{companyName} akan dihapus dan semua kontak terkait diputuskan hubungannya. Kontak itu sendiri tetap tersimpan.",
+        "CONFIRM": "Hapus perusahaan",
         "MESSAGES": {
-          "SUCCESS": "Company deleted.",
-          "ERROR": "Could not delete the company."
+          "SUCCESS": "Perusahaan dihapus.",
+          "ERROR": "Tidak dapat menghapus perusahaan."
         }
       }
     },
     "EMPTY_STATE": {
-      "TITLE": "No companies found"
+      "TITLE": "Perusahaan tidak ditemukan"
     }
   },
   "COMPANIES_LAYOUT": {
     "PAGINATION_FOOTER": {
-      "SHOWING": "Showing {startItem} – {endItem} of {totalItems} company | Showing {startItem} – {endItem} of {totalItems} companies"
+      "SHOWING": "Menampilkan {startItem} – {endItem} dari {totalItems} perusahaan | Menampilkan {startItem} – {endItem} dari {totalItems} perusahaan"
     }
   }
 }

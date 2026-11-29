@@ -1,47 +1,55 @@
 {
   "WHATSAPP_TEMPLATE_MGMT": {
-    "TITLE": "Templates",
-    "DESCRIPTION": "View the message templates synced from your WhatsApp inboxes. To create or edit a template, manage it with your provider.",
-    "COUNT": "{n} template | {n} templates",
+    "TITLE": "Template",
+    "DESCRIPTION": "Lihat template pesan yang disinkronkan dari inbox WhatsApp Anda. Untuk membuat atau mengubah template, kelola melalui penyedia Anda.",
+    "COUNT": "{n} template | {n} template",
     "KNOW_MORE": "Pelajari lebih lanjut",
     "NEW_TEMPLATE": "New template",
-    "SEARCH_PLACEHOLDER": "Search by content or name...",
-    "MANAGE_IN_META": "Manage in Meta",
-    "MANAGE_IN_TWILIO": "Manage in Twilio",
-    "LOADING": "Loading WhatsApp templates...",
-    "EMPTY": "No WhatsApp templates found.",
-    "NO_RESULTS": "No templates match your filters.",
-    "FETCH_ERROR": "Unable to load WhatsApp templates. Please try again.",
-    "PARTIAL_FETCH_ERROR": "Some WhatsApp templates could not be loaded. Please try again.",
-    "LAST_SYNC_ATTEMPT": "Last sync attempt on {date}",
+    "SEARCH_PLACEHOLDER": "Cari berdasarkan isi atau nama...",
+    "MANAGE_IN_META": "Kelola di Meta",
+    "MANAGE_IN_TWILIO": "Kelola di Twilio",
+    "LOADING": "Memuat template WhatsApp...",
+    "EMPTY": "Template WhatsApp tidak ditemukan.",
+    "NO_RESULTS": "Tidak ada template yang cocok dengan filter Anda.",
+    "FETCH_ERROR": "Tidak dapat memuat template WhatsApp. Silakan coba lagi.",
+    "PARTIAL_FETCH_ERROR": "Sebagian template WhatsApp tidak dapat dimuat. Silakan coba lagi.",
+    "LAST_SYNC_ATTEMPT": "Percobaan sinkronisasi terakhir pada {date}",
     "MORE_INBOXES": "+{n}",
     "FILTERS": {
-      "ALL_INBOXES": "All inboxes",
-      "ALL_LANGUAGES": "All languages"
+      "ALL_INBOXES": "Semua inbox",
+      "ALL_LANGUAGES": "Semua bahasa",
+      "ALL_TYPES": "Semua jenis"
     },
     "TYPES": {
       "TEXT": "Teks",
-      "IMAGE": "Image",
+      "IMAGE": "Gambar",
       "VIDEO": "Video",
-      "DOCUMENT": "Document",
+      "DOCUMENT": "Dokumen",
       "MEDIA": "Media",
-      "QUICK_REPLY": "Quick reply",
-      "CALL_TO_ACTION": "Call to action",
-      "CATALOG": "Catalog",
-      "COPY_CODE": "Copy code"
+      "QUICK_REPLY": "Balasan cepat",
+      "CALL_TO_ACTION": "Ajakan bertindak",
+      "CATALOG": "Katalog",
+      "COPY_CODE": "Salin kode"
     },
     "PREVIEW": {
-      "TITLE": "Template preview",
-      "DESCRIPTION": "Preview how this template appears in WhatsApp.",
-      "OPEN": "Preview {name}",
-      "CLOSE": "Close preview",
-      "DETAILS": "Template details",
+      "TITLE": "Pratinjau template",
+      "DESCRIPTION": "Lihat tampilan template ini di WhatsApp.",
+      "OPEN": "Pratinjau {name}",
+      "CLOSE": "Tutup pratinjau",
+      "DETAILS": "Detail template",
       "STATUS": "Status",
-      "TYPE": "Content type",
+      "TYPE": "Jenis konten",
       "CATEGORY": "Kategori",
       "LANGUAGE": "Bahasa",
       "INBOXES": "Kotak masuk",
       "LAST_SYNC_ATTEMPT": "Last sync attempt"
+    },
+    "SYNC_TEMPLATES": "Sinkronkan template",
+    "SYNC_SUCCESS": "Sinkronisasi template dimulai untuk semua inbox WhatsApp. Pembaruan mungkin memerlukan beberapa menit.",
+    "PARTIAL_SYNC_ERROR": "Sinkronisasi template dimulai untuk sebagian inbox WhatsApp, tetapi sebagian lainnya tidak dapat disinkronkan.",
+    "SYNC_ERROR": "Tidak dapat memulai sinkronisasi template. Silakan coba lagi.",
+    "STATUSES": {
+      "UNSUBMITTED": "Belum diajukan untuk persetujuan WhatsApp"
     }
   }
 }

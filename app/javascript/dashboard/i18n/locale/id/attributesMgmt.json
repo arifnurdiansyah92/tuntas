@@ -4,10 +4,10 @@
     "HEADER_BTN_TXT": "Tambah Atribut Kustom",
     "LOADING": "Mengambil atribut kustom",
     "DESCRIPTION": "A custom attribute tracks additional details about your contacts or conversations—such as the subscription plan or the date of their first purchase. You can add different types of custom attributes, such as text, lists, or numbers, to capture the specific information you need.",
-    "LEARN_MORE": "Learn more about custom attributes",
-    "COUNT": "{n} attribute | {n} attributes",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang atribut kustom",
+    "COUNT": "{n} atribut | {n} atribut",
     "SEARCH_PLACEHOLDER": "Cari atribut...",
-    "NO_RESULTS": "No attributes found matching your search",
+    "NO_RESULTS": "Tidak ada atribut yang cocok dengan pencarian Anda",
     "ATTRIBUTE_MODELS": {
       "CONVERSATION": "Percakapan",
       "CONTACT": "Kontak",
@@ -17,7 +17,7 @@
       "TEXT": "Teks",
       "NUMBER": "Nomor",
       "LINK": "Tautan",
-      "DATE": "Date",
+      "DATE": "Tanggal",
       "LIST": "Daftar",
       "CHECKBOX": "Kotak centang"
     },
@@ -58,19 +58,19 @@
           "IN_VALID": "Kunci tidak valid"
         },
         "REGEX_PATTERN": {
-          "LABEL": "Regex Pattern",
-          "PLACEHOLDER": "Please enter custom attribute regex pattern. (Optional)"
+          "LABEL": "Pola regex",
+          "PLACEHOLDER": "Masukkan pola regex atribut kustom. (Opsional)"
         },
         "REGEX_CUE": {
-          "LABEL": "Regex Cue",
-          "PLACEHOLDER": "Please enter regex pattern hint. (Optional)"
+          "LABEL": "Petunjuk regex",
+          "PLACEHOLDER": "Masukkan petunjuk pola regex. (Opsional)"
         },
         "ENABLE_REGEX": {
-          "LABEL": "Enable regex validation"
+          "LABEL": "Aktifkan validasi regex"
         },
         "BADGES": {
-          "PRE_CHAT": "Pre-chat",
-          "RESOLUTION": "Resolution"
+          "PRE_CHAT": "Pra-chat",
+          "RESOLUTION": "Penyelesaian"
         }
       },
       "API": {
@@ -120,7 +120,7 @@
         "KEY": "Kunci"
       },
       "BUTTONS": {
-        "EDIT": "Edit",
+        "EDIT": "Ubah",
         "DELETE": "Hapus"
       },
       "EMPTY_RESULT": {
@@ -128,20 +128,20 @@
         "NOT_FOUND": "Tidak ada atribut kustom yang dikonfigurasi"
       },
       "REGEX_PATTERN": {
-        "LABEL": "Regex Pattern",
-        "PLACEHOLDER": "Please enter custom attribute regex pattern. (Optional)"
+        "LABEL": "Pola regex",
+        "PLACEHOLDER": "Masukkan pola regex atribut kustom. (Opsional)"
       },
       "REGEX_CUE": {
-        "LABEL": "Regex Cue",
-        "PLACEHOLDER": "Please enter regex pattern hint. (Optional)"
+        "LABEL": "Petunjuk regex",
+        "PLACEHOLDER": "Masukkan petunjuk pola regex. (Opsional)"
       },
       "ENABLE_REGEX": {
-        "LABEL": "Enable regex validation"
+        "LABEL": "Aktifkan validasi regex"
       }
     },
     "BADGES": {
-      "PRE_CHAT": "Pre-chat",
-      "RESOLUTION": "Resolution"
+      "PRE_CHAT": "Pra-chat",
+      "RESOLUTION": "Penyelesaian"
     }
   }
 }

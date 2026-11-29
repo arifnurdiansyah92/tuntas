@@ -1,14 +1,14 @@
 {
   "MACROS": {
     "HEADER": "Makro",
-    "DESCRIPTION": "A macro is a set of saved actions that help customer service agents easily complete tasks. The agents can define a set of actions like tagging a conversation with a label, sending an email transcript, updating a custom attribute, etc., and they can run these actions in a single click.",
-    "LEARN_MORE": "Learn more about macros",
-    "COUNT": "{n} macro | {n} macros",
+    "DESCRIPTION": "Makro adalah kumpulan tindakan tersimpan yang membantu agen menyelesaikan tugas dengan mudah. Agen dapat menentukan serangkaian tindakan, seperti memberi label pada percakapan, mengirim transkrip lewat email, atau memperbarui atribut kustom, lalu menjalankannya hanya dengan satu klik.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang makro",
+    "COUNT": "{n} makro | {n} makro",
     "HEADER_BTN_TXT": "Tambahkan makro baru",
     "HEADER_BTN_TXT_SAVE": "Simpan makro",
     "LOADING": "Mengambil makro",
-    "SEARCH_PLACEHOLDER": "Search macros...",
-    "NO_RESULTS": "No macros found matching your search",
+    "SEARCH_PLACEHOLDER": "Cari makro...",
+    "NO_RESULTS": "Tidak ada makro yang cocok dengan pencarian Anda",
     "ERROR": "Terjadi kesalahan. Silakan coba lagi",
     "ORDER_INFO": "Makro akan dijalankan sesuai dengan urutan penambahan tindakan-tindakan Anda. Anda dapat mengatur ulang tindakan-tindakan tersebut dengan menggesernya menggunakan pegangan di sebelah setiap node.",
     "ADD": {
@@ -28,14 +28,14 @@
       }
     },
     "LIST": {
+      "404": "Tidak ditemukan makro",
       "TABLE_HEADER": {
         "NAME": "Nama",
         "CREATED BY": "Dibuat oleh",
         "LAST_UPDATED_BY": "Terakhir diperbarui oleh",
         "VISIBILITY": "Visibilitas",
         "ACTIONS": "Aksi"
-      },
-      "404": "Tidak ditemukan makro"
+      }
     },
     "DELETE": {
       "TOOLTIP": "Hapus makro",
@@ -50,7 +50,7 @@
       }
     },
     "VIEW": {
-      "TOOLTIP": "View macro"
+      "TOOLTIP": "Lihat makro"
     },
     "EDIT": {
       "TOOLTIP": "Edit makro",
@@ -70,8 +70,8 @@
         "GLOBAL": {
           "LABEL": "Publik",
           "DESCRIPTION": "Makro ini tersedia secara publik untuk semua agen dalam akun ini.",
-          "CREATE_DISABLED_DESCRIPTION": "Only administrators can create public macros.",
-          "EDIT_DISABLED_DESCRIPTION": "Only administrators can edit public macros."
+          "CREATE_DISABLED_DESCRIPTION": "Hanya administrator yang dapat membuat makro publik.",
+          "EDIT_DISABLED_DESCRIPTION": "Hanya administrator yang dapat mengubah makro publik."
         },
         "PERSONAL": {
           "LABEL": "Pribadi",
@@ -83,33 +83,34 @@
       "BUTTON_TOOLTIP": "Jalankan",
       "PREVIEW": "Pratinjau Makro",
       "EXECUTED_SUCCESSFULLY": "Makro berhasil dijalankan",
-      "EXECUTED_WITHOUT_RESOLVING": "Macro executed. The conversation was not resolved because required attributes are missing."
+      "EXECUTED_WITHOUT_RESOLVING": "Makro dijalankan. Percakapan tidak diselesaikan karena atribut yang diperlukan belum diisi."
     },
     "ERRORS": {
-      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required",
-      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
+      "ATTRIBUTE_KEY_REQUIRED": "Kunci atribut wajib diisi",
+      "FILTER_OPERATOR_REQUIRED": "Operator filter wajib diisi",
       "VALUE_REQUIRED": "Nilai dibutuhkan",
-      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
-      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
-      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
-      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required"
+      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Nilai harus antara 1 dan 998",
+      "ACTION_PARAMETERS_REQUIRED": "Parameter tindakan wajib diisi",
+      "ATLEAST_ONE_CONDITION_REQUIRED": "Minimal satu kondisi wajib diisi",
+      "ATLEAST_ONE_ACTION_REQUIRED": "Minimal satu tindakan wajib diisi"
     },
     "ACTIONS": {
-      "ASSIGN_TEAM": "Assign a Team",
-      "ASSIGN_AGENT": "Assign an Agent",
-      "ADD_LABEL": "Add a Label",
-      "REMOVE_LABEL": "Remove a Label",
-      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent",
-      "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
-      "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
+      "ASSIGN_TEAM": "Tugaskan ke tim",
+      "ASSIGN_AGENT": "Tugaskan ke agen",
+      "ADD_LABEL": "Tambah label",
+      "REMOVE_LABEL": "Hapus label",
+      "REMOVE_ASSIGNED_AGENT": "Hapus agen yang ditugaskan",
+      "REMOVE_ASSIGNED_TEAM": "Hapus tim yang ditugaskan",
+      "SEND_EMAIL_TRANSCRIPT": "Kirim transkrip email",
       "MUTE_CONVERSATION": "Matikan Suara Percakapan",
       "SNOOZE_CONVERSATION": "Tunda Percakapan",
       "RESOLVE_CONVERSATION": "Selesaikan Percakapan",
-      "SEND_ATTACHMENT": "Send Attachment",
-      "SEND_MESSAGE": "Send a Message",
+      "SEND_ATTACHMENT": "Kirim lampiran",
+      "SEND_MESSAGE": "Kirim pesan",
       "CHANGE_PRIORITY": "Ubah Prioritas",
-      "ADD_PRIVATE_NOTE": "Add a Private Note",
-      "SEND_WEBHOOK_EVENT": "Send Webhook Event"
+      "ADD_PRIVATE_NOTE": "Tambah catatan pribadi",
+      "SEND_WEBHOOK_EVENT": "Kirim event webhook",
+      "CHANGE_STATUS": "Ubah status"
     },
     "PRIORITY_TYPES": {
       "NONE": "Tidak ada",

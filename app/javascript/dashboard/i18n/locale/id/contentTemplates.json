@@ -1,25 +1,25 @@
 {
   "CONTENT_TEMPLATES": {
     "MODAL": {
-      "TITLE": "Twilio Templates",
-      "SUBTITLE": "Select the Twilio template you want to send",
-      "TEMPLATE_SELECTED_SUBTITLE": "Configure template: {templateName}"
+      "TITLE": "Template Twilio",
+      "SUBTITLE": "Pilih template Twilio yang ingin Anda kirim",
+      "TEMPLATE_SELECTED_SUBTITLE": "Atur template: {templateName}"
     },
     "PICKER": {
       "SEARCH_PLACEHOLDER": "Cari Templat",
       "NO_TEMPLATES_FOUND": "Tidak ditemukan templat untuk",
-      "NO_CONTENT": "No content",
+      "NO_CONTENT": "Tidak ada konten",
       "HEADER": "Header",
-      "BODY": "Body",
+      "BODY": "Isi",
       "FOOTER": "Footer",
-      "BUTTONS": "Buttons",
+      "BUTTONS": "Tombol",
       "CATEGORY": "Kategori",
-      "MEDIA_CONTENT": "Media Content",
-      "MEDIA_CONTENT_FALLBACK": "media content",
-      "NO_TEMPLATES_AVAILABLE": "No Twilio templates available. Click refresh to sync templates from Twilio.",
-      "REFRESH_BUTTON": "Refresh templates",
-      "REFRESH_SUCCESS": "Templates refresh initiated. It may take a couple of minutes to update.",
-      "REFRESH_ERROR": "Failed to refresh templates. Please try again.",
+      "MEDIA_CONTENT": "Konten media",
+      "MEDIA_CONTENT_FALLBACK": "konten media",
+      "NO_TEMPLATES_AVAILABLE": "Tidak ada template Twilio. Klik segarkan untuk menyinkronkan template dari Twilio.",
+      "REFRESH_BUTTON": "Segarkan template",
+      "REFRESH_SUCCESS": "Penyegaran template dimulai. Pembaruan mungkin memerlukan beberapa menit.",
+      "REFRESH_ERROR": "Gagal menyegarkan template. Silakan coba lagi.",
       "LABELS": {
         "LANGUAGE": "Bahasa",
         "TEMPLATE_BODY": "Isi Templat",
@@ -27,8 +27,8 @@
       },
       "TYPES": {
         "MEDIA": "Media",
-        "QUICK_REPLY": "Quick Reply",
-        "CALL_TO_ACTION": "Call to Action",
+        "QUICK_REPLY": "Balasan cepat",
+        "CALL_TO_ACTION": "Ajakan bertindak",
         "TEXT": "Teks"
       }
     },
@@ -40,8 +40,8 @@
       "GO_BACK_LABEL": "Kembali",
       "SEND_MESSAGE_LABEL": "Kirim Pesan",
       "FORM_ERROR_MESSAGE": "Harap isi semua variabel sebelum mengirim",
-      "MEDIA_HEADER_LABEL": "{type} Header",
-      "MEDIA_URL_LABEL": "Enter full media URL",
+      "MEDIA_HEADER_LABEL": "Header {type}",
+      "MEDIA_URL_LABEL": "Masukkan URL media lengkap",
       "MEDIA_URL_PLACEHOLDER": "https://example.com/image.jpg"
     },
     "FORM": {

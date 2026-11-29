@@ -555,7 +555,7 @@
       "OPEN": "Open",
       "UNATTENDED": "Unattended",
       "UNASSIGNED": "Unassigned",
-      "PENDING": "Pending"
+      "PENDING": "AI handling"
     },
     "CONVERSATION_HEATMAP": {
       "HEADER": "Conversation Traffic",

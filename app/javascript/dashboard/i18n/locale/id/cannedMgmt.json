@@ -1,79 +1,79 @@
 {
   "CANNED_MGMT": {
     "HEADER": "Balasan Canned",
-    "LEARN_MORE": "Learn more about canned responses",
-    "DESCRIPTION": "Canned Responses are pre-written reply templates that help you quickly respond to a conversation. Agents can type the '/' character followed by the shortcode to insert a canned response during a conversation. ",
-    "COUNT": "{n} canned response | {n} canned responses",
-    "HEADER_BTN_TXT": "Add canned response",
-    "LOADING": "Fetching canned responses...",
-    "SEARCH_PLACEHOLDER": "Search canned responses...",
-    "NO_RESULTS": "No canned responses found matching your search",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang balasan cepat",
+    "DESCRIPTION": "Balasan cepat adalah templat balasan yang sudah ditulis sebelumnya untuk membantu Anda merespons percakapan dengan cepat. Agen dapat mengetik karakter '/' diikuti kode pintas untuk menyisipkan balasan cepat saat percakapan berlangsung.",
+    "COUNT": "{n} balasan cepat | {n} balasan cepat",
+    "HEADER_BTN_TXT": "Tambah balasan cepat",
+    "LOADING": "Memuat balasan cepat...",
+    "SEARCH_PLACEHOLDER": "Cari balasan cepat...",
+    "NO_RESULTS": "Tidak ada balasan cepat yang cocok dengan pencarian Anda",
     "SEARCH_404": "Tidak ada item yang cocok dengan kueri ini.",
     "LIST": {
       "404": "Tidak ada balasan canned yang tersedia di akun ini.",
       "TITLE": "Kelola Balasan Canned",
-      "DESC": "Canned Responses are predefined reply templates which can be used to quickly send out replies to conversations.",
+      "DESC": "Balasan cepat adalah templat balasan yang sudah ditentukan untuk mengirim balasan ke percakapan dengan cepat.",
       "TABLE_HEADER": {
-        "SHORT_CODE": "Short code",
+        "SHORT_CODE": "Kode pintas",
         "CONTENT": "Konten",
         "ACTIONS": "Aksi"
       }
     },
     "ADD": {
-      "TITLE": "Add canned response",
-      "DESC": "Canned Responses are predefined reply templates which can be used to quickly send out replies to conversations.",
+      "TITLE": "Tambah balasan cepat",
+      "DESC": "Balasan cepat adalah templat balasan yang sudah ditentukan untuk mengirim balasan ke percakapan dengan cepat.",
       "CANCEL_BUTTON_TEXT": "Batalkan",
       "FORM": {
         "SHORT_CODE": {
-          "LABEL": "Short code",
-          "PLACEHOLDER": "Please enter a short code.",
-          "ERROR": "Short Code is required."
+          "LABEL": "Kode pintas",
+          "PLACEHOLDER": "Masukkan kode pintas.",
+          "ERROR": "Kode pintas wajib diisi."
         },
         "CONTENT": {
           "LABEL": "Pesan",
-          "PLACEHOLDER": "Please write the message you want to save as a template to use later.",
-          "ERROR": "Message is required."
-        },
-        "SUBMIT": "Kirim"
-      },
-      "API": {
-        "SUCCESS_MESSAGE": "Canned response added successfully.",
-        "ERROR_MESSAGE": "Tidak dapat terhubung ke Server Woot, Silahkan coba lagi nanti"
-      }
-    },
-    "EDIT": {
-      "TITLE": "Edit canned response",
-      "CANCEL_BUTTON_TEXT": "Batalkan",
-      "FORM": {
-        "SHORT_CODE": {
-          "LABEL": "Short code",
-          "PLACEHOLDER": "Please enter a shortcode.",
-          "ERROR": "Short code is required."
-        },
-        "CONTENT": {
-          "LABEL": "Pesan",
-          "PLACEHOLDER": "Please write the message you want to save as a template to use later.",
+          "PLACEHOLDER": "Tulis pesan yang ingin Anda simpan sebagai templat untuk digunakan nanti.",
           "ERROR": "Pesan wajib diisi."
         },
         "SUBMIT": "Kirim"
       },
-      "BUTTON_TEXT": "Edit",
       "API": {
-        "SUCCESS_MESSAGE": "Canned response is updated successfully.",
+        "SUCCESS_MESSAGE": "Balasan cepat berhasil ditambahkan.",
+        "ERROR_MESSAGE": "Tidak dapat terhubung ke Server Woot, Silahkan coba lagi nanti"
+      }
+    },
+    "EDIT": {
+      "TITLE": "Ubah balasan cepat",
+      "CANCEL_BUTTON_TEXT": "Batalkan",
+      "FORM": {
+        "SHORT_CODE": {
+          "LABEL": "Kode pintas",
+          "PLACEHOLDER": "Masukkan kode pintas.",
+          "ERROR": "Kode pintas wajib diisi."
+        },
+        "CONTENT": {
+          "LABEL": "Pesan",
+          "PLACEHOLDER": "Tulis pesan yang ingin Anda simpan sebagai templat untuk digunakan nanti.",
+          "ERROR": "Pesan wajib diisi."
+        },
+        "SUBMIT": "Kirim"
+      },
+      "BUTTON_TEXT": "Ubah",
+      "API": {
+        "SUCCESS_MESSAGE": "Balasan cepat berhasil diperbarui.",
         "ERROR_MESSAGE": "Tidak dapat terhubung ke Server Woot, Silahkan coba lagi nanti"
       }
     },
     "DELETE": {
       "BUTTON_TEXT": "Hapus",
       "API": {
-        "SUCCESS_MESSAGE": "Canned response deleted successfully.",
+        "SUCCESS_MESSAGE": "Balasan cepat berhasil dihapus.",
         "ERROR_MESSAGE": "Tidak dapat terhubung ke Server Woot, Silahkan coba lagi nanti"
       },
       "CONFIRM": {
         "TITLE": "Konfirmasi penghapusan",
         "MESSAGE": "Apakah Anda yakin untuk menghapus ",
-        "YES": "Yes, delete ",
-        "NO": "No, keep "
+        "YES": "Ya, hapus",
+        "NO": "Tidak, simpan"
       }
     }
   }

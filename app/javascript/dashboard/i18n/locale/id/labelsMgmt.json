@@ -3,11 +3,11 @@
     "HEADER": "Label",
     "HEADER_BTN_TXT": "Tambah label",
     "LOADING": "Mengambil label",
-    "DESCRIPTION": "Labels help you categorize and prioritize conversations and leads. You can assign a label to a conversation or contact using the side panel.",
-    "LEARN_MORE": "Learn more about labels",
-    "COUNT": "{n} label | {n} labels",
+    "DESCRIPTION": "Label membantu Anda mengategorikan dan memprioritaskan percakapan dan prospek. Anda dapat menambahkan label ke percakapan atau kontak melalui panel samping.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang label",
+    "COUNT": "{n} label | {n} label",
     "SEARCH_PLACEHOLDER": "Cari label...",
-    "NO_RESULTS": "No labels found matching your search",
+    "NO_RESULTS": "Tidak ada label yang cocok dengan pencarian Anda",
     "SEARCH_404": "Tidak ada item yang cocok dengan kueri ini",
     "LIST": {
       "404": "Tidak ada label yang tersedia di akun ini.",
@@ -38,24 +38,24 @@
       "SHOW_ON_SIDEBAR": {
         "LABEL": "Tampilkan label di sidebar"
       },
-      "EDIT": "Edit",
+      "EDIT": "Ubah",
       "CREATE": "Buat",
       "DELETE": "Hapus",
       "CANCEL": "Batalkan"
     },
     "SUGGESTIONS": {
       "TOOLTIP": {
-        "SINGLE_SUGGESTION": "Add label to conversation",
-        "MULTIPLE_SUGGESTION": "Select this label",
-        "DESELECT": "Deselect label",
-        "DISMISS": "Dismiss suggestion"
+        "SINGLE_SUGGESTION": "Tambah label ke percakapan",
+        "MULTIPLE_SUGGESTION": "Pilih label ini",
+        "DESELECT": "Batalkan pilihan label",
+        "DISMISS": "Abaikan saran"
       },
       "POWERED_BY": "Tuntas AI",
       "DISMISS": "Tutup",
-      "ADD_SELECTED_LABELS": "Add selected labels",
-      "ADD_SELECTED_LABEL": "Add selected label",
-      "ADD_ALL_LABELS": "Add all labels",
-      "SUGGESTED_LABELS": "Suggested labels"
+      "ADD_SELECTED_LABELS": "Tambah label terpilih",
+      "ADD_SELECTED_LABEL": "Tambah label terpilih",
+      "ADD_ALL_LABELS": "Tambah semua label",
+      "SUGGESTED_LABELS": "Label yang disarankan"
     },
     "ADD": {
       "TITLE": "Tambah label",
@@ -66,7 +66,7 @@
       }
     },
     "EDIT": {
-      "TITLE": "Edit label",
+      "TITLE": "Ubah label",
       "API": {
         "SUCCESS_MESSAGE": "Label berhasil diperbarui",
         "ERROR_MESSAGE": "Terjadi kesalahan, harap coba lagi"

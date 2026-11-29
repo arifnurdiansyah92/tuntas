@@ -1,10 +1,10 @@
 {
   "INBOX": {
     "LIST": {
+      "404": "Tidak ada percakapan aktif di grup ini.",
       "TITLE": "Kotak Masuk Saya",
       "DISPLAY_DROPDOWN": "Tampilan",
       "LOADING": "Memuat notifikasi",
-      "404": "Tidak ada percakapan aktif di grup ini.",
       "NO_NOTIFICATIONS": "Tidak Ada Notifikasi",
       "NOTE": "Notifikasi dari semua kotak masuk yang Anda langgani",
       "NO_MESSAGES_AVAILABLE": "Aduh! Tidak dapat mengambil pesan",
@@ -21,23 +21,23 @@
       "CONVERSATION_MENTION": "Anda telah disebut dalam sebuah percakapan",
       "CONVERSATION_CREATION": "Percakapan dibuat",
       "CONVERSATION_ASSIGNMENT": "Sebuah percakapan telah ditugaskan kepada Anda",
-      "ASSIGNED_CONVERSATION_NEW_MESSAGE": "New message in an assigned conversation",
-      "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "New message in a conversation you are participating in",
-      "SLA_MISSED_FIRST_RESPONSE": "SLA target first response missed for conversation",
-      "SLA_MISSED_NEXT_RESPONSE": "SLA target next response missed for conversation",
+      "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Pesan baru di percakapan yang ditugaskan kepada Anda",
+      "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Pesan baru di percakapan yang Anda ikuti",
+      "SLA_MISSED_FIRST_RESPONSE": "Target SLA respons pertama terlewat pada percakapan",
+      "SLA_MISSED_NEXT_RESPONSE": "Target SLA respons berikutnya terlewat pada percakapan",
       "SLA_MISSED_RESOLUTION": "Target penyelesaian SLA terlewatkan untuk percakapan"
     },
     "TYPES_NEXT": {
       "CONVERSATION_MENTION": "Disebutkan",
       "CONVERSATION_ASSIGNMENT": "Ditugaskan kepada Anda",
       "CONVERSATION_CREATION": "Percakapan baru",
-      "SLA_MISSED_FIRST_RESPONSE": "SLA breach",
-      "SLA_MISSED_NEXT_RESPONSE": "SLA breach",
-      "SLA_MISSED_RESOLUTION": "SLA breach",
+      "SLA_MISSED_FIRST_RESPONSE": "Pelanggaran SLA",
+      "SLA_MISSED_NEXT_RESPONSE": "Pelanggaran SLA",
+      "SLA_MISSED_RESOLUTION": "Pelanggaran SLA",
       "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Pesan baru",
       "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Pesan baru",
-      "SNOOZED_UNTIL": "Snoozed for {time}",
-      "SNOOZED_ENDS": "Snooze ended"
+      "SNOOZED_UNTIL": "Ditunda selama {time}",
+      "SNOOZED_ENDS": "Penundaan berakhir"
     },
     "NO_CONTENT": "Tidak ada konten yang tersedia",
     "MENU_ITEM": {
@@ -50,45 +50,45 @@
       "DELETE_ALL_READ": "Hapus semua telah dibaca"
     },
     "DISPLAY_MENU": {
-      "SORT": "Sort",
-      "DISPLAY": "Display :",
+      "SORT": "Urutkan",
+      "DISPLAY": "Tampilan :",
       "SORT_OPTIONS": {
         "NEWEST": "Terbaru",
         "OLDEST": "Terlama",
         "PRIORITY": "Prioritas"
       },
       "DISPLAY_OPTIONS": {
-        "SNOOZED": "Ditunda Sebentar",
+        "SNOOZED": "Ditunda",
         "READ": "Dibaca",
         "LABELS": "Label",
-        "CONVERSATION_ID": "Conversation ID"
+        "CONVERSATION_ID": "ID percakapan"
       }
     },
     "ALERTS": {
-      "MARK_AS_READ": "Notification marked as read",
-      "MARK_AS_UNREAD": "Notification marked as unread",
-      "SNOOZE": "Notification snoozed",
-      "DELETE": "Notification deleted",
-      "MARK_ALL_READ": "All notifications marked as read",
-      "DELETE_ALL": "All notifications deleted",
-      "DELETE_ALL_READ": "All read notifications deleted"
+      "MARK_AS_READ": "Notifikasi ditandai sudah dibaca",
+      "MARK_AS_UNREAD": "Notifikasi ditandai belum dibaca",
+      "SNOOZE": "Notifikasi ditunda",
+      "DELETE": "Notifikasi dihapus",
+      "MARK_ALL_READ": "Semua notifikasi ditandai sudah dibaca",
+      "DELETE_ALL": "Semua notifikasi dihapus",
+      "DELETE_ALL_READ": "Semua notifikasi yang sudah dibaca dihapus"
     },
     "REAUTHORIZE": {
-      "TITLE": "Reauthorization Required",
-      "DESCRIPTION": "Your WhatsApp connection has expired. Please reconnect to continue receiving and sending messages.",
-      "BUTTON_TEXT": "Reconnect WhatsApp",
-      "LOADING_FACEBOOK": "Loading Facebook SDK...",
-      "SUCCESS": "WhatsApp reconnected successfully",
-      "ERROR": "Failed to reconnect WhatsApp. Please try again.",
-      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID is not configured. Please contact your administrator.",
-      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID is not configured. Please contact your administrator.",
-      "CONFIGURATION_ERROR": "Configuration error occurred during reauthorization.",
-      "FACEBOOK_LOAD_ERROR": "Failed to load Facebook SDK. Please try again.",
+      "TITLE": "Otorisasi ulang diperlukan",
+      "DESCRIPTION": "Koneksi WhatsApp Anda telah kedaluwarsa. Hubungkan kembali untuk terus menerima dan mengirim pesan.",
+      "BUTTON_TEXT": "Hubungkan ulang WhatsApp",
+      "LOADING_FACEBOOK": "Memuat Facebook SDK...",
+      "SUCCESS": "WhatsApp berhasil dihubungkan kembali",
+      "ERROR": "Gagal menghubungkan ulang WhatsApp. Silakan coba lagi.",
+      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID belum dikonfigurasi. Hubungi administrator Anda.",
+      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID belum dikonfigurasi. Hubungi administrator Anda.",
+      "CONFIGURATION_ERROR": "Terjadi kesalahan konfigurasi saat otorisasi ulang.",
+      "FACEBOOK_LOAD_ERROR": "Gagal memuat Facebook SDK. Silakan coba lagi.",
       "TROUBLESHOOTING": {
-        "TITLE": "Troubleshooting",
-        "POPUP_BLOCKED": "Ensure pop-ups are allowed for this site",
-        "COOKIES": "Third-party cookies must be enabled",
-        "ADMIN_ACCESS": "You need admin access to the WhatsApp Business Account"
+        "TITLE": "Pemecahan masalah",
+        "POPUP_BLOCKED": "Pastikan pop-up diizinkan untuk situs ini",
+        "COOKIES": "Cookie pihak ketiga harus diaktifkan",
+        "ADMIN_ACCESS": "Anda memerlukan akses admin ke akun WhatsApp Business"
       }
     }
   }

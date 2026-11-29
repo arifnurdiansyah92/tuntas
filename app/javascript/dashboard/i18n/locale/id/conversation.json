@@ -1,8 +1,8 @@
 {
   "CONVERSATION": {
+    "404": "Maaf, kami tidak dapat menemukan percakapan ini. Silakan coba lagi",
     "SELECT_A_CONVERSATION": "Pilih percakapan dari panel kiri",
     "CSAT_REPLY_MESSAGE": "Silakan beri peringkat percakapan ini",
-    "404": "Maaf, kami tidak dapat menemukan percakapan ini. Silakan coba lagi",
     "SWITCH_VIEW_LAYOUT": "Ganti tampilan",
     "DASHBOARD_APP_TAB_MESSAGES": "Pesan",
     "UNVERIFIED_SESSION": "Identitas pengguna ini belum diverifikasi",
@@ -15,8 +15,8 @@
     "VIEW_ORIGINAL": "Lihat asli",
     "VIEW_TRANSLATED": "Lihat terjemahan",
     "EMPTY_STATE": {
-      "CMD_BAR": "to open command menu",
-      "KEYBOARD_SHORTCUTS": "to view keyboard shortcuts"
+      "CMD_BAR": "untuk membuka menu perintah",
+      "KEYBOARD_SHORTCUTS": "untuk melihat pintasan keyboard"
     },
     "SEARCH": {
       "TITLE": "Mencari pesan",
@@ -33,20 +33,20 @@
     "CANNOT_REPLY": "Anda tidak dapat membalas karena",
     "24_HOURS_WINDOW": "Pembatasan jendela pesan 24 jam",
     "48_HOURS_WINDOW": "Pembatasan jendela pesan 48 jam",
-    "API_HOURS_WINDOW": "You can only reply to this conversation within {hours} hours",
+    "API_HOURS_WINDOW": "Anda hanya dapat membalas percakapan ini dalam {hours} jam",
     "NOT_ASSIGNED_TO_YOU": "Percakapan ini tidak ditugaskan kepada Anda. Apakah Anda ingin menugaskan percakapan ini kepada diri Anda?",
     "ASSIGN_TO_ME": "Tugaskan kepada saya",
-    "BOT_HANDOFF_MESSAGE": "This conversation is currently handled by {assigneeName}.",
-    "BOT_HANDOFF_FALLBACK_ASSIGNEE": "a bot",
-    "BOT_HANDOFF_ACTION": "Take over",
-    "BOT_HANDOFF_REOPEN_ACTION": "Mark conversation open",
-    "BOT_HANDOFF_SUCCESS": "Conversation has been handed over to you",
-    "BOT_HANDOFF_ERROR": "Failed to take over the conversation. Please try again.",
+    "BOT_HANDOFF_MESSAGE": "Percakapan ini sedang ditangani oleh {assigneeName}.",
+    "BOT_HANDOFF_FALLBACK_ASSIGNEE": "bot",
+    "BOT_HANDOFF_ACTION": "Ambil alih",
+    "BOT_HANDOFF_REOPEN_ACTION": "Tandai percakapan terbuka",
+    "BOT_HANDOFF_SUCCESS": "Percakapan telah diserahkan kepada Anda",
+    "BOT_HANDOFF_ERROR": "Gagal mengambil alih percakapan. Silakan coba lagi.",
     "TWILIO_WHATSAPP_CAN_REPLY": "Anda hanya dapat membalas percakapan ini menggunakan pesan template karena",
     "TWILIO_WHATSAPP_24_HOURS_WINDOW": "Pembatasan jendela pesan 24 jam",
-    "OLD_INSTAGRAM_INBOX_REPLY_BANNER": "This Instagram account was migrated to the new Instagram channel inbox. All new messages will show up there. You won’t be able to send messages from this conversation anymore.",
-    "INSTAGRAM_RESTRICTION_BANNER": "Instagram messaging is currently affected by an API-level issue on Meta’s side, not a problem with Tuntas. Some messages or actions may be delayed or unavailable. We’re working closely with Meta to resolve it as quickly as possible.",
-    "INSTAGRAM_RESTRICTION_STATUS_LINK": "View status updates",
+    "OLD_INSTAGRAM_INBOX_REPLY_BANNER": "Akun Instagram ini telah dipindahkan ke inbox channel Instagram yang baru. Semua pesan baru akan muncul di sana. Anda tidak dapat lagi mengirim pesan dari percakapan ini.",
+    "INSTAGRAM_RESTRICTION_BANNER": "Pesan Instagram saat ini terdampak masalah di level API dari pihak Meta, bukan masalah di Tuntas. Sebagian pesan atau tindakan mungkin tertunda atau tidak tersedia. Kami bekerja sama dengan Meta untuk menyelesaikannya secepat mungkin.",
+    "INSTAGRAM_RESTRICTION_STATUS_LINK": "Lihat pembaruan status",
     "REPLYING_TO": "Anda membalas:",
     "REMOVE_SELECTION": "Hapus Pilihan",
     "DOWNLOAD": "Unduh",
@@ -62,88 +62,90 @@
     "UPLOADING_ATTACHMENTS": "Mengunggah lampiran...",
     "REPLIED_TO_STORY": "Membalas cerita Anda",
     "UNSUPPORTED_MESSAGE": "This message is unsupported. You can view this message on the Facebook / Instagram app.",
-    "UNSUPPORTED_MESSAGE_FACEBOOK": "This message is unsupported. You can view this message on the Facebook Messenger app.",
-    "UNSUPPORTED_MESSAGE_INSTAGRAM": "This message is unsupported. You can view this message on the Instagram app.",
-    "UNSUPPORTED_MESSAGE_TIKTOK": "This message is unsupported. You can view this message on the TikTok app.",
-    "UNSUPPORTED_MESSAGE_WHATSAPP": "This message is unsupported. You can view this message on the WhatsApp app.",
-    "WHATSAPP_FLOW_RESPONSE": "Submitted a flow response",
+    "UNSUPPORTED_MESSAGE_FACEBOOK": "Pesan ini tidak didukung. Anda dapat melihat pesan ini di aplikasi Facebook Messenger.",
+    "UNSUPPORTED_MESSAGE_INSTAGRAM": "Pesan ini tidak didukung. Anda dapat melihat pesan ini di aplikasi Instagram.",
+    "UNSUPPORTED_MESSAGE_TIKTOK": "Pesan ini tidak didukung. Anda dapat melihat pesan ini di aplikasi TikTok.",
+    "UNSUPPORTED_MESSAGE_WHATSAPP": "Pesan ini tidak didukung. Anda dapat melihat pesan ini di aplikasi WhatsApp.",
+    "WHATSAPP_FLOW_RESPONSE": "Mengirim respons flow",
     "SUCCESS_DELETE_MESSAGE": "Pesan berhasil dihapus",
     "FAIL_DELETE_MESSSAGE": "Tidak dapat menghapus pesan! Coba lagi",
     "NO_RESPONSE": "Tidak ada respon",
-    "RESPONSE": "Response",
+    "RESPONSE": "Respons",
     "RATING_TITLE": "Penilaian",
     "FEEDBACK_TITLE": "Umpan Balik",
-    "REPLY_MESSAGE_NOT_FOUND": "Message not available",
+    "REPLY_MESSAGE_NOT_FOUND": "Pesan tidak tersedia",
     "CAPTAIN_GENERATION": {
-      "TITLE": "How was this reply generated?",
-      "GENERATED_BY": "Generated by Tuntas AI",
-      "LOADING": "Loading details…",
-      "EMPTY": "No generation details available for this message.",
-      "TIMELINE": "Generation steps",
-      "STEP_TOOL": "Called {name}",
-      "STEP_HANDOFF": "Handed off to {name}",
-      "REASONING": "Reasoning",
-      "SOURCES": "Knowledge base",
-      "SOURCES_SUMMARY": "{count} result | {count} results",
-      "MODEL": "Generated with {model}",
-      "CREDITS": "Credits: {credits}"
+      "TITLE": "Bagaimana balasan ini dibuat?",
+      "GENERATED_BY": "Dibuat oleh Tuntas AI",
+      "LOADING": "Memuat detail…",
+      "EMPTY": "Tidak ada detail pembuatan untuk pesan ini.",
+      "TIMELINE": "Langkah pembuatan",
+      "STEP_TOOL": "Memanggil {name}",
+      "STEP_HANDOFF": "Dialihkan ke {name}",
+      "REASONING": "Penalaran",
+      "SOURCES": "Basis pengetahuan",
+      "SOURCES_SUMMARY": "{count} hasil | {count} hasil",
+      "MODEL": "Dibuat dengan {model}",
+      "CREDITS": "Kredit: {credits}"
     },
     "CARD": {
       "SHOW_LABELS": "Tampilkan label",
       "HIDE_LABELS": "Sembunyikan label",
-      "LABELS_COUNT": "{count} labels"
+      "LABELS_COUNT": "{count} label"
     },
     "VOICE_CALL": {
-      "INCOMING_CALL": "Incoming call",
-      "OUTGOING_CALL": "Outgoing call",
-      "CALL_IN_PROGRESS": "Call in progress",
-      "NO_ANSWER": "No answer",
-      "NO_ANSWER_OUTBOUND_LABEL": "No answer",
-      "NO_ANSWER_OUTBOUND_SUBTEXT": "Contact didn't pick up",
-      "MISSED_CALL": "Missed call",
-      "MISSED_CALL_INBOUND_SUBTEXT": "No agent picked up",
-      "MISSED_CALL_DECLINED_BY": "Declined by {agentName}",
-      "CALL_ENDED": "Call ended",
-      "HANDLED_BY": "Handled by {agentName}",
-      "NOT_ANSWERED_YET": "Not answered yet",
-      "CALLING": "Calling…",
-      "THEY_ANSWERED": "They answered",
-      "YOU_ANSWERED": "You answered",
-      "AGENT_ANSWERED": "{agentName} answered",
-      "JOIN_CALL": "Join call",
-      "CALL_BACK": "Call back",
-      "TRANSCRIPT_SHOW_MORE": "Show more",
-      "TRANSCRIPT_SHOW_LESS": "Show less"
+      "INCOMING_CALL": "Panggilan masuk",
+      "OUTGOING_CALL": "Panggilan keluar",
+      "CALL_IN_PROGRESS": "Panggilan berlangsung",
+      "NO_ANSWER": "Tidak dijawab",
+      "NO_ANSWER_OUTBOUND_LABEL": "Tidak dijawab",
+      "NO_ANSWER_OUTBOUND_SUBTEXT": "Kontak tidak mengangkat",
+      "MISSED_CALL": "Panggilan terlewat",
+      "MISSED_CALL_INBOUND_SUBTEXT": "Tidak ada agen yang mengangkat",
+      "MISSED_CALL_DECLINED_BY": "Ditolak oleh {agentName}",
+      "CALL_ENDED": "Panggilan berakhir",
+      "HANDLED_BY": "Ditangani oleh {agentName}",
+      "NOT_ANSWERED_YET": "Belum dijawab",
+      "CALLING": "Menelepon…",
+      "THEY_ANSWERED": "Mereka menjawab",
+      "YOU_ANSWERED": "Anda menjawab",
+      "AGENT_ANSWERED": "{agentName} menjawab",
+      "JOIN_CALL": "Gabung panggilan",
+      "CALL_BACK": "Telepon balik",
+      "TRANSCRIPT_SHOW_MORE": "Tampilkan selengkapnya",
+      "TRANSCRIPT_SHOW_LESS": "Tampilkan lebih sedikit"
     },
     "HEADER": {
-      "RESOLVE_ACTION": "Menyelesaikan",
+      "RESOLVE_ACTION": "Selesaikan",
       "REOPEN_ACTION": "Buka Kembali",
-      "OPEN_ACTION": "Terbuka",
-      "MORE_ACTIONS": "More actions",
+      "OPEN_ACTION": "Buka",
+      "MORE_ACTIONS": "Tindakan lainnya",
       "OPEN": "Selebihnya",
       "CLOSE": "Tutup",
       "DETAILS": "detail",
-      "COPY_ID_SUCCESS": "Conversation ID copied to clipboard",
+      "COPY_ID_SUCCESS": "ID percakapan disalin ke papan klip",
       "SNOOZED_UNTIL": "Ditunda hingga",
       "SNOOZED_UNTIL_TOMORROW": "Ditunda hingga besok",
       "SNOOZED_UNTIL_NEXT_WEEK": "Ditunda hingga minggu depan",
       "SNOOZED_UNTIL_NEXT_REPLY": "Ditunda hingga balasan selanjutnya",
-      "WHATSAPP_CALL": "Start WhatsApp call",
-      "WHATSAPP_CALL_FAILED": "Could not start the WhatsApp call.",
-      "VOICE_CALL": "Start call",
-      "VOICE_CALL_FAILED": "Could not start the call.",
-      "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
-      "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+      "WHATSAPP_CALL": "Mulai panggilan WhatsApp",
+      "WHATSAPP_CALL_FAILED": "Tidak dapat memulai panggilan WhatsApp.",
+      "VOICE_CALL": "Mulai panggilan",
+      "VOICE_CALL_FAILED": "Tidak dapat memulai panggilan.",
+      "WHATSAPP_CALL_PERMISSION_REQUESTED": "Permintaan izin panggilan telah dikirim ke kontak. Coba lagi setelah kontak menyetujui.",
+      "WHATSAPP_CALL_PERMISSION_PENDING": "Permintaan izin panggilan baru saja dikirim. Coba lagi setelah kontak menyetujui.",
       "SLA_STATUS": {
         "FRT": "FRT {status}",
         "NRT": "NRT {status}",
         "RT": "RT {status}",
-        "MISSED": "missed",
-        "DUE": "due"
-      }
+        "MISSED": "terlewat",
+        "DUE": "jatuh tempo"
+      },
+      "ASSIGNED_TO": "Ditugaskan ke {name}",
+      "COPY_NUMBER": "Salin nomor percakapan"
     },
     "RESOLVE_DROPDOWN": {
-      "MARK_PENDING": "Tandai sebagai tertunda",
+      "MARK_PENDING": "Serahkan ke AI",
       "SNOOZE_UNTIL": "Tunda",
       "SNOOZE": {
         "TITLE": "Tunda hingga",
@@ -179,12 +181,12 @@
       }
     },
     "DELETE_CONVERSATION": {
-      "TITLE": "Delete conversation #{conversationId}",
-      "DESCRIPTION": "Are you sure you want to delete this conversation?",
+      "TITLE": "Hapus percakapan #{conversationId}",
+      "DESCRIPTION": "Yakin ingin menghapus percakapan ini?",
       "CONFIRM": "Hapus"
     },
     "CARD_CONTEXT_MENU": {
-      "PENDING": "Tandai sebagai tertunda",
+      "PENDING": "Serahkan ke AI",
       "RESOLVED": "Tandai sebagai terselesaikan",
       "MARK_AS_UNREAD": "Tandai sebagai belum terbaca",
       "MARK_AS_READ": "Tanda telah dibaca",
@@ -201,22 +203,22 @@
       "NO_LABELS_FOUND": "Tidak ada label",
       "AGENTS_LOADING": "Sedang memuat agen...",
       "ASSIGN_TEAM": "Tugaskan tim",
-      "DELETE": "Delete conversation",
-      "OPEN_IN_NEW_TAB": "Open in new tab",
-      "COPY_LINK": "Copy conversation link",
-      "COPY_LINK_SUCCESS": "Conversation link copied to clipboard",
+      "DELETE": "Hapus percakapan",
+      "OPEN_IN_NEW_TAB": "Buka di tab baru",
+      "COPY_LINK": "Salin tautan percakapan",
+      "COPY_LINK_SUCCESS": "Tautan percakapan disalin ke papan klip",
       "API": {
         "AGENT_ASSIGNMENT": {
           "SUCCESFUL": "Id percakapan {conversationId} ditugaskan ke \"{agentName}\"",
           "FAILED": "Tidak dapat menugaskan agen. Silakan coba lagi."
         },
         "LABEL_ASSIGNMENT": {
-          "SUCCESFUL": "Assigned label #{labelName} to conversation id {conversationId}",
+          "SUCCESFUL": "Label #{labelName} ditambahkan ke percakapan dengan ID {conversationId}",
           "FAILED": "Tidak dapat menugaskan label. Silakan coba lagi."
         },
         "LABEL_REMOVAL": {
-          "SUCCESFUL": "Removed label #{labelName} from conversation id {conversationId}",
-          "FAILED": "Couldn't remove label. Please try again."
+          "SUCCESFUL": "Label #{labelName} dihapus dari percakapan dengan ID {conversationId}",
+          "FAILED": "Tidak dapat menghapus label. Silakan coba lagi."
         },
         "TEAM_ASSIGNMENT": {
           "SUCCESFUL": "Tim \"{team}\" ditugaskan ke id percakapan {conversationId}",
@@ -228,11 +230,11 @@
       "MESSAGE_SIGN_TOOLTIP": "Tanda tangan pesan",
       "ENABLE_SIGN_TOOLTIP": "Aktifkan tanda tangan",
       "DISABLE_SIGN_TOOLTIP": "Nonaktifkan tanda tangan",
-      "MSG_INPUT": "Shift + enter untuk baris baru. Mulailah dengan '/' untuk memilih Canned Response.",
+      "MSG_INPUT": "Shift + Enter untuk baris baru. Ketik '/' untuk memilih balasan cepat.",
       "PRIVATE_MSG_INPUT": "Shift + enter untuk baris baru. Ini hanya akan terlihat oleh Agen",
-      "MESSAGING_RESTRICTED": "You cannot reply to this conversation",
-      "MESSAGING_RESTRICTED_WHATSAPP": "You can only reply using a template message due to 24-hour message window restriction",
-      "MESSAGING_RESTRICTED_API": "You can only reply using a template message due to message window restriction",
+      "MESSAGING_RESTRICTED": "Anda tidak dapat membalas percakapan ini",
+      "MESSAGING_RESTRICTED_WHATSAPP": "Anda hanya dapat membalas menggunakan pesan templat karena pembatasan jendela pesan 24 jam",
+      "MESSAGING_RESTRICTED_API": "Anda hanya dapat membalas menggunakan pesan templat karena pembatasan jendela pesan",
       "MESSAGE_SIGNATURE_NOT_CONFIGURED": "Tanda tangan pesan tidak dikonfigurasi, harap konfigurasikan di pengaturan profil.",
       "COPILOT_MSG_INPUT": "Berikan copilot perintah tambahan, atau tanyakan hal lain... Tekan enter untuk mengirim tindak lanjut",
       "CLICK_HERE": "Klik di sini untuk memperbarui",
@@ -244,14 +246,14 @@
       "SEND": "Kirim",
       "CREATE": "Tambahkan Catatan",
       "INSERT_READ_MORE": "Baca lebih lanjut",
-      "DISMISS_REPLY": "Dismiss reply",
-      "REPLYING_TO": "Replying to:",
+      "DISMISS_REPLY": "Batalkan balasan",
+      "REPLYING_TO": "Membalas:",
       "TIP_EMOJI_ICON": "Tampilkan pemilih emoji",
       "TIP_ATTACH_ICON": "Lampirkan file",
       "TIP_AUDIORECORDER_ICON": "Rekam audio",
       "TIP_AUDIORECORDER_PERMISSION": "Izinkan akses ke audio",
       "TIP_AUDIORECORDER_ERROR": "Tidak dapat membuka audio",
-      "AUDIO_CONVERSION_FAILED": "Audio conversion failed. Please try again.",
+      "AUDIO_CONVERSION_FAILED": "Konversi audio gagal. Silakan coba lagi.",
       "DRAG_DROP": "Seret dan letakkan di sini untuk melampirkan",
       "IMAGE_UPLOAD_SUCCESS": "Gambar berhasil diunggah",
       "START_AUDIO_RECORDING": "Mulai merekam audio",
@@ -280,11 +282,11 @@
         }
       },
       "QUOTED_REPLY": {
-        "ENABLE_TOOLTIP": "Include quoted email thread",
-        "DISABLE_TOOLTIP": "Don't include quoted email thread",
-        "REMOVE_PREVIEW": "Remove quoted email thread",
-        "COLLAPSE": "Collapse preview",
-        "EXPAND": "Expand preview"
+        "ENABLE_TOOLTIP": "Sertakan utas email yang dikutip",
+        "DISABLE_TOOLTIP": "Jangan sertakan utas email yang dikutip",
+        "REMOVE_PREVIEW": "Hapus utas email yang dikutip",
+        "COLLAPSE": "Ciutkan pratinjau",
+        "EXPAND": "Perluas pratinjau"
       }
     },
     "VISIBLE_TO_AGENTS": "Catatan Pribadi: Hanya terlihat oleh Anda dan tim Anda",
@@ -295,15 +297,15 @@
     "ASSIGN_LABEL_SUCCESFUL": "Label berhasil ditugaskan",
     "ASSIGN_LABEL_FAILED": "Gagal menugaskan label",
     "CHANGE_TEAM": "Percakapan diubah oleh tim",
-    "SUCCESS_DELETE_CONVERSATION": "Conversation deleted successfully",
-    "FAIL_DELETE_CONVERSATION": "Couldn't delete conversation! Try again",
+    "SUCCESS_DELETE_CONVERSATION": "Percakapan berhasil dihapus",
+    "FAIL_DELETE_CONVERSATION": "Tidak dapat menghapus percakapan! Coba lagi",
     "FILE_SIZE_LIMIT": "Lampiran melebihi batas ukuran {MAXIMUM_SUPPORTED_FILE_UPLOAD_SIZE} MB",
-    "FILE_TYPE_NOT_SUPPORTED": "This {fileName} file type is not supported in this conversation",
+    "FILE_TYPE_NOT_SUPPORTED": "File {fileName} jenis ini tidak didukung dalam percakapan ini",
     "MESSAGE_ERROR": "Tidak dapat mengirim pesan ini, mohon coba lagi nanti",
     "SENT_BY": "Dikirim oleh:",
     "BOT": "Bot",
-    "NATIVE_APP": "Native app",
-    "NATIVE_APP_ADVISORY": "This message was sent from the native app. Reply from Tuntas to maintain the message window.",
+    "NATIVE_APP": "Aplikasi asli",
+    "NATIVE_APP_ADVISORY": "Pesan ini dikirim dari aplikasi asli. Balas dari Tuntas agar jendela pesan tetap terjaga.",
     "SEND_FAILED": "Tidak dapat mengirim pesan! Coba lagi",
     "TRY_AGAIN": "coba lagi",
     "ASSIGNMENT": {
@@ -326,22 +328,22 @@
         "CANCEL": "Batalkan"
       },
       "REPORT_MESSAGE": {
-        "LABEL": "Report message",
-        "TITLE": "Report Tuntas AI message",
-        "DESCRIPTION": "Found an issue with this AI response? Let us know what went wrong and our team will review it to help improve Tuntas AI's accuracy.",
-        "PROBLEM_TYPE": "Problem type",
-        "PROBLEM_TYPE_PLACEHOLDER": "Select a problem type",
+        "LABEL": "Laporkan pesan",
+        "TITLE": "Laporkan pesan Tuntas AI",
+        "DESCRIPTION": "Menemukan masalah pada respons AI ini? Beri tahu kami apa yang salah dan tim kami akan meninjaunya untuk membantu meningkatkan akurasi Tuntas AI.",
+        "PROBLEM_TYPE": "Jenis masalah",
+        "PROBLEM_TYPE_PLACEHOLDER": "Pilih jenis masalah",
         "DESCRIPTION_LABEL": "Deskripsi",
-        "DESCRIPTION_PLACEHOLDER": "Describe the problem in detail",
-        "SUBMIT": "Report",
-        "SUCCESS": "Thanks for reporting. Our team will take a look.",
-        "ERROR": "Could not report this message. Please try again.",
+        "DESCRIPTION_PLACEHOLDER": "Jelaskan masalahnya secara rinci",
+        "SUBMIT": "Laporkan",
+        "SUCCESS": "Terima kasih atas laporan Anda. Tim kami akan meninjaunya.",
+        "ERROR": "Tidak dapat melaporkan pesan ini. Silakan coba lagi.",
         "REASONS": {
-          "incorrect_information": "Incorrect information",
-          "inappropriate_response": "Inappropriate response",
-          "incomplete_response": "Incomplete response",
-          "outdated_information": "Outdated information",
-          "other": "Other"
+          "incorrect_information": "Informasi tidak benar",
+          "inappropriate_response": "Respons tidak pantas",
+          "incomplete_response": "Respons tidak lengkap",
+          "outdated_information": "Informasi usang",
+          "other": "Lainnya"
         }
       }
     },
@@ -350,20 +352,87 @@
       "COPILOT": "Copilot"
     },
     "VOICE_WIDGET": {
-      "INCOMING_CALL": "Incoming call",
-      "OUTGOING_CALL": "Outgoing call",
-      "CALL_IN_PROGRESS": "Call in progress",
-      "NOT_ANSWERED_YET": "Not answered yet",
-      "HANDLED_IN_ANOTHER_TAB": "Being handled in another tab",
-      "REJECT_CALL": "Reject",
+      "INCOMING_CALL": "Panggilan masuk",
+      "OUTGOING_CALL": "Panggilan keluar",
+      "CALL_IN_PROGRESS": "Panggilan berlangsung",
+      "NOT_ANSWERED_YET": "Belum dijawab",
+      "HANDLED_IN_ANOTHER_TAB": "Sedang ditangani di tab lain",
+      "REJECT_CALL": "Tolak",
       "DISMISS_CALL": "Tutup",
-      "JOIN_CALL": "Join call",
-      "END_CALL": "End call",
-      "MUTE": "Mute mic",
-      "UNMUTE": "Unmute mic",
-      "VIEW_CHAT_HISTORY": "View chat history",
-      "GO_TO_CONVERSATION": "Go to conversation thread"
-    }
+      "JOIN_CALL": "Gabung panggilan",
+      "END_CALL": "Akhiri panggilan",
+      "MUTE": "Matikan mikrofon",
+      "UNMUTE": "Nyalakan mikrofon",
+      "VIEW_CHAT_HISTORY": "Lihat riwayat chat",
+      "GO_TO_CONVERSATION": "Buka utas percakapan"
+    },
+    "QUEUE_CALL": {
+      "NEW_CHAT": "Chat baru",
+      "HANDED_OFF": "Diserahkan Tuntas AI",
+      "WAITING": "Menunggu {time}",
+      "MORE": "+{count} lainnya menunggu",
+      "MUTE": "Matikan bunyi",
+      "ENABLE_SOUND": "Nyalakan bunyi",
+      "SOUND_BLOCKED": "Browser menahan bunyi dering sampai halaman diklik. Klik agar chat baru terdengar.",
+      "OPEN": "Buka",
+      "ARIA": "Chat {number} dari {name} menunggu agent"
+    },
+    "TAKE_OVER": {
+      "ACTION": "Ambil alih",
+      "HINT": "Tugaskan chat ini ke Anda. Tuntas AI berhenti membalas.",
+      "SUCCESS": "Chat ini sekarang Anda tangani",
+      "ERROR": "Gagal mengambil alih chat ini. Coba lagi."
+    },
+    "HANDOFF_CARD": {
+      "TITLE": "Diserahkan Tuntas AI",
+      "AI": "Tuntas AI",
+      "BY_AT": "{name} pukul {time}",
+      "REASON": "Alasan"
+    },
+    "REFERRAL": {
+      "AD_LABEL": "Iklan",
+      "POST_LABEL": "Postingan",
+      "VIEW_AD": "Lihat iklan",
+      "WELCOME_MESSAGE_LABEL": "Pesan terisi otomatis:",
+      "REPLIED_BELOW": "Pelanggan membalas di bawah"
+    },
+    "WHATSAPP_REFERRAL": {
+      "AD": "Iklan"
+    },
+    "PICKER": {
+      "VARIABLE": {
+        "SEARCH_PLACEHOLDER": "Cari variabel",
+        "DESCRIPTION": "Deskripsi",
+        "VALUE": "Nilai",
+        "NO_VALUE": "Tidak ada nilai untuk percakapan ini"
+      },
+      "EMOJI": {
+        "SEARCH_PLACEHOLDER": "Cari emoji",
+        "EMPTY_STATE": "Ketik untuk mencari emoji"
+      },
+      "MACRO": {
+        "SEARCH_PLACEHOLDER": "Cari makro",
+        "ACTION_COUNT": "1 tindakan | {count} tindakan"
+      },
+      "MENTION": {
+        "SEARCH_PLACEHOLDER": "Cari agen dan tim",
+        "FILTER": {
+          "ALL": "Semua"
+        },
+        "AVAILABILITY": "Ketersediaan",
+        "ROLE": "Peran",
+        "AUTO_ASSIGN": "Penugasan otomatis",
+        "ENABLED": "Aktif",
+        "DISABLED": "Nonaktif",
+        "YOU_ARE_A_MEMBER": "Anda adalah anggota tim ini"
+      }
+    },
+    "IDENTITY_SOURCE": {
+      "WEBSITE_VERIFIED": "Login terverifikasi dari website",
+      "WEBSITE_UNVERIFIED": "Dari website, belum terverifikasi",
+      "PRE_CHAT_FORM": "Diisi di formulir pra-chat"
+    },
+    "AI_SENDER": "{name} · Tuntas AI"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Kirim transkrip percakapan",
@@ -372,7 +441,7 @@
     "CANCEL": "Batalkan",
     "SEND_EMAIL_SUCCESS": "Transkrip percakapan berhasil terkirim",
     "SEND_EMAIL_ERROR": "Terjadi kesalahan, mohon coba lagi",
-    "SEND_EMAIL_PAYMENT_REQUIRED": "Email transcript is not available on your current plan. Please upgrade to use this feature.",
+    "SEND_EMAIL_PAYMENT_REQUIRED": "Transkrip email tidak tersedia di paket Anda saat ini. Tingkatkan paket untuk menggunakan fitur ini.",
     "FORM": {
       "SEND_TO_CONTACT": "Kirim transkrip ke pelanggan",
       "SEND_TO_AGENT": "Kirim transkrip dari agen yang ditugaskan",
@@ -386,9 +455,9 @@
   "ONBOARDING": {
     "TITLE": "Hai 👋, Selamat datang di {installationName}!",
     "DESCRIPTION": "Terima kasih telah mendaftar. Kami ingin Anda mendapatkan hasil maksimal dari {installationName}. Berikut beberapa hal yang dapat Anda lakukan di {installationName} untuk membuat pengalaman menyenangkan.",
-    "GREETING_MORNING": "👋 Good morning, {name}. Welcome to {installationName}.",
-    "GREETING_AFTERNOON": "👋 Good afternoon, {name}. Welcome to {installationName}.",
-    "GREETING_EVENING": "👋 Good evening, {name}. Welcome to {installationName}.",
+    "GREETING_MORNING": "Selamat pagi, {name}. Selamat datang di {installationName}.",
+    "GREETING_AFTERNOON": "Selamat siang, {name}. Selamat datang di {installationName}.",
+    "GREETING_EVENING": "Selamat malam, {name}. Selamat datang di {installationName}.",
     "READ_LATEST_UPDATES": "Baca pembaruan terbaru kami",
     "ALL_CONVERSATION": {
       "TITLE": "Semua percakapan Anda di satu tempat",
@@ -406,9 +475,9 @@
       "NEW_LINK": "Klik di sini untuk membuat label"
     },
     "CANNED_RESPONSES": {
-      "TITLE": "Create canned responses",
-      "DESCRIPTION": "Pre-written quick reply templates help you quickly respond to a conversation. Agents can type the '/' character followed by the shortcode to insert a response.",
-      "NEW_LINK": "Click here to create a canned response"
+      "TITLE": "Buat balasan cepat",
+      "DESCRIPTION": "Templat balasan cepat yang sudah ditulis membantu Anda merespons percakapan dengan cepat. Agen dapat mengetik karakter '/' diikuti kode pintas untuk menyisipkan balasan.",
+      "NEW_LINK": "Klik di sini untuk membuat balasan cepat"
     }
   },
   "CONVERSATION_SIDEBAR": {
@@ -423,43 +492,43 @@
       "CONVERSATION_ACTIONS": "Tindakan Percakapan",
       "CONVERSATION_LABELS": "Label Percakapan",
       "CONVERSATION_INFO": "Informasi Percakapan",
-      "CONTACT_NOTES": "Contact Notes",
+      "CONTACT_NOTES": "Catatan kontak",
       "CONTACT_ATTRIBUTES": "Atribut Kontak",
       "PREVIOUS_CONVERSATION": "Percakapan Sebelumnya",
       "MACROS": "Makro",
-      "LINEAR_ISSUES": "Linked Linear Issues",
-      "SHOPIFY_ORDERS": "Shopify Orders",
-      "SHARED_FILES": "Attachments"
+      "LINEAR_ISSUES": "Isu Linear yang ditautkan",
+      "SHOPIFY_ORDERS": "Pesanan Shopify",
+      "SHARED_FILES": "Lampiran"
     },
     "SHARED_FILES": {
-      "EMPTY": "No attachments yet",
-      "DOWNLOAD": "Download file",
-      "DOWNLOAD_ERROR": "Could not download the file. Please try again.",
+      "EMPTY": "Belum ada lampiran",
+      "DOWNLOAD": "Unduh file",
+      "DOWNLOAD_ERROR": "Tidak dapat mengunduh file. Silakan coba lagi.",
       "MEDIA_HEADING": "Media",
-      "FILES_HEADING": "Files",
-      "VIEW_ALL": "View all",
-      "SHOW_LESS": "Show less",
+      "FILES_HEADING": "File",
+      "VIEW_ALL": "Lihat semua",
+      "SHOW_LESS": "Tampilkan lebih sedikit",
       "MORE_COUNT": "+{count}",
-      "UNTITLED_FILE": "Untitled file",
-      "JUMP_TO_MESSAGE": "Jump to message"
+      "UNTITLED_FILE": "File tanpa judul",
+      "JUMP_TO_MESSAGE": "Lompat ke pesan"
     },
     "SHOPIFY": {
-      "ORDER_ID": "Order #{id}",
-      "ERROR": "Error loading orders",
-      "NO_SHOPIFY_ORDERS": "No orders found",
+      "ORDER_ID": "Pesanan #{id}",
+      "ERROR": "Gagal memuat pesanan",
+      "NO_SHOPIFY_ORDERS": "Pesanan tidak ditemukan",
       "FINANCIAL_STATUS": {
-        "PENDING": "Ditunda",
-        "AUTHORIZED": "Authorized",
-        "PARTIALLY_PAID": "Partially Paid",
-        "PAID": "Paid",
-        "PARTIALLY_REFUNDED": "Partially Refunded",
-        "REFUNDED": "Refunded",
-        "VOIDED": "Voided"
+        "PENDING": "Menunggu pembayaran",
+        "AUTHORIZED": "Diotorisasi",
+        "PARTIALLY_PAID": "Dibayar sebagian",
+        "PAID": "Dibayar",
+        "PARTIALLY_REFUNDED": "Dikembalikan sebagian",
+        "REFUNDED": "Dikembalikan",
+        "VOIDED": "Dibatalkan"
       },
       "FULFILLMENT_STATUS": {
-        "FULFILLED": "Fulfilled",
-        "PARTIALLY_FULFILLED": "Partially Fulfilled",
-        "UNFULFILLED": "Unfulfilled"
+        "FULFILLED": "Terpenuhi",
+        "PARTIALLY_FULFILLED": "Terpenuhi sebagian",
+        "UNFULFILLED": "Belum terpenuhi"
       }
     }
   },
@@ -491,7 +560,7 @@
     "BCC": "Bcc",
     "CC": "Cc",
     "SUBJECT": "Subjek",
-    "EXPAND": "Expand email"
+    "EXPAND": "Perluas email"
   },
   "CONVERSATION_PARTICIPANTS": {
     "SIDEBAR_MENU_TITLE": "Berpartisipasi",
@@ -518,14 +587,14 @@
     "NO_TRANSLATIONS_AVAILABLE": "Tidak ada terjemahan yang tersedia untuk konten ini"
   },
   "TYPING": {
-    "ONE": "{user} is typing",
-    "TWO": "{user} and {secondUser} are typing",
-    "MULTIPLE": "{user} and {count} others are typing"
+    "ONE": "{user} sedang mengetik",
+    "TWO": "{user} dan {secondUser} sedang mengetik",
+    "MULTIPLE": "{user} dan {count} lainnya sedang mengetik"
   },
   "COPILOT": {
-    "TRY_THESE_PROMPTS": "Try these prompts"
+    "TRY_THESE_PROMPTS": "Coba prompt berikut"
   },
   "GALLERY_VIEW": {
-    "ERROR_DOWNLOADING": "Unable to download attachment. Please try again"
+    "ERROR_DOWNLOADING": "Tidak dapat mengunduh lampiran. Silakan coba lagi"
   }
 }

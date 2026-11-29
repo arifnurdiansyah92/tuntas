@@ -1345,7 +1345,15 @@
         "AGENT_MESSAGE": "Hello"
       },
       "BRANDING_TEXT": "Powered by Tuntas",
-      "SCRIPT_SETTINGS": "\n      window.tuntasSettings = {options};"
+      "SCRIPT_SETTINGS": "\n      window.tuntasSettings = {options};",
+      "SCRIPT_GUIDE": {
+        "INSTALL_TITLE": "Installation code",
+        "INSTALL_DESCRIPTION": "Paste this before the closing </body> tag on every page where the chat should appear.",
+        "LOGGED_IN_TITLE": "Customers who are logged in",
+        "LOGGED_IN_DESCRIPTION": "When your website knows who is logged in, use this version on those pages and fill in the customer's details from your server. The widget then skips pre-chat questions it already has answers to, and agents see who is chatting.",
+        "IDENTITY_HASH": "identifier_hash proves the login is real: an HMAC-SHA256 of the identifier, made on your server with this inbox's secret key (Configuration tab, Identity validation). Never put the secret key in the page. Without identifier_hash the details still arrive, but agents see them as not verified.",
+        "LATER_LOGIN": "If the customer logs in after the page has loaded, pass the same details with setUser. Call reset when they log out, so the next visitor starts anonymous."
+      }
     },
     "EMAIL_PROVIDERS": {
       "MICROSOFT": {

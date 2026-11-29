@@ -3,13 +3,13 @@
     "HEADER": "Agen",
     "HEADER_BTN_TXT": "Tambahkan Agen",
     "LOADING": "Mendapatkan Daftar Agen",
-    "DESCRIPTION": "An agent is a member of your customer support team who can view and respond to user messages. The list below shows all the agents in your account.",
-    "LEARN_MORE": "Learn about user roles",
+    "DESCRIPTION": "Agen adalah anggota tim dukungan pelanggan Anda yang dapat melihat dan membalas pesan pengguna. Daftar di bawah menampilkan semua agen di akun Anda.",
+    "LEARN_MORE": "Pelajari peran pengguna",
     "AGENT_TYPES": {
       "ADMINISTRATOR": "Administrator",
       "AGENT": "Agen"
     },
-    "COUNT": "{n} agent | {n} agents",
+    "COUNT": "{n} agen | {n} agen",
     "LIST": {
       "404": "Tidak ada agen yang terkait dengan akun ini",
       "TITLE": "Kelola agen di tim Anda",
@@ -20,7 +20,7 @@
       "ACTIONS": "Aksi",
       "VERIFIED": "Diverifikasi",
       "VERIFICATION_PENDING": "Verifikasi Pending",
-      "AVAILABLE_CUSTOM_ROLE": "Available custom role permissions"
+      "AVAILABLE_CUSTOM_ROLE": "Izin peran kustom yang tersedia"
     },
     "ADD": {
       "TITLE": "Tambahkan agen ke tim Anda",
@@ -84,7 +84,7 @@
         },
         "SUBMIT": "Edit Agen"
       },
-      "BUTTON_TEXT": "Edit",
+      "BUTTON_TEXT": "Ubah",
       "CANCEL_BUTTON_TEXT": "Batalkan",
       "API": {
         "SUCCESS_MESSAGE": "Agen berhasil diubah",
@@ -98,7 +98,7 @@
       }
     },
     "SEARCH_PLACEHOLDER": "Mencari Agen...",
-    "NO_RESULTS": "No agents found matching your search",
+    "NO_RESULTS": "Tidak ada agen yang cocok dengan pencarian Anda",
     "SEARCH": {
       "NO_RESULTS": "Tidak ada hasil ditemukan."
     },

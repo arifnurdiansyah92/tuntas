@@ -1,59 +1,59 @@
 {
   "CUSTOM_ROLE": {
-    "HEADER": "Custom Roles",
-    "LEARN_MORE": "Learn more about custom roles",
-    "DESCRIPTION": "Custom roles are roles that are created by the account owner or admin. These roles can be assigned to agents to define their access and permissions within the account. Custom roles can be created with specific permissions and access levels to suit the requirements of the organization.",
-    "COUNT": "{n} custom role | {n} custom roles",
-    "HEADER_BTN_TXT": "Add custom role",
-    "LOADING": "Fetching custom roles...",
-    "SEARCH_PLACEHOLDER": "Search custom roles...",
-    "NO_RESULTS": "No custom roles found matching your search",
+    "HEADER": "Peran kustom",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang peran kustom",
+    "DESCRIPTION": "Peran kustom adalah peran yang dibuat oleh pemilik atau admin akun. Peran ini dapat ditetapkan kepada agen untuk menentukan akses dan izin mereka di dalam akun. Peran kustom dapat dibuat dengan izin dan tingkat akses tertentu sesuai kebutuhan organisasi.",
+    "COUNT": "{n} peran kustom | {n} peran kustom",
+    "HEADER_BTN_TXT": "Tambah peran kustom",
+    "LOADING": "Memuat peran kustom...",
+    "SEARCH_PLACEHOLDER": "Cari peran kustom...",
+    "NO_RESULTS": "Tidak ada peran kustom yang cocok dengan pencarian Anda",
     "SEARCH_404": "Tidak ada item yang cocok dengan kueri ini.",
     "PAYWALL": {
-      "TITLE": "Upgrade to create custom roles",
-      "AVAILABLE_ON": "The custom role feature is only available in the Business and Enterprise plans.",
-      "UPGRADE_PROMPT": "Upgrade your plan to get access to advanced features like team management, automations, custom attributes, and more.",
-      "UPGRADE_NOW": "Upgrade now",
-      "CANCEL_ANYTIME": "You can change or cancel your plan anytime"
+      "TITLE": "Tingkatkan paket untuk membuat peran kustom",
+      "AVAILABLE_ON": "Fitur peran kustom hanya tersedia di paket Business dan Enterprise.",
+      "UPGRADE_PROMPT": "Tingkatkan paket Anda untuk mengakses fitur lanjutan seperti manajemen tim, otomatisasi, atribut kustom, dan lainnya.",
+      "UPGRADE_NOW": "Tingkatkan sekarang",
+      "CANCEL_ANYTIME": "Anda dapat mengubah atau membatalkan paket kapan saja"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "The custom role feature is only available in the paid plans.",
-      "UPGRADE_PROMPT": "Upgrade to a paid plan to access advanced features like audit logs, agent capacity, and more.",
-      "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
+      "AVAILABLE_ON": "Fitur peran kustom hanya tersedia di paket berbayar.",
+      "UPGRADE_PROMPT": "Tingkatkan ke paket berbayar untuk mengakses fitur lanjutan seperti log audit, kapasitas agen, dan lainnya.",
+      "ASK_ADMIN": "Hubungi administrator Anda untuk melakukan peningkatan paket."
     },
     "LIST": {
-      "404": "There are no custom roles available in this account.",
-      "TITLE": "Manage custom roles",
-      "DESC": "Custom roles are roles that are created by the account owner or admin. These roles can be assigned to agents to define their access and permissions within the account. Custom roles can be created with specific permissions and access levels to suit the requirements of the organization.",
+      "404": "Belum ada peran kustom di akun ini.",
+      "TITLE": "Kelola peran kustom",
+      "DESC": "Peran kustom adalah peran yang dibuat oleh pemilik atau admin akun. Peran ini dapat ditetapkan kepada agen untuk menentukan akses dan izin mereka di dalam akun. Peran kustom dapat dibuat dengan izin dan tingkat akses tertentu sesuai kebutuhan organisasi.",
       "TABLE_HEADER": {
         "NAME": "Nama",
         "DESCRIPTION": "Deskripsi",
-        "PERMISSIONS": "Permissions",
+        "PERMISSIONS": "Izin",
         "ACTIONS": "Aksi"
       }
     },
     "PERMISSIONS": {
-      "CONVERSATION_MANAGE": "Manage all conversations",
-      "CONVERSATION_UNASSIGNED_MANAGE": "Manage unassigned conversations and those assigned to them",
-      "CONVERSATION_PARTICIPATING_MANAGE": "Manage participating conversations and those assigned to them",
-      "CONTACT_MANAGE": "Manage contacts",
-      "REPORT_MANAGE": "Manage reports",
-      "KNOWLEDGE_BASE_MANAGE": "Manage knowledge base"
+      "CONVERSATION_MANAGE": "Kelola semua percakapan",
+      "CONVERSATION_UNASSIGNED_MANAGE": "Kelola percakapan yang belum ditugaskan dan yang ditugaskan kepadanya",
+      "CONVERSATION_PARTICIPATING_MANAGE": "Kelola percakapan yang diikuti dan yang ditugaskan kepadanya",
+      "CONTACT_MANAGE": "Kelola kontak",
+      "REPORT_MANAGE": "Kelola laporan",
+      "KNOWLEDGE_BASE_MANAGE": "Kelola basis pengetahuan"
     },
     "FORM": {
       "NAME": {
         "LABEL": "Nama",
-        "PLACEHOLDER": "Please enter a name.",
+        "PLACEHOLDER": "Masukkan nama.",
         "ERROR": "Nama dibutuhkan."
       },
       "DESCRIPTION": {
         "LABEL": "Deskripsi",
-        "PLACEHOLDER": "Please enter a description.",
+        "PLACEHOLDER": "Masukkan deskripsi.",
         "ERROR": "Deskripsi dibutuhkan."
       },
       "PERMISSIONS": {
-        "LABEL": "Permissions",
-        "ERROR": "Permissions are required."
+        "LABEL": "Izin",
+        "ERROR": "Izin wajib diisi."
       },
       "CANCEL_BUTTON_TEXT": "Batalkan",
       "API": {
@@ -61,33 +61,33 @@
       }
     },
     "ADD": {
-      "TITLE": "Add custom role",
-      "DESC": " Custom roles allows you to create roles with specific permissions and access levels to suit the requirements of the organization.",
+      "TITLE": "Tambah peran kustom",
+      "DESC": " Peran kustom memungkinkan Anda membuat peran dengan izin dan tingkat akses tertentu sesuai kebutuhan organisasi.",
       "SUBMIT": "Kirim",
       "API": {
-        "SUCCESS_MESSAGE": "Custom role added successfully."
+        "SUCCESS_MESSAGE": "Peran kustom berhasil ditambahkan."
       }
     },
     "EDIT": {
-      "BUTTON_TEXT": "Edit",
-      "TITLE": "Edit custom role",
-      "DESC": " Custom roles allows you to create roles with specific permissions and access levels to suit the requirements of the organization.",
+      "BUTTON_TEXT": "Ubah",
+      "TITLE": "Ubah peran kustom",
+      "DESC": " Peran kustom memungkinkan Anda membuat peran dengan izin dan tingkat akses tertentu sesuai kebutuhan organisasi.",
       "SUBMIT": "Perbarui",
       "API": {
-        "SUCCESS_MESSAGE": "Custom role updated successfully."
+        "SUCCESS_MESSAGE": "Peran kustom berhasil diperbarui."
       }
     },
     "DELETE": {
       "BUTTON_TEXT": "Hapus",
       "API": {
-        "SUCCESS_MESSAGE": "Custom role deleted successfully.",
+        "SUCCESS_MESSAGE": "Peran kustom berhasil dihapus.",
         "ERROR_MESSAGE": "Tidak dapat terhubung ke Server Woot, Silahkan coba lagi nanti"
       },
       "CONFIRM": {
         "TITLE": "Konfirmasi penghapusan",
         "MESSAGE": "Apakah Anda yakin untuk menghapus ",
         "YES": "Ya, hapus ",
-        "NO": "No, keep "
+        "NO": "Tidak, pertahankan "
       }
     }
   }

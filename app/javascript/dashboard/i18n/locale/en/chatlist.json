@@ -2,9 +2,9 @@
   "CHAT_LIST": {
     "LOADING": "Fetching conversations",
     "LOAD_MORE_CONVERSATIONS": "Load more conversations",
-    "EOF": "All conversations loaded 🎉",
+    "EOF": "All conversations loaded",
     "LIST": {
-      "404": "There are no active conversations in this group."
+      "404": "No conversations match this tab and filter."
     },
     "FAILED_TO_SEND": "Failed to send",
     "FETCH_ERROR": "Couldn't load conversations. Please try again.",
@@ -28,7 +28,7 @@
         "TEXT": "Resolved"
       },
       "pending": {
-        "TEXT": "Pending"
+        "TEXT": "AI handling"
       },
       "snoozed": {
         "TEXT": "Snoozed"
@@ -139,12 +139,34 @@
     "SENT": "Sent successfully",
     "READ": "Read successfully",
     "DELIVERED": "Delivered successfully",
-    "NO_MESSAGES": "No Messages",
+    "NO_MESSAGES": "No messages yet",
     "NO_CONTENT": "No content available",
     "HIDE_QUOTED_TEXT": "Hide Quoted Text",
     "SHOW_QUOTED_TEXT": "Show Quoted Text",
     "MESSAGE_READ": "Read",
     "SENDING": "Sending",
-    "UNREAD_COUNT_OVERFLOW": "9+"
+    "UNREAD_COUNT_OVERFLOW": "9+",
+    "WAITING": "Waiting {time}",
+    "STATUS_TABS_LABEL": "Conversation status",
+    "ASSIGNEE_FILTER_LABEL": "Assigned to",
+    "CARD_STATUS": {
+      "AI_HANDLING": "Tuntas AI is handling",
+      "HANDED_OFF": "Handed off by Tuntas AI",
+      "ASSIGNED_TO_YOU": "Assigned to you",
+      "UNASSIGNED": "Unassigned"
+    },
+    "CHANNEL_LABEL": {
+      "WEBSITE": "Website",
+      "WHATSAPP": "WhatsApp",
+      "MESSENGER": "Messenger",
+      "INSTAGRAM": "Instagram",
+      "TELEGRAM": "Telegram",
+      "LINE": "LINE",
+      "EMAIL": "Email",
+      "SMS": "SMS",
+      "API": "API",
+      "X": "X",
+      "TIKTOK": "TikTok"
+    }
   }
 }

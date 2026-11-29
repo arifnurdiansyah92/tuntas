@@ -3,9 +3,9 @@
     "FETCHING": "Mengambil Integrasi",
     "NO_HOOK_CONFIGURED": "Tidak ada integrasi {integrationId} yang dikonfigurasi di akun ini.",
     "HEADER": "Aplikasi",
-    "COUNT": "{n} integration | {n} integrations",
-    "SEARCH_PLACEHOLDER": "Search...",
-    "NO_RESULTS": "No results found matching your search",
+    "COUNT": "{n} integrasi | {n} integrasi",
+    "SEARCH_PLACEHOLDER": "Cari...",
+    "NO_RESULTS": "Tidak ada hasil yang cocok dengan pencarian Anda",
     "STATUS": {
       "ENABLED": "Diaktifkan",
       "DISABLED": "Nonaktif"
@@ -46,7 +46,7 @@
           "PLACEHOLDER": "Pilih Kotak Masuk"
         },
         "SUBMIT": "Buat",
-        "VALIDATING_OPENAI": "Validating with OpenAI...",
+        "VALIDATING_OPENAI": "Memvalidasi dengan OpenAI...",
         "CANCEL": "Batalkan"
       },
       "API": {
@@ -61,7 +61,7 @@
       "BUTTON_TEXT": "Putuskan"
     },
     "SIDEBAR_DESCRIPTION": {
-      "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details"
+      "DIALOGFLOW": "Dialogflow adalah platform pemrosesan bahasa alami untuk membangun antarmuka percakapan. Dengan mengintegrasikannya ke {installationName}, bot dapat menangani pertanyaan lebih dulu dan mengalihkannya ke agen bila diperlukan. Ini membantu menyaring prospek dan mengurangi beban agen dengan menjawab pertanyaan umum. Untuk menambahkan Dialogflow, buat Service Account di Google Console lalu bagikan kredensialnya. Lihat dokumentasi untuk detailnya"
     }
   }
 }

@@ -1,5 +1,6 @@
 {
   "CONVERSATION": {
+    "404": "Sorry, we cannot find the conversation. Please try again",
     "REFERRAL": {
       "AD_LABEL": "Ad",
       "POST_LABEL": "Post",
@@ -9,7 +10,6 @@
     },
     "SELECT_A_CONVERSATION": "Please select a conversation from left pane",
     "CSAT_REPLY_MESSAGE": "Please rate the conversation",
-    "404": "Sorry, we cannot find the conversation. Please try again",
     "SWITCH_VIEW_LAYOUT": "Switch the layout",
     "DASHBOARD_APP_TAB_MESSAGES": "Messages",
     "UNVERIFIED_SESSION": "The identity of this user is not verified",
@@ -150,10 +150,12 @@
         "RT": "RT {status}",
         "MISSED": "missed",
         "DUE": "due"
-      }
+      },
+      "ASSIGNED_TO": "Assigned to {name}",
+      "COPY_NUMBER": "Copy conversation number"
     },
     "RESOLVE_DROPDOWN": {
-      "MARK_PENDING": "Mark as pending",
+      "MARK_PENDING": "Hand back to AI",
       "SNOOZE_UNTIL": "Snooze",
       "SNOOZE": {
         "TITLE": "Snooze until",
@@ -222,7 +224,7 @@
       "CONFIRM": "Delete"
     },
     "CARD_CONTEXT_MENU": {
-      "PENDING": "Mark as pending",
+      "PENDING": "Hand back to AI",
       "RESOLVED": "Mark as resolved",
       "MARK_AS_UNREAD": "Mark as unread",
       "MARK_AS_READ": "Mark as read",
@@ -401,7 +403,36 @@
       "UNMUTE": "Unmute mic",
       "VIEW_CHAT_HISTORY": "View chat history",
       "GO_TO_CONVERSATION": "Go to conversation thread"
-    }
+    },
+    "QUEUE_CALL": {
+      "NEW_CHAT": "New chat",
+      "HANDED_OFF": "Handed off by Tuntas AI",
+      "WAITING": "Waiting {time}",
+      "MORE": "+{count} more waiting",
+      "MUTE": "Silence",
+      "ENABLE_SOUND": "Turn on sound",
+      "SOUND_BLOCKED": "The browser blocked the ring until you click the page. Click to hear new chats.",
+      "OPEN": "Open",
+      "ARIA": "Chat {number} from {name} is waiting for an agent"
+    },
+    "TAKE_OVER": {
+      "ACTION": "Take over",
+      "HINT": "Assign this chat to you. Tuntas AI stops replying.",
+      "SUCCESS": "You took over this chat",
+      "ERROR": "Couldn't take over this chat. Try again."
+    },
+    "HANDOFF_CARD": {
+      "TITLE": "Handed off by Tuntas AI",
+      "AI": "Tuntas AI",
+      "BY_AT": "{name} at {time}",
+      "REASON": "Reason"
+    },
+    "IDENTITY_SOURCE": {
+      "WEBSITE_VERIFIED": "Verified login from your website",
+      "WEBSITE_UNVERIFIED": "From your website, not verified",
+      "PRE_CHAT_FORM": "Entered in the pre-chat form"
+    },
+    "AI_SENDER": "{name} · Tuntas AI"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",

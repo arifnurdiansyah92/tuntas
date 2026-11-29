@@ -6,30 +6,30 @@
   },
   "EMOJI_ICON_PICKER": {
     "TABS": {
-      "ICONS": "Icons",
-      "EMOJIS": "Emojis"
+      "ICONS": "Ikon",
+      "EMOJIS": "Emoji"
     },
-    "SEARCH_EMOJI": "Search emoji…",
-    "SEARCH_ICON": "Search icons…",
-    "FREQUENTLY_USED": "Frequently used",
+    "SEARCH_EMOJI": "Cari emoji…",
+    "SEARCH_ICON": "Cari ikon…",
+    "FREQUENTLY_USED": "Sering digunakan",
     "NO_EMOJI": "Tidak ditemukan emoji yang sesuai dengan pencarian Anda",
-    "NO_ICON": "No icons match your search",
+    "NO_ICON": "Tidak ada ikon yang cocok dengan pencarian Anda",
     "REMOVE": "Hapus",
     "STYLE": {
-      "OUTLINE": "Outline icons",
-      "FILLED": "Filled icons"
+      "OUTLINE": "Ikon garis",
+      "FILLED": "Ikon solid"
     },
     "COLORS": {
-      "SLATE": "Slate",
-      "RED": "Red",
-      "ORANGE": "Orange",
-      "AMBER": "Amber",
-      "GREEN": "Green",
+      "SLATE": "Abu-abu",
+      "RED": "Merah",
+      "ORANGE": "Oranye",
+      "AMBER": "Kuning tua",
+      "GREEN": "Hijau",
       "TEAL": "Teal",
-      "BLUE": "Blue",
+      "BLUE": "Biru",
       "INDIGO": "Indigo",
-      "VIOLET": "Violet",
-      "PINK": "Pink"
+      "VIOLET": "Ungu",
+      "PINK": "Merah muda"
     }
   }
 }

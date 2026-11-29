@@ -2,16 +2,16 @@
   "AGENT_BOTS": {
     "HEADER": "Bot",
     "LOADING_EDITOR": "Memuat editor...",
-    "DESCRIPTION": "Agent Bots are like the most fabulous members of your team. They can handle the small stuff, so you can focus on the stuff that matters. Give them a try. You can manage your bots from this page or create new ones using the 'Add Bot' button.",
-    "LEARN_MORE": "Learn about agent bots",
-    "COUNT": "{n} bot | {n} bots",
-    "SEARCH_PLACEHOLDER": "Search bots...",
-    "NO_RESULTS": "No bots found matching your search",
-    "GLOBAL_BOT": "System bot",
+    "DESCRIPTION": "Bot agen adalah anggota tim Anda yang paling andal. Mereka menangani hal-hal kecil sehingga Anda bisa fokus pada hal yang penting. Cobalah. Anda dapat mengelola bot dari halaman ini atau membuat bot baru dengan tombol 'Tambah bot'.",
+    "LEARN_MORE": "Pelajari tentang bot agen",
+    "COUNT": "{n} bot | {n} bot",
+    "SEARCH_PLACEHOLDER": "Cari bot...",
+    "NO_RESULTS": "Tidak ada bot yang cocok dengan pencarian Anda",
+    "GLOBAL_BOT": "Bot sistem",
     "GLOBAL_BOT_BADGE": "Sistem",
     "AVATAR": {
-      "SUCCESS_DELETE": "Bot avatar deleted successfully",
-      "ERROR_DELETE": "Error deleting bot avatar, please try again"
+      "SUCCESS_DELETE": "Avatar bot berhasil dihapus",
+      "ERROR_DELETE": "Gagal menghapus avatar bot. Silakan coba lagi"
     },
     "BOT_CONFIGURATION": {
       "TITLE": "Pilih bot agen",
@@ -20,73 +20,73 @@
       "DISCONNECT": "Putuskan koneksi",
       "SUCCESS_MESSAGE": "Berhasil memperbarui bot agen.",
       "DISCONNECTED_SUCCESS_MESSAGE": "Berhasil memutuskan hubungan bot agen.",
-      "ERROR_MESSAGE": "Could not update the agent bot. Please try again.",
-      "DISCONNECTED_ERROR_MESSAGE": "Could not disconnect the agent bot. Please try again.",
-      "SELECT_PLACEHOLDER": "Select bot"
+      "ERROR_MESSAGE": "Tidak dapat memperbarui bot agen. Silakan coba lagi.",
+      "DISCONNECTED_ERROR_MESSAGE": "Tidak dapat memutuskan bot agen. Silakan coba lagi.",
+      "SELECT_PLACEHOLDER": "Pilih bot"
     },
     "ADD": {
-      "TITLE": "Add Bot",
+      "TITLE": "Tambah bot",
       "CANCEL_BUTTON_TEXT": "Batalkan",
       "API": {
         "SUCCESS_MESSAGE": "Bot berhasil ditambahkan.",
-        "ERROR_MESSAGE": "Could not add bot. Please try again later."
+        "ERROR_MESSAGE": "Tidak dapat menambah bot. Silakan coba lagi nanti."
       }
     },
     "LIST": {
-      "404": "No bots found. You can create a bot by clicking the 'Add Bot' button.",
-      "LOADING": "Fetching bots...",
+      "404": "Bot tidak ditemukan. Anda dapat membuat bot dengan mengklik tombol 'Tambah bot'.",
+      "LOADING": "Memuat bot...",
       "TABLE_HEADER": {
-        "DETAILS": "Bot Details",
+        "DETAILS": "Detail bot",
         "URL": "URL Webhook",
         "ACTIONS": "Aksi"
       }
     },
     "DELETE": {
       "BUTTON_TEXT": "Hapus",
-      "TITLE": "Delete bot",
+      "TITLE": "Hapus bot",
       "CONFIRM": {
         "TITLE": "Konfirmasi Penghapusan",
-        "MESSAGE": "Are you sure you want to delete {name}?",
+        "MESSAGE": "Yakin ingin menghapus {name}?",
         "YES": "Ya, Hapus",
         "NO": "Tidak, Simpan"
       },
       "API": {
         "SUCCESS_MESSAGE": "Bot berhasil dihapus.",
-        "ERROR_MESSAGE": "Could not delete bot. Please try again."
+        "ERROR_MESSAGE": "Tidak dapat menghapus bot. Silakan coba lagi."
       }
     },
     "EDIT": {
-      "BUTTON_TEXT": "Edit",
-      "TITLE": "Edit bot",
+      "BUTTON_TEXT": "Ubah",
+      "TITLE": "Ubah bot",
       "API": {
         "SUCCESS_MESSAGE": "Bot berhasil diperbarui.",
-        "ERROR_MESSAGE": "Could not update bot. Please try again."
+        "ERROR_MESSAGE": "Tidak dapat memperbarui bot. Silakan coba lagi."
       }
     },
     "SECRET": {
-      "LABEL": "Webhook Secret",
-      "COPY": "Copy secret to clipboard",
-      "COPY_SUCCESS": "Secret copied to clipboard",
-      "TOGGLE": "Toggle secret visibility",
-      "CREATED_DESC": "Use the secret below to verify webhook signatures. Please copy it now, you can also find it later in the bot settings.",
-      "DONE": "Done",
-      "RESET_SUCCESS": "Webhook secret regenerated successfully",
-      "RESET_ERROR": "Unable to regenerate webhook secret. Please try again"
+      "LABEL": "Secret webhook",
+      "COPY": "Salin secret ke papan klip",
+      "COPY_SUCCESS": "Secret disalin ke papan klip",
+      "TOGGLE": "Tampilkan atau sembunyikan secret",
+      "CREATED_DESC": "Gunakan secret di bawah untuk memverifikasi tanda tangan webhook. Salin sekarang; Anda juga dapat menemukannya nanti di pengaturan bot.",
+      "DONE": "Selesai",
+      "RESET_SUCCESS": "Secret webhook berhasil dibuat ulang",
+      "RESET_ERROR": "Tidak dapat membuat ulang secret webhook. Silakan coba lagi"
     },
     "ACCESS_TOKEN": {
       "TITLE": "Token Akses",
-      "DESCRIPTION": "Copy the access token and save it securely",
-      "COPY_SUCCESSFUL": "Access token copied to clipboard",
-      "RESET_SUCCESS": "Access token regenerated successfully",
-      "RESET_ERROR": "Unable to regenerate access token. Please try again"
+      "DESCRIPTION": "Salin token akses dan simpan dengan aman",
+      "COPY_SUCCESSFUL": "Token akses disalin ke papan klip",
+      "RESET_SUCCESS": "Token akses berhasil dibuat ulang",
+      "RESET_ERROR": "Tidak dapat membuat ulang token akses. Silakan coba lagi"
     },
     "FORM": {
       "AVATAR": {
-        "LABEL": "Bot avatar"
+        "LABEL": "Avatar bot"
       },
       "NAME": {
-        "LABEL": "Bot name",
-        "PLACEHOLDER": "Enter bot name",
+        "LABEL": "Nama bot",
+        "PLACEHOLDER": "Masukkan nama bot",
         "REQUIRED": "Nama bot wajib diisi"
       },
       "DESCRIPTION": {
@@ -96,22 +96,22 @@
       "WEBHOOK_URL": {
         "LABEL": "URL Webhook",
         "PLACEHOLDER": "https://example.com/webhook",
-        "REQUIRED": "Webhook URL is required"
+        "REQUIRED": "URL webhook wajib diisi"
       },
       "ERRORS": {
         "NAME": "Nama bot wajib diisi",
-        "URL": "Webhook URL is required",
-        "VALID_URL": "Please enter a valid URL starting with http:// or https://"
+        "URL": "URL webhook wajib diisi",
+        "VALID_URL": "Masukkan URL yang valid dan diawali http:// atau https://"
       },
       "CANCEL": "Batalkan",
-      "CREATE": "Create Bot",
-      "UPDATE": "Update Bot"
+      "CREATE": "Buat bot",
+      "UPDATE": "Perbarui bot"
     },
     "WEBHOOK": {
-      "DESCRIPTION": "Configure a webhook bot to integrate with your custom services. The bot will receive and process events from conversations and can respond to them."
+      "DESCRIPTION": "Konfigurasikan bot webhook untuk terhubung dengan layanan kustom Anda. Bot akan menerima dan memproses event dari percakapan, serta dapat meresponsnya."
     },
     "TYPES": {
-      "WEBHOOK": "Webhook bot"
+      "WEBHOOK": "Bot webhook"
     }
   }
 }

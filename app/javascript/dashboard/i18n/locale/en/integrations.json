@@ -709,8 +709,8 @@
           "DESCRIPTION": "Choose when Tuntas AI replies. Outside this window, conversations are handed to your team."
         },
         "CONTROL_ITEMS": {
-          "TITLE": "The Fun Stuff",
-          "DESCRIPTION": "Add more control to the assistant. (a bit more visual like a story : Query guardrail → scenarios → output) Nudges user to actually utilise these.",
+          "TITLE": "Answer controls",
+          "DESCRIPTION": "Decide what the assistant answers and how: guardrails keep it to the questions you allow, and response guidelines set the tone and length of its replies.",
           "OPTIONS": {
             "GUARDRAILS": {
               "TITLE": "Guardrails",
@@ -1022,7 +1022,6 @@
         "SUCCESS_MESSAGE": "The document has been successfully deleted",
         "ERROR_MESSAGE": "There was an error deleting the document, please try again."
       },
-
       "OPTIONS": {
         "VIEW_DETAILS": "View details",
         "SYNC_NOW": "Refresh now",

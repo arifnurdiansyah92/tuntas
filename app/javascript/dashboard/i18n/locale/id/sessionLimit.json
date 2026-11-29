@@ -1,12 +1,12 @@
 {
   "SESSION_LIMIT": {
-    "TITLE": "Active session limit reached",
-    "DESCRIPTION": "You have reached your limit of active sessions. Please end a session before logging in.",
-    "END": "End",
-    "END_ALL": "End all sessions",
-    "LOG_IN": "Log in",
-    "CANCEL": "Back to login",
-    "UNKNOWN_DEVICE": "Unknown device",
-    "STARTED": "Started"
+    "TITLE": "Batas sesi aktif tercapai",
+    "DESCRIPTION": "Anda telah mencapai batas sesi aktif. Akhiri salah satu sesi sebelum masuk.",
+    "END": "Akhiri",
+    "END_ALL": "Akhiri semua sesi",
+    "LOG_IN": "Masuk",
+    "CANCEL": "Kembali ke halaman masuk",
+    "UNKNOWN_DEVICE": "Perangkat tidak dikenal",
+    "STARTED": "Dimulai"
   }
 }

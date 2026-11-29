@@ -3,52 +3,52 @@
     "SHOPIFY": {
       "HEADER": "Shopify",
       "DELETE": {
-        "TITLE": "Delete Shopify Integration",
-        "MESSAGE": "Are you sure you want to delete the Shopify integration?"
+        "TITLE": "Hapus integrasi Shopify",
+        "MESSAGE": "Yakin ingin menghapus integrasi Shopify?"
       },
       "STORE_URL": {
-        "TITLE": "Connect Shopify Store",
-        "LABEL": "Store URL",
+        "TITLE": "Hubungkan toko Shopify",
+        "LABEL": "URL toko",
         "PLACEHOLDER": "your-store.myshopify.com",
-        "HELP": "Enter your Shopify store's myshopify.com URL",
+        "HELP": "Masukkan URL myshopify.com toko Shopify Anda",
         "CANCEL": "Batalkan",
-        "SUBMIT": "Connect Store"
+        "SUBMIT": "Hubungkan toko"
       },
-      "ERROR": "There was an error connecting to Shopify. Please try again or contact support if the issue persists."
+      "ERROR": "Terjadi kesalahan saat menghubungkan ke Shopify. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut."
     },
     "HEADER": "Integrasi",
-    "DESCRIPTION": "Tuntas integrates with multiple tools and services to improve your team's efficiency. Explore the list below to configure your favorite apps.",
-    "LEARN_MORE": "Learn more about integrations",
-    "LOADING": "Fetching integrations",
-    "SEARCH_PLACEHOLDER": "Search integrations...",
-    "NO_RESULTS": "No integrations found matching your search",
+    "DESCRIPTION": "Tuntas terintegrasi dengan berbagai alat dan layanan untuk meningkatkan efisiensi tim Anda. Jelajahi daftar di bawah untuk mengonfigurasi aplikasi favorit Anda.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang integrasi",
+    "LOADING": "Memuat integrasi",
+    "SEARCH_PLACEHOLDER": "Cari integrasi...",
+    "NO_RESULTS": "Tidak ada integrasi yang cocok dengan pencarian Anda",
     "CAPTAIN": {
-      "DISABLED": "Tuntas AI is not enabled on your account.",
-      "CLICK_HERE_TO_CONFIGURE": "Click here to configure",
-      "LOADING_CONSOLE": "Loading Tuntas AI Console...",
-      "FAILED_TO_LOAD_CONSOLE": "Failed to load Tuntas AI Console. Please refresh and try again."
+      "DISABLED": "Tuntas AI belum diaktifkan di akun Anda.",
+      "CLICK_HERE_TO_CONFIGURE": "Klik di sini untuk mengonfigurasi",
+      "LOADING_CONSOLE": "Memuat Konsol Tuntas AI...",
+      "FAILED_TO_LOAD_CONSOLE": "Gagal memuat Konsol Tuntas AI. Muat ulang halaman lalu coba lagi."
     },
     "WEBHOOK": {
       "SUBSCRIBED_EVENTS": "Acara Berlangganan",
-      "LEARN_MORE": "Learn more about webhooks",
+      "LEARN_MORE": "Pelajari lebih lanjut tentang webhook",
       "PAYWALL": {
-        "TITLE": "Webhooks are available on paid plans",
-        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Tuntas account.",
-        "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
-        "UPGRADE_NOW": "Upgrade now",
-        "CANCEL_ANYTIME": "Change or cancel your plan anytime."
+        "TITLE": "Webhook tersedia di paket berbayar",
+        "AVAILABLE_ON": "Gunakan webhook untuk menerima event real-time dari akun Tuntas Anda.",
+        "UPGRADE_PROMPT": "Tingkatkan ke paket Startups, Business, atau Enterprise untuk menggunakan webhook.",
+        "UPGRADE_NOW": "Tingkatkan sekarang",
+        "CANCEL_ANYTIME": "Ubah atau batalkan paket Anda kapan saja."
       },
       "SECRET": {
         "LABEL": "Secret",
-        "COPY": "Copy secret to clipboard",
-        "COPY_SUCCESS": "Secret copied to clipboard",
-        "TOGGLE": "Toggle secret visibility",
-        "CREATED_DESC": "Your webhook has been created. Use the secret below to verify webhook signatures. Please copy it now — you can also find it later in the webhook edit form.",
-        "DONE": "Done"
+        "COPY": "Salin secret ke papan klip",
+        "COPY_SUCCESS": "Secret disalin ke papan klip",
+        "TOGGLE": "Tampilkan atau sembunyikan secret",
+        "CREATED_DESC": "Webhook Anda telah dibuat. Gunakan secret di bawah untuk memverifikasi tanda tangan webhook. Salin sekarang; Anda juga dapat menemukannya nanti di formulir ubah webhook.",
+        "DONE": "Selesai"
       },
-      "COUNT": "{n} webhook | {n} webhooks",
-      "SEARCH_PLACEHOLDER": "Search webhooks...",
-      "NO_RESULTS": "No webhooks found matching your search",
+      "COUNT": "{n} webhook | {n} webhook",
+      "SEARCH_PLACEHOLDER": "Cari webhook...",
+      "NO_RESULTS": "Tidak ada webhook yang cocok dengan pencarian Anda",
       "FORM": {
         "CANCEL": "Batalkan",
         "DESC": "Acara Webhook memberi Anda informasi realtime tentang apa yang terjadi di akun Tuntas Anda. Harap masukkan URL yang valid untuk mengkonfigurasi callback.",
@@ -63,18 +63,18 @@
             "WEBWIDGET_TRIGGERED": "Widget obrolan langsung dibuka oleh pengguna",
             "CONTACT_CREATED": "Kontak dibuat",
             "CONTACT_UPDATED": "Kontak diperbarui",
-            "CONVERSATION_TYPING_ON": "Conversation Typing On",
-            "CONVERSATION_TYPING_OFF": "Conversation Typing Off",
-            "INBOX_UPDATED": "Inbox updated"
+            "CONVERSATION_TYPING_ON": "Pengetikan percakapan aktif",
+            "CONVERSATION_TYPING_OFF": "Pengetikan percakapan nonaktif",
+            "INBOX_UPDATED": "Inbox diperbarui"
           }
         },
         "NAME": {
-          "LABEL": "Webhook Name",
-          "PLACEHOLDER": "Enter the name of the webhook"
+          "LABEL": "Nama webhook",
+          "PLACEHOLDER": "Masukkan nama webhook"
         },
         "END_POINT": {
           "LABEL": "URL Webhook",
-          "PLACEHOLDER": "Example: {webhookExampleURL}",
+          "PLACEHOLDER": "Contoh: {webhookExampleURL}",
           "ERROR": "Harap masukkan URL yang valid"
         },
         "EDIT_SUBMIT": "Perbarui webhook",
@@ -96,7 +96,7 @@
         }
       },
       "EDIT": {
-        "BUTTON_TEXT": "Edit",
+        "BUTTON_TEXT": "Ubah",
         "TITLE": "Sunting webhook",
         "API": {
           "SUCCESS_MESSAGE": "Konfigurasi webhook berhasil diperbarui",
@@ -129,25 +129,25 @@
       "HEADER": "Slack",
       "DELETE": "Hapus",
       "DELETE_CONFIRMATION": {
-        "TITLE": "Delete the integration",
-        "MESSAGE": "Are you sure you want to delete the integration? Doing so will result in the loss of access to conversations on your Slack workspace."
+        "TITLE": "Hapus integrasi",
+        "MESSAGE": "Yakin ingin menghapus integrasi ini? Anda akan kehilangan akses ke percakapan di workspace Slack Anda."
       },
       "HELP_TEXT": {
         "TITLE": "Using Slack Integration",
-        "BODY": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace. You can manage all your customer conversations right within the channel and never miss a message.\n\nHere are the main features of the integration:\n\n**Respond to conversations from within Slack:** To respond to a conversation in the ***{selectedChannelName}*** Slack channel, simply type out your message and send it as a thread. This will create a response back to the customer through Tuntas. It's that simple!\n\n **Create private notes:** If you want to create private notes instead of replies, start your message with ***`note:`***. This ensures that your message is kept private and won't be visible to the customer.\n\n**Associate an agent profile:** If the person who replied on Slack has an agent profile in Tuntas under the same email, the replies will be associated with that agent profile automatically. This means you can easily track who said what and when. On the other hand, when the replier doesn't have an associated agent profile, the replies will appear from the bot profile to the customer.",
-        "SELECTED": "selected"
+        "BODY": "Dengan integrasi ini, semua percakapan masuk Anda akan disinkronkan ke channel ***{selectedChannelName}*** di workspace Slack Anda. Anda dapat mengelola semua percakapan pelanggan langsung dari channel tersebut dan tidak melewatkan satu pesan pun.\\n\\nFitur utama integrasi ini:\\n\\n**Balas percakapan dari Slack:** Untuk membalas percakapan di channel Slack ***{selectedChannelName}***, cukup ketik pesan Anda dan kirim sebagai utas. Balasan akan dikirim kembali ke pelanggan melalui Tuntas. Semudah itu!\\n\\n **Buat catatan pribadi:** Jika ingin membuat catatan pribadi, bukan balasan, awali pesan Anda dengan ***`note:`***. Dengan begitu pesan Anda tetap pribadi dan tidak terlihat oleh pelanggan.\\n\\n**Kaitkan profil agen:** Jika orang yang membalas di Slack memiliki profil agen di Tuntas dengan email yang sama, balasan akan otomatis dikaitkan dengan profil agen tersebut. Anda jadi dapat dengan mudah melacak siapa mengatakan apa dan kapan. Sebaliknya, jika pembalas tidak memiliki profil agen, balasan akan tampil dari profil bot kepada pelanggan.",
+        "SELECTED": "dipilih"
       },
       "SELECT_CHANNEL": {
-        "OPTION_LABEL": "Select a channel",
+        "OPTION_LABEL": "Pilih channel",
         "UPDATE": "Perbarui",
-        "BUTTON_TEXT": "Connect channel",
-        "DESCRIPTION": "Your Slack workspace is now linked with Tuntas. However, the integration is currently inactive. To activate the integration and connect a channel to Tuntas, please click the button below.\n\n**Note:** If you are attempting to connect a private channel, add the Tuntas app to the Slack channel before proceeding with this step.",
-        "ATTENTION_REQUIRED": "Attention required",
-        "EXPIRED": "Your Slack integration has expired. To continue receiving messages on Slack, please delete the integration and connect your workspace again."
+        "BUTTON_TEXT": "Hubungkan channel",
+        "DESCRIPTION": "Workspace Slack Anda kini terhubung dengan Tuntas. Namun, integrasi saat ini belum aktif. Untuk mengaktifkan integrasi dan menghubungkan channel ke Tuntas, klik tombol di bawah.\\n\\n**Catatan:** Jika Anda ingin menghubungkan channel privat, tambahkan aplikasi Tuntas ke channel Slack tersebut sebelum melanjutkan langkah ini.",
+        "ATTENTION_REQUIRED": "Perlu perhatian",
+        "EXPIRED": "Integrasi Slack Anda telah kedaluwarsa. Untuk terus menerima pesan di Slack, hapus integrasi lalu hubungkan kembali workspace Anda."
       },
-      "UPDATE_ERROR": "There was an error updating the integration, please try again",
-      "UPDATE_SUCCESS": "The channel is connected successfully",
-      "FAILED_TO_FETCH_CHANNELS": "There was an error fetching the channels from Slack, please try again"
+      "UPDATE_ERROR": "Terjadi kesalahan saat memperbarui integrasi. Silakan coba lagi",
+      "UPDATE_SUCCESS": "Channel berhasil dihubungkan",
+      "FAILED_TO_FETCH_CHANNELS": "Terjadi kesalahan saat mengambil channel dari Slack. Silakan coba lagi"
     },
     "DYTE": {
       "CLICK_HERE_TO_JOIN": "Klik di sini untuk bergabung",
@@ -157,61 +157,61 @@
       "CREATE_ERROR": "Terjadi kesalahan saat membuat tautan pertemuan, harap coba lagi"
     },
     "OPEN_AI": {
-      "AI_ASSIST": "AI Assist",
-      "WITH_AI": " {option} with AI ",
+      "AI_ASSIST": "Bantuan AI",
+      "WITH_AI": " {option} dengan AI",
       "OPTIONS": {
-        "REPLY_SUGGESTION": "Reply Suggestion",
-        "SUMMARIZE": "Summarize",
-        "REPHRASE": "Improve Writing",
-        "FIX_SPELLING_GRAMMAR": "Fix Spelling and Grammar",
-        "SHORTEN": "Shorten",
-        "EXPAND": "Expand",
-        "MAKE_FRIENDLY": "Change message tone to friendly",
-        "MAKE_FORMAL": "Use formal tone",
-        "SIMPLIFY": "Simplify",
-        "CONFIDENT": "Use confident tone",
-        "PROFESSIONAL": "Use professional tone",
-        "CASUAL": "Use casual tone",
-        "STRAIGHTFORWARD": "Use straightforward tone"
+        "REPLY_SUGGESTION": "Saran balasan",
+        "SUMMARIZE": "Ringkas",
+        "REPHRASE": "Perbaiki tulisan",
+        "FIX_SPELLING_GRAMMAR": "Perbaiki ejaan dan tata bahasa",
+        "SHORTEN": "Persingkat",
+        "EXPAND": "Perluas",
+        "MAKE_FRIENDLY": "Ubah nada pesan menjadi ramah",
+        "MAKE_FORMAL": "Gunakan nada formal",
+        "SIMPLIFY": "Sederhanakan",
+        "CONFIDENT": "Gunakan nada percaya diri",
+        "PROFESSIONAL": "Gunakan nada profesional",
+        "CASUAL": "Gunakan nada santai",
+        "STRAIGHTFORWARD": "Gunakan nada lugas"
       },
       "REPLY_OPTIONS": {
-        "IMPROVE_REPLY": "Improve reply",
-        "IMPROVE_REPLY_SELECTION": "Improve the selection",
+        "IMPROVE_REPLY": "Perbaiki balasan",
+        "IMPROVE_REPLY_SELECTION": "Perbaiki bagian terpilih",
         "CHANGE_TONE": {
-          "TITLE": "Change tone",
+          "TITLE": "Ubah nada",
           "OPTIONS": {
             "PROFESSIONAL": "Profesional",
-            "CASUAL": "Casual",
-            "STRAIGHTFORWARD": "Straightforward",
-            "CONFIDENT": "Confident",
+            "CASUAL": "Santai",
+            "STRAIGHTFORWARD": "Lugas",
+            "CONFIDENT": "Percaya diri",
             "FRIENDLY": "Ramah"
           }
         },
-        "GRAMMAR": "Fix grammar & spelling",
-        "SUGGESTION": "Suggest a reply",
-        "SUMMARIZE": "Summarize the conversation",
-        "ASK_COPILOT": "Ask Copilot"
+        "GRAMMAR": "Perbaiki tata bahasa dan ejaan",
+        "SUGGESTION": "Sarankan balasan",
+        "SUMMARIZE": "Ringkas percakapan",
+        "ASK_COPILOT": "Tanya Copilot"
       },
       "ASSISTANCE_MODAL": {
-        "DRAFT_TITLE": "Draft content",
-        "GENERATED_TITLE": "Generated content",
-        "AI_WRITING": "AI is writing",
+        "DRAFT_TITLE": "Buat draf konten",
+        "GENERATED_TITLE": "Konten yang dihasilkan",
+        "AI_WRITING": "AI sedang menulis",
         "BUTTONS": {
-          "APPLY": "Use this suggestion",
+          "APPLY": "Gunakan saran ini",
           "CANCEL": "Batalkan"
         }
       },
       "CTA_MODAL": {
-        "TITLE": "Integrate with OpenAI",
-        "DESC": "Bring advanced AI features to your dashboard with OpenAI's GPT models. To begin, enter the API key from your OpenAI account.",
-        "KEY_PLACEHOLDER": "Enter your OpenAI API key",
+        "TITLE": "Integrasikan dengan OpenAI",
+        "DESC": "Hadirkan fitur AI canggih ke dasbor Anda dengan model GPT dari OpenAI. Untuk memulai, masukkan API key dari akun OpenAI Anda.",
+        "KEY_PLACEHOLDER": "Masukkan API key OpenAI Anda",
         "BUTTONS": {
           "NEED_HELP": "Butuh bantuan?",
           "DISMISS": "Tutup",
-          "FINISH": "Finish Setup"
+          "FINISH": "Selesaikan penyiapan"
         },
-        "DISMISS_MESSAGE": "You can setup OpenAI integration later Whenever you want.",
-        "SUCCESS_MESSAGE": "OpenAI integration setup successfully"
+        "DISMISS_MESSAGE": "Anda dapat menyiapkan integrasi OpenAI nanti kapan saja.",
+        "SUCCESS_MESSAGE": "Integrasi OpenAI berhasil disiapkan"
       },
       "TITLE": "Perbaiki dengan AI",
       "SUMMARY_TITLE": "Ringkasan dengan AI",
@@ -245,10 +245,10 @@
       "HEADER_BTN_TXT": "Tambahkan aplikasi dasbor baru",
       "SIDEBAR_TXT": "<p><b>Aplikasi Dasbor</b></p><p>Aplikasi Dasbor memungkinkan organisasi untuk menyematkan aplikasi di dalam dasbor Tuntas untuk menyediakan konteks bagi agen dukungan pelanggan. Fitur ini memungkinkan Anda membuat aplikasi secara independen dan menyematkannya di dalam dasbor untuk menyediakan informasi pengguna, pesanan, atau riwayat pembayaran sebelumnya.</p><p>Ketika Anda menyematkan aplikasi Anda menggunakan dasbor di Tuntas, aplikasi Anda akan mendapatkan konteks percakapan dan kontak sebagai acara window. Implementasikan penerima untuk acara pesan di halaman Anda untuk menerima konteks.</p><p>Untuk menambahkan aplikasi dasbor baru, klik tombol 'Tambahkan aplikasi dasbor baru'.</p>",
       "DESCRIPTION": "Aplikasi Dasbor memungkinkan organisasi untuk menyematkan aplikasi di dalam dasbor untuk menyediakan konteks bagi agen dukungan pelanggan. Fitur ini memungkinkan Anda membuat aplikasi secara independen dan menyematkannya untuk menyediakan informasi pengguna, pesanan, atau riwayat pembayaran sebelumnya.",
-      "LEARN_MORE": "Learn more about Dashboard Apps",
-      "COUNT": "{n} dashboard app | {n} dashboard apps",
-      "SEARCH_PLACEHOLDER": "Search dashboard apps...",
-      "NO_RESULTS": "No dashboard apps found matching your search",
+      "LEARN_MORE": "Pelajari lebih lanjut tentang aplikasi dasbor",
+      "COUNT": "{n} aplikasi dasbor | {n} aplikasi dasbor",
+      "SEARCH_PLACEHOLDER": "Cari aplikasi dasbor...",
+      "NO_RESULTS": "Tidak ada aplikasi dasbor yang cocok dengan pencarian Anda",
       "LIST": {
         "404": "Belum ada aplikasi dasbor yang dikonfigurasi untuk akun ini",
         "LOADING": "Mengambil aplikasi dasbor...",
@@ -293,104 +293,104 @@
     },
     "LINEAR": {
       "HEADER": "Linear",
-      "ADD_OR_LINK_BUTTON": "Create/Link Linear Issue",
-      "LOADING": "Fetching linear issues...",
-      "LOADING_ERROR": "There was an error fetching the linear issues, please try again",
+      "ADD_OR_LINK_BUTTON": "Buat/tautkan isu Linear",
+      "LOADING": "Memuat isu Linear...",
+      "LOADING_ERROR": "Terjadi kesalahan saat mengambil isu Linear. Silakan coba lagi",
       "CREATE": "Buat",
       "LINK": {
-        "SEARCH": "Search issues",
-        "SELECT": "Select issue",
+        "SEARCH": "Cari isu",
+        "SELECT": "Pilih isu",
         "TITLE": "Tautan",
-        "EMPTY_LIST": "No linear issues found",
-        "LOADING": "Loading",
-        "ERROR": "There was an error fetching the linear issues, please try again",
-        "LINK_SUCCESS": "Issue linked successfully",
-        "LINK_ERROR": "There was an error linking the issue, please try again",
-        "LINK_TITLE": "Conversation (#{conversationId}) with {name}"
+        "EMPTY_LIST": "Isu Linear tidak ditemukan",
+        "LOADING": "Memuat",
+        "ERROR": "Terjadi kesalahan saat mengambil isu Linear. Silakan coba lagi",
+        "LINK_SUCCESS": "Isu berhasil ditautkan",
+        "LINK_ERROR": "Terjadi kesalahan saat menautkan isu. Silakan coba lagi",
+        "LINK_TITLE": "Percakapan (#{conversationId}) dengan {name}"
       },
       "ADD_OR_LINK": {
-        "TITLE": "Create/link linear issue",
-        "DESCRIPTION": "Create Linear issues from conversations, or link existing ones for seamless tracking.",
+        "TITLE": "Buat/tautkan isu Linear",
+        "DESCRIPTION": "Buat isu Linear dari percakapan, atau tautkan isu yang sudah ada agar mudah dilacak.",
         "FORM": {
           "TITLE": {
             "LABEL": "Judul",
-            "PLACEHOLDER": "Enter title",
+            "PLACEHOLDER": "Masukkan judul",
             "REQUIRED_ERROR": "Judul wajib diisi"
           },
           "DESCRIPTION": {
             "LABEL": "Deskripsi",
-            "PLACEHOLDER": "Enter description"
+            "PLACEHOLDER": "Masukkan deskripsi"
           },
           "TEAM": {
             "LABEL": "Tim",
             "PLACEHOLDER": "Pilih tim",
-            "SEARCH": "Search team",
-            "REQUIRED_ERROR": "Team is required"
+            "SEARCH": "Cari tim",
+            "REQUIRED_ERROR": "Tim wajib diisi"
           },
           "ASSIGNEE": {
-            "LABEL": "Assignee",
-            "PLACEHOLDER": "Select assignee",
-            "SEARCH": "Search assignee"
+            "LABEL": "Penerima tugas",
+            "PLACEHOLDER": "Pilih penerima tugas",
+            "SEARCH": "Cari penerima tugas"
           },
           "PRIORITY": {
             "LABEL": "Prioritas",
             "PLACEHOLDER": "Pilih prioritas",
-            "SEARCH": "Search priority"
+            "SEARCH": "Cari prioritas"
           },
           "LABEL": {
             "LABEL": "Label",
-            "PLACEHOLDER": "Select label",
-            "SEARCH": "Search label"
+            "PLACEHOLDER": "Pilih label",
+            "SEARCH": "Cari label"
           },
           "STATUS": {
             "LABEL": "Status",
-            "PLACEHOLDER": "Select status",
-            "SEARCH": "Search status"
+            "PLACEHOLDER": "Pilih status",
+            "SEARCH": "Cari status"
           },
           "PROJECT": {
-            "LABEL": "Project",
-            "PLACEHOLDER": "Select project",
-            "SEARCH": "Search project"
+            "LABEL": "Proyek",
+            "PLACEHOLDER": "Pilih proyek",
+            "SEARCH": "Cari proyek"
           }
         },
         "CREATE": "Buat",
         "CANCEL": "Batalkan",
-        "CREATE_SUCCESS": "Issue created successfully",
-        "CREATE_ERROR": "There was an error creating the issue, please try again",
-        "LOADING_TEAM_ERROR": "There was an error fetching the teams, please try again",
-        "LOADING_TEAM_ENTITIES_ERROR": "There was an error fetching the team entities, please try again"
+        "CREATE_SUCCESS": "Isu berhasil dibuat",
+        "CREATE_ERROR": "Terjadi kesalahan saat membuat isu. Silakan coba lagi",
+        "LOADING_TEAM_ERROR": "Terjadi kesalahan saat mengambil tim. Silakan coba lagi",
+        "LOADING_TEAM_ENTITIES_ERROR": "Terjadi kesalahan saat mengambil entitas tim. Silakan coba lagi"
       },
       "ISSUE": {
         "STATUS": "Status",
         "PRIORITY": "Prioritas",
-        "ASSIGNEE": "Assignee",
+        "ASSIGNEE": "Penerima tugas",
         "LABELS": "Label",
-        "CREATED_AT": "Created at {createdAt}"
+        "CREATED_AT": "Dibuat pada {createdAt}"
       },
       "UNLINK": {
-        "TITLE": "Unlink",
-        "SUCCESS": "Issue unlinked successfully",
-        "ERROR": "There was an error unlinking the issue, please try again"
+        "TITLE": "Lepas tautan",
+        "SUCCESS": "Tautan isu berhasil dilepas",
+        "ERROR": "Terjadi kesalahan saat melepas tautan isu. Silakan coba lagi"
       },
-      "NO_LINKED_ISSUES": "No linked issues found",
+      "NO_LINKED_ISSUES": "Tidak ada isu yang ditautkan",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the integration?",
-        "MESSAGE": "Are you sure you want to delete the integration?",
+        "TITLE": "Yakin ingin menghapus integrasi ini?",
+        "MESSAGE": "Yakin ingin menghapus integrasi ini?",
         "CONFIRM": "Ya, hapus",
         "CANCEL": "Batalkan"
       },
       "CTA": {
-        "TITLE": "Connect to Linear",
-        "AGENT_DESCRIPTION": "Linear workspace is not connected. Request your administrator to connect a workspace to use this integration.",
-        "DESCRIPTION": "Linear workspace is not connected. Click the button below to connect your workspace to use this integration.",
-        "BUTTON_TEXT": "Connect Linear workspace"
+        "TITLE": "Hubungkan ke Linear",
+        "AGENT_DESCRIPTION": "Workspace Linear belum terhubung. Minta administrator Anda untuk menghubungkan workspace agar dapat menggunakan integrasi ini.",
+        "DESCRIPTION": "Workspace Linear belum terhubung. Klik tombol di bawah untuk menghubungkan workspace Anda agar dapat menggunakan integrasi ini.",
+        "BUTTON_TEXT": "Hubungkan workspace Linear"
       }
     },
     "NOTION": {
       "HEADER": "Notion",
       "DELETE": {
-        "TITLE": "Are you sure you want to delete the Notion integration?",
-        "MESSAGE": "Deleting this integration will remove access to your Notion workspace and stop all related functionality.",
+        "TITLE": "Yakin ingin menghapus integrasi Notion?",
+        "MESSAGE": "Menghapus integrasi ini akan mencabut akses ke workspace Notion Anda dan menghentikan semua fungsi terkait.",
         "CONFIRM": "Ya, hapus",
         "CANCEL": "Batalkan"
       }
@@ -402,75 +402,75 @@
     "OVERVIEW": {
       "HEADER": "Gambaran",
       "WELCOME": {
-        "LABEL": "Tuntas AI summary",
-        "LOADING": "Generating summary…"
+        "LABEL": "Ringkasan Tuntas AI",
+        "LOADING": "Membuat ringkasan…"
       },
       "INBOX_BANNER": {
-        "TEXT": "This assistant isn't connected to any inbox yet, so it won't respond to conversations.",
-        "ACTION": "Connect inbox",
+        "TEXT": "Asisten ini belum terhubung ke inbox mana pun, sehingga tidak akan merespons percakapan.",
+        "ACTION": "Hubungkan inbox",
         "DISMISS": "Tutup"
       },
       "COVERAGE_BANNER": {
-        "TEXT": "{count} FAQ suggestions are ready for review, keeping coverage at {coverage}%. Approve them so your assistant can resolve more on its own.",
-        "ACTION": "Review suggestions",
+        "TEXT": "{count} saran FAQ siap ditinjau, menjaga cakupan di {coverage}%. Setujui agar asisten Anda dapat menyelesaikan lebih banyak percakapan secara mandiri.",
+        "ACTION": "Tinjau saran",
         "DISMISS": "Tutup"
       },
       "RANGES": {
-        "LAST_DAYS": "Last {count} days",
-        "THIS_MONTH": "This month",
-        "LAST_MONTH": "Last month"
+        "LAST_DAYS": "{count} hari terakhir",
+        "THIS_MONTH": "Bulan ini",
+        "LAST_MONTH": "Bulan lalu"
       },
       "METRICS": {
         "HANDLED": {
-          "LABEL": "Conversations handled",
-          "HINT": "Distinct conversations this assistant replied in."
+          "LABEL": "Percakapan yang ditangani",
+          "HINT": "Jumlah percakapan berbeda yang dibalas asisten ini."
         },
         "AUTO_RESOLUTION": {
-          "LABEL": "Auto-resolution rate",
-          "HINT": "Share of handled conversations closed without a human reply."
+          "LABEL": "Tingkat penyelesaian otomatis",
+          "HINT": "Persentase percakapan yang ditangani dan ditutup tanpa balasan manusia."
         },
         "HANDOFF": {
-          "LABEL": "Handoff rate",
-          "HINT": "Share of handled conversations escalated to a human agent."
+          "LABEL": "Tingkat pengalihan",
+          "HINT": "Persentase percakapan yang ditangani dan dieskalasi ke agen manusia."
         },
         "HOURS_SAVED": {
-          "LABEL": "Time saved",
-          "HINT": "Estimate: Tuntas AI replies times ~2 minutes of assumed agent effort per reply. Directional, not measured labor."
+          "LABEL": "Waktu yang dihemat",
+          "HINT": "Perkiraan: balasan Tuntas AI dikali sekitar 2 menit usaha agen per balasan. Bersifat indikatif, bukan tenaga kerja yang terukur."
         },
         "REOPEN": {
-          "LABEL": "Reopen rate",
-          "HINT": "Auto-resolved conversations that were reopened afterwards."
+          "LABEL": "Tingkat dibuka kembali",
+          "HINT": "Percakapan yang diselesaikan otomatis lalu dibuka kembali."
         },
         "DEPTH": {
-          "LABEL": "Messages / conversation",
-          "HINT": "Average replies the assistant sends per conversation."
+          "LABEL": "Pesan / percakapan",
+          "HINT": "Rata-rata balasan yang dikirim asisten per percakapan."
         }
       },
       "DRILLDOWN": {
-        "EMPTY": "No records found for this metric.",
-        "ERROR": "Could not load records. Please try again.",
-        "LOAD_MORE": "Load more",
-        "RESULT_COUNT_CONVERSATION": "{count} conversation | {count} conversations"
+        "EMPTY": "Tidak ada data untuk metrik ini.",
+        "ERROR": "Tidak dapat memuat data. Silakan coba lagi.",
+        "LOAD_MORE": "Muat lebih banyak",
+        "RESULT_COUNT_CONVERSATION": "{count} percakapan | {count} percakapan"
       },
       "KNOWLEDGE": {
-        "TITLE": "Knowledge coverage",
-        "COVERAGE": "{pct}% approved",
-        "APPROVED": "Approved FAQs",
-        "SUGGESTIONS": "FAQ suggestions",
-        "DOCUMENTS": "Documents"
+        "TITLE": "Cakupan pengetahuan",
+        "COVERAGE": "{pct}% disetujui",
+        "APPROVED": "FAQ disetujui",
+        "SUGGESTIONS": "Saran FAQ",
+        "DOCUMENTS": "Dokumen"
       },
       "LINKS": {
         "DOCS": {
-          "TITLE": "Tuntas AI docs",
-          "DESCRIPTION": "Guides and how-tos for Tuntas AI"
+          "TITLE": "Dokumen Tuntas AI",
+          "DESCRIPTION": "Panduan dan cara penggunaan Tuntas AI"
         },
         "PLAYGROUND": {
           "TITLE": "Area pengujian",
-          "DESCRIPTION": "Test this assistant's replies"
+          "DESCRIPTION": "Uji balasan asisten ini"
         },
         "BILLING": {
           "TITLE": "Pembayaran",
-          "DESCRIPTION": "Manage credits and plan"
+          "DESCRIPTION": "Kelola kredit dan paket"
         }
       }
     },
@@ -482,7 +482,7 @@
     },
     "COPILOT": {
       "TITLE": "Copilot",
-      "TRY_THESE_PROMPTS": "Try these prompts",
+      "TRY_THESE_PROMPTS": "Coba prompt berikut",
       "PANEL_TITLE": "Mulai dengan Copilot",
       "KICK_OFF_MESSAGE": "Butuh ringkasan cepat, ingin memeriksa percakapan sebelumnya, atau menyusun balasan yang lebih baik? Copilot hadir untuk mempercepat semuanya.",
       "SEND_MESSAGE": "Kirim Pesan...",
@@ -528,13 +528,13 @@
       "TITLE": "Tingkatkan untuk menggunakan Tuntas AI",
       "AVAILABLE_ON": "Tuntas AI tidak tersedia di paket gratis.",
       "UPGRADE_PROMPT": "Tingkatkan paket Anda untuk mendapatkan akses ke asisten kami, copilot, dan lainnya.",
-      "UPGRADE_NOW": "Upgrade now",
-      "CANCEL_ANYTIME": "You can change or cancel your plan anytime"
+      "UPGRADE_NOW": "Tingkatkan sekarang",
+      "CANCEL_ANYTIME": "Anda dapat mengubah atau membatalkan paket kapan saja"
     },
     "ENTERPRISE_PAYWALL": {
       "AVAILABLE_ON": "Tuntas AI hanya tersedia di paket Enterprise.",
       "UPGRADE_PROMPT": "Tingkatkan paket Anda untuk mendapatkan akses ke asisten kami, copilot, dan lainnya.",
-      "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
+      "ASK_ADMIN": "Hubungi administrator Anda untuk melakukan peningkatan paket."
     },
     "BANNER": {
       "RESPONSES": "Anda telah menggunakan lebih dari 80% batas respons Anda. Untuk terus menggunakan Tuntas AI, silakan tingkatkan.",
@@ -546,243 +546,325 @@
       "EDIT": "Perbarui"
     },
     "ASSISTANTS": {
-      "HEADER": "Assistants",
-      "NO_ASSISTANTS_AVAILABLE": "There are no assistants available in your account.",
-      "ADD_NEW": "Create a new assistant",
+      "HEADER": "Asisten",
+      "NO_ASSISTANTS_AVAILABLE": "Belum ada asisten di akun Anda.",
+      "ADD_NEW": "Buat asisten baru",
       "DELETE": {
-        "TITLE": "Are you sure to delete the assistant?",
-        "DESCRIPTION": "This action is permanent. Deleting this assistant will remove it from all connected inboxes and permanently erase all generated knowledge.",
+        "TITLE": "Yakin ingin menghapus asisten?",
+        "DESCRIPTION": "Tindakan ini permanen. Menghapus asisten ini akan melepasnya dari semua inbox yang terhubung dan menghapus semua pengetahuan yang dihasilkan secara permanen.",
         "CONFIRM": "Ya, hapus",
-        "SUCCESS_MESSAGE": "The assistant has been successfully deleted",
-        "ERROR_MESSAGE": "There was an error deleting the assistant, please try again."
+        "SUCCESS_MESSAGE": "Asisten berhasil dihapus",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghapus asisten. Silakan coba lagi."
       },
-      "FORM_DESCRIPTION": "Fill out the details below to name your assistant, describe its purpose, and specify the product it will support.",
+      "FORM_DESCRIPTION": "Isi detail di bawah untuk memberi nama asisten, menjelaskan tujuannya, dan menentukan produk yang akan didukungnya.",
       "CREATE": {
-        "TITLE": "Create an assistant",
-        "SUCCESS_MESSAGE": "The assistant has been successfully created",
-        "ERROR_MESSAGE": "There was an error creating the assistant, please try again."
+        "TITLE": "Buat asisten",
+        "SUCCESS_MESSAGE": "Asisten berhasil dibuat",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat membuat asisten. Silakan coba lagi."
       },
       "FORM": {
         "UPDATE": "Perbarui",
         "SECTIONS": {
-          "BASIC_INFO": "Basic Information",
-          "SYSTEM_MESSAGES": "System Messages",
-          "INSTRUCTIONS": "Instructions",
+          "BASIC_INFO": "Informasi dasar",
+          "SYSTEM_MESSAGES": "Pesan sistem",
+          "INSTRUCTIONS": "Instruksi",
           "FEATURES": "Fitur",
-          "TOOLS": "Tools "
+          "TOOLS": "Alat"
         },
         "NAME": {
           "LABEL": "Nama",
-          "PLACEHOLDER": "Enter assistant name",
-          "ERROR": "The name is required"
+          "PLACEHOLDER": "Masukkan nama asisten",
+          "ERROR": "Nama wajib diisi"
         },
         "DESCRIPTION": {
           "LABEL": "Deskripsi",
-          "PLACEHOLDER": "Enter assistant description",
-          "ERROR": "The description is required"
+          "PLACEHOLDER": "Masukkan deskripsi asisten",
+          "ERROR": "Deskripsi wajib diisi"
         },
         "PRODUCT_NAME": {
-          "LABEL": "Product Name",
-          "PLACEHOLDER": "Enter product name",
-          "ERROR": "The product name is required"
+          "LABEL": "Nama produk",
+          "PLACEHOLDER": "Masukkan nama produk",
+          "ERROR": "Nama produk wajib diisi"
         },
         "WELCOME_MESSAGE": {
-          "LABEL": "Welcome Message",
-          "PLACEHOLDER": "Enter welcome message"
+          "LABEL": "Pesan sambutan",
+          "PLACEHOLDER": "Masukkan pesan sambutan"
         },
         "HANDOFF_MESSAGE": {
           "LABEL": "Handoff Message",
-          "PLACEHOLDER": "Enter handoff message"
+          "PLACEHOLDER": "Masukkan pesan pengalihan"
         },
         "RESOLUTION_MESSAGE": {
-          "LABEL": "Resolution Message",
-          "PLACEHOLDER": "Enter resolution message"
+          "LABEL": "Pesan penyelesaian",
+          "PLACEHOLDER": "Masukkan pesan penyelesaian"
         },
         "INSTRUCTIONS": {
-          "LABEL": "Instructions",
-          "PLACEHOLDER": "Enter instructions for the assistant"
+          "LABEL": "Instruksi",
+          "PLACEHOLDER": "Masukkan instruksi untuk asisten"
         },
         "FEATURES": {
           "TITLE": "Fitur",
-          "ALLOW_CONVERSATION_FAQS": "Generate FAQs from resolved conversations",
-          "ALLOW_MEMORIES": "Capture key details as memories from customer interactions.",
-          "ALLOW_CITATIONS": "Include source citations in responses",
-          "ALLOW_CONTACT_ATTRIBUTES": "Allow access to contact information"
+          "ALLOW_CONVERSATION_FAQS": "Buat FAQ dari percakapan yang selesai",
+          "ALLOW_MEMORIES": "Tangkap detail penting dari interaksi pelanggan sebagai memori.",
+          "ALLOW_CITATIONS": "Sertakan kutipan sumber dalam respons",
+          "ALLOW_CONTACT_ATTRIBUTES": "Izinkan akses ke informasi kontak"
+        },
+        "INACTIVITY_RESOLUTION": {
+          "TITLE": "Saat pelanggan berhenti membalas",
+          "DESCRIPTION": "Pilih cara Tuntas AI menangani percakapan.",
+          "MODE_LABEL": "Tindakan saat pelanggan berhenti membalas",
+          "REVIEW_AFTER": "Tinjau setelah",
+          "RESOLVE_AFTER": "Selesaikan setelah",
+          "ALWAYS_WARNING": "Tuntas AI akan menyelesaikan setiap percakapan setelah waktu yang dipilih tanpa meninjaunya. Beberapa percakapan yang masih memerlukan bantuan mungkin ikut ditutup.",
+          "PENDING_INFO": "Percakapan tetap ditangani AI sampai pelanggan membalas.",
+          "RESOLUTION_MESSAGE": {
+            "TITLE": "Kirim pesan saat menyelesaikan",
+            "DESCRIPTION": "Tuntas AI mengirim pesan penutup ini sebelum menyelesaikan percakapan."
+          },
+          "MODES": {
+            "DISABLED": {
+              "LABEL": "Tunggu pelanggan",
+              "DESCRIPTION": "Tuntas AI tidak menyelesaikan percakapan. Tuntas AI tetap dapat mengalihkannya jika pelanggan meminta."
+            },
+            "LEGACY": {
+              "LABEL": "Selalu selesaikan",
+              "DESCRIPTION": "Tuntas AI menyelesaikan setiap percakapan setelah waktu yang dipilih."
+            },
+            "EVALUATED": {
+              "LABEL": "Biarkan Tuntas AI meninjau (disarankan)",
+              "DESCRIPTION": "Tuntas AI memutuskan apakah akan menyelesaikan percakapan atau mengalihkannya."
+            }
+          },
+          "DURATION_HOURS_ARIA_LABEL": "Jam sebelum tindakan",
+          "DURATION_MINUTES_ARIA_LABEL": "Menit sebelum tindakan",
+          "DURATION_HOURS_SHORT": "{count} jam",
+          "DURATION_MINUTES_SHORT": "{count} mnt"
+        },
+        "AUDIENCE": {
+          "EVERYONE": {
+            "LABEL": "Semua orang",
+            "DESC": "Tuntas AI merespons setiap percakapan di inbox yang terhubung."
+          },
+          "SPECIFIC": {
+            "LABEL": "Audiens tertentu",
+            "DESC": "Tuntas AI hanya merespons pelanggan yang memenuhi kondisi di bawah."
+          },
+          "ADD_CONDITION": "Tambah kondisi",
+          "ADD_GROUP": "Tambah grup kondisi",
+          "EMPTY_TITLE": "Belum ada kondisi",
+          "EMPTY_BODY": "Tambahkan kondisi untuk menargetkan pelanggan tertentu, atau grup kondisi untuk menggabungkan kondisi dengan logika dan/atau yang berbeda.",
+          "EMPTY_ERROR": "Tambahkan minimal satu kondisi untuk audiens tertentu.",
+          "MATCH_PREFIX": "Cocok dengan",
+          "MATCH_SUFFIX": "dari kondisi berikut",
+          "MATCH_ALL": "semua",
+          "MATCH_ANY": "salah satu",
+          "GROUP_CONTACT": "Atribut kontak",
+          "GROUP_CONVERSATION": "Percakapan",
+          "GROUP_CUSTOM": "Atribut kustom",
+          "BROWSER_LANGUAGE": "Bahasa browser",
+          "CONVERSATION_LANGUAGE": "Bahasa pesan pertama",
+          "LOGGED_IN": "Pengguna yang masuk",
+          "LOGGED_IN_TRUE": "Ya",
+          "LOGGED_IN_FALSE": "Tidak"
+        },
+        "SCHEDULE": {
+          "ALWAYS": {
+            "LABEL": "Kapan saja",
+            "DESC": "Tuntas AI merespons setiap percakapan, kapan pun waktunya."
+          },
+          "BUSINESS_HOURS": {
+            "LABEL": "Selama jam kerja",
+            "DESC": "Tuntas AI hanya merespons pada jam kerja setiap inbox."
+          },
+          "OUTSIDE_BUSINESS_HOURS": {
+            "LABEL": "Di luar jam kerja",
+            "DESC": "Tuntas AI hanya merespons saat setiap inbox tutup."
+          },
+          "HINT": "Inbox tanpa jam kerja yang dikonfigurasi selalu tercakup."
         }
       },
       "EDIT": {
-        "TITLE": "Update the assistant",
-        "SUCCESS_MESSAGE": "The assistant has been successfully updated",
-        "ERROR_MESSAGE": "There was an error updating the assistant, please try again.",
-        "NOT_FOUND": "Could not find the assistant. Please try again."
+        "TITLE": "Perbarui asisten",
+        "SUCCESS_MESSAGE": "Asisten berhasil diperbarui",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat memperbarui asisten. Silakan coba lagi.",
+        "NOT_FOUND": "Asisten tidak ditemukan. Silakan coba lagi."
       },
       "SETTINGS": {
         "HEADER": "Pengaturan",
         "BASIC_SETTINGS": {
-          "TITLE": "Basic settings",
-          "DESCRIPTION": "Customize what the assistant says when ending a conversation or transferring to a human."
+          "TITLE": "Pengaturan dasar",
+          "DESCRIPTION": "Sesuaikan apa yang dikatakan asisten saat mengakhiri percakapan atau mengalihkan ke manusia."
         },
         "SYSTEM_SETTINGS": {
-          "TITLE": "System settings",
-          "DESCRIPTION": "Customize what the assistant says when ending a conversation or transferring to a human."
+          "TITLE": "Pengaturan sistem",
+          "DESCRIPTION": "Sesuaikan apa yang dikatakan asisten saat mengakhiri percakapan atau mengalihkan ke manusia.",
+          "DESCRIPTION_V2": "Atur apa yang dilakukan Tuntas AI saat pelanggan berhenti membalas dan tetapkan pesan pengalihan."
         },
         "CONTROL_ITEMS": {
-          "TITLE": "The Fun Stuff",
-          "DESCRIPTION": "Add more control to the assistant. (a bit more visual like a story : Query guardrail → scenarios → output) Nudges user to actually utilise these.",
+          "TITLE": "Kontrol jawaban",
+          "DESCRIPTION": "Tentukan apa yang dijawab asisten dan caranya: pagar pengaman membatasi pertanyaan yang boleh dijawab, dan pedoman jawaban mengatur nada dan panjang balasan.",
           "OPTIONS": {
             "GUARDRAILS": {
-              "TITLE": "Guardrails",
-              "DESCRIPTION": "Keeps things on track—only the kinds of questions you want your assistant to answer, nothing off-limits or off-topic."
+              "TITLE": "Pagar pengaman",
+              "DESCRIPTION": "Menjaga percakapan tetap pada jalurnya: hanya jenis pertanyaan yang Anda inginkan untuk dijawab asisten, tanpa hal terlarang atau di luar topik."
             },
             "RESPONSE_GUIDELINES": {
-              "TITLE": "Response guidelines",
-              "DESCRIPTION": "The vibe and structure of your assistant’s replies—clear and friendly? Short and snappy? Detailed and formal?"
+              "TITLE": "Panduan respons",
+              "DESCRIPTION": "Nuansa dan struktur balasan asisten Anda: jelas dan ramah? Singkat dan padat? Rinci dan formal?"
             }
           }
         },
         "DELETE": {
-          "TITLE": "Delete Assistant",
-          "DESCRIPTION": "This action is permanent. Deleting this assistant will remove it from all connected inboxes and permanently erase all generated knowledge.",
-          "BUTTON_TEXT": "Delete {assistantName}"
+          "TITLE": "Hapus asisten",
+          "DESCRIPTION": "Tindakan ini permanen. Menghapus asisten ini akan melepasnya dari semua inbox yang terhubung dan menghapus semua pengetahuan yang dihasilkan secara permanen.",
+          "BUTTON_TEXT": "Hapus {assistantName}"
+        },
+        "AUDIENCE": {
+          "TITLE": "Audiens",
+          "DESCRIPTION": "Pilih apakah asisten ini merespons semua orang atau hanya audiens tertentu."
+        },
+        "SCHEDULE": {
+          "TITLE": "Jadwal",
+          "DESCRIPTION": "Pilih kapan Tuntas AI membalas. Di luar jendela waktu ini, percakapan dialihkan ke tim Anda."
         }
       },
       "OPTIONS": {
-        "EDIT_ASSISTANT": "Edit Assistant",
-        "DELETE_ASSISTANT": "Delete Assistant",
-        "VIEW_CONNECTED_INBOXES": "View connected inboxes"
+        "EDIT_ASSISTANT": "Ubah asisten",
+        "DELETE_ASSISTANT": "Hapus asisten",
+        "VIEW_CONNECTED_INBOXES": "Lihat inbox yang terhubung"
       },
       "EMPTY_STATE": {
-        "TITLE": "No assistants available",
-        "SUBTITLE": "Create an assistant to provide quick and accurate responses to your users. It can learn from your help articles and past conversations.",
+        "TITLE": "Belum ada asisten",
+        "SUBTITLE": "Buat asisten untuk memberikan respons cepat dan akurat kepada pengguna Anda. Asisten dapat belajar dari artikel bantuan dan percakapan sebelumnya.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Tuntas AI Assistant",
-          "NOTE": "Tuntas AI Assistant engages directly with customers, learns from your help docs and past conversations, and delivers instant, accurate responses. It handles the initial queries, providing quick resolutions before  transferring to an agent when needed."
+          "TITLE": "Asisten Tuntas AI",
+          "NOTE": "Asisten Tuntas AI berinteraksi langsung dengan pelanggan, belajar dari dokumen bantuan dan percakapan sebelumnya, serta memberikan respons instan dan akurat. Asisten menangani pertanyaan awal dan memberikan penyelesaian cepat sebelum mengalihkan ke agen bila diperlukan."
         }
       },
       "GUARDRAILS": {
-        "TITLE": "Guardrails",
-        "DESCRIPTION": "Keeps things on track—only the kinds of questions you want your assistant to answer, nothing off-limits or off-topic.",
+        "TITLE": "Pagar pengaman",
+        "DESCRIPTION": "Menjaga percakapan tetap pada jalurnya: hanya jenis pertanyaan yang Anda inginkan untuk dijawab asisten, tanpa hal terlarang atau di luar topik.",
         "BULK_ACTION": {
-          "SELECTED": "{count} item selected | {count} items selected",
-          "SELECT_ALL": "Select all ({count})",
-          "UNSELECT_ALL": "Unselect all ({count})",
+          "SELECTED": "{count} item dipilih | {count} item dipilih",
+          "SELECT_ALL": "Pilih semua ({count})",
+          "UNSELECT_ALL": "Batalkan semua pilihan ({count})",
           "BULK_DELETE_BUTTON": "Hapus"
         },
         "ADD": {
           "SUGGESTED": {
-            "TITLE": "Example guardrails",
-            "ADD": "Add all",
-            "ADD_SINGLE": "Add this",
-            "SAVE": "Add and save (↵)",
-            "PLACEHOLDER": "Type in another guardrail..."
+            "TITLE": "Contoh pagar pengaman",
+            "ADD": "Tambah semua",
+            "ADD_SINGLE": "Tambah ini",
+            "SAVE": "Tambah dan simpan (↵)",
+            "PLACEHOLDER": "Ketik pagar pengaman lainnya..."
           },
           "NEW": {
-            "TITLE": "Add a guardrail",
+            "TITLE": "Tambah pagar pengaman",
             "CREATE": "Buat",
             "CANCEL": "Batalkan",
-            "PLACEHOLDER": "Type in another guardrail...",
-            "TEST_ALL": "Test all"
+            "PLACEHOLDER": "Ketik pagar pengaman lainnya...",
+            "TEST_ALL": "Uji semua"
           }
         },
         "LIST": {
-          "SEARCH_PLACEHOLDER": "Search..."
+          "SEARCH_PLACEHOLDER": "Cari..."
         },
-        "EMPTY_MESSAGE": "No guardrails found. Create or add examples to begin.",
-        "SEARCH_EMPTY_MESSAGE": "No guardrails found for this search.",
+        "EMPTY_MESSAGE": "Pagar pengaman tidak ditemukan. Buat atau tambahkan contoh untuk memulai.",
+        "SEARCH_EMPTY_MESSAGE": "Tidak ada pagar pengaman yang cocok dengan pencarian ini.",
         "API": {
           "ADD": {
-            "SUCCESS": "Guardrails added successfully",
-            "ERROR": "There was an error adding guardrails, please try again."
+            "SUCCESS": "Pagar pengaman berhasil ditambahkan",
+            "ERROR": "Terjadi kesalahan saat menambahkan pagar pengaman. Silakan coba lagi."
           },
           "UPDATE": {
-            "SUCCESS": "Guardrails updated successfully",
-            "ERROR": "There was an error updating guardrails, please try again."
+            "SUCCESS": "Pagar pengaman berhasil diperbarui",
+            "ERROR": "Terjadi kesalahan saat memperbarui pagar pengaman. Silakan coba lagi."
           },
           "DELETE": {
-            "SUCCESS": "Guardrails deleted successfully",
-            "ERROR": "There was an error deleting guardrails, please try again."
+            "SUCCESS": "Pagar pengaman berhasil dihapus",
+            "ERROR": "Terjadi kesalahan saat menghapus pagar pengaman. Silakan coba lagi."
           }
         }
       },
       "RESPONSE_GUIDELINES": {
-        "TITLE": "Response Guidelines",
-        "DESCRIPTION": "The vibe and structure of your assistant’s replies—clear and friendly? Short and snappy? Detailed and formal?",
+        "TITLE": "Panduan respons",
+        "DESCRIPTION": "Nuansa dan struktur balasan asisten Anda: jelas dan ramah? Singkat dan padat? Rinci dan formal?",
         "BULK_ACTION": {
-          "SELECTED": "{count} item selected | {count} items selected",
-          "SELECT_ALL": "Select all ({count})",
-          "UNSELECT_ALL": "Unselect all ({count})",
+          "SELECTED": "{count} item dipilih | {count} item dipilih",
+          "SELECT_ALL": "Pilih semua ({count})",
+          "UNSELECT_ALL": "Batalkan semua pilihan ({count})",
           "BULK_DELETE_BUTTON": "Hapus"
         },
         "ADD": {
           "SUGGESTED": {
-            "TITLE": "Example response guidelines",
-            "ADD": "Add all",
-            "ADD_SINGLE": "Add this",
-            "SAVE": "Add and save (↵)",
-            "PLACEHOLDER": "Type in another response guideline..."
+            "TITLE": "Contoh panduan respons",
+            "ADD": "Tambah semua",
+            "ADD_SINGLE": "Tambah ini",
+            "SAVE": "Tambah dan simpan (↵)",
+            "PLACEHOLDER": "Ketik panduan respons lainnya..."
           },
           "NEW": {
-            "TITLE": "Add a response guideline",
+            "TITLE": "Tambah panduan respons",
             "CREATE": "Buat",
             "CANCEL": "Batalkan",
-            "PLACEHOLDER": "Type in another response guideline...",
-            "TEST_ALL": "Test all"
+            "PLACEHOLDER": "Ketik panduan respons lainnya...",
+            "TEST_ALL": "Uji semua"
           }
         },
         "LIST": {
-          "SEARCH_PLACEHOLDER": "Search..."
+          "SEARCH_PLACEHOLDER": "Cari..."
         },
-        "EMPTY_MESSAGE": "No response guidelines found. Create or add examples to begin.",
-        "SEARCH_EMPTY_MESSAGE": "No response guidelines found for this search.",
+        "EMPTY_MESSAGE": "Panduan respons tidak ditemukan. Buat atau tambahkan contoh untuk memulai.",
+        "SEARCH_EMPTY_MESSAGE": "Tidak ada panduan respons yang cocok dengan pencarian ini.",
         "API": {
           "ADD": {
-            "SUCCESS": "Response Guidelines added successfully",
-            "ERROR": "There was an error adding response guidelines, please try again."
+            "SUCCESS": "Panduan respons berhasil ditambahkan",
+            "ERROR": "Terjadi kesalahan saat menambahkan panduan respons. Silakan coba lagi."
           },
           "UPDATE": {
-            "SUCCESS": "Response Guidelines updated successfully",
-            "ERROR": "There was an error updating response guidelines, please try again."
+            "SUCCESS": "Panduan respons berhasil diperbarui",
+            "ERROR": "Terjadi kesalahan saat memperbarui panduan respons. Silakan coba lagi."
           },
           "DELETE": {
-            "SUCCESS": "Response Guidelines deleted successfully",
-            "ERROR": "There was an error deleting response guidelines, please try again."
+            "SUCCESS": "Panduan respons berhasil dihapus",
+            "ERROR": "Terjadi kesalahan saat menghapus panduan respons. Silakan coba lagi."
           }
         }
       },
       "SCENARIOS": {
-        "TITLE": "Scenarios",
-        "DESCRIPTION": "Give your assistant some context—like “what to do when a user is stuck,” or “how to act during a refund request.”",
+        "TITLE": "Skenario",
+        "DESCRIPTION": "Beri asisten Anda konteks, misalnya “apa yang harus dilakukan saat pengguna kesulitan” atau “bagaimana bersikap saat ada permintaan pengembalian dana.”",
         "BULK_ACTION": {
-          "SELECTED": "{count} item selected | {count} items selected",
-          "SELECT_ALL": "Select all ({count})",
-          "UNSELECT_ALL": "Unselect all ({count})",
+          "SELECTED": "{count} item dipilih | {count} item dipilih",
+          "SELECT_ALL": "Pilih semua ({count})",
+          "UNSELECT_ALL": "Batalkan semua pilihan ({count})",
           "BULK_DELETE_BUTTON": "Hapus"
         },
         "ADD": {
           "SUGGESTED": {
-            "TITLE": "Example scenarios",
-            "ADD": "Add all",
-            "ADD_SINGLE": "Add this",
-            "TOOLS_USED": "Tools used :"
+            "TITLE": "Contoh skenario",
+            "ADD": "Tambah semua",
+            "ADD_SINGLE": "Tambah ini",
+            "TOOLS_USED": "Alat yang digunakan:"
           },
           "NEW": {
-            "CREATE": "Add a scenario",
-            "TITLE": "Create a scenario",
+            "CREATE": "Tambah skenario",
+            "TITLE": "Buat skenario",
             "FORM": {
               "TITLE": {
                 "LABEL": "Judul",
-                "PLACEHOLDER": "Enter a name for the scenario",
-                "ERROR": "Scenario name is required"
+                "PLACEHOLDER": "Masukkan nama skenario",
+                "ERROR": "Nama skenario wajib diisi"
               },
               "DESCRIPTION": {
                 "LABEL": "Deskripsi",
-                "PLACEHOLDER": "Describe how and where this scenario will be used",
-                "ERROR": "Scenario description is required"
+                "PLACEHOLDER": "Jelaskan bagaimana dan di mana skenario ini akan digunakan",
+                "ERROR": "Deskripsi skenario wajib diisi"
               },
               "INSTRUCTION": {
-                "LABEL": "How to handle",
-                "PLACEHOLDER": "Describe how and where this scenario will be handled",
-                "ERROR": "Scenario content is required"
+                "LABEL": "Cara menangani",
+                "PLACEHOLDER": "Jelaskan bagaimana dan di mana skenario ini akan ditangani",
+                "ERROR": "Isi skenario wajib diisi"
               },
               "CREATE": "Buat",
               "CANCEL": "Batalkan"
@@ -791,241 +873,245 @@
         },
         "UPDATE": {
           "CANCEL": "Batalkan",
-          "UPDATE": "Update changes"
+          "UPDATE": "Perbarui perubahan"
         },
         "LIST": {
-          "SEARCH_PLACEHOLDER": "Search..."
+          "SEARCH_PLACEHOLDER": "Cari..."
         },
-        "EMPTY_MESSAGE": "No scenarios found. Create or add examples to begin.",
-        "SEARCH_EMPTY_MESSAGE": "No scenarios found for this search.",
+        "EMPTY_MESSAGE": "Skenario tidak ditemukan. Buat atau tambahkan contoh untuk memulai.",
+        "SEARCH_EMPTY_MESSAGE": "Tidak ada skenario yang cocok dengan pencarian ini.",
         "API": {
           "ADD": {
-            "SUCCESS": "Scenarios added successfully",
-            "ERROR": "There was an error adding scenarios, please try again."
+            "SUCCESS": "Skenario berhasil ditambahkan",
+            "ERROR": "Terjadi kesalahan saat menambahkan skenario. Silakan coba lagi."
           },
           "UPDATE": {
-            "SUCCESS": "Scenarios updated successfully",
-            "ERROR": "There was an error updating scenarios, please try again."
+            "SUCCESS": "Skenario berhasil diperbarui",
+            "ERROR": "Terjadi kesalahan saat memperbarui skenario. Silakan coba lagi."
           },
           "DELETE": {
-            "SUCCESS": "Scenarios deleted successfully",
-            "ERROR": "There was an error deleting scenarios, please try again."
+            "SUCCESS": "Skenario berhasil dihapus",
+            "ERROR": "Terjadi kesalahan saat menghapus skenario. Silakan coba lagi."
           }
         }
       }
     },
     "DOCUMENTS": {
-      "HEADER": "Documents",
-      "ADD_NEW": "Create a new document",
-      "FAQ_COUNT": "{n} FAQ | {n} FAQs",
-      "SELECTED": "{count} selected",
-      "SELECT_ALL": "Select all ({count})",
-      "UNSELECT_ALL": "Unselect all ({count})",
+      "HEADER": "Dokumen",
+      "ADD_NEW": "Buat dokumen baru",
+      "FAQ_COUNT": "{n} FAQ | {n} FAQ",
+      "SELECTED": "{count} dipilih",
+      "SELECT_ALL": "Pilih semua ({count})",
+      "UNSELECT_ALL": "Batalkan semua pilihan ({count})",
       "BULK_DELETE_BUTTON": "Hapus",
       "BULK_SYNC_BUTTON": "Segarkan",
       "BULK_DELETE": {
-        "TITLE": "Delete documents?",
-        "DESCRIPTION": "Are you sure you want to delete the selected documents? This action cannot be undone.",
-        "CONFIRM": "Yes, delete all",
-        "SUCCESS_MESSAGE": "Documents deleted successfully",
-        "ERROR_MESSAGE": "There was an error deleting the documents, please try again."
+        "TITLE": "Hapus dokumen?",
+        "DESCRIPTION": "Yakin ingin menghapus dokumen terpilih? Tindakan ini tidak dapat dibatalkan.",
+        "CONFIRM": "Ya, hapus semua",
+        "SUCCESS_MESSAGE": "Dokumen berhasil dihapus",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghapus dokumen. Silakan coba lagi."
       },
       "BULK_SYNC": {
-        "SUCCESS_MESSAGE_ONE": "Refresh queued for 1 document",
-        "SUCCESS_MESSAGE": "Refresh queued for {count} documents",
-        "ZERO_MESSAGE": "No documents marked for refresh.",
-        "ERROR_MESSAGE": "There was an error queuing the refresh, please try again."
+        "SUCCESS_MESSAGE_ONE": "Penyegaran dijadwalkan untuk 1 dokumen",
+        "SUCCESS_MESSAGE": "Penyegaran dijadwalkan untuk {count} dokumen",
+        "ZERO_MESSAGE": "Tidak ada dokumen yang ditandai untuk disegarkan.",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menjadwalkan penyegaran. Silakan coba lagi."
       },
       "SYNC": {
-        "QUEUED_MESSAGE": "Refresh queued. We'll update the document shortly.",
-        "ERROR_MESSAGE": "Could not queue refresh, please try again."
+        "QUEUED_MESSAGE": "Penyegaran dijadwalkan. Kami akan segera memperbarui dokumen.",
+        "ERROR_MESSAGE": "Tidak dapat menjadwalkan penyegaran. Silakan coba lagi."
       },
       "FILTERS": {
         "SOURCE": {
-          "ALL": "All sources",
-          "WEB": "Web pages",
-          "PDF": "PDFs"
+          "ALL": "Semua sumber",
+          "WEB": "Halaman web",
+          "PDF": "PDF"
         },
         "STATUS": {
-          "ANY": "Any status",
-          "UPDATED": "Updated",
-          "NEEDS_UPDATE": "Needs update",
-          "UPDATING": "Updating",
-          "FAILED": "Failed"
+          "ANY": "Status apa pun",
+          "UPDATED": "Diperbarui",
+          "NEEDS_UPDATE": "Perlu diperbarui",
+          "UPDATING": "Memperbarui",
+          "FAILED": "Gagal"
         },
         "SORT": {
-          "RECENTLY_UPDATED": "Recently updated",
-          "RECENTLY_CREATED": "Recently created"
+          "RECENTLY_UPDATED": "Baru diperbarui",
+          "RECENTLY_CREATED": "Baru dibuat",
+          "MOST_USED": "Paling sering digunakan di percakapan"
         },
-        "SEARCH_PLACEHOLDER": "Search..."
+        "SEARCH_PLACEHOLDER": "Cari..."
       },
       "SYNC_STATUS": {
-        "SYNCED": "last updated {time}",
-        "SYNCING": "updating...",
-        "STALE_SYNC": "update stalled",
-        "FAILED": "Failed to sync",
-        "NEVER_SYNCED": "not updated yet"
+        "SYNCED": "terakhir diperbarui {time}",
+        "SYNCING": "memperbarui...",
+        "STALE_SYNC": "pembaruan terhenti",
+        "FAILED": "Gagal menyinkronkan",
+        "NEVER_SYNCED": "belum diperbarui"
       },
       "SYNC_ERRORS": {
-        "NOT_FOUND": "Page not found",
-        "ACCESS_DENIED": "Access denied",
-        "TIMEOUT": "Page took too long to respond",
-        "CONTENT_EMPTY": "Page returned empty content",
-        "FETCH_FAILED": "Could not fetch page",
-        "SYNC_ERROR": "Unexpected error",
-        "DEFAULT": "Sync error"
+        "NOT_FOUND": "Halaman tidak ditemukan",
+        "ACCESS_DENIED": "Akses ditolak",
+        "TIMEOUT": "Halaman terlalu lama merespons",
+        "CONTENT_EMPTY": "Halaman mengembalikan konten kosong",
+        "FETCH_FAILED": "Tidak dapat mengambil halaman",
+        "SYNC_ERROR": "Kesalahan tak terduga",
+        "DEFAULT": "Kesalahan sinkronisasi"
       },
       "RELATED_RESPONSES": {
-        "TITLE": "Related FAQs",
-        "EMPTY": "No FAQs have been generated from this document yet."
+        "TITLE": "FAQ terkait",
+        "EMPTY": "Belum ada FAQ yang dibuat dari dokumen ini."
       },
       "DETAILS": {
-        "DESCRIPTION": "Review the crawled content and the FAQs generated from this source.",
-        "SOURCE": "Source",
-        "GENERATED_FAQS": "Generated FAQs",
-        "LAST_UPDATED": "Last updated",
-        "NOT_AVAILABLE": "Not available",
-        "CONTENT_TAB": "Crawled content",
-        "PDF_TAB": "PDF details",
-        "CONTENT_TITLE": "Crawled content",
-        "PDF_TITLE": "PDF file",
-        "PDF_DESCRIPTION": "Review the original PDF source.",
-        "CHARACTER_COUNT": "{count} characters extracted",
+        "DESCRIPTION": "Tinjau konten yang di-crawl dan FAQ yang dibuat dari sumber ini.",
+        "SOURCE": "Sumber",
+        "GENERATED_FAQS": "FAQ yang dibuat",
+        "LAST_UPDATED": "Terakhir diperbarui",
+        "NOT_AVAILABLE": "Tidak tersedia",
+        "CONTENT_TAB": "Konten yang di-crawl",
+        "PDF_TAB": "Detail PDF",
+        "CONTENT_TITLE": "Konten yang di-crawl",
+        "PDF_TITLE": "File PDF",
+        "PDF_DESCRIPTION": "Tinjau sumber PDF asli.",
+        "CHARACTER_COUNT": "{count} karakter diekstrak",
         "COPY_CONTENT": "Salin",
-        "COPY_SUCCESS": "Crawled content copied to clipboard",
-        "COPY_ERROR": "Could not copy crawled content",
-        "VIEW_RAW": "View raw",
-        "VIEW_PREVIEW": "View preview",
-        "UNREADABLE_CONTENT": "Readable content could not be extracted from this document. You can view the raw extracted content.",
-        "EMPTY_CONTENT": "No crawled content is available for this document yet."
+        "COPY_SUCCESS": "Konten yang di-crawl disalin ke papan klip",
+        "COPY_ERROR": "Tidak dapat menyalin konten yang di-crawl",
+        "VIEW_RAW": "Lihat mentah",
+        "VIEW_PREVIEW": "Lihat pratinjau",
+        "UNREADABLE_CONTENT": "Konten yang dapat dibaca tidak dapat diekstrak dari dokumen ini. Anda dapat melihat konten mentah hasil ekstraksi.",
+        "EMPTY_CONTENT": "Belum ada konten yang di-crawl untuk dokumen ini.",
+        "USED_IN_CONVERSATIONS": "Digunakan di percakapan"
       },
-      "FORM_DESCRIPTION": "Enter the URL of the document to add it as a knowledge source and choose the assistant to associate it with.",
+      "FORM_DESCRIPTION": "Masukkan URL dokumen untuk menambahkannya sebagai sumber pengetahuan dan pilih asisten yang akan dikaitkan.",
       "CREATE": {
-        "TITLE": "Add a document",
-        "SUCCESS_MESSAGE": "The document has been successfully created",
-        "ERROR_MESSAGE": "There was an error creating the document, please try again."
+        "TITLE": "Tambah dokumen",
+        "SUCCESS_MESSAGE": "Dokumen berhasil dibuat",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat membuat dokumen. Silakan coba lagi."
       },
       "FORM": {
         "TYPE": {
-          "LABEL": "Document Type",
+          "LABEL": "Jenis dokumen",
           "URL": "URL",
-          "PDF": "PDF File"
+          "PDF": "File PDF"
         },
         "URL": {
           "LABEL": "URL",
-          "PLACEHOLDER": "Enter the URL of the document",
-          "ERROR": "Please provide a valid URL for the document"
+          "PLACEHOLDER": "Masukkan URL dokumen",
+          "ERROR": "Masukkan URL dokumen yang valid"
         },
         "PDF_FILE": {
-          "LABEL": "PDF File",
-          "CHOOSE_FILE": "Choose PDF file",
-          "ERROR": "Please select a PDF file",
-          "HELP_TEXT": "Maximum file size: 10MB",
-          "INVALID_TYPE": "Please select a valid PDF file",
-          "TOO_LARGE": "File size exceeds 10MB limit"
+          "LABEL": "File PDF",
+          "CHOOSE_FILE": "Pilih file PDF",
+          "ERROR": "Pilih file PDF",
+          "HELP_TEXT": "Ukuran file maksimum: 10MB",
+          "INVALID_TYPE": "Pilih file PDF yang valid",
+          "TOO_LARGE": "Ukuran file melebihi batas 10MB"
         },
         "NAME": {
-          "LABEL": "Document Name (Optional)",
-          "PLACEHOLDER": "Enter a name for the document"
+          "LABEL": "Nama dokumen (opsional)",
+          "PLACEHOLDER": "Masukkan nama dokumen"
         }
       },
       "DELETE": {
-        "TITLE": "Are you sure to delete the document?",
-        "DESCRIPTION": "This action is permanent. Deleting this document will permanently erase all generated knowledge.",
+        "TITLE": "Yakin ingin menghapus dokumen?",
+        "DESCRIPTION": "Tindakan ini permanen. Menghapus dokumen ini akan menghapus semua pengetahuan yang dihasilkan secara permanen.",
         "CONFIRM": "Ya, hapus",
-        "SUCCESS_MESSAGE": "The document has been successfully deleted",
-        "ERROR_MESSAGE": "There was an error deleting the document, please try again."
+        "SUCCESS_MESSAGE": "Dokumen berhasil dihapus",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghapus dokumen. Silakan coba lagi."
       },
       "OPTIONS": {
         "VIEW_DETAILS": "Lihat Detail",
-        "SYNC_NOW": "Refresh now",
-        "RETRY_SYNC": "Retry refresh",
-        "DELETE_DOCUMENT": "Delete Document"
+        "SYNC_NOW": "Segarkan sekarang",
+        "RETRY_SYNC": "Coba segarkan lagi",
+        "DELETE_DOCUMENT": "Hapus dokumen"
       },
       "EMPTY_STATE": {
-        "TITLE": "No documents available",
-        "SUBTITLE": "Documents are used by your assistant to generate FAQs. You can import documents to provide context for your assistant.",
-        "FILTERED_TITLE": "No matching documents",
-        "FILTERED_SUBTITLE": "Try changing the source, status, or search term.",
+        "TITLE": "Belum ada dokumen",
+        "SUBTITLE": "Dokumen digunakan asisten Anda untuk membuat FAQ. Anda dapat mengimpor dokumen untuk memberi konteks bagi asisten.",
+        "FILTERED_TITLE": "Tidak ada dokumen yang cocok",
+        "FILTERED_SUBTITLE": "Coba ubah sumber, status, atau kata kunci pencarian.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Tuntas AI Document",
-          "NOTE": "A document in Tuntas AI serves as a knowledge resource for the assistant. By connecting your help center or guides, Tuntas AI can analyze the content and provide accurate responses for customer inquiries."
+          "TITLE": "Dokumen Tuntas AI",
+          "NOTE": "Dokumen di Tuntas AI berfungsi sebagai sumber pengetahuan bagi asisten. Dengan menghubungkan pusat bantuan atau panduan Anda, Tuntas AI dapat menganalisis kontennya dan memberikan jawaban yang akurat atas pertanyaan pelanggan."
         }
-      }
+      },
+      "USED_IN_CONVERSATIONS": "Digunakan di {n} percakapan | Digunakan di {n} percakapan",
+      "NO_USED_CONVERSATIONS": "Tidak ada percakapan untuk dokumen ini."
     },
     "CUSTOM_TOOLS": {
-      "HEADER": "Tools",
-      "ADD_NEW": "Create a new tool",
-      "SOFT_LIMIT_WARNING": "Having more than 10 tools may reduce the assistant's reliability in selecting the right tool. Consider removing unused tools for better results.",
+      "HEADER": "Alat",
+      "ADD_NEW": "Buat alat baru",
+      "SOFT_LIMIT_WARNING": "Memiliki lebih dari 10 alat dapat menurunkan keandalan asisten dalam memilih alat yang tepat. Pertimbangkan menghapus alat yang tidak digunakan untuk hasil yang lebih baik.",
       "EMPTY_STATE": {
-        "TITLE": "No custom tools available",
-        "SUBTITLE": "Create custom tools to connect your assistant with external APIs and services, enabling it to fetch data and perform actions on your behalf.",
+        "TITLE": "Belum ada alat kustom",
+        "SUBTITLE": "Buat alat kustom untuk menghubungkan asisten Anda dengan API dan layanan eksternal, sehingga dapat mengambil data dan melakukan tindakan atas nama Anda.",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Custom Tools",
-          "NOTE": "Custom tools allow your assistant to interact with external APIs and services. Create tools to fetch data, perform actions, or integrate with your existing systems to enhance your assistant's capabilities."
+          "TITLE": "Alat kustom",
+          "NOTE": "Alat kustom memungkinkan asisten Anda berinteraksi dengan API dan layanan eksternal. Buat alat untuk mengambil data, melakukan tindakan, atau berintegrasi dengan sistem yang ada guna meningkatkan kemampuan asisten Anda."
         }
       },
-      "FORM_DESCRIPTION": "Configure your custom tool to connect with external APIs",
+      "FORM_DESCRIPTION": "Konfigurasikan alat kustom Anda untuk terhubung dengan API eksternal",
       "OPTIONS": {
-        "EDIT_TOOL": "Edit tool",
-        "DELETE_TOOL": "Delete tool"
+        "EDIT_TOOL": "Ubah alat",
+        "DELETE_TOOL": "Hapus alat"
       },
       "CREATE": {
-        "TITLE": "Create Custom Tool",
-        "SUCCESS_MESSAGE": "Custom tool created successfully",
-        "ERROR_MESSAGE": "Failed to create custom tool"
+        "TITLE": "Buat alat kustom",
+        "SUCCESS_MESSAGE": "Alat kustom berhasil dibuat",
+        "ERROR_MESSAGE": "Gagal membuat alat kustom"
       },
       "EDIT": {
-        "TITLE": "Edit Custom Tool",
-        "SUCCESS_MESSAGE": "Custom tool updated successfully",
-        "ERROR_MESSAGE": "Failed to update custom tool"
+        "TITLE": "Ubah alat kustom",
+        "SUCCESS_MESSAGE": "Alat kustom berhasil diperbarui",
+        "ERROR_MESSAGE": "Gagal memperbarui alat kustom"
       },
       "DELETE": {
-        "TITLE": "Delete Custom Tool",
-        "DESCRIPTION": "Are you sure you want to delete this custom tool? This action cannot be undone.",
+        "TITLE": "Hapus alat kustom",
+        "DESCRIPTION": "Yakin ingin menghapus alat kustom ini? Tindakan ini tidak dapat dibatalkan.",
         "CONFIRM": "Ya, hapus",
-        "SUCCESS_MESSAGE": "Custom tool deleted successfully",
-        "ERROR_MESSAGE": "Failed to delete custom tool"
+        "SUCCESS_MESSAGE": "Alat kustom berhasil dihapus",
+        "ERROR_MESSAGE": "Gagal menghapus alat kustom"
       },
       "PAYWALL": {
-        "TITLE": "Upgrade to use tools with Tuntas AI",
-        "AVAILABLE_ON": "Tuntas AI Tools are only available in Business and Enterprise plans. Please upgrade to Business plan to use the feature.",
+        "TITLE": "Tingkatkan paket untuk menggunakan alat dengan Tuntas AI",
+        "AVAILABLE_ON": "Alat Tuntas AI hanya tersedia di paket Business dan Enterprise. Tingkatkan ke paket Business untuk menggunakan fitur ini.",
         "UPGRADE_PROMPT": "",
         "UPGRADE_NOW": "Buka tagihan",
         "CANCEL_ANYTIME": ""
       },
       "ENTERPRISE_PAYWALL": {
-        "AVAILABLE_ON": "Tuntas AI Tools are only available in the paid plans.",
-        "UPGRADE_PROMPT": "Please upgrade to a paid plan to use this feature.",
-        "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
+        "AVAILABLE_ON": "Alat Tuntas AI hanya tersedia di paket berbayar.",
+        "UPGRADE_PROMPT": "Tingkatkan ke paket berbayar untuk menggunakan fitur ini.",
+        "ASK_ADMIN": "Hubungi administrator Anda untuk melakukan peningkatan paket."
       },
       "TEST": {
-        "BUTTON": "Test connection",
-        "SUCCESS": "Endpoint returned HTTP {status}",
-        "ERROR": "Connection failed",
-        "DISABLED_HINT": "Testing is only available for endpoints without templates or request bodies."
+        "BUTTON": "Uji koneksi",
+        "SUCCESS": "Endpoint mengembalikan HTTP {status}",
+        "ERROR": "Koneksi gagal",
+        "DISABLED_HINT": "Pengujian hanya tersedia untuk endpoint tanpa templat atau isi permintaan."
       },
       "FORM": {
         "TITLE": {
-          "LABEL": "Tool Name",
-          "PLACEHOLDER": "Order Lookup",
-          "ERROR": "Tool name is required",
-          "MAX_LENGTH_ERROR": "Tool name must be {max} characters or fewer"
+          "LABEL": "Nama alat",
+          "PLACEHOLDER": "Pencarian pesanan",
+          "ERROR": "Nama alat wajib diisi",
+          "MAX_LENGTH_ERROR": "Nama alat maksimal {max} karakter"
         },
         "DESCRIPTION": {
           "LABEL": "Deskripsi",
-          "PLACEHOLDER": "Looks up order details by order ID"
+          "PLACEHOLDER": "Mencari detail pesanan berdasarkan ID pesanan"
         },
         "HTTP_METHOD": {
-          "LABEL": "Method"
+          "LABEL": "Metode"
         },
         "ENDPOINT_URL": {
-          "LABEL": "Endpoint URL",
+          "LABEL": "URL endpoint",
           "PLACEHOLDER": "https://api.example.com/orders/{'{{'} order_id {'}}'}",
-          "ERROR": "Valid URL is required"
+          "ERROR": "URL yang valid wajib diisi"
         },
         "AUTH_TYPE": {
-          "LABEL": "Authentication Type"
+          "LABEL": "Jenis autentikasi"
         },
         "AUTH_TYPES": {
           "NONE": "Tidak ada",
@@ -1035,23 +1121,23 @@
         },
         "AUTH_CONFIG": {
           "BEARER_TOKEN": "Bearer Token",
-          "BEARER_TOKEN_PLACEHOLDER": "Enter your bearer token",
-          "USERNAME": "Username",
-          "USERNAME_PLACEHOLDER": "Enter username",
+          "BEARER_TOKEN_PLACEHOLDER": "Masukkan bearer token Anda",
+          "USERNAME": "Nama pengguna",
+          "USERNAME_PLACEHOLDER": "Masukkan nama pengguna",
           "PASSWORD": "Kata Sandi",
-          "PASSWORD_PLACEHOLDER": "Enter password",
-          "API_KEY": "Header Name",
+          "PASSWORD_PLACEHOLDER": "Masukkan kata sandi",
+          "API_KEY": "Nama header",
           "API_KEY_PLACEHOLDER": "X-API-Key",
-          "API_VALUE": "Header Value",
-          "API_VALUE_PLACEHOLDER": "Enter API key value"
+          "API_VALUE": "Nilai header",
+          "API_VALUE_PLACEHOLDER": "Masukkan nilai API key"
         },
         "PARAMETERS": {
-          "LABEL": "Parameters",
-          "HELP_TEXT": "Define the parameters that will be extracted from user queries"
+          "LABEL": "Parameter",
+          "HELP_TEXT": "Tentukan parameter yang akan diekstrak dari pertanyaan pengguna"
         },
-        "ADD_PARAMETER": "Add Parameter",
+        "ADD_PARAMETER": "Tambah parameter",
         "PARAM_NAME": {
-          "PLACEHOLDER": "Parameter name (e.g., order_id)"
+          "PLACEHOLDER": "Nama parameter (mis. order_id)"
         },
         "PARAM_TYPE": {
           "PLACEHOLDER": "Tipe"
@@ -1064,161 +1150,162 @@
           "OBJECT": "Object"
         },
         "PARAM_DESCRIPTION": {
-          "PLACEHOLDER": "Description of the parameter"
+          "PLACEHOLDER": "Deskripsi parameter"
         },
         "PARAM_REQUIRED": {
           "LABEL": "Diperlukan"
         },
         "REQUEST_TEMPLATE": {
-          "LABEL": "Request Body Template (Optional)",
-          "PLACEHOLDER": "{'{'}\n  \"order_id\": \"{'{{'} order_id {'}}'}\"\n{'}'}"
+          "LABEL": "Templat isi permintaan (opsional)",
+          "PLACEHOLDER": "{'{'}\\n  \"order_id\": \"{'{{'} order_id {'}}'}\"\\n{'}'}"
         },
         "RESPONSE_TEMPLATE": {
-          "LABEL": "Response Template (Optional)",
-          "PLACEHOLDER": "Order {'{{'} order_id {'}}'} status: {'{{'} status {'}}'}"
+          "LABEL": "Templat respons (opsional)",
+          "PLACEHOLDER": "Status pesanan {'{{'} order_id {'}}'}: {'{{'} status {'}}'}"
         },
         "ERRORS": {
-          "PARAM_NAME_REQUIRED": "Parameter name is required"
+          "PARAM_NAME_REQUIRED": "Nama parameter wajib diisi"
         }
       }
     },
     "RESPONSES": {
-      "HEADER": "FAQs",
-      "ADD_NEW": "Create new FAQ",
+      "HEADER": "FAQ",
+      "ADD_NEW": "Buat FAQ baru",
       "DOCUMENTABLE": {
-        "CONVERSATION": "Conversation #{id}"
+        "CONVERSATION": "Percakapan #{id}"
       },
-      "SELECTED": "{count} selected",
-      "SELECT_ALL": "Select all ({count})",
-      "UNSELECT_ALL": "Unselect all ({count})",
-      "SEARCH_PLACEHOLDER": "Search FAQs...",
+      "SELECTED": "{count} dipilih",
+      "SELECT_ALL": "Pilih semua ({count})",
+      "UNSELECT_ALL": "Batalkan semua pilihan ({count})",
+      "SEARCH_PLACEHOLDER": "Cari FAQ...",
       "ERRORS": {
-        "LOAD": "There was an error loading FAQs. Please try again."
+        "LOAD": "Terjadi kesalahan saat memuat FAQ. Silakan coba lagi."
       },
       "BULK_DELETE_BUTTON": "Hapus",
       "BULK_DELETE": {
-        "TITLE": "Delete FAQs?",
-        "DESCRIPTION": "Are you sure you want to delete the selected FAQs? This action cannot be undone.",
-        "CONFIRM": "Yes, delete all",
-        "SUCCESS_MESSAGE": "FAQs deleted successfully",
-        "ERROR_MESSAGE": "There was an error deleting the FAQs, please try again."
+        "TITLE": "Hapus FAQ?",
+        "DESCRIPTION": "Yakin ingin menghapus FAQ terpilih? Tindakan ini tidak dapat dibatalkan.",
+        "CONFIRM": "Ya, hapus semua",
+        "SUCCESS_MESSAGE": "FAQ berhasil dihapus",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghapus FAQ. Silakan coba lagi."
       },
       "DELETE": {
-        "TITLE": "Are you sure to delete the FAQ?",
+        "TITLE": "Yakin ingin menghapus FAQ?",
         "DESCRIPTION": "",
         "CONFIRM": "Ya, hapus",
-        "SUCCESS_MESSAGE": "FAQ deleted successfully",
-        "ERROR_MESSAGE": "There was an error deleting the FAQ, please try again."
+        "SUCCESS_MESSAGE": "FAQ berhasil dihapus",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghapus FAQ. Silakan coba lagi."
       },
       "SUGGESTIONS_BANNER": {
-        "TITLE": "Tuntas AI grouped recurring customer questions into FAQ suggestions.",
-        "ACTION": "Review suggestions"
+        "TITLE": "Tuntas AI mengelompokkan pertanyaan pelanggan yang berulang menjadi saran FAQ.",
+        "ACTION": "Tinjau saran"
       },
-      "FORM_DESCRIPTION": "Add a question and its corresponding answer to the knowledge base and select the assistant it should be associated with.",
+      "FORM_DESCRIPTION": "Tambahkan pertanyaan beserta jawabannya ke basis pengetahuan dan pilih asisten yang akan dikaitkan.",
       "CREATE": {
-        "TITLE": "Add an FAQ",
-        "SUCCESS_MESSAGE": "The response has been added successfully.",
-        "ERROR_MESSAGE": "An error occurred while adding the response. Please try again."
+        "TITLE": "Tambah FAQ",
+        "SUCCESS_MESSAGE": "Respons berhasil ditambahkan.",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menambahkan respons. Silakan coba lagi."
       },
       "FORM": {
         "QUESTION": {
-          "LABEL": "Question",
-          "PLACEHOLDER": "Enter the question here",
-          "ERROR": "Please provide a valid question."
+          "LABEL": "Pertanyaan",
+          "PLACEHOLDER": "Masukkan pertanyaan di sini",
+          "ERROR": "Masukkan pertanyaan yang valid."
         },
         "ANSWER": {
-          "LABEL": "Answer",
-          "PLACEHOLDER": "Enter the answer here",
-          "ERROR": "Please provide a valid answer."
+          "LABEL": "Jawaban",
+          "PLACEHOLDER": "Masukkan jawaban di sini",
+          "ERROR": "Masukkan jawaban yang valid."
         }
       },
       "EDIT": {
-        "TITLE": "Update the FAQ",
-        "SUCCESS_MESSAGE": "The FAQ has been successfully updated",
-        "ERROR_MESSAGE": "There was an error updating the FAQ, please try again",
-        "APPROVE_SUCCESS_MESSAGE": "The FAQ was marked as approved"
+        "TITLE": "Perbarui FAQ",
+        "SUCCESS_MESSAGE": "FAQ berhasil diperbarui",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat memperbarui FAQ. Silakan coba lagi",
+        "APPROVE_SUCCESS_MESSAGE": "FAQ ditandai sebagai disetujui"
       },
       "OPTIONS": {
-        "APPROVE": "Approve",
-        "EDIT_RESPONSE": "Edit",
+        "APPROVE": "Setujui",
+        "EDIT_RESPONSE": "Ubah",
         "DELETE_RESPONSE": "Hapus"
       },
       "EMPTY_STATE": {
-        "TITLE": "No FAQs Found",
-        "SUBTITLE": "FAQs help your assistant provide quick and accurate answers to questions from your customers. They can be generated automatically from your content or can be added manually.",
-        "CLEAR_SEARCH": "Clear active filters",
+        "TITLE": "FAQ tidak ditemukan",
+        "SUBTITLE": "FAQ membantu asisten Anda memberikan jawaban yang cepat dan akurat atas pertanyaan pelanggan. FAQ dapat dibuat otomatis dari konten Anda atau ditambahkan secara manual.",
+        "CLEAR_SEARCH": "Hapus filter aktif",
         "FEATURE_SPOTLIGHT": {
-          "TITLE": "Tuntas AI FAQ",
-          "NOTE": "Tuntas AI FAQs detects common customer questions—whether missing from your knowledge base or frequently asked—and generates relevant FAQs to improve support. You can review each suggestion and decide whether to approve or reject it."
+          "TITLE": "FAQ Tuntas AI",
+          "NOTE": "FAQ Tuntas AI mendeteksi pertanyaan pelanggan yang umum, baik yang belum ada di basis pengetahuan maupun yang sering ditanyakan, lalu membuat FAQ yang relevan untuk meningkatkan layanan. Anda dapat meninjau setiap saran dan memutuskan untuk menyetujui atau menolaknya."
         }
-      }
+      },
+      "NO_USED_CONVERSATIONS": "Tidak ada percakapan untuk FAQ ini."
     },
     "FAQ_SUGGESTIONS": {
-      "HEADER": "FAQ suggestions",
-      "SEARCH_PLACEHOLDER": "Search suggestions...",
-      "QUEUE_COUNT": "{count} suggestion to review | {count} suggestions to review",
-      "QUEUE_HINT": "Ranked by customer demand",
-      "SOURCE_COUNT": "{count} conversation | {count} conversations",
-      "REVIEW": "Review sources",
-      "APPROVE": "Approve",
-      "APPROVE_FAQ": "Approve FAQ",
+      "HEADER": "Saran FAQ",
+      "SEARCH_PLACEHOLDER": "Cari saran...",
+      "QUEUE_COUNT": "{count} saran untuk ditinjau | {count} saran untuk ditinjau",
+      "QUEUE_HINT": "Diurutkan berdasarkan permintaan pelanggan",
+      "SOURCE_COUNT": "{count} percakapan | {count} percakapan",
+      "REVIEW": "Tinjau sumber",
+      "APPROVE": "Setujui",
+      "APPROVE_FAQ": "Setujui FAQ",
       "DISMISS": "Tutup",
-      "SAVE": "Save changes",
+      "SAVE": "Simpan perubahan",
       "DETAILS": {
-        "TITLE": "Review FAQ suggestion",
-        "DESCRIPTION": "Tuntas AI grouped {count} conversation into this suggestion. Review the evidence and refine the FAQ before approval. | Tuntas AI grouped {count} conversations into this suggestion. Review the evidence and refine the FAQ before approval.",
-        "SOURCES": "Source conversations",
-        "SOURCE_PROGRESS": "{visible} of {total}",
-        "NO_SOURCES": "No accessible source conversations were found.",
-        "RETRY": "Retry"
+        "TITLE": "Tinjau saran FAQ",
+        "DESCRIPTION": "Tuntas AI mengelompokkan {count} percakapan ke dalam saran ini. Tinjau buktinya dan sempurnakan FAQ sebelum disetujui. | Tuntas AI mengelompokkan {count} percakapan ke dalam saran ini. Tinjau buktinya dan sempurnakan FAQ sebelum disetujui.",
+        "SOURCES": "Percakapan sumber",
+        "SOURCE_PROGRESS": "{visible} dari {total}",
+        "NO_SOURCES": "Tidak ada percakapan sumber yang dapat diakses.",
+        "RETRY": "Coba lagi"
       },
       "EMPTY_STATE": {
-        "TITLE": "The review queue is clear",
-        "SUBTITLE": "New FAQ suggestions will appear here when they are ready to review.",
-        "CLEAR_SEARCH": "Clear search"
+        "TITLE": "Antrean peninjauan kosong",
+        "SUBTITLE": "Saran FAQ baru akan muncul di sini saat siap ditinjau.",
+        "CLEAR_SEARCH": "Hapus pencarian"
       },
       "SUCCESS": {
-        "APPROVED": "FAQ approved and added to Tuntas AI's knowledge.",
-        "DISMISSED": "Suggestion dismissed.",
-        "SAVED": "Suggestion updated."
+        "APPROVED": "FAQ disetujui dan ditambahkan ke pengetahuan Tuntas AI.",
+        "DISMISSED": "Saran diabaikan.",
+        "SAVED": "Saran diperbarui."
       },
       "ERRORS": {
-        "LOAD": "There was an error loading FAQ suggestions. Please try again.",
-        "LOAD_DETAILS": "There was an error loading the source conversations.",
-        "APPROVE": "There was an error approving the FAQ. Please try again.",
-        "DISMISS": "There was an error dismissing the suggestion. Please try again.",
-        "SAVE": "There was an error saving the suggestion. Please try again."
+        "LOAD": "Terjadi kesalahan saat memuat saran FAQ. Silakan coba lagi.",
+        "LOAD_DETAILS": "Terjadi kesalahan saat memuat percakapan sumber.",
+        "APPROVE": "Terjadi kesalahan saat menyetujui FAQ. Silakan coba lagi.",
+        "DISMISS": "Terjadi kesalahan saat mengabaikan saran. Silakan coba lagi.",
+        "SAVE": "Terjadi kesalahan saat menyimpan saran. Silakan coba lagi."
       }
     },
     "INBOXES": {
-      "HEADER": "Connected Inboxes",
-      "ADD_NEW": "Connect a new inbox",
+      "HEADER": "Inbox yang terhubung",
+      "ADD_NEW": "Hubungkan inbox baru",
       "OPTIONS": {
         "DISCONNECT": "Putuskan koneksi"
       },
       "DELETE": {
-        "TITLE": "Are you sure to disconnect the inbox?",
+        "TITLE": "Yakin ingin memutuskan inbox?",
         "DESCRIPTION": "",
         "CONFIRM": "Ya, hapus",
-        "SUCCESS_MESSAGE": "The inbox was successfully disconnected.",
-        "ERROR_MESSAGE": "There was an error disconnecting the inbox, please try again."
+        "SUCCESS_MESSAGE": "Inbox berhasil diputuskan.",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat memutuskan inbox. Silakan coba lagi."
       },
-      "FORM_DESCRIPTION": "Choose an inbox to connect with the assistant.",
+      "FORM_DESCRIPTION": "Pilih inbox untuk dihubungkan dengan asisten.",
       "CREATE": {
-        "TITLE": "Connect an Inbox",
-        "SUCCESS_MESSAGE": "The inbox was successfully connected.",
-        "ERROR_MESSAGE": "An error occurred while connecting the inbox. Please try again."
+        "TITLE": "Hubungkan inbox",
+        "SUCCESS_MESSAGE": "Inbox berhasil dihubungkan.",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghubungkan inbox. Silakan coba lagi."
       },
       "FORM": {
         "INBOX": {
           "LABEL": "Kotak masuk",
-          "PLACEHOLDER": "Choose the inbox to deploy the assistant.",
-          "ERROR": "An inbox selection is required."
+          "PLACEHOLDER": "Pilih inbox tempat asisten akan digunakan.",
+          "ERROR": "Pilihan inbox wajib diisi."
         }
       },
       "EMPTY_STATE": {
-        "TITLE": "No Connected Inboxes",
-        "SUBTITLE": "Connecting an inbox allows the assistant to handle initial questions from your customers before transferring them to you."
+        "TITLE": "Belum ada inbox yang terhubung",
+        "SUBTITLE": "Menghubungkan inbox memungkinkan asisten menangani pertanyaan awal pelanggan Anda sebelum mengalihkannya kepada Anda.\n"
       }
     }
   }

@@ -1,15 +1,15 @@
 {
   "FILTER": {
     "TITLE": "Filter percakapan",
-    "SUBTITLE": "Add your filters below and hit 'Apply filters' to cut through the chat clutter.",
-    "EDIT_CUSTOM_FILTER": "Edit Folder",
+    "SUBTITLE": "Tambahkan filter di bawah lalu klik 'Terapkan filter' untuk merapikan daftar chat.",
+    "EDIT_CUSTOM_FILTER": "Ubah folder",
     "CUSTOM_VIEWS_SUBTITLE": "Tambahkan atau hapus filter dan perbarui folder Anda.",
     "ADD_NEW_FILTER": "Tambah filter",
-    "FILTER_DELETE_ERROR": "Oops, looks like we can't save nothing! Please add at least one filter to save it.",
+    "FILTER_DELETE_ERROR": "Ups, tidak ada yang bisa disimpan. Tambahkan setidaknya satu filter untuk menyimpannya.",
     "SUBMIT_BUTTON_LABEL": "Terapkan filter",
     "UPDATE_BUTTON_LABEL": "Perbarui folder",
     "CANCEL_BUTTON_LABEL": "Batalkan",
-    "CLEAR_BUTTON_LABEL": "Clear filters",
+    "CLEAR_BUTTON_LABEL": "Hapus filter",
     "FOLDER_LABEL": "Nama Folder",
     "FOLDER_QUERY_LABEL": "Kueri Folder",
     "EMPTY_VALUE_ERROR": "Nilai dibutuhkan.",
@@ -18,9 +18,9 @@
       "AND": "DAN",
       "OR": "ATAU"
     },
-    "INPUT_PLACEHOLDER": "Enter value",
-    "CONTACT_SEARCH_PLACEHOLDER": "Search contacts",
-    "CONTACT_FALLBACK": "Contact #{id}",
+    "INPUT_PLACEHOLDER": "Masukkan nilai",
+    "CONTACT_SEARCH_PLACEHOLDER": "Cari kontak",
+    "CONTACT_FALLBACK": "Kontak #{id}",
     "OPERATOR_LABELS": {
       "equal_to": "Sama dengan",
       "not_equal_to": "Tidak sama dengan",
@@ -48,12 +48,12 @@
     },
     "ATTRIBUTES": {
       "STATUS": "Status",
-      "ASSIGNEE_NAME": "Assignee name",
+      "ASSIGNEE_NAME": "Nama penerima tugas",
       "INBOX_NAME": "Nama kotak masuk",
       "TEAM_NAME": "Nama Tim",
       "CONTACT": "Kontak",
-      "CONVERSATION_IDENTIFIER": "Conversation identifier",
-      "CAMPAIGN_NAME": "Campaign name",
+      "CONVERSATION_IDENTIFIER": "Pengenal percakapan",
+      "CAMPAIGN_NAME": "Nama kampanye",
       "LABELS": "Label",
       "BROWSER_LANGUAGE": "Bahasa peramban",
       "PRIORITY": "Prioritas",
@@ -69,20 +69,20 @@
     },
     "ERRORS": {
       "VALUE_REQUIRED": "Nilai dibutuhkan",
-      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required",
-      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
-      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998"
+      "ATTRIBUTE_KEY_REQUIRED": "Kunci atribut wajib diisi",
+      "FILTER_OPERATOR_REQUIRED": "Operator filter wajib diisi",
+      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Nilai harus antara 1 dan 998"
     },
     "GROUPS": {
-      "STANDARD_FILTERS": "Standard filters",
-      "ADDITIONAL_FILTERS": "Additional filters",
+      "STANDARD_FILTERS": "Filter standar",
+      "ADDITIONAL_FILTERS": "Filter tambahan",
       "CUSTOM_ATTRIBUTES": "Atribut kostum"
     },
     "CUSTOM_VIEWS": {
       "ADD": {
         "TITLE": "Apakah Anda ingin menyimpan filter ini?",
         "LABEL": "Beri nama pada filter ini",
-        "PLACEHOLDER": "Name your filter to refer it later.",
+        "PLACEHOLDER": "Beri nama filter Anda agar mudah dicari nanti.",
         "ERROR_MESSAGE": "Nama dibutuhkan.",
         "SAVE_BUTTON": "Simpan filter",
         "CANCEL_BUTTON": "Batalkan",
@@ -96,7 +96,7 @@
         }
       },
       "EDIT": {
-        "EDIT_BUTTON": "Edit folder"
+        "EDIT_BUTTON": "Ubah folder"
       },
       "DELETE": {
         "DELETE_BUTTON": "Hapus filter",

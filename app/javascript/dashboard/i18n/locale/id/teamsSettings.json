@@ -2,12 +2,12 @@
   "TEAMS_SETTINGS": {
     "NEW_TEAM": "Buat tim baru",
     "HEADER": "Tim",
-    "LOADING": "Fetching teams",
-    "DESCRIPTION": "Teams allow you to organize agents into groups based on their responsibilities. An agent can belong to multiple teams. When working collaboratively, you can assign conversations to specific teams.",
-    "LEARN_MORE": "Learn more about teams",
-    "COUNT": "{n} team | {n} teams",
+    "LOADING": "Memuat tim",
+    "DESCRIPTION": "Tim memungkinkan Anda mengelompokkan agen berdasarkan tanggung jawabnya. Satu agen dapat tergabung di beberapa tim. Saat bekerja bersama, Anda dapat menugaskan percakapan ke tim tertentu.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang tim",
+    "COUNT": "{n} tim | {n} tim",
     "SEARCH_PLACEHOLDER": "Mencari tim...",
-    "NO_RESULTS": "No teams found matching your search",
+    "NO_RESULTS": "Tidak ada tim yang cocok dengan pencarian Anda",
     "LIST": {
       "404": "Belum ada tim yang dibuat pada akun ini.",
       "EDIT_TEAM": "Edit Tim",
@@ -96,7 +96,7 @@
         "ERROR_MESSAGE": "Tidak dapat menghapus tim. Coba lagi."
       },
       "CONFIRM": {
-        "TITLE": "Are you sure you want to delete the team?",
+        "TITLE": "Yakin ingin menghapus tim ini?",
         "PLACE_HOLDER": "Silakan ketik {teamName} untuk konfirmasi",
         "MESSAGE": "Menghapus tim akan menghilangkan alokasi tim dari percakapan yang telah ditetapkan terhadap tim ini.",
         "YES": "Hapus ",

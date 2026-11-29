@@ -1,8 +1,8 @@
 {
   "CAMPAIGN": {
     "LIVE_CHAT": {
-      "HEADER_TITLE": "Live chat campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "Kampanye live chat",
+      "NEW_CAMPAIGN": "Buat kampanye",
       "CARD": {
         "STATUS": {
           "ENABLED": "Diaktifkan",
@@ -16,11 +16,11 @@
         }
       },
       "EMPTY_STATE": {
-        "TITLE": "No live chat campaigns are available",
-        "SUBTITLE": "Connect with your customers using proactive messages.  Click 'Create campaign' to get started."
+        "TITLE": "Belum ada kampanye live chat",
+        "SUBTITLE": "Hubungi pelanggan Anda dengan pesan proaktif. Klik 'Buat kampanye' untuk memulai."
       },
       "CREATE": {
-        "TITLE": "Create a live chat campaign",
+        "TITLE": "Buat kampanye live chat",
         "CANCEL_BUTTON_TEXT": "Batalkan",
         "CREATE_BUTTON_TEXT": "Buat",
         "FORM": {
@@ -41,7 +41,7 @@
           },
           "SENT_BY": {
             "LABEL": "Dikirim oleh",
-            "PLACEHOLDER": "Please select sender",
+            "PLACEHOLDER": "Pilih pengirim",
             "ERROR": "Pengirim wajib diisi"
           },
           "END_POINT": {
@@ -55,7 +55,7 @@
             "ERROR": "Waktu pada halaman wajib diisi"
           },
           "OTHER_PREFERENCES": {
-            "TITLE": "Other preferences",
+            "TITLE": "Preferensi lainnya",
             "ENABLED": "Aktifkan kampanye",
             "TRIGGER_ONLY_BUSINESS_HOURS": "Pemicu hanya selama jam kerja"
           },
@@ -64,41 +64,41 @@
             "CANCEL": "Batalkan"
           },
           "API": {
-            "SUCCESS_MESSAGE": "Live chat campaign created successfully",
+            "SUCCESS_MESSAGE": "Kampanye live chat berhasil dibuat",
             "ERROR_MESSAGE": "Terjadi sebuah kesalahan. Silakan coba lagi."
           }
         }
       },
       "EDIT": {
-        "TITLE": "Edit live chat campaign",
+        "TITLE": "Ubah kampanye live chat",
         "FORM": {
           "API": {
-            "SUCCESS_MESSAGE": "Live chat campaign updated successfully",
+            "SUCCESS_MESSAGE": "Kampanye live chat berhasil diperbarui",
             "ERROR_MESSAGE": "Terjadi sebuah kesalahan. Silakan coba lagi."
           }
         }
       }
     },
     "SMS": {
-      "HEADER_TITLE": "SMS campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "Kampanye SMS",
+      "NEW_CAMPAIGN": "Buat kampanye",
       "EMPTY_STATE": {
-        "TITLE": "No SMS campaigns are available",
-        "SUBTITLE": "Launch an SMS campaign to reach your customers directly. Send offers or make announcements with ease. Click 'Create campaign' to get started."
+        "TITLE": "Belum ada kampanye SMS",
+        "SUBTITLE": "Luncurkan kampanye SMS untuk menjangkau pelanggan Anda secara langsung. Kirim penawaran atau pengumuman dengan mudah. Klik 'Buat kampanye' untuk memulai."
       },
       "CARD": {
         "STATUS": {
-          "PROCESSING": "Processing",
+          "PROCESSING": "Diproses",
           "COMPLETED": "Selesai",
-          "SCHEDULED": "Scheduled"
+          "SCHEDULED": "Terjadwal"
         },
         "CAMPAIGN_DETAILS": {
-          "SENT_FROM": "Sent from",
-          "ON": "on"
+          "SENT_FROM": "Dikirim dari",
+          "ON": "pada"
         }
       },
       "CREATE": {
-        "TITLE": "Create SMS campaign",
+        "TITLE": "Buat kampanye SMS",
         "CANCEL_BUTTON_TEXT": "Batalkan",
         "CREATE_BUTTON_TEXT": "Buat",
         "FORM": {
@@ -132,32 +132,33 @@
             "CANCEL": "Batalkan"
           },
           "API": {
-            "SUCCESS_MESSAGE": "SMS campaign created successfully",
+            "SUCCESS_MESSAGE": "Kampanye SMS berhasil dibuat",
             "ERROR_MESSAGE": "Terjadi sebuah kesalahan. Silakan coba lagi."
           }
         }
       }
     },
     "WHATSAPP": {
-      "HEADER_TITLE": "WhatsApp campaigns",
-      "NEW_CAMPAIGN": "Create campaign",
+      "HEADER_TITLE": "Kampanye WhatsApp",
+      "NEW_CAMPAIGN": "Buat kampanye",
       "EMPTY_STATE": {
-        "TITLE": "No WhatsApp campaigns are available",
-        "SUBTITLE": "Launch a WhatsApp campaign to reach your customers directly. Send offers or make announcements with ease. Click 'Create campaign' to get started."
+        "TITLE": "Belum ada kampanye WhatsApp",
+        "SUBTITLE": "Luncurkan kampanye WhatsApp untuk menjangkau pelanggan Anda secara langsung. Kirim penawaran atau pengumuman dengan mudah. Klik 'Buat kampanye' untuk memulai."
       },
       "CARD": {
         "STATUS": {
-          "PROCESSING": "Processing",
+          "PROCESSING": "Diproses",
           "COMPLETED": "Selesai",
-          "SCHEDULED": "Scheduled"
+          "SCHEDULED": "Terjadwal"
         },
         "CAMPAIGN_DETAILS": {
-          "SENT_FROM": "Sent from",
-          "ON": "on"
-        }
+          "SENT_FROM": "Dikirim dari",
+          "ON": "pada"
+        },
+        "ANALYTICS": "Lihat analitik"
       },
       "CREATE": {
-        "TITLE": "Create WhatsApp campaign",
+        "TITLE": "Buat kampanye WhatsApp",
         "CANCEL_BUTTON_TEXT": "Batalkan",
         "CREATE_BUTTON_TEXT": "Buat",
         "FORM": {
@@ -172,15 +173,15 @@
             "ERROR": "Kotak Masuk wajib diisi"
           },
           "TEMPLATE": {
-            "LABEL": "WhatsApp Template",
-            "PLACEHOLDER": "Select a template",
-            "INFO": "Select a template to use for this campaign.",
-            "ERROR": "Template is required",
-            "PREVIEW_TITLE": "Process {templateName}",
+            "LABEL": "Templat WhatsApp",
+            "PLACEHOLDER": "Pilih templat",
+            "INFO": "Pilih templat yang akan digunakan untuk kampanye ini.",
+            "ERROR": "Templat wajib dipilih",
+            "PREVIEW_TITLE": "Proses {templateName}",
             "LANGUAGE": "Bahasa",
             "CATEGORY": "Kategori",
             "VARIABLES_LABEL": "Variabel",
-            "VARIABLE_PLACEHOLDER": "Enter value for {variable}"
+            "VARIABLE_PLACEHOLDER": "Masukkan nilai untuk {variable}"
           },
           "AUDIENCE": {
             "LABEL": "Hadirin",
@@ -197,15 +198,99 @@
             "CANCEL": "Batalkan"
           },
           "API": {
-            "SUCCESS_MESSAGE": "WhatsApp campaign created successfully",
+            "SUCCESS_MESSAGE": "Kampanye WhatsApp berhasil dibuat",
             "ERROR_MESSAGE": "Terjadi sebuah kesalahan. Silakan coba lagi."
           }
+        }
+      },
+      "ANALYTICS": {
+        "LOADING": "Memuat analitik...",
+        "EMPTY": "Catatan pengiriman tidak ditemukan.",
+        "EMPTY_FILTER": "Catatan pengiriman {status} tidak ditemukan.",
+        "DELIVERIES_ERROR": "Catatan pengiriman tidak dapat dimuat. Muat ulang halaman lalu coba lagi.",
+        "EMPTY_STATE": {
+          "ERROR": {
+            "TITLE": "Analitik tidak dapat dimuat",
+            "DESCRIPTION": "Muat ulang halaman lalu coba lagi."
+          },
+          "PENDING": {
+            "TITLE": "Data pengiriman akan muncul setelah pengiriman dimulai",
+            "DESCRIPTION": "Belum ada catatan pengiriman untuk kampanye ini."
+          },
+          "UNAVAILABLE": {
+            "TITLE": "Analitik tidak tersedia untuk kampanye ini",
+            "DESCRIPTION": "Tidak ada data pengiriman yang tercatat untuk kampanye ini. Hal ini bisa terjadi pada kampanye yang dikirim sebelum analitik kampanye diperkenalkan."
+          }
+        },
+        "PROCESSING_BANNER": "Kampanye ini masih diproses. Analitik akan diperbarui seiring pesan terkirim dan status pengiriman diterima.",
+        "RATE": "{value}% dari audiens",
+        "SENT_ON": "Dikirim pada {date}",
+        "PAGE_INFO": "Menampilkan {startItem} - {endItem} dari {totalItems} kontak | Menampilkan {startItem} - {endItem} dari {totalItems} kontak",
+        "BREADCRUMB": {
+          "CAMPAIGNS": "Kampanye"
+        },
+        "FILTERS": {
+          "ALL": "Semua"
+        },
+        "METRICS": {
+          "AUDIENCE": {
+            "LABEL": "Audiens",
+            "HINT": "Kontak yang termasuk dalam kampanye ini."
+          },
+          "SENT": {
+            "LABEL": "Terkirim",
+            "HINT": "Pesan yang diterima WhatsApp untuk dikirimkan."
+          },
+          "DELIVERED": {
+            "LABEL": "Diterima",
+            "HINT": "Pesan yang sampai di perangkat kontak. Pesan yang sudah dibaca termasuk di sini."
+          },
+          "READ": {
+            "LABEL": "Dibaca",
+            "HINT": "Pesan yang dibuka oleh kontak."
+          },
+          "FAILED": {
+            "LABEL": "Gagal",
+            "HINT": "Pesan yang tidak dapat dikirim oleh WhatsApp."
+          },
+          "SKIPPED": {
+            "LABEL": "Dilewati",
+            "HINT": "Kontak yang dilewati sebelum pengiriman, biasanya karena nomor telepon kosong atau tidak valid."
+          }
+        },
+        "STATUS": {
+          "QUEUED": "Dalam antrean",
+          "SENT": "Terkirim",
+          "DELIVERED": "Diterima",
+          "READ": "Dibaca",
+          "FAILED": "Gagal",
+          "SKIPPED": "Dilewati"
+        },
+        "BREAKDOWN": {
+          "TITLE": "Rincian pengiriman",
+          "DELIVERY_RATE": "{value}% diterima",
+          "LEGEND": {
+            "READ": "Dibaca",
+            "DELIVERED": "Diterima",
+            "FAILED": "Gagal",
+            "SKIPPED": "Dilewati",
+            "PENDING": "Menunggu"
+          }
+        },
+        "TABLE": {
+          "TITLE": "Pengiriman",
+          "CONTACT": "Kontak",
+          "STATUS": "Status",
+          "MESSAGE": "Pesan",
+          "MESSAGE_NOT_GENERATED": "Tidak dibuat",
+          "REASON": "Alasan",
+          "ERROR_CODE": "Kode {code}"
         }
       }
     },
     "CONFIRM_DELETE": {
       "TITLE": "Apakah Anda yakin ingin menghapus?",
-      "DESCRIPTION": "The delete action is permanent and cannot be reversed.",
+      "DESCRIPTION": "Penghapusan bersifat permanen dan tidak dapat dibatalkan.",
       "CONFIRM": "Hapus",
       "API": {
         "SUCCESS_MESSAGE": "Kampanye berhasil dihapus",

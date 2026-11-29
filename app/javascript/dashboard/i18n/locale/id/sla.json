@@ -1,46 +1,46 @@
 {
   "SLA": {
-    "HEADER": "Service Level Agreements",
-    "ADD_ACTION": "Add SLA",
-    "ADD_ACTION_LONG": "Create a new SLA Policy",
-    "DESCRIPTION": "Service Level Agreements (SLAs) are contracts that define clear expectations between your team and customers. They establish standards for response and resolution times, creating a framework for accountability and ensures a consistent, high-quality experience.",
-    "LEARN_MORE": "Learn more about SLA",
-    "COUNT": "{n} SLA | {n} SLAs",
-    "LOADING": "Fetching SLAs",
-    "SEARCH_PLACEHOLDER": "Search SLA...",
+    "HEADER": "Service Level Agreement",
+    "ADD_ACTION": "Tambah SLA",
+    "ADD_ACTION_LONG": "Buat kebijakan SLA baru",
+    "DESCRIPTION": "Service Level Agreement (SLA) adalah kesepakatan yang menetapkan ekspektasi yang jelas antara tim Anda dan pelanggan. SLA menetapkan standar waktu respons dan penyelesaian, sehingga tercipta kerangka akuntabilitas dan pengalaman yang konsisten serta berkualitas tinggi.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang SLA",
+    "COUNT": "{n} SLA | {n} SLA",
+    "LOADING": "Memuat SLA",
+    "SEARCH_PLACEHOLDER": "Cari SLA...",
     "SEARCH": {
-      "NO_RESULTS": "No SLA found matching your search"
+      "NO_RESULTS": "Tidak ada SLA yang cocok dengan pencarian Anda"
     },
     "PAYWALL": {
-      "TITLE": "Upgrade to create SLAs",
-      "AVAILABLE_ON": "The SLA feature is only available in the Business and Enterprise plans.",
-      "UPGRADE_PROMPT": "Upgrade your plan to get access to advanced features like team management, automations, custom attributes, and more.",
-      "UPGRADE_NOW": "Upgrade now",
-      "CANCEL_ANYTIME": "You can change or cancel your plan anytime"
+      "TITLE": "Tingkatkan paket untuk membuat SLA",
+      "AVAILABLE_ON": "Fitur SLA hanya tersedia di paket Business dan Enterprise.",
+      "UPGRADE_PROMPT": "Tingkatkan paket Anda untuk mengakses fitur lanjutan seperti manajemen tim, otomatisasi, atribut kustom, dan lainnya.",
+      "UPGRADE_NOW": "Tingkatkan sekarang",
+      "CANCEL_ANYTIME": "Anda dapat mengubah atau membatalkan paket kapan saja"
     },
     "ENTERPRISE_PAYWALL": {
-      "AVAILABLE_ON": "The SLA feature is only available in the paid plans.",
-      "UPGRADE_PROMPT": "Upgrade to a paid plan to access advanced features like audit logs, agent capacity, and more.",
-      "ASK_ADMIN": "Please reach out to your administrator for the upgrade."
+      "AVAILABLE_ON": "Fitur SLA hanya tersedia di paket berbayar.",
+      "UPGRADE_PROMPT": "Tingkatkan ke paket berbayar untuk mengakses fitur lanjutan seperti log audit, kapasitas agen, dan lainnya.",
+      "ASK_ADMIN": "Hubungi administrator Anda untuk melakukan peningkatan paket."
     },
     "LIST": {
-      "404": "There are no SLAs available in this account.",
+      "404": "Belum ada SLA di akun ini.",
       "TABLE_HEADER": {
         "SLA": "SLA",
-        "BUSINESS_HOURS": "Business hours"
+        "BUSINESS_HOURS": "Jam kerja"
       },
       "EMPTY": {
         "TITLE_1": "Enterprise P0",
-        "DESC_1": "Issues raised by enterprise customers, that require immediate attention.",
+        "DESC_1": "Masalah dari pelanggan enterprise yang memerlukan penanganan segera.",
         "TITLE_2": "Enterprise P1",
-        "DESC_2": "Issues raised by enterprise customers, that needs to be acknowledged quickly."
+        "DESC_2": "Masalah dari pelanggan enterprise yang perlu segera diakui."
       },
-      "BUSINESS_HOURS_ON": "Turned on",
-      "BUSINESS_HOURS_OFF": "Turned off",
+      "BUSINESS_HOURS_ON": "Aktif",
+      "BUSINESS_HOURS_OFF": "Nonaktif",
       "RESPONSE_TYPES": {
-        "FRT": "First response time threshold",
-        "NRT": "Next response time threshold",
-        "RT": "Resolution time threshold",
+        "FRT": "Batas waktu respons pertama",
+        "NRT": "Batas waktu respons berikutnya",
+        "RT": "Batas waktu penyelesaian",
         "SHORT_HAND": {
           "FRT": "FRT",
           "NRT": "NRT",
@@ -50,22 +50,22 @@
     },
     "FORM": {
       "NAME": {
-        "LABEL": "SLA Name",
-        "PLACEHOLDER": "SLA Name",
-        "REQUIRED_ERROR": "SLA name is required",
+        "LABEL": "Nama SLA",
+        "PLACEHOLDER": "Nama SLA",
+        "REQUIRED_ERROR": "Nama SLA wajib diisi",
         "MINIMUM_LENGTH_ERROR": "Panjang minimal 2 diperlukan",
         "VALID_ERROR": "Hanya Abjad, Angka, Tanda Hubung, dan Garis Bawah yang diperbolehkan"
       },
       "DESCRIPTION": {
         "LABEL": "Deskripsi",
-        "PLACEHOLDER": "SLA for premium customers"
+        "PLACEHOLDER": "SLA untuk pelanggan premium"
       },
       "FIRST_RESPONSE_TIME": {
         "LABEL": "Waktu Respon Pertama",
         "PLACEHOLDER": "5"
       },
       "NEXT_RESPONSE_TIME": {
-        "LABEL": "Next Response Time",
+        "LABEL": "Waktu respons berikutnya",
         "PLACEHOLDER": "5"
       },
       "RESOLUTION_TIME": {
@@ -74,44 +74,44 @@
       },
       "BUSINESS_HOURS": {
         "LABEL": "Jam Kerja",
-        "PLACEHOLDER": "Only during business hours"
+        "PLACEHOLDER": "Hanya pada jam kerja"
       },
       "THRESHOLD_TIME": {
-        "INVALID_FORMAT_ERROR": "Threshold should be a number and greater than zero"
+        "INVALID_FORMAT_ERROR": "Batas waktu harus berupa angka lebih besar dari nol"
       },
-      "EDIT": "Edit",
+      "EDIT": "Ubah",
       "CREATE": "Buat",
       "DELETE": "Hapus",
       "CANCEL": "Batalkan"
     },
     "ADD": {
-      "TITLE": "Add SLA",
-      "DESC": "Friendly promises for great service!",
+      "TITLE": "Tambah SLA",
+      "DESC": "Janji yang ramah untuk layanan yang hebat!",
       "API": {
-        "SUCCESS_MESSAGE": "SLA added successfully",
+        "SUCCESS_MESSAGE": "SLA berhasil ditambahkan",
         "ERROR_MESSAGE": "Terjadi kesalahan, harap coba lagi"
       }
     },
     "DELETE": {
-      "TITLE": "Delete SLA",
+      "TITLE": "Hapus SLA",
       "API": {
-        "SUCCESS_MESSAGE": "SLA deleted successfully",
+        "SUCCESS_MESSAGE": "SLA berhasil dihapus",
         "ERROR_MESSAGE": "Terjadi kesalahan, harap coba lagi"
       },
       "CONFIRM": {
         "TITLE": "Konfirmasi Penghapusan",
-        "MESSAGE": "Are you sure you want to delete ",
+        "MESSAGE": "Yakin ingin menghapus",
         "YES": "Ya, Hapus ",
         "NO": "Tidak, Simpan "
       }
     },
     "EVENTS": {
-      "TITLE": "SLA Misses",
+      "TITLE": "SLA terlewat",
       "FRT": "Waktu respons pertama",
-      "NRT": "Next response time",
-      "RT": "Resolution time",
-      "SHOW_MORE": "{count} more",
-      "HIDE": "Hide {count} rows"
+      "NRT": "Waktu respons berikutnya",
+      "RT": "Waktu penyelesaian",
+      "SHOW_MORE": "{count} lagi",
+      "HIDE": "Sembunyikan {count} baris"
     }
   }
 }

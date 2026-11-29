@@ -1,13 +1,13 @@
 {
   "AUTOMATION": {
     "HEADER": "Otomatisasi",
-    "DESCRIPTION": "Automation can replace and streamline existing processes that require manual effort, such as adding labels and assigning conversations to the most suitable agent. This allows the team to focus on their strengths while reducing time spent on routine tasks.",
-    "LEARN_MORE": "Learn more about automation",
-    "COUNT": "{n} automation | {n} automations",
-    "HEADER_BTN_TXT": "Create Automation",
+    "DESCRIPTION": "Otomatisasi dapat menggantikan dan menyederhanakan proses yang selama ini dikerjakan manual, seperti menambah label dan menugaskan percakapan ke agen yang paling sesuai. Dengan begitu tim dapat fokus pada keahliannya dan mengurangi waktu untuk tugas rutin.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang otomatisasi",
+    "COUNT": "{n} otomatisasi | {n} otomatisasi",
+    "HEADER_BTN_TXT": "Buat otomatisasi",
     "LOADING": "Mengambil aturan otomatisasi",
-    "SEARCH_PLACEHOLDER": "Search automation rules...",
-    "NO_RESULTS": "No automation rules found matching your search",
+    "SEARCH_PLACEHOLDER": "Cari aturan otomatisasi...",
+    "NO_RESULTS": "Tidak ada aturan otomatisasi yang cocok dengan pencarian Anda",
     "ADD": {
       "TITLE": "Tambah Aturan Otomatisasi",
       "SUBMIT": "Buat",
@@ -29,41 +29,41 @@
           "ERROR": "Peristiwa dibutuhkan"
         },
         "RUN_TYPE": {
-          "LABEL": "When should this rule run?",
+          "LABEL": "Kapan aturan ini dijalankan?",
           "OPTIONS": {
             "INSTANT": {
-              "LABEL": "Run instantly",
-              "DESCRIPTION": "Runs the moment an event happens, as long as the conditions match."
+              "LABEL": "Jalankan segera",
+              "DESCRIPTION": "Dijalankan saat sebuah event terjadi, selama kondisinya cocok."
             },
             "WAIT": {
-              "LABEL": "Run after a wait",
-              "DESCRIPTION": "Waits for a set time and runs only if things are still the same. If they change, the rule is skipped."
+              "LABEL": "Jalankan setelah jeda",
+              "DESCRIPTION": "Menunggu selama waktu tertentu dan hanya dijalankan jika keadaan masih sama. Jika berubah, aturan dilewati."
             }
           }
         },
         "WAIT": {
-          "LABEL": "Wait condition",
-          "WHEN_LABEL": "When",
-          "STATUS_LABEL": "Status is",
-          "FOR_LABEL": "For",
+          "LABEL": "Kondisi tunggu",
+          "WHEN_LABEL": "Saat",
+          "STATUS_LABEL": "Status adalah",
+          "FOR_LABEL": "Selama",
           "INBOX_LABEL": "Kotak masuk",
-          "ERROR": "The wait must be between 10 minutes and 30 days",
+          "ERROR": "Waktu tunggu harus antara 10 menit dan 30 hari",
           "OPTIONS": {
-            "CONVERSATION_STATUS": "Conversation stays in a status",
-            "CUSTOMER_UNRESPONSIVE": "Customer hasn't replied",
-            "AGENT_UNRESPONSIVE": "No teammate has replied"
+            "CONVERSATION_STATUS": "Percakapan bertahan di suatu status",
+            "CUSTOMER_UNRESPONSIVE": "Pelanggan belum membalas",
+            "AGENT_UNRESPONSIVE": "Belum ada rekan tim yang membalas"
           },
           "DURATION": {
-            "MINUTES": "{count} minute | {count} minutes",
-            "HOURS": "{count} hour | {count} hours",
-            "DAYS": "{count} day | {count} days"
+            "MINUTES": "{count} menit | {count} menit",
+            "HOURS": "{count} jam | {count} jam",
+            "DAYS": "{count} hari | {count} hari"
           },
           "EXPLANATION": {
-            "CONVERSATION_STATUS": "The clock starts when a conversation moves into this status. If it is still there {duration} later, the actions below run. If the status changes before then, nothing happens.",
-            "CUSTOMER_UNRESPONSIVE": "The clock starts when a teammate replies. If the customer hasn't written back {duration} later, the actions below run. If they do reply, nothing happens, and the next teammate reply starts the clock again.",
-            "AGENT_UNRESPONSIVE": "The clock starts when a customer sends a message. If no teammate has replied {duration} later, the actions below run. If someone replies before then, nothing happens."
+            "CONVERSATION_STATUS": "Hitungan waktu dimulai saat percakapan masuk ke status ini. Jika {duration} kemudian percakapan masih di status tersebut, tindakan di bawah dijalankan. Jika status berubah sebelumnya, tidak terjadi apa-apa.",
+            "CUSTOMER_UNRESPONSIVE": "Hitungan waktu dimulai saat rekan tim membalas. Jika {duration} kemudian pelanggan belum membalas, tindakan di bawah dijalankan. Jika pelanggan membalas, tidak terjadi apa-apa, dan balasan rekan tim berikutnya memulai hitungan lagi.",
+            "AGENT_UNRESPONSIVE": "Hitungan waktu dimulai saat pelanggan mengirim pesan. Jika {duration} kemudian belum ada rekan tim yang membalas, tindakan di bawah dijalankan. Jika ada yang membalas sebelumnya, tidak terjadi apa-apa."
           },
-          "FOOTNOTE": "Only new activity starts a clock. Conversations already sitting in this state are picked up the next time something happens on them."
+          "FOOTNOTE": "Hanya aktivitas baru yang memulai hitungan waktu. Percakapan yang sudah berada di kondisi ini akan diproses saat ada aktivitas berikutnya pada percakapan tersebut."
         },
         "CONDITIONS": {
           "LABEL": "Kondisi"
@@ -80,20 +80,20 @@
       }
     },
     "LIST": {
+      "404": "Tidak ada aturan otomatisasi ditemukan",
       "TABLE_HEADER": {
         "NAME": "Nama",
         "ACTIVE": "Aktif",
         "CREATED_ON": "Dibuat pada",
         "ACTIONS": "Aksi"
       },
-      "404": "Tidak ada aturan otomatisasi ditemukan",
-      "404_DELAYED": "No rules run after a wait yet",
+      "404_DELAYED": "Belum ada aturan yang berjalan setelah jeda",
       "TABS": {
-        "INSTANT": "Runs instantly",
-        "DELAYED": "Runs after a wait"
+        "INSTANT": "Dijalankan segera",
+        "DELAYED": "Dijalankan setelah jeda"
       },
-      "DELAY_BADGE": "Runs after {delay}",
-      "DELAY_DISABLED_BANNER": "Delayed execution is turned off for this account, so the rules below that run after a wait are paused until it is turned back on."
+      "DELAY_BADGE": "Dijalankan setelah {delay}",
+      "DELAY_DISABLED_BANNER": "Eksekusi tertunda dinonaktifkan untuk akun ini, sehingga aturan di bawah yang berjalan setelah jeda dijeda sampai fitur ini diaktifkan kembali."
     },
     "DELETE": {
       "TITLE": "Hapus Aturan Otomatisasi",
@@ -127,7 +127,7 @@
       }
     },
     "FORM": {
-      "EDIT": "Edit",
+      "EDIT": "Ubah",
       "CREATE": "Buat",
       "DELETE": "Hapus",
       "CANCEL": "Batalkan",
@@ -142,8 +142,9 @@
       "DELETE_MESSAGE": "Anda harus memiliki setidaknya satu aksi untuk disimpan",
       "TEAM_MESSAGE_INPUT_PLACEHOLDER": "Masukkan pesan Anda di sini",
       "TEAM_DROPDOWN_PLACEHOLDER": "Pilih tim",
-      "EMAIL_INPUT_PLACEHOLDER": "Enter email",
-      "URL_INPUT_PLACEHOLDER": "Enter URL"
+      "EMAIL_INPUT_PLACEHOLDER": "Masukkan email",
+      "URL_INPUT_PLACEHOLDER": "Masukkan URL",
+      "INSERT_CONTACT_EMAIL": "Gunakan email kontak"
     },
     "TOGGLE": {
       "ACTIVATION_TITLE": "Aktifkan Aturan Otomatisasi",
@@ -165,47 +166,47 @@
       "LABEL_UPLOAD_FAILED": "Gagal Mengunggah"
     },
     "ERRORS": {
-      "ATTRIBUTE_KEY_REQUIRED": "Attribute key is required",
-      "FILTER_OPERATOR_REQUIRED": "Filter operator is required",
+      "ATTRIBUTE_KEY_REQUIRED": "Kunci atribut wajib diisi",
+      "FILTER_OPERATOR_REQUIRED": "Operator filter wajib diisi",
       "VALUE_REQUIRED": "Nilai dibutuhkan",
-      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Value must be between 1 and 998",
-      "ACTION_PARAMETERS_REQUIRED": "Action parameters are required",
-      "ATLEAST_ONE_CONDITION_REQUIRED": "At least one condition is required",
-      "ATLEAST_ONE_ACTION_REQUIRED": "At least one action is required"
+      "VALUE_MUST_BE_BETWEEN_1_AND_998": "Nilai harus antara 1 dan 998",
+      "ACTION_PARAMETERS_REQUIRED": "Parameter tindakan wajib diisi",
+      "ATLEAST_ONE_CONDITION_REQUIRED": "Minimal satu kondisi wajib diisi",
+      "ATLEAST_ONE_ACTION_REQUIRED": "Minimal satu tindakan wajib diisi"
     },
     "NONE_OPTION": "Tidak ada",
-    "LAST_RESPONDING_AGENT": "Last Responding Agent",
+    "LAST_RESPONDING_AGENT": "Agen terakhir yang merespons",
     "EVENTS": {
       "CONVERSATION_CREATED": "Percakapan Dibuat",
       "CONVERSATION_UPDATED": "Percakapan Diperbarui",
-      "MESSAGE_CREATED": "Message Created",
-      "CONVERSATION_RESOLVED": "Conversation Resolved",
-      "CONVERSATION_OPENED": "Conversation Opened"
+      "MESSAGE_CREATED": "Pesan dibuat",
+      "CONVERSATION_RESOLVED": "Percakapan diselesaikan",
+      "CONVERSATION_OPENED": "Percakapan dibuka"
     },
     "ACTIONS": {
-      "ASSIGN_AGENT": "Assign to Agent",
-      "ASSIGN_TEAM": "Assign a Team",
-      "REMOVE_ASSIGNED_AGENT": "Remove Assigned Agent",
-      "REMOVE_ASSIGNED_TEAM": "Remove Assigned Team",
-      "ADD_LABEL": "Add a Label",
-      "REMOVE_LABEL": "Remove a Label",
-      "SEND_EMAIL_TO_TEAM": "Send an Email to Team",
-      "SEND_EMAIL_TRANSCRIPT": "Send an Email Transcript",
+      "ASSIGN_AGENT": "Tugaskan ke agen",
+      "ASSIGN_TEAM": "Tugaskan ke tim",
+      "REMOVE_ASSIGNED_AGENT": "Hapus agen yang ditugaskan",
+      "REMOVE_ASSIGNED_TEAM": "Hapus tim yang ditugaskan",
+      "ADD_LABEL": "Tambah label",
+      "REMOVE_LABEL": "Hapus label",
+      "SEND_EMAIL_TO_TEAM": "Kirim email ke tim",
+      "SEND_EMAIL_TRANSCRIPT": "Kirim transkrip email",
       "MUTE_CONVERSATION": "Matikan Suara Percakapan",
       "SNOOZE_CONVERSATION": "Tunda Percakapan",
       "RESOLVE_CONVERSATION": "Selesaikan Percakapan",
-      "SEND_WEBHOOK_EVENT": "Send Webhook Event",
-      "SEND_ATTACHMENT": "Send Attachment",
-      "SEND_MESSAGE": "Send a Message",
-      "ADD_PRIVATE_NOTE": "Add a Private Note",
+      "SEND_WEBHOOK_EVENT": "Kirim event webhook",
+      "SEND_ATTACHMENT": "Kirim lampiran",
+      "SEND_MESSAGE": "Kirim pesan",
+      "ADD_PRIVATE_NOTE": "Tambah catatan pribadi",
       "CHANGE_PRIORITY": "Ubah Prioritas",
-      "ADD_SLA": "Add SLA",
+      "ADD_SLA": "Tambah SLA",
       "OPEN_CONVERSATION": "Buka percakapan",
-      "PENDING_CONVERSATION": "Mark conversation as pending"
+      "PENDING_CONVERSATION": "Tandai percakapan sebagai ditangani AI"
     },
     "MESSAGE_TYPES": {
-      "INCOMING": "Incoming Message",
-      "OUTGOING": "Outgoing Message"
+      "INCOMING": "Pesan masuk",
+      "OUTGOING": "Pesan keluar"
     },
     "PRIORITY_TYPES": {
       "NONE": "Tidak ada",
@@ -215,20 +216,20 @@
       "URGENT": "Penting"
     },
     "ATTRIBUTES": {
-      "MESSAGE_TYPE": "Message Type",
+      "MESSAGE_TYPE": "Jenis pesan",
       "PRIVATE_NOTE": "Catatan Pribadi",
-      "MESSAGE_CONTAINS": "Message Contains",
+      "MESSAGE_CONTAINS": "Pesan mengandung",
       "EMAIL": "Email",
       "INBOX": "Kotak masuk",
-      "CONVERSATION_LANGUAGE": "Conversation Language",
+      "CONVERSATION_LANGUAGE": "Bahasa percakapan",
       "PHONE_NUMBER": "Nomor Telepon",
       "STATUS": "Status",
       "BROWSER_LANGUAGE": "Bahasa Browser",
-      "MAIL_SUBJECT": "Email Subject",
+      "MAIL_SUBJECT": "Subjek email",
       "COUNTRY_NAME": "Negara",
       "COMPANY_NAME": "Perusahaan",
-      "REFERER_LINK": "Referrer Link",
-      "ASSIGNEE_NAME": "Assignee",
+      "REFERER_LINK": "Tautan referrer",
+      "ASSIGNEE_NAME": "Penerima tugas",
       "TEAM_NAME": "Tim",
       "PRIORITY": "Prioritas",
       "LABELS": "Label"

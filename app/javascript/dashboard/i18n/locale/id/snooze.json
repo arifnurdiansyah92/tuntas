@@ -1,18 +1,18 @@
 {
   "SNOOZE_PARSER": {
     "UNITS": {
-      "MINUTE": "minute",
-      "MINUTES": "minutes",
-      "HOUR": "hour",
+      "MINUTE": "menit",
+      "MINUTES": "menit",
+      "HOUR": "jam",
       "HOURS": "jam",
       "DAY": "hari",
-      "DAYS": "days",
-      "WEEK": "day",
-      "WEEKS": "weeks",
-      "MONTH": "week",
-      "MONTHS": "months",
-      "YEAR": "month",
-      "YEARS": "years"
+      "DAYS": "hari",
+      "WEEK": "minggu",
+      "WEEKS": "minggu",
+      "MONTH": "bulan",
+      "MONTHS": "bulan",
+      "YEAR": "tahun",
+      "YEARS": "tahun"
     },
     "HALF": "half",
     "NEXT": "next",

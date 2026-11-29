@@ -1,16 +1,16 @@
 {
   "GENERAL": {
-    "SHOWING_RESULTS": "Showing {firstIndex}-{lastIndex} of {totalCount} items",
+    "SHOWING_RESULTS": "Menampilkan {firstIndex}-{lastIndex} dari {totalCount} item",
     "PHONE_INPUT": {
       "PLACEHOLDER": "Cari",
       "EMPTY_STATE": "Tidak ada hasil ditemukan"
     },
     "CLOSE": "Tutup",
     "BETA": "Beta",
-    "BETA_DESCRIPTION": "This feature is in beta and may change as we improve it.",
-    "ACCEPT": "Accept",
-    "DISCARD": "Discard",
-    "PREFERRED": "Preferred"
+    "BETA_DESCRIPTION": "Fitur ini masih beta dan dapat berubah seiring penyempurnaan kami.",
+    "ACCEPT": "Terima",
+    "DISCARD": "Buang",
+    "PREFERRED": "Diutamakan"
   },
   "CHOICE_TOGGLE": {
     "YES": "Ya",

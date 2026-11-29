@@ -1,15 +1,15 @@
 {
   "INBOX_MGMT": {
     "HEADER": "Kotak masuk",
-    "DESCRIPTION": "A channel is the mode of communication your customer chooses to interact with you. An inbox is where you manage interactions for a specific channel. It can include communications from various sources such as email, live chat, and social media.",
-    "LEARN_MORE": "Learn more about inboxes",
-    "COUNT": "{n} inbox | {n} inboxes",
-    "SEARCH_PLACEHOLDER": "Search inboxes...",
-    "NO_RESULTS": "No inboxes found matching your search",
-    "RECONNECTION_REQUIRED": "Your inbox is disconnected. You won't receive new messages until you reauthorize it.",
-    "CLICK_TO_RECONNECT": "Click here to reconnect.",
-    "WHATSAPP_REGISTRATION_INCOMPLETE": "Your WhatsApp Business registration isn’t complete. Please check your display name status in Meta Business Manager before reconnecting.",
-    "COMPLETE_REGISTRATION": "Complete Registration",
+    "DESCRIPTION": "Channel adalah cara komunikasi yang dipilih pelanggan untuk berinteraksi dengan Anda. Inbox adalah tempat Anda mengelola interaksi untuk channel tertentu. Inbox dapat memuat komunikasi dari berbagai sumber, seperti email, live chat, dan media sosial.",
+    "LEARN_MORE": "Pelajari lebih lanjut tentang inbox",
+    "COUNT": "{n} inbox | {n} inbox",
+    "SEARCH_PLACEHOLDER": "Cari inbox...",
+    "NO_RESULTS": "Tidak ada inbox yang cocok dengan pencarian Anda",
+    "RECONNECTION_REQUIRED": "Inbox Anda terputus. Anda tidak akan menerima pesan baru sampai Anda mengotorisasi ulang.",
+    "CLICK_TO_RECONNECT": "Klik di sini untuk menghubungkan kembali.",
+    "WHATSAPP_REGISTRATION_INCOMPLETE": "Pendaftaran WhatsApp Business Anda belum selesai. Periksa status nama tampilan Anda di Meta Business Manager sebelum menghubungkan kembali.",
+    "COMPLETE_REGISTRATION": "Selesaikan pendaftaran",
     "LIST": {
       "404": "Tidak ada kotak masuk yang dilampirkan ke akun ini."
     },
@@ -27,7 +27,7 @@
         "BODY": "Tambahkan agen ke kotak masuk yang dibuat."
       },
       "FINISH": {
-        "TITLE": "Voilà!",
+        "TITLE": "Selesai!",
         "BODY": "Sekarang kotak masuk Anda sudah siap!"
       }
     },
@@ -47,31 +47,31 @@
         "CHOOSE_PLACEHOLDER": "Pilih halaman dari daftar",
         "INBOX_NAME": "Nama Kotak Masuk",
         "ADD_NAME": "Tambahkan nama untuk kotak masuk Anda",
-        "PICK_NAME": "Pick a Name for your Inbox",
+        "PICK_NAME": "Pilih nama untuk inbox Anda",
         "PICK_A_VALUE": "Pilih",
         "CREATE_INBOX": "Buat Kotak Masuk",
-        "RESTRICTED_WARNING": "Facebook inbox creation is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Tuntas. We’re working closely with Meta to resolve it as quickly as possible.",
-        "STATUS_LINK": "View status updates"
+        "RESTRICTED_WARNING": "Pembuatan inbox Facebook sementara tidak tersedia karena masalah di level API dari pihak Meta, bukan masalah di Tuntas. Kami bekerja sama dengan Meta untuk menyelesaikannya secepat mungkin.",
+        "STATUS_LINK": "Lihat pembaruan status"
       },
       "INSTAGRAM": {
-        "CONTINUE_WITH_INSTAGRAM": "Continue with Instagram",
-        "CONNECT_YOUR_INSTAGRAM_PROFILE": "Connect your Instagram Profile",
-        "HELP": "To add your Instagram profile as a channel, you need to authenticate your Instagram Profile by clicking on 'Continue with Instagram' ",
-        "ERROR_MESSAGE": "There was an error connecting to Instagram, please try again",
-        "ERROR_AUTH": "There was an error connecting to Instagram, please try again",
-        "NEW_INBOX_SUGGESTION": "This Instagram account was previously linked to a different inbox and has now been migrated here. All new messages will appear here. The old inbox will no longer be able to send or receive messages for this account.",
-        "DUPLICATE_INBOX_BANNER": "This Instagram account was migrated to the new Instagram channel inbox. You won’t be able to send/receive Instagram messages from this inbox anymore.",
-        "RESTRICTED_WARNING": "Instagram inbox creation is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Tuntas. We’re working closely with Meta to resolve it as quickly as possible.",
-        "SETTINGS_RESTRICTED_WARNING": "Instagram messaging is currently affected by an API-level issue on Meta’s side, not a problem with Tuntas. Some messages or actions may be delayed or unavailable. We’re working closely with Meta to resolve it as quickly as possible.",
-        "STATUS_LINK": "View status updates"
+        "CONTINUE_WITH_INSTAGRAM": "Lanjutkan dengan Instagram",
+        "CONNECT_YOUR_INSTAGRAM_PROFILE": "Hubungkan profil Instagram Anda",
+        "HELP": "Untuk menambahkan profil Instagram sebagai channel, Anda perlu mengautentikasi profil Instagram dengan mengklik 'Lanjutkan dengan Instagram'",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghubungkan ke Instagram. Silakan coba lagi",
+        "ERROR_AUTH": "Terjadi kesalahan saat menghubungkan ke Instagram. Silakan coba lagi",
+        "NEW_INBOX_SUGGESTION": "Akun Instagram ini sebelumnya terhubung ke inbox lain dan kini telah dipindahkan ke sini. Semua pesan baru akan muncul di sini. Inbox lama tidak dapat lagi mengirim atau menerima pesan untuk akun ini.",
+        "DUPLICATE_INBOX_BANNER": "Akun Instagram ini telah dipindahkan ke inbox channel Instagram yang baru. Anda tidak dapat lagi mengirim atau menerima pesan Instagram dari inbox ini.",
+        "RESTRICTED_WARNING": "Pembuatan inbox Instagram sementara tidak tersedia karena masalah di level API dari pihak Meta, bukan masalah di Tuntas. Kami bekerja sama dengan Meta untuk menyelesaikannya secepat mungkin.",
+        "SETTINGS_RESTRICTED_WARNING": "Pesan Instagram saat ini terdampak masalah di level API dari pihak Meta, bukan masalah di Tuntas. Sebagian pesan atau tindakan mungkin tertunda atau tidak tersedia. Kami bekerja sama dengan Meta untuk menyelesaikannya secepat mungkin.",
+        "STATUS_LINK": "Lihat pembaruan status"
       },
       "TIKTOK": {
-        "CONTINUE_WITH_TIKTOK": "Continue with TikTok",
-        "CONNECT_YOUR_TIKTOK_PROFILE": "Connect your TikTok Profile",
-        "HELP": "To add your TikTok profile as a channel, you need to authenticate your TikTok Profile by clicking on 'Continue with TikTok' ",
-        "ERROR_MESSAGE": "There was an error connecting to TikTok, please try again",
-        "ERROR_AUTH": "There was an error connecting to TikTok, please try again",
-        "NORTH_AMERICA_WARNING": "TikTok connections for North American accounts are temporarily unavailable while we wait for an update from the TikTok team."
+        "CONTINUE_WITH_TIKTOK": "Lanjutkan dengan TikTok",
+        "CONNECT_YOUR_TIKTOK_PROFILE": "Hubungkan profil TikTok Anda",
+        "HELP": "Untuk menambahkan profil TikTok sebagai channel, Anda perlu mengautentikasi profil TikTok dengan mengklik 'Lanjutkan dengan TikTok'",
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghubungkan ke TikTok. Silakan coba lagi",
+        "ERROR_AUTH": "Terjadi kesalahan saat menghubungkan ke TikTok. Silakan coba lagi",
+        "NORTH_AMERICA_WARNING": "Koneksi TikTok untuk akun Amerika Utara sementara tidak tersedia sambil kami menunggu pembaruan dari tim TikTok."
       },
       "TWITTER": {
         "HELP": "Untuk menambahkan profil Twitter Anda sebagai saluran, Anda perlu mengautentikasi Profil Twitter Anda dengan mengklik 'Masuk dengan Twitter' ",
@@ -89,16 +89,16 @@
         },
         "CHANNEL_WEBHOOK_URL": {
           "LABEL": "URL Webhook",
-          "PLACEHOLDER": "Please enter your Webhook URL",
+          "PLACEHOLDER": "Masukkan URL webhook Anda",
           "ERROR": "Harap masukkan URL yang valid"
         },
         "CHANNEL_WEBHOOK_SECRET": {
-          "LABEL": "Webhook Secret",
-          "COPY": "Copy secret to clipboard",
-          "COPY_SUCCESS": "Secret copied to clipboard",
-          "TOGGLE": "Toggle secret visibility",
-          "RESET_SUCCESS": "Webhook secret regenerated successfully",
-          "RESET_ERROR": "Unable to regenerate webhook secret. Please try again"
+          "LABEL": "Secret webhook",
+          "COPY": "Salin secret ke papan klip",
+          "COPY_SUCCESS": "Secret disalin ke papan klip",
+          "TOGGLE": "Tampilkan atau sembunyikan secret",
+          "RESET_SUCCESS": "Secret webhook berhasil dibuat ulang",
+          "RESET_ERROR": "Tidak dapat membuat ulang secret webhook. Silakan coba lagi"
         },
         "CHANNEL_DOMAIN": {
           "LABEL": "Domain Website",
@@ -147,14 +147,14 @@
           "ERROR": "Bagian ini diperlukan"
         },
         "API_KEY": {
-          "USE_API_KEY": "Use API Key Authentication",
+          "USE_API_KEY": "Gunakan autentikasi API Key",
           "LABEL": "API Key SID",
-          "PLACEHOLDER": "Please enter your API Key SID",
+          "PLACEHOLDER": "Masukkan API Key SID Anda",
           "ERROR": "Bagian ini diperlukan"
         },
         "API_KEY_SECRET": {
           "LABEL": "API Key Secret",
-          "PLACEHOLDER": "Please enter your API Key Secret",
+          "PLACEHOLDER": "Masukkan API Key Secret Anda",
           "ERROR": "Bagian ini diperlukan"
         },
         "MESSAGING_SERVICE_SID": {
@@ -210,12 +210,12 @@
           },
           "API_KEY": {
             "LABEL": "API Key",
-            "PLACEHOLDER": "Please enter your Bandwidth API Key",
+            "PLACEHOLDER": "Masukkan API Key Bandwidth Anda",
             "ERROR": "Bagian ini diperlukan"
           },
           "API_SECRET": {
             "LABEL": "API Secret",
-            "PLACEHOLDER": "Please enter your Bandwidth API Secret",
+            "PLACEHOLDER": "Masukkan API Secret Bandwidth Anda",
             "ERROR": "Bagian ini diperlukan"
           },
           "APPLICATION_ID": {
@@ -251,15 +251,15 @@
           "WHATSAPP_EMBEDDED": "WhatsApp Business",
           "TWILIO": "Twilio",
           "WHATSAPP_CLOUD": "WhatsApp Cloud",
-          "WHATSAPP_CLOUD_DESC": "Quick setup through Meta",
-          "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Manual setup with Cloud API credentials",
-          "TWILIO_DESC": "Connect via Twilio credentials",
+          "WHATSAPP_CLOUD_DESC": "Penyiapan cepat melalui Meta",
+          "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Penyiapan manual dengan kredensial Cloud API",
+          "TWILIO_DESC": "Hubungkan lewat kredensial Twilio",
           "360_DIALOG": "360Dialog"
         },
         "SELECT_PROVIDER": {
-          "TITLE": "Select your API provider",
-          "DESCRIPTION": "Choose your WhatsApp provider. You can connect directly through Meta which requires no setup, or connect through Twilio using your account credentials.",
-          "RESTRICTION_DESCRIPTION": "Choose your WhatsApp provider. You can connect WhatsApp Cloud manually using your Cloud API credentials, or connect through Twilio using your account credentials."
+          "TITLE": "Pilih penyedia API Anda",
+          "DESCRIPTION": "Pilih penyedia WhatsApp Anda. Anda dapat terhubung langsung melalui Meta tanpa penyiapan, atau melalui Twilio menggunakan kredensial akun Anda.",
+          "RESTRICTION_DESCRIPTION": "Pilih penyedia WhatsApp Anda. Anda dapat menghubungkan WhatsApp Cloud secara manual dengan kredensial Cloud API, atau melalui Twilio menggunakan kredensial akun Anda."
         },
         "INBOX_NAME": {
           "LABEL": "Nama Kotak Masuk",
@@ -283,7 +283,7 @@
         },
         "WEBHOOK_VERIFY_TOKEN": {
           "LABEL": "Token Verifikasi Webhook",
-          "PLACEHOLDER": "Enter a verify token which you want to configure for Facebook webhooks.",
+          "PLACEHOLDER": "Masukkan token verifikasi yang ingin Anda konfigurasikan untuk webhook Facebook.",
           "ERROR": "Harap masukkan nilai yang valid."
         },
         "API_KEY": {
@@ -300,92 +300,92 @@
         },
         "SUBMIT_BUTTON": "Buat Saluran WhatsApp",
         "EMBEDDED_SIGNUP": {
-          "TITLE": "Quick setup with Meta",
-          "DESC": "Use Quick setup with Meta to connect a new number or an existing number from the WhatsApp Business app. You will be redirected to Meta to log into your WhatsApp Business account. Having admin access will help make the setup smooth and easy.",
+          "TITLE": "Penyiapan cepat dengan Meta",
+          "DESC": "Gunakan penyiapan cepat dengan Meta untuk menghubungkan nomor baru atau nomor yang sudah ada dari aplikasi WhatsApp Business. Anda akan diarahkan ke Meta untuk masuk ke akun WhatsApp Business Anda. Akses admin akan membuat penyiapan lebih lancar dan mudah.",
           "BENEFITS": {
-            "TITLE": "Benefits of Embedded Signup:",
-            "EASY_SETUP": "No manual configuration required",
-            "SECURE_AUTH": "Secure OAuth based authentication",
-            "AUTO_CONFIG": "Automatic webhook and phone number configuration"
+            "TITLE": "Manfaat Embedded Signup:",
+            "EASY_SETUP": "Tidak perlu konfigurasi manual",
+            "SECURE_AUTH": "Autentikasi aman berbasis OAuth",
+            "AUTO_CONFIG": "Konfigurasi webhook dan nomor telepon otomatis"
           },
           "LEARN_MORE": {
-            "TEXT": "To learn more about quick setup, pricing, and limitations, visit {link}.",
-            "LINK_TEXT": "this link"
+            "TEXT": "Untuk mempelajari penyiapan cepat, harga, dan batasannya, kunjungi {link}.",
+            "LINK_TEXT": "tautan ini"
           },
-          "SUBMIT_BUTTON": "Connect with WhatsApp Business",
-          "AUTH_PROCESSING": "Authenticating with Meta",
-          "WAITING_FOR_BUSINESS_INFO": "Please complete business setup in the Meta window...",
-          "PROCESSING": "Setting up your WhatsApp Business Account",
-          "ENABLING_CALLING": "Enabling WhatsApp Calling on your number…",
-          "LOADING_SDK": "Loading Facebook SDK...",
-          "CANCELLED": "WhatsApp Signup was cancelled",
-          "SUCCESS_TITLE": "WhatsApp Business Account Connected!",
-          "WAITING_FOR_AUTH": "Waiting for authentication...",
-          "INVALID_BUSINESS_DATA": "Invalid business data received from Facebook. Please try again.",
-          "SIGNUP_ERROR": "Signup error occurred",
-          "AUTH_NOT_COMPLETED": "Authentication not completed. Please restart the process.",
-          "SUCCESS_FALLBACK": "WhatsApp Business Account has been successfully configured",
-          "MANUAL_FALLBACK": "If your number is already connected to the WhatsApp Business Platform (API), or if you’re a tech provider onboarding your own number, please use the {link} flow",
-          "MANUAL_LINK_TEXT": "manual setup flow",
+          "SUBMIT_BUTTON": "Hubungkan dengan WhatsApp Business",
+          "AUTH_PROCESSING": "Mengautentikasi dengan Meta",
+          "WAITING_FOR_BUSINESS_INFO": "Selesaikan penyiapan bisnis di jendela Meta...",
+          "PROCESSING": "Menyiapkan akun WhatsApp Business Anda",
+          "ENABLING_CALLING": "Mengaktifkan WhatsApp Calling pada nomor Anda…",
+          "LOADING_SDK": "Memuat Facebook SDK...",
+          "CANCELLED": "Pendaftaran WhatsApp dibatalkan",
+          "SUCCESS_TITLE": "Akun WhatsApp Business terhubung!",
+          "WAITING_FOR_AUTH": "Menunggu autentikasi...",
+          "INVALID_BUSINESS_DATA": "Data bisnis dari Facebook tidak valid. Silakan coba lagi.",
+          "SIGNUP_ERROR": "Terjadi kesalahan saat pendaftaran",
+          "AUTH_NOT_COMPLETED": "Autentikasi belum selesai. Silakan ulangi prosesnya.",
+          "SUCCESS_FALLBACK": "Akun WhatsApp Business berhasil dikonfigurasi",
+          "MANUAL_FALLBACK": "Jika nomor Anda sudah terhubung ke WhatsApp Business Platform (API), atau jika Anda penyedia teknologi yang mendaftarkan nomor sendiri, gunakan alur {link}",
+          "MANUAL_LINK_TEXT": "penyiapan manual",
           "ACCESS_REQUEST": {
-            "TITLE": "Quick setup with Meta",
-            "DESCRIPTION": "Connect a new number or an existing number from the WhatsApp Business app without manual configuration. To request this option, tell our team what your business does, how you’ll use WhatsApp, and which Tuntas account needs access.",
-            "FOOTNOTE": "We’ll review your request and let you know if this option can be enabled. You can also continue with manual setup below.",
-            "BUTTON": "Request access"
+            "TITLE": "Penyiapan cepat dengan Meta",
+            "DESCRIPTION": "Hubungkan nomor baru atau nomor yang sudah ada dari aplikasi WhatsApp Business tanpa konfigurasi manual. Untuk meminta opsi ini, beri tahu tim kami apa bisnis Anda, bagaimana Anda akan menggunakan WhatsApp, dan akun Tuntas mana yang memerlukan akses.",
+            "FOOTNOTE": "Kami akan meninjau permintaan Anda dan memberi tahu apakah opsi ini dapat diaktifkan. Anda juga dapat melanjutkan dengan penyiapan manual di bawah.",
+            "BUTTON": "Minta akses"
           },
-          "RESTRICTED_WARNING": "WhatsApp Embedded Signup is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Tuntas. You can use manual setup for eligible Cloud API numbers. We’re working closely with Meta to resolve it as quickly as possible.",
-          "STATUS_LINK": "View status updates",
-          "CALLING_ENABLE_FAILED": "Your WhatsApp inbox is ready, but voice calling couldn't be turned on — this number isn't enrolled in the WhatsApp Business Calling API yet. Reach out to Meta or your WhatsApp Business Solution Provider to onboard it, then turn calling on from the inbox's Calls settings."
+          "RESTRICTED_WARNING": "WhatsApp Embedded Signup sementara tidak tersedia karena masalah di level API dari pihak Meta, bukan masalah di Tuntas. Anda dapat menggunakan penyiapan manual untuk nomor Cloud API yang memenuhi syarat. Kami bekerja sama dengan Meta untuk menyelesaikannya secepat mungkin.",
+          "STATUS_LINK": "Lihat pembaruan status",
+          "CALLING_ENABLE_FAILED": "Inbox WhatsApp Anda sudah siap, tetapi panggilan suara tidak dapat diaktifkan karena nomor ini belum terdaftar di WhatsApp Business Calling API. Hubungi Meta atau WhatsApp Business Solution Provider Anda untuk mendaftarkannya, lalu aktifkan panggilan dari pengaturan Panggilan inbox."
         },
         "API": {
           "ERROR_MESSAGE": "Kami tidak dapat menyimpan saluran WhatsApp",
-          "MANUAL_RESTRICTION_WARNING": "WhatsApp Embedded Signup is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Tuntas. Manual setup works only for numbers already connected to WhatsApp Cloud API. Numbers using WhatsApp Business app coexistence are not supported in this flow yet. We’re working closely with Meta to resolve the issue as quickly as possible. Thanks for your patience.",
-          "STATUS_LINK": "View status updates"
+          "MANUAL_RESTRICTION_WARNING": "WhatsApp Embedded Signup sementara tidak tersedia karena masalah di level API dari pihak Meta, bukan masalah di Tuntas. Penyiapan manual hanya berfungsi untuk nomor yang sudah terhubung ke WhatsApp Cloud API. Nomor yang menggunakan koeksistensi aplikasi WhatsApp Business belum didukung di alur ini. Kami bekerja sama dengan Meta untuk menyelesaikan masalah ini secepat mungkin. Terima kasih atas kesabaran Anda.",
+          "STATUS_LINK": "Lihat pembaruan status"
         }
       },
       "VOICE": {
-        "TITLE": "Voice Channel",
-        "DESC": "Integrate Twilio Voice and start supporting your customers via phone calls.",
+        "TITLE": "Channel suara",
+        "DESC": "Integrasikan Twilio Voice dan mulai layani pelanggan Anda lewat panggilan telepon.",
         "PHONE_NUMBER": {
           "LABEL": "Nomor Telepon",
-          "PLACEHOLDER": "Enter your phone number (e.g. +1234567890)",
-          "ERROR": "Please provide a valid phone number in E.164 format (e.g. +1234567890)"
+          "PLACEHOLDER": "Masukkan nomor telepon Anda (mis. +1234567890)",
+          "ERROR": "Masukkan nomor telepon yang valid dalam format E.164 (mis. +1234567890)"
         },
         "TWILIO": {
           "ACCOUNT_SID": {
             "LABEL": "Account SID",
-            "PLACEHOLDER": "Enter your Twilio Account SID",
-            "REQUIRED": "Account SID is required"
+            "PLACEHOLDER": "Masukkan Account SID Twilio Anda",
+            "REQUIRED": "Account SID wajib diisi"
           },
           "AUTH_TOKEN": {
             "LABEL": "Token Auth",
-            "PLACEHOLDER": "Enter your Twilio Auth Token",
-            "REQUIRED": "Auth Token is required"
+            "PLACEHOLDER": "Masukkan Auth Token Twilio Anda",
+            "REQUIRED": "Auth Token wajib diisi"
           },
           "API_KEY_SID": {
             "LABEL": "API Key SID",
-            "PLACEHOLDER": "Enter your Twilio API Key SID",
-            "REQUIRED": "API Key SID is required"
+            "PLACEHOLDER": "Masukkan API Key SID Twilio Anda",
+            "REQUIRED": "API Key SID wajib diisi"
           },
           "API_KEY_SECRET": {
             "LABEL": "API Key Secret",
-            "PLACEHOLDER": "Enter your Twilio API Key Secret",
-            "REQUIRED": "API Key Secret is required"
+            "PLACEHOLDER": "Masukkan API Key Secret Twilio Anda",
+            "REQUIRED": "API Key Secret wajib diisi"
           }
         },
         "CONFIGURATION": {
-          "TWILIO_VOICE_URL_TITLE": "Twilio Voice URL",
-          "TWILIO_VOICE_URL_SUBTITLE": "Configure this URL as the Voice URL on your Twilio phone number and TwiML App.",
-          "TWILIO_STATUS_URL_TITLE": "Twilio Status Callback URL",
-          "TWILIO_STATUS_URL_SUBTITLE": "Configure this URL as the Status Callback URL on your Twilio phone number."
+          "TWILIO_VOICE_URL_TITLE": "URL Twilio Voice",
+          "TWILIO_VOICE_URL_SUBTITLE": "Konfigurasikan URL ini sebagai Voice URL pada nomor telepon Twilio dan TwiML App Anda.",
+          "TWILIO_STATUS_URL_TITLE": "URL Status Callback Twilio",
+          "TWILIO_STATUS_URL_SUBTITLE": "Konfigurasikan URL ini sebagai Status Callback URL pada nomor telepon Twilio Anda."
         },
-        "SUBMIT_BUTTON": "Create Voice Channel",
+        "SUBMIT_BUTTON": "Buat channel suara",
         "API": {
-          "ERROR_MESSAGE": "We were not able to create the voice channel"
+          "ERROR_MESSAGE": "Kami tidak dapat membuat channel suara"
         }
       },
       "API_CHANNEL": {
-        "TITLE": "API Channel",
+        "TITLE": "Channel API",
         "DESC": "Integrasikan dengan saluran API dan mulai dukung pelanggan Anda.",
         "CHANNEL_NAME": {
           "LABEL": "Nama Channel",
@@ -394,7 +394,7 @@
         },
         "WEBHOOK_URL": {
           "LABEL": "URL Webhook",
-          "SUBTITLE": "Configure the URL where you want to receive callbacks on events.",
+          "SUBTITLE": "Konfigurasikan URL tempat Anda ingin menerima callback untuk event.",
           "PLACEHOLDER": "URL Webhook"
         },
         "SUBMIT_BUTTON": "Buat Channel API",
@@ -404,7 +404,7 @@
       },
       "EMAIL_CHANNEL": {
         "TITLE": "Channel Email",
-        "DESC": "Integrate your email inbox.",
+        "DESC": "Integrasikan inbox email Anda.",
         "CHANNEL_NAME": {
           "LABEL": "Nama Channel",
           "PLACEHOLDER": "Harap masukkan nama channel",
@@ -420,10 +420,10 @@
           "ERROR_MESSAGE": "Kami tidak dapat menyimpan channel email"
         },
         "FINISH_MESSAGE": "Mulailah meneruskan email Anda ke alamat email berikut.",
-        "FINISH_MESSAGE_NO_FORWARDING": "Your email inbox has been created successfully! You need to configure SMTP and IMAP credentials to send and receive emails. Without these settings, no emails will be processed.",
-        "FORWARDING_ADDRESS_LABEL": "Forward emails to this address:",
+        "FINISH_MESSAGE_NO_FORWARDING": "Inbox email Anda berhasil dibuat! Anda perlu mengonfigurasi kredensial SMTP dan IMAP untuk mengirim dan menerima email. Tanpa pengaturan ini, tidak ada email yang akan diproses.",
+        "FORWARDING_ADDRESS_LABEL": "Teruskan email ke alamat ini:",
         "CONFIGURE_SMTP_IMAP_LINK": "Klik disini",
-        "CONFIGURE_SMTP_IMAP_TEXT": " to configure IMAP and SMTP settings"
+        "CONFIGURE_SMTP_IMAP_TEXT": " untuk mengonfigurasi pengaturan IMAP dan SMTP"
       },
       "LINE_CHANNEL": {
         "TITLE": "Channel LINE",
@@ -470,63 +470,63 @@
       "AUTH": {
         "TITLE": "Pilih sebuah channel",
         "DESC": "Tuntas supports live-chat widgets, Facebook Messenger, Twitter profiles, WhatsApp, Emails, etc., as channels. If you want to build a custom channel, you can create it using the API channel. To get started, choose one of the channels below.",
-        "TITLE_NEXT": "Complete the setup",
-        "TITLE_FINISH": "Voilà!",
+        "TITLE_NEXT": "Selesaikan penyiapan",
+        "TITLE_FINISH": "Selesai!",
         "CHANNEL": {
           "WEBSITE": {
             "TITLE": "Website",
-            "DESCRIPTION": "Create a live-chat widget"
+            "DESCRIPTION": "Buat widget live chat"
           },
           "FACEBOOK": {
             "TITLE": "Facebook",
-            "DESCRIPTION": "Connect your Facebook page"
+            "DESCRIPTION": "Hubungkan halaman Facebook Anda"
           },
           "WHATSAPP": {
             "TITLE": "WhatsApp",
-            "DESCRIPTION": "Support your customers on WhatsApp"
+            "DESCRIPTION": "Layani pelanggan Anda di WhatsApp"
           },
           "WHATSAPP_CALL": {
             "TITLE": "Panggilan WhatsApp",
-            "DESCRIPTION": "Take voice calls on your WhatsApp number"
+            "DESCRIPTION": "Terima panggilan suara di nomor WhatsApp Anda"
           },
           "EMAIL": {
             "TITLE": "Email",
-            "DESCRIPTION": "Connect with Gmail, Outlook, or other providers"
+            "DESCRIPTION": "Hubungkan dengan Gmail, Outlook, atau penyedia lainnya"
           },
           "SMS": {
             "TITLE": "SMS",
-            "DESCRIPTION": "Integrate SMS channel with Twilio or bandwidth"
+            "DESCRIPTION": "Integrasikan channel SMS dengan Twilio atau Bandwidth"
           },
           "API": {
             "TITLE": "API",
-            "DESCRIPTION": "Make a custom channel using our API"
+            "DESCRIPTION": "Buat channel kustom menggunakan API kami"
           },
           "TELEGRAM": {
             "TITLE": "Telegram",
-            "DESCRIPTION": "Configure Telegram channel using Bot token"
+            "DESCRIPTION": "Konfigurasikan channel Telegram menggunakan token bot"
           },
           "LINE": {
             "TITLE": "Line",
-            "DESCRIPTION": "Integrate your Line channel"
+            "DESCRIPTION": "Integrasikan channel LINE Anda"
           },
           "INSTAGRAM": {
             "TITLE": "Instagram",
-            "DESCRIPTION": "Connect your instagram account"
+            "DESCRIPTION": "Hubungkan akun Instagram Anda"
           },
           "TIKTOK": {
             "TITLE": "TikTok",
-            "DESCRIPTION": "Connect your TikTok account"
+            "DESCRIPTION": "Hubungkan akun TikTok Anda"
           },
           "VOICE": {
-            "TITLE": "Voice",
-            "DESCRIPTION": "Integrate with Twilio Voice"
+            "TITLE": "Suara",
+            "DESCRIPTION": "Integrasikan dengan Twilio Voice"
           }
         }
       },
       "AGENTS": {
         "TITLE": "Agen",
         "DESC": "Di sini Anda dapat menambahkan agen untuk mengelola kotak masuk yang baru Anda buat. Hanya agen terpilih ini yang akan memiliki akses ke kotak masuk Anda. Agen yang bukan bagian dari kotak masuk ini tidak akan dapat melihat atau menanggapi pesan di kotak masuk ini saat mereka masuk. <br> <b> Keterangan: </b> Sebagai administrator, jika Anda memerlukan akses ke semua kotak masuk, Anda harus menambahkan diri Anda sebagai agen ke semua kotak masuk yang Anda buat.",
-        "VALIDATION_ERROR": "Add at least one agent to your new Inbox",
+        "VALIDATION_ERROR": "Tambahkan minimal satu agen ke inbox baru Anda",
         "PICK_AGENTS": "Pilih agen untuk kotak masuk"
       },
       "DETAILS": {
@@ -542,29 +542,30 @@
         "DESCRIPTION": "Pilih penyedia email dari daftar di bawah ini. Jika Anda tidak melihat penyedia email Anda dalam daftar, Anda dapat memilih opsi penyedia lain dan memberikan Kredensial IMAP dan SMTP."
       },
       "MICROSOFT": {
-        "TITLE": "Microsoft Email",
+        "TITLE": "Email Microsoft",
         "DESCRIPTION": "Klik tombol Masuk dengan Microsoft untuk memulai. Anda akan dialihkan ke halaman masuk email. Setelah Anda menerima izin yang diminta, Anda akan diarahkan kembali ke langkah pembuatan kotak masuk.",
         "EMAIL_PLACEHOLDER": "Masukkan alamat email",
-        "SIGN_IN": "Sign in with Microsoft",
+        "SIGN_IN": "Masuk dengan Microsoft",
         "ERROR_MESSAGE": "Terjadi kesalahan saat menghubungkan ke Microsoft, harap coba lagi"
       },
       "GOOGLE": {
-        "TITLE": "Google Email",
-        "DESCRIPTION": "Click on the Sign in with Google button to get started. You will redirected to the email sign in page. Once you accept the requested permissions, you would be redirected back to the inbox creation step.",
-        "SIGN_IN": "Sign in with Google",
+        "TITLE": "Email Google",
+        "DESCRIPTION": "Klik tombol Masuk dengan Google untuk memulai. Anda akan diarahkan ke halaman masuk email. Setelah Anda menyetujui izin yang diminta, Anda akan dikembalikan ke langkah pembuatan inbox.",
+        "SIGN_IN": "Masuk dengan Google",
         "EMAIL_PLACEHOLDER": "Masukkan alamat email",
-        "ERROR_MESSAGE": "There was an error connecting to Google, please try again"
+        "ERROR_MESSAGE": "Terjadi kesalahan saat menghubungkan ke Google. Silakan coba lagi"
       }
     },
     "DETAILS": {
       "LOADING_FB": "Mengautentikasi Anda dengan Facebook...",
-      "ERROR_FB_LOADING": "Error loading Facebook SDK. Please disable any ad-blockers and try again from a different browser.",
+      "ERROR_FB_LOADING": "Gagal memuat Facebook SDK. Nonaktifkan pemblokir iklan lalu coba lagi dari browser lain.",
       "ERROR_FB_AUTH": "Ada yang tidak beres, Harap refresh halaman...",
-      "ERROR_FB_UNAUTHORIZED": "You're not authorized to perform this action. ",
-      "ERROR_FB_UNAUTHORIZED_HELP": "Please ensure you have access to the Facebook page with full control. You can read more about Facebook roles <a href=\" https://www.facebook.com/help/187316341316631\">here</a>.",
+      "ERROR_FB_UNAUTHORIZED": "Anda tidak berwenang melakukan tindakan ini.",
+      "ERROR_FB_UNAUTHORIZED_HELP": "Pastikan Anda memiliki akses penuh ke halaman Facebook tersebut. Anda dapat membaca lebih lanjut tentang peran Facebook <a href=\" https://www.facebook.com/help/187316341316631\">di sini</a>.",
       "CREATING_CHANNEL": "Membuat kotak masuk Anda...",
       "TITLE": "Konfigurasi Detail Kotak Masuk",
-      "DESC": ""
+      "DESC": "",
+      "ERROR_CHANNEL_CREATION": "Kami tidak dapat membuat inbox. Silakan coba lagi."
     },
     "AGENTS": {
       "BUTTON_TEXT": "Tambahkan Agen",
@@ -576,9 +577,9 @@
       "BUTTON_TEXT": "Pergi ke Kotak Masuk",
       "MORE_SETTINGS": "Pengaturan lebih lengkap",
       "WEBSITE_SUCCESS": "Anda telah berhasil menyelesaikan pembuatan channel website. Salin kode yang ditunjukkan di bawah ini dan tempelkan di website Anda. Saat pelanggan menggunakan live chat, percakapan tersebut secara otomatis akan muncul di kotak masuk Anda.",
-      "WHATSAPP_QR_INSTRUCTION": "Scan the QR code above to quickly test your WhatsApp inbox",
-      "MESSENGER_QR_INSTRUCTION": "Scan the QR code above to quickly test your Facebook Messenger inbox",
-      "TELEGRAM_QR_INSTRUCTION": "Scan the QR code above to quickly test your Telegram inbox"
+      "WHATSAPP_QR_INSTRUCTION": "Pindai kode QR di atas untuk menguji inbox WhatsApp Anda dengan cepat",
+      "MESSENGER_QR_INSTRUCTION": "Pindai kode QR di atas untuk menguji inbox Facebook Messenger Anda dengan cepat",
+      "TELEGRAM_QR_INSTRUCTION": "Pindai kode QR di atas untuk menguji inbox Telegram Anda dengan cepat"
     },
     "REAUTH": "Otorisasi ulang",
     "VIEW": "Lihat",
@@ -586,7 +587,7 @@
       "API": {
         "SUCCESS_MESSAGE": "Pengaturan kotak masuk berhasil diperbarui",
         "AUTO_ASSIGNMENT_SUCCESS_MESSAGE": "Penugasan otomatis berhasil diperbarui",
-        "ERROR_MESSAGE": "We couldn't update inbox settings. Please try again later."
+        "ERROR_MESSAGE": "Kami tidak dapat memperbarui pengaturan inbox. Silakan coba lagi nanti."
       },
       "EMAIL_COLLECT_BOX": {
         "ENABLED": "Diaktifkan",
@@ -597,21 +598,21 @@
         "DISABLED": "Nonaktif"
       },
       "SENDER_NAME_SECTION": {
-        "TITLE": "Sender name",
-        "SUB_TEXT": "Select the name shown to your customer when they receive emails from your agents.",
-        "FOR_EG": "For eg:",
+        "TITLE": "Nama pengirim",
+        "SUB_TEXT": "Pilih nama yang ditampilkan kepada pelanggan saat mereka menerima email dari agen Anda.",
+        "FOR_EG": "Contoh:",
         "FRIENDLY": {
           "TITLE": "Ramah",
           "FROM": "dari",
-          "SUBTITLE": "Add the name of the agent who sent the reply in the sender name to make it friendly."
+          "SUBTITLE": "Tambahkan nama agen yang mengirim balasan ke nama pengirim agar terasa lebih ramah."
         },
         "PROFESSIONAL": {
           "TITLE": "Profesional",
-          "SUBTITLE": "Use only the configured business name as the sender name in the email header."
+          "SUBTITLE": "Gunakan hanya nama bisnis yang dikonfigurasi sebagai nama pengirim di header email."
         },
         "BUSINESS_NAME": {
-          "BUTTON_TEXT": "Configure your business name",
-          "PLACEHOLDER": "Enter your business name",
+          "BUTTON_TEXT": "Konfigurasikan nama bisnis Anda",
+          "PLACEHOLDER": "Masukkan nama bisnis Anda",
           "SAVE_BUTTON_TEXT": "Simpan"
         }
       },
@@ -624,10 +625,10 @@
         "DISABLED": "Nonaktif"
       },
       "LOCK_TO_SINGLE_CONVERSATION": {
-        "ENABLED": "Reopen same conversation",
-        "DISABLED": "Create new conversations",
-        "ENABLED_DESCRIPTION": "When a contact messages again, the previous conversation will be reopened.",
-        "DISABLED_DESCRIPTION": "A new conversation will be created each time after the previous one is resolved."
+        "ENABLED": "Buka kembali percakapan yang sama",
+        "DISABLED": "Buat percakapan baru",
+        "ENABLED_DESCRIPTION": "Saat kontak mengirim pesan lagi, percakapan sebelumnya akan dibuka kembali.",
+        "DISABLED_DESCRIPTION": "Percakapan baru akan dibuat setiap kali percakapan sebelumnya selesai."
       },
       "ENABLE_HMAC": {
         "LABEL": "Aktifkan"
@@ -659,162 +660,162 @@
       "BUSINESS_HOURS": "Jam Kerja",
       "WIDGET_BUILDER": "Pembuat Widget",
       "BOT_CONFIGURATION": "Konfigurasi Bot",
-      "ACCOUNT_HEALTH": "Account Health",
+      "ACCOUNT_HEALTH": "Kesehatan akun",
       "CSAT": "CSAT",
-      "VOICE": "Voice",
-      "CALLS": "Calls"
+      "VOICE": "Suara",
+      "CALLS": "Panggilan"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
-        "LABEL": "Enable Voice Calling",
-        "DESCRIPTION": "Enable voice calling on this inbox. Agents will be able to make and receive phone calls."
+        "LABEL": "Aktifkan panggilan suara",
+        "DESCRIPTION": "Aktifkan panggilan suara pada inbox ini. Agen dapat melakukan dan menerima panggilan telepon."
       },
       "CREDENTIALS": {
-        "DESCRIPTION": "Voice calling requires Twilio API Key credentials. These are used to generate tokens for agent voice connections."
+        "DESCRIPTION": "Panggilan suara memerlukan kredensial Twilio API Key. Kredensial ini digunakan untuk membuat token koneksi suara agen."
       },
       "INBOUND": {
-        "LABEL": "Allow incoming calls",
-        "DESCRIPTION": "Let customers call this number. When turned off, incoming calls are declined automatically — agents aren't notified and no conversation is created. Agents can still place outgoing calls."
+        "LABEL": "Izinkan panggilan masuk",
+        "DESCRIPTION": "Izinkan pelanggan menelepon nomor ini. Jika dinonaktifkan, panggilan masuk ditolak otomatis, agen tidak diberi notifikasi, dan tidak ada percakapan yang dibuat. Agen tetap dapat melakukan panggilan keluar."
       }
     },
     "WHATSAPP_CALLING": {
       "ENABLE": {
-        "LABEL": "Enable WhatsApp Calling",
-        "DESCRIPTION": "Allow agents to receive and place WhatsApp Cloud calls on this inbox. Customers can call this business number directly from WhatsApp."
+        "LABEL": "Aktifkan WhatsApp Calling",
+        "DESCRIPTION": "Izinkan agen menerima dan melakukan panggilan WhatsApp Cloud pada inbox ini. Pelanggan dapat menelepon nomor bisnis ini langsung dari WhatsApp."
       },
-      "ENABLE_FAILED": "Voice calling couldn't be turned on for this number — it isn't enrolled in the WhatsApp Business Calling API yet. Reach out to Meta or your WhatsApp Business Solution Provider to onboard it, then try again.",
+      "ENABLE_FAILED": "Panggilan suara tidak dapat diaktifkan untuk nomor ini karena belum terdaftar di WhatsApp Business Calling API. Hubungi Meta atau WhatsApp Business Solution Provider Anda untuk mendaftarkannya, lalu coba lagi.",
       "PHONE_NUMBER": {
-        "LABEL": "Business phone number",
-        "HELP_TEXT": "WhatsApp number that customers will call."
+        "LABEL": "Nomor telepon bisnis",
+        "HELP_TEXT": "Nomor WhatsApp yang akan dihubungi pelanggan."
       },
       "HOW_IT_WORKS": {
-        "LABEL": "How it works",
-        "DESCRIPTION": "Calls are placed peer-to-peer between the agent's browser and Meta — no extra credentials are required. Make sure the agent's browser has microphone permission for this site."
+        "LABEL": "Cara kerjanya",
+        "DESCRIPTION": "Panggilan dilakukan secara peer-to-peer antara browser agen dan Meta, tanpa kredensial tambahan. Pastikan browser agen memiliki izin mikrofon untuk situs ini."
       },
       "PERMISSION_REQUEST_BODY": {
-        "LABEL": "Call permission request message",
-        "HELP_TEXT": "Shown to the contact when they haven't yet consented to receive calls. Leave blank to use the default.",
+        "LABEL": "Pesan permintaan izin panggilan",
+        "HELP_TEXT": "Ditampilkan kepada kontak yang belum menyetujui untuk menerima panggilan. Kosongkan untuk menggunakan pesan default.",
         "PLACEHOLDER": "Kami ingin menghubungi Anda terkait percakapan Anda."
       }
     },
-    "CHANNEL_PREFERENCES": "Channel Preferences",
-    "WIDGET_FEATURES": "Widget features",
+    "CHANNEL_PREFERENCES": "Preferensi channel",
+    "WIDGET_FEATURES": "Fitur widget",
     "ACCOUNT_HEALTH": {
-      "TITLE": "Manage your WhatsApp account",
-      "DESCRIPTION": "Review your WhatsApp phone number health, messaging capacity, and linked Meta business details.",
-      "GO_TO_SETTINGS": "Go to Meta Business Manager",
-      "NO_DATA": "Health data is not available",
+      "TITLE": "Kelola akun WhatsApp Anda",
+      "DESCRIPTION": "Tinjau kesehatan nomor telepon WhatsApp, kapasitas pesan, dan detail bisnis Meta yang terhubung.",
+      "GO_TO_SETTINGS": "Buka Meta Business Manager",
+      "NO_DATA": "Data kesehatan tidak tersedia",
       "ERRORS": {
         "AUTHORIZATION": {
-          "EMBEDDED_TITLE": "WhatsApp connection needs to be refreshed",
-          "EMBEDDED_DESCRIPTION": "Meta could not validate the connection for this inbox. Go to Configuration to reconfigure it using Embedded Signup.",
-          "MANUAL_TITLE": "WhatsApp access token needs attention",
-          "MANUAL_DESCRIPTION": "Meta could not validate the access token for this inbox. Go to Configuration to verify or replace it."
+          "EMBEDDED_TITLE": "Koneksi WhatsApp perlu disegarkan",
+          "EMBEDDED_DESCRIPTION": "Meta tidak dapat memvalidasi koneksi untuk inbox ini. Buka Konfigurasi untuk mengonfigurasi ulang menggunakan Embedded Signup.",
+          "MANUAL_TITLE": "Token akses WhatsApp perlu diperiksa",
+          "MANUAL_DESCRIPTION": "Meta tidak dapat memvalidasi token akses untuk inbox ini. Buka Konfigurasi untuk memverifikasi atau menggantinya."
         },
-        "GENERIC_TITLE": "WhatsApp health data is unavailable",
-        "GENERIC_DESCRIPTION": "Meta could not return the current health details. Review the error below and try again later.",
-        "GO_TO_CONFIGURATION": "Go to Configuration"
+        "GENERIC_TITLE": "Data kesehatan WhatsApp tidak tersedia",
+        "GENERIC_DESCRIPTION": "Meta tidak dapat mengembalikan detail kesehatan saat ini. Tinjau kesalahan di bawah dan coba lagi nanti.",
+        "GO_TO_CONFIGURATION": "Buka Konfigurasi"
       },
       "SECTIONS": {
         "PHONE_NUMBER": "Nomor Telepon",
-        "HEALTH_AND_CAPACITY": "Health and capacity",
-        "BUSINESS_ACCOUNT": "Business account"
+        "HEALTH_AND_CAPACITY": "Kesehatan dan kapasitas",
+        "BUSINESS_ACCOUNT": "Akun bisnis"
       },
       "FIELDS": {
         "DISPLAY_PHONE_NUMBER": {
-          "LABEL": "Display phone number",
-          "TOOLTIP": "Phone number displayed to customers"
+          "LABEL": "Nomor telepon tampilan",
+          "TOOLTIP": "Nomor telepon yang ditampilkan kepada pelanggan"
         },
         "VERIFIED_NAME": {
-          "LABEL": "WhatsApp display name",
-          "TOOLTIP": "Display name associated with this phone number on WhatsApp"
+          "LABEL": "Nama tampilan WhatsApp",
+          "TOOLTIP": "Nama tampilan yang terkait dengan nomor telepon ini di WhatsApp"
         },
         "PHONE_NUMBER_ID": {
           "LABEL": "ID nomor telepon",
-          "TOOLTIP": "Meta identifier for this WhatsApp phone number"
+          "TOOLTIP": "Pengenal Meta untuk nomor telepon WhatsApp ini"
         },
         "COEXISTENCE": {
-          "LABEL": "Coexistence",
-          "TOOLTIP": "This number is connected to both the WhatsApp Business app and Cloud API"
+          "LABEL": "Koeksistensi",
+          "TOOLTIP": "Nomor ini terhubung ke aplikasi WhatsApp Business dan Cloud API sekaligus"
         },
         "DISPLAY_NAME_STATUS": {
-          "LABEL": "Display name status",
-          "TOOLTIP": "Review status of the WhatsApp display name"
+          "LABEL": "Status nama tampilan",
+          "TOOLTIP": "Status peninjauan nama tampilan WhatsApp"
         },
         "LAST_ONBOARDED_TIME": {
-          "LABEL": "Last onboarded",
-          "TOOLTIP": "Most recent time Meta onboarded this phone number"
+          "LABEL": "Terakhir didaftarkan",
+          "TOOLTIP": "Waktu terbaru Meta mendaftarkan nomor telepon ini"
         },
         "PHONE_NUMBER_STATUS": {
-          "LABEL": "Phone number status",
-          "TOOLTIP": "Current connection status of this phone number on WhatsApp"
+          "LABEL": "Status nomor telepon",
+          "TOOLTIP": "Status koneksi nomor telepon ini saat ini di WhatsApp"
         },
         "QUALITY_RATING": {
-          "LABEL": "Quality rating",
-          "TOOLTIP": "Quality rating Meta assigns to this phone number based on recent messaging signals"
+          "LABEL": "Peringkat kualitas",
+          "TOOLTIP": "Peringkat kualitas yang diberikan Meta pada nomor telepon ini berdasarkan sinyal pengiriman pesan terbaru"
         },
         "MESSAGING_LIMIT_TIER": {
-          "LABEL": "Messaging limit tier",
-          "TOOLTIP": "Number of customers this phone number can initiate conversations with in 24 hours"
+          "LABEL": "Tingkat batas pesan",
+          "TOOLTIP": "Jumlah pelanggan yang dapat dihubungi nomor telepon ini untuk memulai percakapan dalam 24 jam"
         },
         "ACCOUNT_MODE": {
-          "LABEL": "Account mode",
-          "TOOLTIP": "Current operating mode of this WhatsApp phone number"
+          "LABEL": "Mode akun",
+          "TOOLTIP": "Mode operasi nomor telepon WhatsApp ini saat ini"
         },
         "CODE_VERIFICATION_STATUS": {
-          "LABEL": "Code verification",
-          "TOOLTIP": "Verification-code status reported by Meta for this phone number"
+          "LABEL": "Verifikasi kode",
+          "TOOLTIP": "Status kode verifikasi yang dilaporkan Meta untuk nomor telepon ini"
         },
         "THROUGHPUT_LEVEL": {
           "LABEL": "Throughput",
-          "TOOLTIP": "Message throughput level assigned to this phone number"
+          "TOOLTIP": "Tingkat throughput pesan yang diberikan untuk nomor telepon ini"
         },
         "BUSINESS_ACCOUNT_NAME": {
-          "LABEL": "WhatsApp Business Account name",
-          "TOOLTIP": "Name of the WhatsApp Business Account linked to this phone number"
+          "LABEL": "Nama WhatsApp Business Account",
+          "TOOLTIP": "Nama WhatsApp Business Account yang terhubung ke nomor telepon ini"
         },
         "BUSINESS_ACCOUNT_ID": {
-          "LABEL": "WhatsApp Business Account ID",
-          "TOOLTIP": "Meta identifier for the linked WhatsApp Business Account"
+          "LABEL": "ID WhatsApp Business Account",
+          "TOOLTIP": "Pengenal Meta untuk WhatsApp Business Account yang terhubung"
         },
         "BUSINESS_PORTFOLIO_NAME": {
-          "LABEL": "Business portfolio name",
-          "TOOLTIP": "Name of the Meta business portfolio that owns the WhatsApp Business Account"
+          "LABEL": "Nama portofolio bisnis",
+          "TOOLTIP": "Nama portofolio bisnis Meta yang memiliki WhatsApp Business Account"
         },
         "BUSINESS_PORTFOLIO_ID": {
-          "LABEL": "Business portfolio ID",
-          "TOOLTIP": "Meta identifier for the business portfolio that owns the WhatsApp Business Account"
+          "LABEL": "ID portofolio bisnis",
+          "TOOLTIP": "Pengenal Meta untuk portofolio bisnis yang memiliki WhatsApp Business Account"
         }
       },
       "VALUES": {
-        "NOT_AVAILABLE": "Not available",
+        "NOT_AVAILABLE": "Tidak tersedia",
         "TIERS": {
-          "TIER_250": "250 customers per 24h",
-          "TIER_1000": "1K customers per 24h",
-          "TIER_1K": "1K customers per 24h",
-          "TIER_2K": "2K customers per 24h",
-          "TIER_10K": "10K customers per 24h",
-          "TIER_100K": "100K customers per 24h",
-          "TIER_UNLIMITED": "Unlimited customers per 24h",
-          "UNKNOWN": "Rating not available"
+          "TIER_250": "250 pelanggan per 24 jam",
+          "TIER_1000": "1 ribu pelanggan per 24 jam",
+          "TIER_1K": "1 ribu pelanggan per 24 jam",
+          "TIER_2K": "2 ribu pelanggan per 24 jam",
+          "TIER_10K": "10 ribu pelanggan per 24 jam",
+          "TIER_100K": "100 ribu pelanggan per 24 jam",
+          "TIER_UNLIMITED": "Pelanggan tanpa batas per 24 jam",
+          "UNKNOWN": "Peringkat tidak tersedia"
         },
         "STATUSES": {
-          "APPROVED": "Approved",
-          "CONNECTED": "Connected",
+          "APPROVED": "Disetujui",
+          "CONNECTED": "Terhubung",
           "VERIFIED": "Diverifikasi",
           "STANDARD": "Standar",
           "ACTIVE": "Aktif",
-          "EXPIRED": "Expired",
-          "FLAGGED": "Flagged",
-          "RESTRICTED": "Restricted",
-          "BANNED": "Banned",
-          "DISCONNECTED": "Disconnected",
-          "UNKNOWN": "Not available",
-          "PENDING_REVIEW": "Pending Review",
-          "AVAILABLE_WITHOUT_REVIEW": "Available Without Review",
-          "REJECTED": "Rejected",
-          "DECLINED": "Declined",
-          "NON_EXISTS": "Non exists"
+          "EXPIRED": "Kedaluwarsa",
+          "FLAGGED": "Ditandai",
+          "RESTRICTED": "Dibatasi",
+          "BANNED": "Dilarang",
+          "DISCONNECTED": "Terputus",
+          "UNKNOWN": "Tidak tersedia",
+          "PENDING_REVIEW": "Menunggu peninjauan",
+          "AVAILABLE_WITHOUT_REVIEW": "Tersedia tanpa peninjauan",
+          "REJECTED": "Ditolak",
+          "DECLINED": "Ditolak",
+          "NON_EXISTS": "Tidak ada"
         },
         "MODES": {
           "SANDBOX": "Sandbox",
@@ -822,18 +823,18 @@
         }
       },
       "WEBHOOK": {
-        "TITLE": "Webhook Configuration",
-        "DESCRIPTION": "Webhook URL is required for your WhatsApp Business Account to receive messages from customers",
-        "ACTION_REQUIRED": "Webhook not configured",
-        "REGISTER_BUTTON": "Register Webhook",
-        "REGISTER_SUCCESS": "Webhook registered successfully",
-        "REGISTER_ERROR": "Failed to register webhook. Please try again.",
-        "CONFIGURED_SUCCESS": "Webhook configured successfully",
-        "URL_MISMATCH": "Webhook URL mismatch",
-        "CONFIGURED_URL": "Configured URL",
-        "EXPECTED_URL": "Expected URL",
-        "COPY_URL": "Copy webhook URL",
-        "COPY_SUCCESS": "Webhook URL copied to clipboard"
+        "TITLE": "Konfigurasi webhook",
+        "DESCRIPTION": "URL webhook diperlukan agar WhatsApp Business Account Anda dapat menerima pesan dari pelanggan",
+        "ACTION_REQUIRED": "Webhook belum dikonfigurasi",
+        "REGISTER_BUTTON": "Daftarkan webhook",
+        "REGISTER_SUCCESS": "Webhook berhasil didaftarkan",
+        "REGISTER_ERROR": "Gagal mendaftarkan webhook. Silakan coba lagi.",
+        "CONFIGURED_SUCCESS": "Webhook berhasil dikonfigurasi",
+        "URL_MISMATCH": "URL webhook tidak cocok",
+        "CONFIGURED_URL": "URL yang dikonfigurasi",
+        "EXPECTED_URL": "URL yang diharapkan",
+        "COPY_URL": "Salin URL webhook",
+        "COPY_SUCCESS": "URL webhook disalin ke papan klip"
       }
     },
     "SETTINGS": "Pengaturan",
@@ -845,24 +846,24 @@
       "USE_INBOX_AVATAR_FOR_BOT": "Gunakan nama kotak masuk dan avatar untuk bot"
     },
     "SETTINGS_POPUP": {
-      "MESSENGER_HEADING": "Messenger Script",
+      "MESSENGER_HEADING": "Skrip Messenger",
       "MESSENGER_SUB_HEAD": "Tempatkan tombol ini di dalam tag <body> Anda",
       "ALLOWED_DOMAINS": {
-        "TITLE": "Allowed Domains",
-        "DESCRIPTION": "Restrict which websites can embed your chat widget. For security, only add domains you own and trust. Add one or more domains separated by commas. Leave blank to allow all domains (not recommended for production).",
+        "TITLE": "Domain yang diizinkan",
+        "DESCRIPTION": "Batasi situs web mana yang dapat menyematkan widget chat Anda. Demi keamanan, tambahkan hanya domain yang Anda miliki dan percayai. Tambahkan satu atau beberapa domain yang dipisahkan koma. Kosongkan untuk mengizinkan semua domain (tidak disarankan untuk produksi).",
         "PLACEHOLDER": "example.com, www.example.com, app.example.com"
       },
       "ALLOW_MOBILE_WEBVIEW": {
-        "LABEL": "Enable widget in mobile apps",
-        "SUBTITLE": "Check this if you embed the widget in iOS or Android apps. Mobile apps don't send domain information, so they would be blocked by domain restrictions unless this is enabled."
+        "LABEL": "Aktifkan widget di aplikasi seluler",
+        "SUBTITLE": "Centang ini jika Anda menyematkan widget di aplikasi iOS atau Android. Aplikasi seluler tidak mengirim informasi domain, sehingga akan diblokir oleh pembatasan domain kecuali opsi ini diaktifkan."
       },
       "IDENTITY_VALIDATION": {
-        "TITLE": "Identity Validation",
-        "DESCRIPTION": "Verify user authenticity by generating secure tokens. This prevents unauthorized users from impersonating others in your chat.",
-        "SECRET_KEY": "Secret Key",
-        "VIEW_DOCS": "View documentation",
-        "REQUIRE_LABEL": "Require identity validation for all conversations",
-        "REQUIRE_DESCRIPTION": "When enabled, users must provide a valid identity token to start conversations. Requests without valid tokens will be rejected."
+        "TITLE": "Validasi identitas",
+        "DESCRIPTION": "Pastikan pelanggan yang login benar-benar orangnya dengan token aman dari server Anda, supaya tidak ada yang bisa menyamar sebagai pelanggan lain di chat.",
+        "SECRET_KEY": "Kunci rahasia",
+        "VIEW_DOCS": "Lihat dokumentasi",
+        "REQUIRE_LABEL": "Wajibkan validasi identitas untuk semua percakapan",
+        "REQUIRE_DESCRIPTION": "Jika aktif, pengguna harus mengirim token identitas yang valid untuk memulai percakapan. Permintaan tanpa token yang valid akan ditolak."
       },
       "INBOX_AGENTS": "Agen",
       "INBOX_AGENTS_SUB_TEXT": "Tambahkan atau hapus agen dari kotak masuk ini",
@@ -872,141 +873,141 @@
       "ENABLE_EMAIL_COLLECT_BOX": "Aktifkan kotak pengumpulan email",
       "ENABLE_EMAIL_COLLECT_BOX_SUB_TEXT": "Aktifkan atau nonaktifkan kotak pengumpulan email pada percakpaan baru",
       "AUTO_ASSIGNMENT": "Aktifkan penugasan otomatis",
-      "SENDER_NAME_SECTION": "Enable Agent Name in Email",
-      "SENDER_NAME_SECTION_TEXT": "Enable/Disable showing Agent's name in email, if disabled it will show business name",
+      "SENDER_NAME_SECTION": "Aktifkan nama agen di email",
+      "SENDER_NAME_SECTION_TEXT": "Aktifkan/nonaktifkan tampilan nama agen di email. Jika dinonaktifkan, nama bisnis yang akan ditampilkan",
       "ENABLE_CONTINUITY_VIA_EMAIL": "Aktifkan kontinuitas percakapan melalui email",
       "ENABLE_CONTINUITY_VIA_EMAIL_SUB_TEXT": "Percakapan akan berlanjut melalui email jika alamat email kontak tersedia.",
-      "ENABLE_CONTINUITY_VIA_EMAIL_DISABLED_TEXT": "This feature is available on a paid plan. Upgrade to enable conversation continuity via email.",
-      "LOCK_TO_SINGLE_CONVERSATION": "Conversation Routing",
-      "LOCK_TO_SINGLE_CONVERSATION_SUB_TEXT": "Configure conversation creation for existing contacts",
+      "ENABLE_CONTINUITY_VIA_EMAIL_DISABLED_TEXT": "Fitur ini tersedia di paket berbayar. Tingkatkan paket untuk mengaktifkan kesinambungan percakapan lewat email.",
+      "LOCK_TO_SINGLE_CONVERSATION": "Perutean percakapan",
+      "LOCK_TO_SINGLE_CONVERSATION_SUB_TEXT": "Konfigurasikan pembuatan percakapan untuk kontak yang sudah ada",
       "INBOX_UPDATE_TITLE": "Pengaturan Kotak Masuk",
       "INBOX_UPDATE_SUB_TEXT": "Perbarui pengaturan kotak masuk Anda",
       "AUTO_ASSIGNMENT_SUB_TEXT": "Mengaktifkan atau menonaktifkan penugasan otomatis percakapan baru ke agen yang ditambahkan ke kotak masuk ini.",
       "HMAC_VERIFICATION": "Validasi Identitas Pengguna",
-      "HMAC_DESCRIPTION": "In order to validate the user's identity, you can pass an `identifier_hash` for each user. You can generate a HMAC sha256 hash using the `identifier` with the key shown here.",
+      "HMAC_DESCRIPTION": "Untuk memvalidasi identitas pengguna, kirim `identifier_hash` untuk setiap pengguna: hash HMAC SHA256 dari `identifier` dengan kunci yang ditampilkan di sini.",
       "HMAC_LINK_TO_DOCS": "Anda dapat membaca lebih lanjut di sini.",
       "HMAC_MANDATORY_VERIFICATION": "Terapkan Validasi Identitas Pengguna",
-      "HMAC_MANDATORY_DESCRIPTION": "If enabled, requests missing the `identifier_hash` will be rejected.",
+      "HMAC_MANDATORY_DESCRIPTION": "Jika aktif, permintaan tanpa `identifier_hash` akan ditolak.",
       "INBOX_IDENTIFIER": "Pengenal Kotak Masuk",
       "INBOX_IDENTIFIER_SUB_TEXT": "Gunakan token inbox_identifier` yang terlihat disini untuk mengautentikasi klien API Anda.",
       "FORWARD_EMAIL_TITLE": "Teruskan ke Email",
       "FORWARD_EMAIL_SUB_TEXT": "Mulailah meneruskan email Anda ke alamat email berikut.",
-      "FORWARD_EMAIL_NOT_CONFIGURED": "Forwarding emails to your inbox is currently disabled on this installation. To use this feature, it must be enabled by your administrator. Please get in touch with them to proceed.",
+      "FORWARD_EMAIL_NOT_CONFIGURED": "Penerusan email ke inbox Anda saat ini dinonaktifkan di instalasi ini. Untuk menggunakan fitur ini, administrator Anda harus mengaktifkannya. Silakan hubungi administrator untuk melanjutkan.",
       "ALLOW_MESSAGES_AFTER_RESOLVED": "Izinkan pesan setelah percakapan diselesaikan",
       "ALLOW_MESSAGES_AFTER_RESOLVED_SUB_TEXT": "Izinkan pengguna akhir mengirim pesan bahkan setelah percakapan diselesaikan.",
       "WHATSAPP_SECTION_SUBHEADER": "Kunci API ini digunakan untuk integrasi dengan API WhatsApp.",
-      "WHATSAPP_SECTION_UPDATE_SUBHEADER": "Enter the new API key to be used for the integration with the WhatsApp APIs.",
+      "WHATSAPP_SECTION_UPDATE_SUBHEADER": "Masukkan API key baru yang akan digunakan untuk integrasi dengan WhatsApp API.",
       "WHATSAPP_SECTION_TITLE": "API Key",
       "WHATSAPP_SECTION_UPDATE_TITLE": "Perbarui Kunci API",
       "WHATSAPP_SECTION_UPDATE_PLACEHOLDER": "Masukkan Kunci API baru di sini",
       "WHATSAPP_SECTION_UPDATE_BUTTON": "Perbarui",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Add Business Management Token",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Replace Business Management Token",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Business management token configured",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Provide a token with access to this WhatsApp Business Account when Tuntas cannot retrieve its message templates. Tuntas uses this token only for template synchronization.",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_PLACEHOLDER": "Enter the business management token",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_TITLE": "Tambah token manajemen bisnis",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_TITLE": "Ganti token manajemen bisnis",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_CONFIGURED": "Token manajemen bisnis telah dikonfigurasi",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUBHEADER": "Berikan token yang memiliki akses ke WhatsApp Business Account ini saat Tuntas tidak dapat mengambil templat pesannya. Tuntas hanya menggunakan token ini untuk sinkronisasi templat.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_PLACEHOLDER": "Masukkan token manajemen bisnis",
       "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_ADD_BUTTON": "Tambahkan",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_BUTTON": "Replace",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUCCESS": "WhatsApp business management token updated successfully.",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_ERROR": "Could not update the business management token. Verify its WhatsApp Business Management permission and account access, then try again.",
-      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_GUIDE_LINK": "Learn how to generate a WhatsApp Business Management token",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_REPLACE_BUTTON": "Ganti",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_SUCCESS": "Token manajemen bisnis WhatsApp berhasil diperbarui.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_UPDATE_ERROR": "Tidak dapat memperbarui token manajemen bisnis. Periksa izin WhatsApp Business Management dan akses akunnya, lalu coba lagi.",
+      "WHATSAPP_BUSINESS_MANAGEMENT_TOKEN_GUIDE_LINK": "Pelajari cara membuat token manajemen bisnis WhatsApp",
       "WHATSAPP_EMBEDDED_SIGNUP_TITLE": "WhatsApp Embedded Signup",
-      "WHATSAPP_EMBEDDED_SIGNUP_SUBHEADER": "This inbox is connected through WhatsApp embedded signup.",
-      "WHATSAPP_EMBEDDED_SIGNUP_DESCRIPTION": "You can reconfigure this inbox to update your WhatsApp Business settings.",
-      "WHATSAPP_RECONFIGURE_BUTTON": "Reconfigure",
-      "WHATSAPP_MANUAL_TRANSFER_TITLE": "Switch to Manual Setup",
-      "WHATSAPP_MANUAL_TRANSFER_SUBHEADER": "This inbox was connected through WhatsApp embedded signup, which is no longer supported. Enter the WhatsApp Cloud API credentials from your own Meta app to switch this inbox to a manual setup. Configure the webhook in your Meta app using the verification token above before switching.",
+      "WHATSAPP_EMBEDDED_SIGNUP_SUBHEADER": "Inbox ini terhubung melalui WhatsApp Embedded Signup.",
+      "WHATSAPP_EMBEDDED_SIGNUP_DESCRIPTION": "Anda dapat mengonfigurasi ulang inbox ini untuk memperbarui pengaturan WhatsApp Business Anda.",
+      "WHATSAPP_RECONFIGURE_BUTTON": "Konfigurasi ulang",
+      "WHATSAPP_MANUAL_TRANSFER_TITLE": "Beralih ke penyiapan manual",
+      "WHATSAPP_MANUAL_TRANSFER_SUBHEADER": "Inbox ini terhubung melalui WhatsApp Embedded Signup, yang tidak lagi didukung. Masukkan kredensial WhatsApp Cloud API dari aplikasi Meta Anda sendiri untuk beralih ke penyiapan manual. Konfigurasikan webhook di aplikasi Meta Anda menggunakan token verifikasi di atas sebelum beralih.",
       "WHATSAPP_MANUAL_TRANSFER_PHONE_NUMBER_ID_LABEL": "Phone Number ID",
       "WHATSAPP_MANUAL_TRANSFER_BUSINESS_ACCOUNT_ID_LABEL": "ID Akun Bisnis",
       "WHATSAPP_MANUAL_TRANSFER_API_KEY_LABEL": "API Key",
-      "WHATSAPP_MANUAL_TRANSFER_API_KEY_PLACEHOLDER": "Enter a permanent access token from your Meta app",
-      "WHATSAPP_MANUAL_TRANSFER_BUTTON": "Switch to Manual Setup",
-      "WHATSAPP_MANUAL_TRANSFER_SUCCESS": "Inbox switched to manual setup successfully.",
-      "WHATSAPP_MANUAL_TRANSFER_ERROR": "Could not switch to manual setup. Please verify the credentials and try again.",
-      "WHATSAPP_CONNECT_TITLE": "Connect to WhatsApp Business",
-      "WHATSAPP_CONNECT_SUBHEADER": "Upgrade to WhatsApp embedded signup for easier management.",
-      "WHATSAPP_CONNECT_DESCRIPTION": "Connect this inbox to WhatsApp Business for enhanced features and easier management.",
+      "WHATSAPP_MANUAL_TRANSFER_API_KEY_PLACEHOLDER": "Masukkan token akses permanen dari aplikasi Meta Anda",
+      "WHATSAPP_MANUAL_TRANSFER_BUTTON": "Beralih ke penyiapan manual",
+      "WHATSAPP_MANUAL_TRANSFER_SUCCESS": "Inbox berhasil dialihkan ke penyiapan manual.",
+      "WHATSAPP_MANUAL_TRANSFER_ERROR": "Tidak dapat beralih ke penyiapan manual. Periksa kredensial lalu coba lagi.",
+      "WHATSAPP_CONNECT_TITLE": "Hubungkan ke WhatsApp Business",
+      "WHATSAPP_CONNECT_SUBHEADER": "Tingkatkan ke WhatsApp Embedded Signup agar pengelolaan lebih mudah.",
+      "WHATSAPP_CONNECT_DESCRIPTION": "Hubungkan inbox ini ke WhatsApp Business untuk fitur yang lebih lengkap dan pengelolaan yang lebih mudah.",
       "WHATSAPP_CONNECT_BUTTON": "Sambungkan",
-      "WHATSAPP_CONNECT_SUCCESS": "Successfully connected to WhatsApp Business!",
-      "WHATSAPP_CONNECT_ERROR": "Failed to connect to WhatsApp Business. Please try again.",
-      "WHATSAPP_RECONFIGURE_SUCCESS": "Successfully reconfigured WhatsApp Business!",
-      "WHATSAPP_RECONFIGURE_ERROR": "Failed to reconfigure WhatsApp Business. Please try again.",
-      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID is not configured. Please contact your administrator.",
-      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID is not configured. Please contact your administrator.",
-      "WHATSAPP_LOGIN_CANCELLED": "WhatsApp login was cancelled. Please try again.",
+      "WHATSAPP_CONNECT_SUCCESS": "Berhasil terhubung ke WhatsApp Business!",
+      "WHATSAPP_CONNECT_ERROR": "Gagal terhubung ke WhatsApp Business. Silakan coba lagi.",
+      "WHATSAPP_RECONFIGURE_SUCCESS": "WhatsApp Business berhasil dikonfigurasi ulang!",
+      "WHATSAPP_RECONFIGURE_ERROR": "Gagal mengonfigurasi ulang WhatsApp Business. Silakan coba lagi.",
+      "WHATSAPP_APP_ID_MISSING": "WhatsApp App ID belum dikonfigurasi. Hubungi administrator Anda.",
+      "WHATSAPP_CONFIG_ID_MISSING": "WhatsApp Configuration ID belum dikonfigurasi. Hubungi administrator Anda.",
+      "WHATSAPP_LOGIN_CANCELLED": "Login WhatsApp dibatalkan. Silakan coba lagi.",
       "WHATSAPP_WEBHOOK_TITLE": "Token Verifikasi Webhook",
       "WHATSAPP_WEBHOOK_SUBHEADER": "Token ini digunakan untuk memverifikasi keaslian titik akhir webhook.",
-      "WHATSAPP_TEMPLATES_SYNC_TITLE": "Sync Templates",
-      "WHATSAPP_TEMPLATES_SYNC_SUBHEADER": "Manually sync message templates from WhatsApp to update your available templates.",
-      "WHATSAPP_TEMPLATES_SYNC_BUTTON": "Sync Templates",
-      "WHATSAPP_TEMPLATES_SYNC_SUCCESS": "Templates sync initiated successfully. It may take a couple of minutes to update.",
+      "WHATSAPP_TEMPLATES_SYNC_TITLE": "Sinkronkan templat",
+      "WHATSAPP_TEMPLATES_SYNC_SUBHEADER": "Sinkronkan templat pesan dari WhatsApp secara manual untuk memperbarui templat yang tersedia.",
+      "WHATSAPP_TEMPLATES_SYNC_BUTTON": "Sinkronkan templat",
+      "WHATSAPP_TEMPLATES_SYNC_SUCCESS": "Sinkronisasi templat berhasil dimulai. Pembaruan mungkin memerlukan beberapa menit.",
       "WHATSAPP_MANUAL_MIGRATION": {
         "BANNER": {
-          "TITLE": "Manual setup recommended",
-          "DESCRIPTION": "This inbox connects through the shared Meta app used for embedded signup, which recent Meta restrictions have affected. To avoid similar issues in the future, we recommend reconnecting it with your own Meta app.",
-          "START": "Start manual migration",
-          "GUIDE": "View guide"
+          "TITLE": "Penyiapan manual disarankan",
+          "DESCRIPTION": "Inbox ini terhubung lewat aplikasi Meta bersama yang digunakan untuk Embedded Signup, yang terdampak pembatasan Meta baru-baru ini. Untuk menghindari masalah serupa, kami menyarankan menghubungkannya kembali dengan aplikasi Meta Anda sendiri.",
+          "START": "Mulai migrasi manual",
+          "GUIDE": "Lihat panduan"
         },
         "DIALOG": {
-          "EYEBROW": "WhatsApp manual migration",
-          "TITLE": "Reconnect WhatsApp inbox",
+          "EYEBROW": "Migrasi manual WhatsApp",
+          "TITLE": "Hubungkan kembali inbox WhatsApp",
           "CLOSE": "Tutup",
-          "ACTION_REQUIRED_TITLE": "Reconnect with your own Meta app",
-          "ACTION_REQUIRED_DESCRIPTION": "Inboxes connected through your own Meta app are not affected by restrictions on the shared embedded signup app. This guided flow updates the WhatsApp API connection without creating a new inbox.",
-          "GUIDE_LINK": "Open the manual setup guide",
-          "PRESERVED_TITLE": "Preserved",
-          "PRESERVED_DESCRIPTION": "Conversations, contacts, collaborators, routing, business hours, and inbox settings.",
-          "UPDATED_TITLE": "Updated",
-          "UPDATED_DESCRIPTION": "WABA ID, phone number ID, access token, and webhook configuration.",
+          "ACTION_REQUIRED_TITLE": "Hubungkan kembali dengan aplikasi Meta Anda sendiri",
+          "ACTION_REQUIRED_DESCRIPTION": "Inbox yang terhubung lewat aplikasi Meta Anda sendiri tidak terdampak pembatasan pada aplikasi Embedded Signup bersama. Alur terpandu ini memperbarui koneksi WhatsApp API tanpa membuat inbox baru.",
+          "GUIDE_LINK": "Buka panduan penyiapan manual",
+          "PRESERVED_TITLE": "Dipertahankan",
+          "PRESERVED_DESCRIPTION": "Percakapan, kontak, kolaborator, perutean, jam kerja, dan pengaturan inbox.",
+          "UPDATED_TITLE": "Diperbarui",
+          "UPDATED_DESCRIPTION": "WABA ID, Phone Number ID, token akses, dan konfigurasi webhook.",
           "WABA_ID": "WABA ID",
-          "WABA_PLACEHOLDER": "Enter WABA ID",
-          "WABA_HELP": "The WhatsApp Business Account that owns this phone number.",
+          "WABA_PLACEHOLDER": "Masukkan WABA ID",
+          "WABA_HELP": "WhatsApp Business Account yang memiliki nomor telepon ini.",
           "PHONE_NUMBER_ID": "Phone Number ID",
-          "PHONE_NUMBER_PLACEHOLDER": "Enter Phone Number ID",
-          "PHONE_NUMBER_HELP": "Meta's unique ID for the WhatsApp number connected to this inbox.",
-          "DISPLAY_PHONE_NUMBER": "Display phone number",
-          "DISPLAY_PHONE_NUMBER_PLACEHOLDER": "Enter display phone number",
-          "DISPLAY_PHONE_NUMBER_HELP": "The customer-facing WhatsApp number. This cannot be changed during migration.",
-          "ACCESS_TOKEN": "Permanent access token or system user token",
-          "ACCESS_TOKEN_PLACEHOLDER": "Paste access token",
-          "TOKEN_HELP_PREFIX": "The token must include",
+          "PHONE_NUMBER_PLACEHOLDER": "Masukkan Phone Number ID",
+          "PHONE_NUMBER_HELP": "ID unik dari Meta untuk nomor WhatsApp yang terhubung ke inbox ini.",
+          "DISPLAY_PHONE_NUMBER": "Nomor telepon tampilan",
+          "DISPLAY_PHONE_NUMBER_PLACEHOLDER": "Masukkan nomor telepon tampilan",
+          "DISPLAY_PHONE_NUMBER_HELP": "Nomor WhatsApp yang dilihat pelanggan. Tidak dapat diubah selama migrasi.",
+          "ACCESS_TOKEN": "Token akses permanen atau token system user",
+          "ACCESS_TOKEN_PLACEHOLDER": "Tempel token akses",
+          "TOKEN_HELP_PREFIX": "Token harus menyertakan",
           "TOKEN_HELP_MIDDLE": "Tambahkan",
-          "TOKEN_HELP_SUFFIX": "for template sync and template management.",
+          "TOKEN_HELP_SUFFIX": "untuk sinkronisasi dan pengelolaan templat.",
           "MESSAGING_PERMISSION": "whatsapp_business_messaging.",
           "MANAGEMENT_PERMISSION": "whatsapp_business_management",
-          "REVIEW_TITLE": "Review before reconnecting",
+          "REVIEW_TITLE": "Tinjau sebelum menghubungkan kembali",
           "INBOX": "Kotak masuk",
           "PHONE_NUMBER": "Nomor Telepon",
-          "NOT_ENTERED": "Not entered",
-          "VERIFY_NOTICE": "Tuntas will verify these credentials with Meta before applying any changes. If verification fails, the current configuration is left untouched.",
+          "NOT_ENTERED": "Belum diisi",
+          "VERIFY_NOTICE": "Tuntas akan memverifikasi kredensial ini dengan Meta sebelum menerapkan perubahan apa pun. Jika verifikasi gagal, konfigurasi saat ini tidak diubah.",
           "BACK": "Kembali",
           "CANCEL": "Batalkan",
-          "CONTINUE": "Continue",
-          "REVIEW_MIGRATION": "Review migration",
-          "RECONNECT": "Reconnect WhatsApp inbox"
+          "CONTINUE": "Lanjutkan",
+          "REVIEW_MIGRATION": "Tinjau migrasi",
+          "RECONNECT": "Hubungkan kembali inbox WhatsApp"
         },
         "STEPS": {
           "BEFORE_YOU_START": {
-            "TITLE": "Before you start",
-            "DESCRIPTION": "This reconnects the WhatsApp API details for this inbox. Conversations, collaborators, routing, business hours, CSAT, and bot settings will be preserved."
+            "TITLE": "Sebelum Anda mulai",
+            "DESCRIPTION": "Ini menghubungkan kembali detail WhatsApp API untuk inbox ini. Percakapan, kolaborator, perutean, jam kerja, CSAT, dan pengaturan bot akan dipertahankan."
           },
           "BUSINESS_DETAILS": {
-            "TITLE": "Business details",
-            "DESCRIPTION": "Enter the WhatsApp assets from the customer Meta Business account."
+            "TITLE": "Detail bisnis",
+            "DESCRIPTION": "Masukkan aset WhatsApp dari akun Meta Business pelanggan."
           },
           "ACCESS_TOKEN": {
-            "TITLE": "Access token",
-            "DESCRIPTION": "Paste a permanent access token or system user token with WhatsApp permissions."
+            "TITLE": "Token akses",
+            "DESCRIPTION": "Tempel token akses permanen atau token system user dengan izin WhatsApp."
           },
           "REVIEW_MIGRATION": {
-            "TITLE": "Review migration",
-            "DESCRIPTION": "Confirm the connection details before reconnecting this inbox. Tuntas will verify the token, WABA, and phone number with Meta before applying changes."
+            "TITLE": "Tinjau migrasi",
+            "DESCRIPTION": "Konfirmasi detail koneksi sebelum menghubungkan kembali inbox ini. Tuntas akan memverifikasi token, WABA, dan nomor telepon dengan Meta sebelum menerapkan perubahan."
           }
         }
       },
       "WHATSAPP_CALLING_ENABLED": {
-        "LABEL": "Enable voice calling",
-        "DESCRIPTION": "Allow agents to start and receive WhatsApp voice calls on this inbox. Available only on embedded-signup WhatsApp Cloud channels with calling permission granted by Meta."
+        "LABEL": "Aktifkan panggilan suara",
+        "DESCRIPTION": "Izinkan agen memulai dan menerima panggilan suara WhatsApp pada inbox ini. Hanya tersedia pada channel WhatsApp Cloud dengan Embedded Signup yang izin panggilannya diberikan oleh Meta."
       },
       "UPDATE_PRE_CHAT_FORM_SETTINGS": "Perbarui Pengaturan Formulir Pra Obrolan"
     },
@@ -1025,50 +1026,50 @@
     },
     "ASSIGNMENT": {
       "TITLE": "Tugas Percakapan",
-      "DESCRIPTION": "Automatically assign incoming conversations to available agents based on assignment policies",
-      "ENABLE_AUTO_ASSIGNMENT": "Enable automatic conversation assignment",
-      "DEFAULT_RULES_TITLE": "Default assignment rules",
-      "DEFAULT_RULES_DESCRIPTION": "Using the default assignment behavior for all conversations",
-      "DEFAULT_RULE_1": "Earliest created conversations first",
-      "DEFAULT_RULE_2": "Round robin distribution",
-      "CUSTOMIZE_WITH_POLICY": "Customize with assignment policy",
-      "USING_POLICY": "Using custom assignment policy for this inbox",
-      "CUSTOMIZE_POLICY": "Customize with assignment policy",
-      "DELETE_POLICY": "Delete policy",
-      "POLICY_LABEL": "Assignment policy",
-      "ASSIGNMENT_ORDER_LABEL": "Assignment Order",
-      "ASSIGNMENT_METHOD_LABEL": "Assignment Method",
+      "DESCRIPTION": "Tugaskan percakapan masuk secara otomatis ke agen yang tersedia berdasarkan kebijakan penugasan",
+      "ENABLE_AUTO_ASSIGNMENT": "Aktifkan penugasan percakapan otomatis",
+      "DEFAULT_RULES_TITLE": "Aturan penugasan default",
+      "DEFAULT_RULES_DESCRIPTION": "Menggunakan perilaku penugasan default untuk semua percakapan",
+      "DEFAULT_RULE_1": "Percakapan terlama dibuat lebih dulu",
+      "DEFAULT_RULE_2": "Distribusi round robin",
+      "CUSTOMIZE_WITH_POLICY": "Sesuaikan dengan kebijakan penugasan",
+      "USING_POLICY": "Menggunakan kebijakan penugasan kustom untuk inbox ini",
+      "CUSTOMIZE_POLICY": "Sesuaikan dengan kebijakan penugasan",
+      "DELETE_POLICY": "Hapus kebijakan",
+      "POLICY_LABEL": "Kebijakan penugasan",
+      "ASSIGNMENT_ORDER_LABEL": "Urutan penugasan",
+      "ASSIGNMENT_METHOD_LABEL": "Metode penugasan",
       "POLICY_STATUS": {
         "ACTIVE": "Aktif",
-        "INACTIVE": "Inactive"
+        "INACTIVE": "Tidak aktif"
       },
       "PRIORITY": {
-        "EARLIEST_CREATED": "Earliest created",
-        "LONGEST_WAITING": "Longest waiting"
+        "EARLIEST_CREATED": "Terlama dibuat",
+        "LONGEST_WAITING": "Menunggu terlama"
       },
       "METHOD": {
         "ROUND_ROBIN": "Round robin",
-        "BALANCED": "Balanced assignment"
+        "BALANCED": "Penugasan seimbang"
       },
-      "UPGRADE_PROMPT": "Custom assignment policies are available on the Business plan",
-      "UPGRADE_TO_BUSINESS": "Upgrade to Business",
-      "DEFAULT_POLICY_LINKED": "Default policy linked",
-      "DEFAULT_POLICY_DESCRIPTION": "Link a custom assignment policy to customize how conversations are assigned to agents in this inbox.",
-      "LINK_EXISTING_POLICY": "Link existing policy",
-      "CREATE_NEW_POLICY": "Create new policy",
-      "NO_POLICIES": "No assignment policies found",
-      "VIEW_ALL_POLICIES": "View all policies",
-      "CURRENT_BEHAVIOR": "Currently using default assignment behavior:",
-      "LINK_SUCCESS": "Assignment policy linked successfully",
-      "LINK_ERROR": "Failed to link assignment policy"
+      "UPGRADE_PROMPT": "Kebijakan penugasan kustom tersedia di paket Business",
+      "UPGRADE_TO_BUSINESS": "Tingkatkan ke Business",
+      "DEFAULT_POLICY_LINKED": "Kebijakan default terhubung",
+      "DEFAULT_POLICY_DESCRIPTION": "Hubungkan kebijakan penugasan kustom untuk menyesuaikan cara percakapan ditugaskan ke agen di inbox ini.",
+      "LINK_EXISTING_POLICY": "Hubungkan kebijakan yang ada",
+      "CREATE_NEW_POLICY": "Buat kebijakan baru",
+      "NO_POLICIES": "Kebijakan penugasan tidak ditemukan",
+      "VIEW_ALL_POLICIES": "Lihat semua kebijakan",
+      "CURRENT_BEHAVIOR": "Saat ini menggunakan perilaku penugasan default:",
+      "LINK_SUCCESS": "Kebijakan penugasan berhasil dihubungkan",
+      "LINK_ERROR": "Gagal menghubungkan kebijakan penugasan"
     },
     "ASSIGNMENT_POLICY": {
-      "DELETE_CONFIRM_TITLE": "Delete assignment policy?",
-      "DELETE_CONFIRM_MESSAGE": "Are you sure you want to remove this assignment policy from this inbox? The inbox will revert to default assignment rules.",
+      "DELETE_CONFIRM_TITLE": "Hapus kebijakan penugasan?",
+      "DELETE_CONFIRM_MESSAGE": "Yakin ingin menghapus kebijakan penugasan ini dari inbox ini? Inbox akan kembali ke aturan penugasan default.",
       "CANCEL": "Batalkan",
       "CONFIRM_DELETE": "Hapus",
-      "DELETE_SUCCESS": "Assignment policy removed successfully",
-      "DELETE_ERROR": "Failed to remove assignment policy"
+      "DELETE_SUCCESS": "Kebijakan penugasan berhasil dihapus",
+      "DELETE_ERROR": "Gagal menghapus kebijakan penugasan"
     },
     "FACEBOOK_REAUTHORIZE": {
       "TITLE": "Otorisasi ulang",
@@ -1104,72 +1105,72 @@
     },
     "CSAT": {
       "TITLE": "Aktifkan CSAT",
-      "SUBTITLE": "Automatically trigger CSAT surveys at the end of conversations to understand how customers feel about their support experience. Track satisfaction trends and identify areas for improvement over time.",
+      "SUBTITLE": "Kirim survei CSAT secara otomatis di akhir percakapan untuk memahami kepuasan pelanggan terhadap layanan Anda. Pantau tren kepuasan dan temukan area yang perlu ditingkatkan dari waktu ke waktu.",
       "DISPLAY_TYPE": {
-        "LABEL": "Display type"
+        "LABEL": "Jenis tampilan"
       },
       "MESSAGE": {
         "LABEL": "Pesan",
-        "PLACEHOLDER": "Please enter a message to show users with the form"
+        "PLACEHOLDER": "Masukkan pesan untuk ditampilkan kepada pengguna bersama formulir"
       },
       "BUTTON_TEXT": {
-        "LABEL": "Button text",
-        "PLACEHOLDER": "Please rate us"
+        "LABEL": "Teks tombol",
+        "PLACEHOLDER": "Mohon beri kami penilaian"
       },
       "LANGUAGE": {
         "LABEL": "Bahasa",
-        "PLACEHOLDER": "Select template language"
+        "PLACEHOLDER": "Pilih bahasa templat"
       },
       "MESSAGE_PREVIEW": {
-        "LABEL": "Message preview",
-        "TOOLTIP": "This may vary slightly when rendered on WhatsApp's platform."
+        "LABEL": "Pratinjau pesan",
+        "TOOLTIP": "Tampilan dapat sedikit berbeda saat ditampilkan di platform WhatsApp."
       },
       "TEMPLATE_STATUS": {
-        "APPROVED": "Approved by WhatsApp",
-        "PENDING": "Pending WhatsApp approval",
-        "REJECTED": "Meta rejected the template",
-        "DEFAULT": "Needs WhatsApp approval",
-        "NOT_FOUND": "The template does not exist in the Meta platform."
+        "APPROVED": "Disetujui WhatsApp",
+        "PENDING": "Menunggu persetujuan WhatsApp",
+        "REJECTED": "Meta menolak templat",
+        "DEFAULT": "Perlu persetujuan WhatsApp",
+        "NOT_FOUND": "Templat tidak ada di platform Meta."
       },
       "TEMPLATE_CREATION": {
-        "SUCCESS_MESSAGE": "WhatsApp template created successfully and sent for approval",
-        "ERROR_MESSAGE": "Failed to create WhatsApp template"
+        "SUCCESS_MESSAGE": "Templat WhatsApp berhasil dibuat dan dikirim untuk persetujuan",
+        "ERROR_MESSAGE": "Gagal membuat templat WhatsApp"
       },
       "TEMPLATE_UPDATE_DIALOG": {
-        "TITLE": "Edit survey details",
-        "DESCRIPTION": "We will delete the previous template and make a new one which will be sent again for WhatsApp approval",
-        "CONFIRM": "Create new template",
+        "TITLE": "Ubah detail survei",
+        "DESCRIPTION": "Kami akan menghapus templat sebelumnya dan membuat yang baru, yang akan dikirim lagi untuk persetujuan WhatsApp",
+        "CONFIRM": "Buat templat baru",
         "CANCEL": "Kembali"
       },
       "UTILITY_ANALYZER": {
-        "ACTION": "Check utility fit",
-        "HELPER_NOTE": "Check this message before submission to improve Utility fit. The system creates a dedicated CSAT template with buttons for reporting and submits it as Utility; Meta may still reclassify it as Marketing based on content.",
-        "RESULT_LABEL": "Meta category prediction",
-        "GUIDANCE_NOTE": "This is a guidance check, not a guarantee of Meta approval.",
-        "SUGGESTION_LABEL": "Suggested utility-safe rewrite",
-        "APPLY": "Use this rewrite",
-        "ERROR_MESSAGE": "Couldn't analyze the message. Please try again.",
+        "ACTION": "Periksa kecocokan Utility",
+        "HELPER_NOTE": "Periksa pesan ini sebelum dikirim untuk meningkatkan kecocokan Utility. Sistem membuat templat CSAT khusus dengan tombol untuk pelaporan dan mengirimkannya sebagai Utility; Meta tetap dapat mengklasifikasikannya ulang sebagai Marketing berdasarkan isinya.",
+        "RESULT_LABEL": "Prediksi kategori Meta",
+        "GUIDANCE_NOTE": "Ini hanya pemeriksaan panduan, bukan jaminan persetujuan Meta.",
+        "SUGGESTION_LABEL": "Saran penulisan ulang yang aman untuk Utility",
+        "APPLY": "Gunakan tulisan ulang ini",
+        "ERROR_MESSAGE": "Tidak dapat menganalisis pesan. Silakan coba lagi.",
         "CLASSIFICATION": {
-          "LIKELY_UTILITY": "Likely Utility",
-          "LIKELY_MARKETING": "Likely Marketing",
-          "UNCLEAR": "Needs clarification"
+          "LIKELY_UTILITY": "Kemungkinan Utility",
+          "LIKELY_MARKETING": "Kemungkinan Marketing",
+          "UNCLEAR": "Perlu klarifikasi"
         }
       },
       "SURVEY_RULE": {
-        "LABEL": "Survey rule",
-        "DESCRIPTION_PREFIX": "Send the survey if the conversation",
-        "DESCRIPTION_SUFFIX": "any of the labels",
+        "LABEL": "Aturan survei",
+        "DESCRIPTION_PREFIX": "Kirim survei jika percakapan",
+        "DESCRIPTION_SUFFIX": "salah satu label",
         "OPERATOR": {
           "CONTAINS": "berisi",
           "DOES_NOT_CONTAINS": "tidak berisi"
         },
-        "SELECT_PLACEHOLDER": "select labels"
+        "SELECT_PLACEHOLDER": "pilih label"
       },
-      "NOTE": "Note: CSAT surveys are sent only once per conversation",
-      "WHATSAPP_NOTE": "Note: When you save, the system creates a dedicated CSAT template in WhatsApp (used to capture rating and feedback in reports) and submits it as Utility for approval. Meta may still classify it as Marketing based on content. After approval, surveys are sent only once per conversation as per the survey rule.",
+      "NOTE": "Catatan: Survei CSAT hanya dikirim satu kali per percakapan",
+      "WHATSAPP_NOTE": "Catatan: Saat Anda menyimpan, sistem membuat templat CSAT khusus di WhatsApp (digunakan untuk menangkap penilaian dan masukan di laporan) dan mengirimkannya sebagai Utility untuk persetujuan. Meta tetap dapat mengklasifikasikannya sebagai Marketing berdasarkan isinya. Setelah disetujui, survei hanya dikirim satu kali per percakapan sesuai aturan survei.",
       "API": {
-        "SUCCESS_MESSAGE": "CSAT settings updated successfully",
-        "ERROR_MESSAGE": "We couldn't update CSAT settings. Please try again later."
+        "SUCCESS_MESSAGE": "Pengaturan CSAT berhasil diperbarui",
+        "ERROR_MESSAGE": "Kami tidak dapat memperbarui pengaturan CSAT. Silakan coba lagi nanti."
       }
     },
     "BUSINESS_HOURS": {
@@ -1180,11 +1181,11 @@
       "UPDATE": "Perbarui pengaturan jam kerja",
       "TOGGLE_AVAILABILITY": "Aktifkan ketersediaan bisnis untuk kotak masuk ini",
       "UNAVAILABLE_MESSAGE_LABEL": "Pesan tidak tersedia untuk pengunjung",
-      "TOGGLE_HELP": "Enabling business availability will show the available hours on live chat widget even if all the agents are offline. Outside available hours visitors can be warned with a message and a pre-chat form.",
+      "TOGGLE_HELP": "Mengaktifkan ketersediaan bisnis akan menampilkan jam tersedia di widget live chat meskipun semua agen offline. Di luar jam tersedia, pengunjung dapat diberi peringatan lewat pesan dan formulir pra-chat.",
       "DAY": {
         "DAY": "Hari",
         "AVAILABILITY": "Ketersediaan",
-        "HOURS": "Hours",
+        "HOURS": "Jam",
         "ENABLE": "Aktifkan ketersediaan untuk hari ini",
         "UNAVAILABLE": "Tidak tersedia",
         "VALIDATION_ERROR": "Waktu mulai harus sebelum waktu tutup.",
@@ -1198,7 +1199,7 @@
       "NOTE_TEXT": "Untuk mengaktifkan SMTP, konfigurasikan IMAP.",
       "UPDATE": "Perbarui setelan IMAP",
       "TOGGLE_AVAILABILITY": "Aktifkan konfigurasi IMAP untuk kotak masuk ini",
-      "TOGGLE_HELP": "Enabling IMAP will help the user to receive email",
+      "TOGGLE_HELP": "Mengaktifkan IMAP memungkinkan pengguna menerima email",
       "EDIT": {
         "SUCCESS_MESSAGE": "Setelan IMAP berhasil diperbarui",
         "ERROR_MESSAGE": "Tidak dapat memperbarui setelan IMAP"
@@ -1266,7 +1267,7 @@
     "WIDGET_BUILDER": {
       "WIDGET_OPTIONS": {
         "AVATAR": {
-          "LABEL": "Website Avatar",
+          "LABEL": "Avatar situs web",
           "DELETE": {
             "API": {
               "SUCCESS_MESSAGE": "Avatar berhasil dihapus",
@@ -1294,12 +1295,12 @@
           "IN_A_DAY": "Dalam sehari"
         },
         "WIDGET_COLOR_LABEL": "Warna Widget",
-        "WIDGET_BUBBLE": "Bubble",
-        "WIDGET_BUBBLE_POSITION_LABEL": "Position:",
+        "WIDGET_BUBBLE": "Gelembung",
+        "WIDGET_BUBBLE_POSITION_LABEL": "Posisi:",
         "WIDGET_BUBBLE_TYPE_LABEL": "Tipe:",
         "WIDGET_BUBBLE_LAUNCHER_TITLE": {
           "DEFAULT": "Chat dengan kami",
-          "LABEL": "Launcher Title",
+          "LABEL": "Judul peluncur",
           "PLACE_HOLDER": "Chat dengan kami"
         },
         "UPDATE": {
@@ -1324,7 +1325,7 @@
       },
       "WIDGET_SCREEN": {
         "DEFAULT": "Default",
-        "CHAT": "Chat mode"
+        "CHAT": "Mode chat"
       },
       "REPLY_TIME": {
         "IN_A_FEW_MINUTES": "Biasanya membalas dalam beberapa menit",
@@ -1340,24 +1341,32 @@
           "ONLINE": "Kami sedang online",
           "OFFLINE": "Kami sedang tidak tersedia saat ini"
         },
-        "USER_MESSAGE": "Hi",
+        "USER_MESSAGE": "Hai",
         "AGENT_MESSAGE": "Hallo"
       },
-      "BRANDING_TEXT": "Powered by Tuntas",
-      "SCRIPT_SETTINGS": "\n      window.tuntasSettings = {options};"
+      "BRANDING_TEXT": "Didukung oleh Tuntas",
+      "SCRIPT_SETTINGS": "\n      window.tuntasSettings = {options};",
+      "SCRIPT_GUIDE": {
+        "INSTALL_TITLE": "Kode pemasangan",
+        "INSTALL_DESCRIPTION": "Tempel kode ini sebelum tag penutup </body> di setiap halaman yang menampilkan chat.",
+        "LOGGED_IN_TITLE": "Pelanggan yang sudah login",
+        "LOGGED_IN_DESCRIPTION": "Jika situs Anda tahu siapa yang sedang login, pakai versi ini di halaman tersebut dan isi data pelanggan dari server Anda. Widget tidak lagi menanyakan data yang sudah ada di formulir pra-chat, dan agen langsung tahu siapa yang sedang chat.",
+        "IDENTITY_HASH": "identifier_hash membuktikan login itu asli: HMAC-SHA256 dari identifier, dibuat di server Anda dengan kunci rahasia inbox ini (tab Konfigurasi, Validasi identitas). Jangan taruh kunci rahasia di halaman. Tanpa identifier_hash data tetap terkirim, tetapi agen melihatnya sebagai belum terverifikasi.",
+        "LATER_LOGIN": "Jika pelanggan login setelah halaman dimuat, kirim data yang sama dengan setUser. Panggil reset saat pelanggan logout, supaya pengunjung berikutnya mulai sebagai anonim."
+      }
     },
     "EMAIL_PROVIDERS": {
       "MICROSOFT": {
         "TITLE": "Microsoft",
-        "DESCRIPTION": "Connect with Microsoft"
+        "DESCRIPTION": "Hubungkan dengan Microsoft"
       },
       "GOOGLE": {
         "TITLE": "Google",
-        "DESCRIPTION": "Connect with Google"
+        "DESCRIPTION": "Hubungkan dengan Google"
       },
       "OTHER_PROVIDERS": {
         "TITLE": "Penyedia Lain",
-        "DESCRIPTION": "Connect with Other Providers"
+        "DESCRIPTION": "Hubungkan dengan penyedia lain"
       }
     },
     "CHANNELS": {
@@ -1370,10 +1379,10 @@
       "EMAIL": "Email",
       "TELEGRAM": "Telegram",
       "LINE": "Line",
-      "API": "API Channel",
+      "API": "Channel API",
       "INSTAGRAM": "Instagram",
       "TIKTOK": "TikTok",
-      "VOICE": "Voice"
+      "VOICE": "Suara"
     }
   }
 }

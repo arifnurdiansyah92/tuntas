@@ -2,12 +2,12 @@
   "CHAT_LIST": {
     "LOADING": "Mengambil percakapan",
     "LOAD_MORE_CONVERSATIONS": "Muat lebih banyak percakapan",
-    "EOF": "Semua percakapan dimuat 🎉",
+    "EOF": "Semua percakapan sudah dimuat",
     "LIST": {
-      "404": "Tidak ada percakapan aktif di grup ini."
+      "404": "Tidak ada percakapan untuk tab dan filter ini."
     },
-    "FAILED_TO_SEND": "Failed to send",
-    "FETCH_ERROR": "Couldn't load conversations. Please try again.",
+    "FAILED_TO_SEND": "Gagal terkirim",
+    "FETCH_ERROR": "Tidak dapat memuat percakapan. Silakan coba lagi.",
     "TAB_HEADING": "Percakapan",
     "MENTION_HEADING": "Sebutkan",
     "UNATTENDED_HEADING": "Belum dihadiri",
@@ -16,7 +16,7 @@
     },
     "FILTER_ALL": "Semua",
     "ASSIGNEE_TYPE_TABS": {
-      "me": "Milikku",
+      "me": "Milik saya",
       "unassigned": "Belum ditugaskan",
       "all": "Semua"
     },
@@ -25,13 +25,13 @@
         "TEXT": "Terbuka"
       },
       "resolved": {
-        "TEXT": "Terselesaikan"
+        "TEXT": "Selesai"
       },
       "pending": {
-        "TEXT": "Ditunda"
+        "TEXT": "Ditangani AI"
       },
       "snoozed": {
-        "TEXT": "Ditunda Sebentar"
+        "TEXT": "Ditunda"
       },
       "all": {
         "TEXT": "Semua"
@@ -55,34 +55,34 @@
     },
     "SORT_ORDER_ITEMS": {
       "last_activity_at_asc": {
-        "TEXT": "Last activity: Oldest first"
+        "TEXT": "Aktivitas terakhir: Terlama dulu"
       },
       "last_activity_at_desc": {
-        "TEXT": "Last activity: Newest first"
+        "TEXT": "Aktivitas terakhir: Terbaru dulu"
       },
       "created_at_desc": {
-        "TEXT": "Created at: Newest first"
+        "TEXT": "Dibuat: Terbaru dulu"
       },
       "created_at_asc": {
-        "TEXT": "Created at: Oldest first"
+        "TEXT": "Dibuat: Terlama dulu"
       },
       "priority_desc": {
-        "TEXT": "Priority: Highest first"
+        "TEXT": "Prioritas: Tertinggi dulu"
       },
       "priority_asc": {
-        "TEXT": "Priority: Lowest first"
+        "TEXT": "Prioritas: Terendah dulu"
       },
       "waiting_since_asc": {
-        "TEXT": "Pending Response: Longest first"
+        "TEXT": "Menunggu respons: Terlama dulu"
       },
       "waiting_since_desc": {
-        "TEXT": "Pending Response: Shortest first"
+        "TEXT": "Menunggu respons: Tersingkat dulu"
       },
       "priority_desc_created_at_asc": {
-        "TEXT": "Priority: Highest first, Created: Oldest first"
+        "TEXT": "Prioritas: Tertinggi dulu, Dibuat: Terlama dulu"
       },
       "unread": {
-        "TEXT": "Unread Count: Highest first"
+        "TEXT": "Jumlah belum dibaca: Terbanyak dulu"
       }
     },
     "ATTACHMENTS": {
@@ -102,16 +102,16 @@
         "CONTENT": "Lokasi"
       },
       "ig_reel": {
-        "CONTENT": "Instagram Reel"
+        "CONTENT": "Reel Instagram"
       },
       "fallback": {
         "CONTENT": "telah membagikan url"
       },
       "contact": {
-        "CONTENT": "Shared contact"
+        "CONTENT": "Kontak yang dibagikan"
       },
       "embed": {
-        "CONTENT": "Embedded content"
+        "CONTENT": "Konten tersemat"
       }
     },
     "CHAT_SORT_BY_FILTER": {
@@ -139,12 +139,34 @@
     "SENT": "Berhasil terkirim",
     "READ": "Berhasil dibaca",
     "DELIVERED": "Berhasil dikirim",
-    "NO_MESSAGES": "Tidak Ada Pesan",
+    "NO_MESSAGES": "Belum ada pesan",
     "NO_CONTENT": "Tidak ada konten yang tersedia",
     "HIDE_QUOTED_TEXT": "Sembunyikan Teks yang Dikutip",
     "SHOW_QUOTED_TEXT": "Tampilkan Teks yang Dikutip",
     "MESSAGE_READ": "Dibaca",
-    "SENDING": "Sending",
-    "UNREAD_COUNT_OVERFLOW": "9+"
+    "SENDING": "Mengirim",
+    "UNREAD_COUNT_OVERFLOW": "9+",
+    "WAITING": "Menunggu {time}",
+    "STATUS_TABS_LABEL": "Status percakapan",
+    "ASSIGNEE_FILTER_LABEL": "Ditugaskan ke",
+    "CARD_STATUS": {
+      "AI_HANDLING": "Ditangani Tuntas AI",
+      "HANDED_OFF": "Diserahkan Tuntas AI",
+      "ASSIGNED_TO_YOU": "Ditugaskan ke Anda",
+      "UNASSIGNED": "Belum ditugaskan"
+    },
+    "CHANNEL_LABEL": {
+      "WEBSITE": "Website",
+      "WHATSAPP": "WhatsApp",
+      "MESSENGER": "Messenger",
+      "INSTAGRAM": "Instagram",
+      "TELEGRAM": "Telegram",
+      "LINE": "LINE",
+      "EMAIL": "Email",
+      "SMS": "SMS",
+      "API": "API",
+      "X": "X",
+      "TIKTOK": "TikTok"
+    }
   }
 }
