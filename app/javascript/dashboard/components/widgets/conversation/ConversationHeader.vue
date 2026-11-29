@@ -16,6 +16,10 @@ import { useInbox } from 'dashboard/composables/useInbox';
 import { useAlert } from 'dashboard/composables';
 import { useI18n } from 'vue-i18n';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
+import { formatQueueNumber } from 'dashboard/composables/useQueueCalls';
+import { useTakeOver } from 'dashboard/composables/useTakeOver';
+import { useMapGetter } from 'dashboard/composables/store';
+import NextButton from 'dashboard/components-next/button/Button.vue';
 
 const props = defineProps({
   chat: {
@@ -97,6 +101,35 @@ const hasSlaPolicyId = computed(
   () => props.chat?.applied_sla?.id && !currentContact.value?.blocked
 );
 
+const currentUser = useMapGetter('getCurrentUser');
+const { takeOver, needsTakeOver } = useTakeOver();
+const isTakingOver = ref(false);
+const showTakeOver = computed(() => needsTakeOver(currentChat.value));
+const onTakeOver = async () => {
+  isTakingOver.value = true;
+  await takeOver(currentChat.value);
+  isTakingOver.value = false;
+};
+
+const queueNumber = computed(() => formatQueueNumber(props.chat.id));
+
+// Who has the chat, in words: Tuntas AI while it is handling it, else the assigned agent, else nobody yet.
+const assignmentText = computed(() => {
+  const { status } = currentChat.value || {};
+  if (status === wootConstants.STATUS_TYPE.PENDING) {
+    return t('CHAT_LIST.CARD_STATUS.AI_HANDLING');
+  }
+  const assignee = chatMetadata.value?.assignee;
+  if (!assignee) return t('CHAT_LIST.CARD_STATUS.UNASSIGNED');
+  if (
+    chatMetadata.value?.assignee_type !== 'AgentBot' &&
+    assignee.id === currentUser.value?.id
+  ) {
+    return t('CHAT_LIST.CARD_STATUS.ASSIGNED_TO_YOU');
+  }
+  return t('CONVERSATION.HEADER.ASSIGNED_TO', { name: assignee.name });
+});
+
 const copyConversationId = async () => {
   try {
     await copyTextToClipboard(String(props.chat.id));
@@ -108,72 +141,118 @@ const copyConversationId = async () => {
 </script>
 
 <template>
+  <!-- The header lays out by its own width (a container), not the window: with the contact panel open the pane is
+       narrow even on a wide screen, and the actions then go under the name so who has the chat stays readable. -->
   <div
     ref="conversationHeader"
-    class="flex flex-col gap-3 items-center justify-between flex-1 w-full min-w-0 xl:flex-row px-3 pt-3 pb-2 h-24 xl:h-12"
+    class="conversation-header flex-1 w-full min-w-0"
   >
     <div
-      class="flex items-center justify-start w-full xl:w-auto max-w-full min-w-0 xl:flex-1"
+      class="conversation-header-layout flex flex-col gap-3 items-center justify-between w-full min-w-0 px-4 py-3"
     >
-      <BackButton
-        v-if="showBackButton"
-        :back-url="backButtonUrl"
-        class="me-2"
-      />
-      <Avatar
-        :name="currentContact.name"
-        :src="currentContact.thumbnail"
-        :size="32"
-        :status="currentContact.availability_status"
-        hide-offline-status
-      />
-      <div class="flex flex-col items-start min-w-0 ms-2 overflow-hidden">
-        <div class="flex flex-row items-center max-w-full gap-1 p-0 m-0">
-          <span
-            class="text-sm font-medium truncate leading-tight text-n-slate-12"
-          >
-            {{ currentContact.name }}
-          </span>
-          <fluent-icon
-            v-if="!isHMACVerified"
-            v-tooltip="$t('CONVERSATION.UNVERIFIED_SESSION')"
-            size="14"
-            class="text-n-amber-10 my-0 mx-0 min-w-[14px] flex-shrink-0"
-            icon="warning"
-          />
-        </div>
+      <div
+        class="conversation-header-identity flex items-center justify-start w-full max-w-full min-w-0"
+      >
+        <BackButton
+          v-if="showBackButton"
+          :back-url="backButtonUrl"
+          class="me-2"
+        />
+        <Avatar
+          :name="currentContact.name"
+          :src="currentContact.thumbnail"
+          :size="36"
+          :status="currentContact.availability_status"
+          hide-offline-status
+        />
+        <div class="flex flex-col items-start min-w-0 ms-3 overflow-hidden">
+          <div class="flex flex-row items-center max-w-full gap-1 p-0 m-0">
+            <span
+              class="text-base font-semibold truncate leading-5 tracking-[-0.01em] text-n-slate-12"
+            >
+              {{ currentContact.name }}
+            </span>
+            <fluent-icon
+              v-if="!isHMACVerified"
+              v-tooltip="$t('CONVERSATION.UNVERIFIED_SESSION')"
+              size="14"
+              class="text-n-slate-10 my-0 mx-0 min-w-[14px] flex-shrink-0"
+              icon="warning"
+            />
+          </div>
 
-        <div
-          class="flex items-center gap-1 overflow-hidden text-xs conversation--header--actions text-n-slate-11 text-ellipsis whitespace-nowrap"
-        >
-          <button
-            type="button"
-            class="truncate text-label-small text-n-slate-11 hover:text-n-slate-12 !p-0 cucursor-pointer"
-            @click="copyConversationId"
+          <div
+            class="flex items-center w-full min-w-0 gap-1.5 mt-1 overflow-hidden text-xs leading-4 conversation--header--actions text-n-slate-11 whitespace-nowrap"
           >
-            {{ `#${chat.id}` }}
-          </button>
-          <span v-if="hasMultipleInboxes">•</span>
-          <InboxName v-if="hasMultipleInboxes" :inbox="inbox" class="!mx-0" />
-          <span v-if="isSnoozed">•</span>
-          <span v-if="isSnoozed" class="font-medium text-n-amber-10">
-            {{ snoozedDisplayText }}
-          </span>
+            <button
+              v-tooltip="$t('CONVERSATION.HEADER.COPY_NUMBER')"
+              type="button"
+              class="flex-none font-mono font-medium tabular-nums text-n-slate-12 hover:text-n-blue-11 !p-0 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-n-brand/40"
+              @click="copyConversationId"
+            >
+              {{ queueNumber }}
+            </button>
+            <span v-if="hasMultipleInboxes" aria-hidden="true">·</span>
+            <!-- The channel gives way first when the pane is narrow; who has the chat always stays readable. -->
+            <InboxName
+              v-if="hasMultipleInboxes"
+              :inbox="inbox"
+              class="!mx-0 min-w-0 shrink"
+            />
+            <span aria-hidden="true">·</span>
+            <span class="flex-none">{{ assignmentText }}</span>
+            <span v-if="isSnoozed">•</span>
+            <span v-if="isSnoozed" class="font-medium text-n-slate-12 truncate">
+              {{ snoozedDisplayText }}
+            </span>
+          </div>
         </div>
       </div>
-    </div>
-    <div
-      class="flex flex-row items-center justify-start xl:justify-end flex-shrink-0 gap-2 w-full xl:w-auto header-actions-wrap"
-    >
-      <SLACardLabel
-        v-if="hasSlaPolicyId"
-        :chat="chat"
-        show-extended-info
-        :parent-width="width"
-        class="hidden md:flex"
-      />
-      <ConversationCallButton :inbox="inbox" :chat="currentChat" />
-      <MoreActions :conversation-id="currentChat.id" />
+      <div
+        class="conversation-header-actions flex flex-row items-center justify-end flex-shrink-0 gap-2 w-full header-actions-wrap"
+      >
+        <SLACardLabel
+          v-if="hasSlaPolicyId"
+          :chat="chat"
+          show-extended-info
+          :parent-width="width"
+          class="hidden md:flex"
+        />
+        <ConversationCallButton :inbox="inbox" :chat="currentChat" />
+        <MoreActions :conversation-id="currentChat.id" />
+        <NextButton
+          v-if="showTakeOver"
+          v-tooltip.bottom="$t('CONVERSATION.TAKE_OVER.HINT')"
+          size="sm"
+          icon="i-lucide-hand"
+          :label="$t('CONVERSATION.TAKE_OVER.ACTION')"
+          :is-loading="isTakingOver"
+          @click="onTakeOver"
+        />
+      </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.conversation-header {
+  container-type: inline-size;
+}
+
+@container (min-width: 40rem) {
+  .conversation-header-layout {
+    flex-direction: row;
+    min-height: 4rem;
+  }
+
+  .conversation-header-identity {
+    flex: 1 1 0%;
+    width: auto;
+  }
+
+  .conversation-header-actions {
+    justify-content: flex-end;
+    width: auto;
+  }
+}
+</style>

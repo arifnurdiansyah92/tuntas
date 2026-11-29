@@ -444,6 +444,7 @@ const menuItems = computed(() => {
           activeOn: ['conversations_through_team'],
           ...buildSortConfig(SIDEBAR_SORT_SECTIONS.TEAMS),
           collapsible: true,
+          defaultCollapsed: true,
           showTreeLine: true,
           children: sortedTeams.value.map(team => ({
             name: `${team.name}-${team.id}`,
@@ -1007,17 +1008,17 @@ const menuItems = computed(() => {
         <RouterLink
           v-if="!isEffectivelyCollapsed"
           :to="{ name: 'search' }"
-          class="flex gap-2 items-center px-2 py-1 w-full h-7 rounded-lg outline outline-1 outline-n-weak bg-n-button-color transition-all duration-100 ease-out"
+          class="flex gap-2 items-center px-2 py-1 w-full h-8 rounded-lg outline outline-1 outline-n-strong bg-n-button-color shadow-sm transition-all duration-100 ease-out hover:bg-n-slate-2"
         >
           <span class="flex-shrink-0 i-lucide-search size-4 text-n-slate-10" />
           <span class="flex-grow text-start text-n-slate-10">
             {{ t('COMBOBOX.SEARCH_PLACEHOLDER') }}
           </span>
-          <span
-            class="hidden tracking-wide pointer-events-none select-none text-n-slate-10"
+          <kbd
+            class="px-1 font-sans text-[0.6875rem] leading-4 border rounded pointer-events-none select-none border-n-strong bg-n-slate-3 text-n-slate-11"
           >
             {{ searchShortcut }}
-          </span>
+          </kbd>
         </RouterLink>
         <RouterLink
           v-else

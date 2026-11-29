@@ -5,7 +5,7 @@ import {
   DuplicateContactException,
   ExceptionWithMessage,
 } from 'shared/helpers/CustomErrors';
-import { dynamicTime } from 'shared/helpers/timeHelper';
+import { timeAgo } from 'shared/helpers/timeHelper';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import ContactInfoRow from './ContactInfoRow.vue';
 import Avatar from 'next/avatar/Avatar.vue';
@@ -105,14 +105,14 @@ export default {
     },
   },
   methods: {
-    dynamicTime,
+    timeAgo,
     toggleEditModal() {
       this.showEditModal = !this.showEditModal;
     },
     findCountryFlag(countryCode, cityAndCountry) {
       try {
         if (!countryCode) {
-          return `${cityAndCountry} 🌎`;
+          return cityAndCountry;
         }
 
         const code = countryCode?.toLowerCase();
@@ -231,7 +231,7 @@ export default {
             <span
               v-if="contact.created_at"
               v-tooltip.left="
-                `${$t('CONTACT_PANEL.CREATED_AT_LABEL')} ${dynamicTime(
+                `${$t('CONTACT_PANEL.CREATED_AT_LABEL')} ${timeAgo(
                   contact.created_at
                 )}`
               "
@@ -280,6 +280,7 @@ export default {
             :title="$t('CONTACT_PANEL.IDENTIFIER')"
           />
           <ContactInfoRow
+            v-if="additionalAttributes.company_name"
             :value="additionalAttributes.company_name"
             icon="building-bank"
             emoji="🏢"

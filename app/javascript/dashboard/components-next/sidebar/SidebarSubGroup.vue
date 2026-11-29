@@ -20,6 +20,8 @@ const props = defineProps({
   sortOptions: { type: Array, default: () => [] },
   activeSort: { type: String, default: '' },
   collapsible: { type: Boolean, default: false },
+  // Starts minimized until the agent opens it (or one of its items is active).
+  defaultCollapsed: { type: Boolean, default: false },
   showTreeLine: { type: Boolean, default: false },
   endTreeLine: { type: Boolean, default: false },
 });
@@ -45,9 +47,12 @@ const minimizedSections = ref(getMinimizedSections());
 const storageKey = computed(() =>
   accountId.value ? `${accountId.value}:${props.name}` : props.name
 );
-const isSubGroupExpanded = computed(
-  () => !props.collapsible || !minimizedSections.value[storageKey.value]
-);
+// Stored per section: true = minimized, false = opened by the agent, absent = the section's default.
+const isSubGroupExpanded = computed(() => {
+  if (!props.collapsible) return true;
+  const stored = minimizedSections.value[storageKey.value];
+  return stored === undefined ? !props.defaultCollapsed : !stored;
+});
 const hasActiveChild = computed(() =>
   props.children.some(child => child.name === props.activeChild?.name)
 );
@@ -82,11 +87,11 @@ const hideLeafTreeLine = computed(
 const toggleSubGroup = () => {
   if (!props.collapsible) return;
 
-  if (isSubGroupExpanded.value) {
-    LocalStorage.updateJsonStore(minimizedSectionsKey, storageKey.value, true);
-  } else {
-    LocalStorage.deleteFromJsonStore(minimizedSectionsKey, storageKey.value);
-  }
+  LocalStorage.updateJsonStore(
+    minimizedSectionsKey,
+    storageKey.value,
+    isSubGroupExpanded.value
+  );
 
   minimizedSections.value = getMinimizedSections();
 };
@@ -96,7 +101,7 @@ const expandSubGroupOnActiveChild = () => {
     return;
   }
 
-  LocalStorage.deleteFromJsonStore(minimizedSectionsKey, storageKey.value);
+  LocalStorage.updateJsonStore(minimizedSectionsKey, storageKey.value, false);
   minimizedSections.value = getMinimizedSections();
 };
 

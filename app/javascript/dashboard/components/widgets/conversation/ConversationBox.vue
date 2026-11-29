@@ -1,12 +1,16 @@
 <script>
 import { mapGetters } from 'vuex';
 import ConversationHeader from './ConversationHeader.vue';
+import QueueCallStrip from 'dashboard/components-next/Conversation/QueueCallStrip.vue';
+import HandoffCard from 'dashboard/components-next/Conversation/HandoffCard.vue';
 import DashboardAppFrame from '../DashboardApp/Frame.vue';
 import EmptyState from './EmptyState/EmptyState.vue';
 import MessagesView from './MessagesView.vue';
 
 export default {
   components: {
+    QueueCallStrip,
+    HandoffCard,
     ConversationHeader,
     DashboardAppFrame,
     EmptyState,
@@ -99,6 +103,7 @@ export default {
       'border-l rtl:border-l-0 rtl:border-r border-n-weak': !isOnExpandedLayout,
     }"
   >
+    <QueueCallStrip />
     <ConversationHeader
       v-if="currentChat.id"
       :chat="currentChat"
@@ -107,6 +112,7 @@ export default {
         'border-b border-b-n-weak !pt-2': !dashboardApps.length,
       }"
     />
+    <HandoffCard v-if="currentChat.id && !activeIndex" />
     <woot-tabs
       v-if="dashboardApps.length && currentChat.id"
       :index="activeIndex"
@@ -122,7 +128,13 @@ export default {
         is-compact
       />
     </woot-tabs>
-    <div v-show="!activeIndex" class="flex h-full min-h-0 m-0">
+    <div
+      v-show="!activeIndex"
+      class="relative flex h-full min-h-0 m-0"
+      :class="{
+        '[&_.conversation-panel]:pe-14': $slots.default,
+      }"
+    >
       <MessagesView
         v-if="currentChat.id"
         :inbox-id="inboxId"

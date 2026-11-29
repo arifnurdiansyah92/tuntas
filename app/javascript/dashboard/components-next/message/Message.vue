@@ -581,7 +581,14 @@ provideMessageContext({
         v-tooltip.left-end="avatarTooltip"
         class="[grid-area:avatar] flex items-end"
       >
-        <Avatar v-bind="avatarInfo" :size="24" />
+        <!-- Tuntas AI replies carry the AI mark, so the agent tells them from human replies at a glance. -->
+        <span
+          v-if="isCaptainMessage"
+          class="inline-flex items-center justify-center rounded-full size-6 bg-n-brand text-white"
+        >
+          <span class="i-lucide-sparkles size-3.5" aria-hidden="true" />
+        </span>
+        <Avatar v-else v-bind="avatarInfo" :size="24" />
       </div>
       <div
         class="[grid-area:bubble] flex min-w-0"

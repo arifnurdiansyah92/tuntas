@@ -13,6 +13,10 @@ import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import ConversationFilter from 'next/filter/ConversationFilter.vue';
 import SaveCustomView from 'next/filter/SaveCustomView.vue';
 import ChatTypeTabs from './widgets/ChatTypeTabs.vue';
+import ChatStatusTabs from './widgets/ChatStatusTabs.vue';
+import { useQueueCalls } from 'dashboard/composables/useQueueCalls';
+import ConversationApi from 'dashboard/api/inbox/conversation';
+import { debounce } from '@chatwoot/utils';
 import DeleteCustomViews from 'dashboard/routes/dashboard/customviews/DeleteCustomViews.vue';
 import ConversationBulkActions from './widgets/conversation/conversationBulkActions/Index.vue';
 import TeleportWithDirection from 'dashboard/components-next/TeleportWithDirection.vue';
@@ -99,6 +103,8 @@ const participatingChatsList = useMapGetter('getParticipatingChats');
 const chatListLoading = useMapGetter('getChatListLoadingStatus');
 const activeInbox = useMapGetter('getSelectedInbox');
 const conversationStats = useMapGetter('conversationStats/getStats');
+// On a phone the call card floats over the list; the list keeps room under its last row for it.
+const { calls: waitingCalls } = useQueueCalls();
 const appliedFilters = useMapGetter('getAppliedConversationFiltersV2');
 const folders = useMapGetter('customViews/getConversationCustomViews');
 const agentList = useMapGetter('agents/getAgents');
@@ -257,6 +263,45 @@ const conversationFilters = computed(() => {
     teamId: props.teamId || undefined,
     conversationType: props.conversationType || undefined,
   };
+});
+
+// Counts on the open and Tuntas AI status tabs. The active tab's count is the list's own total; the other one comes
+// from the conversations meta endpoint with the same scope (inbox, team, label, view).
+const COUNTED_STATUSES = [
+  wootConstants.STATUS_TYPE.OPEN,
+  wootConstants.STATUS_TYPE.PENDING,
+];
+const otherStatusCounts = ref({});
+const fetchOtherStatusCounts = debounce(
+  async () => {
+    const statuses = COUNTED_STATUSES.filter(
+      status => status !== activeStatus.value
+    );
+    try {
+      const responses = await Promise.all(
+        statuses.map(status =>
+          ConversationApi.meta({ ...conversationFilters.value, status })
+        )
+      );
+      otherStatusCounts.value = Object.fromEntries(
+        statuses.map((status, index) => [
+          status,
+          responses[index].data?.meta?.all_count ?? 0,
+        ])
+      );
+    } catch (error) {
+      // Keep the last known counts; the next stats update tries again.
+    }
+  },
+  1500,
+  false
+);
+const statusCounts = computed(() => {
+  const counts = { ...otherStatusCounts.value };
+  if (COUNTED_STATUSES.includes(activeStatus.value)) {
+    counts[activeStatus.value] = conversationStats.value.allCount || 0;
+  }
+  return counts;
 });
 
 const activeTeam = computed(() => {
@@ -621,6 +666,13 @@ function updateAssigneeTab(selectedTab) {
 function onBasicFilterChange(value, type) {
   if (type === 'status') {
     activeStatus.value = value;
+    // Tuntas AI keeps its chats unassigned, so its tab opens on all of them instead of an empty "mine".
+    if (
+      value === wootConstants.STATUS_TYPE.PENDING &&
+      activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ME
+    ) {
+      activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
+    }
   } else {
     activeSortBy.value = value;
   }
@@ -804,6 +856,21 @@ function toggleSelectAll(check) {
   selectAllConversations(check, conversationList);
 }
 
+watch(
+  () => [
+    conversationStats.value.updatedOn,
+    activeStatus.value,
+    props.conversationInbox,
+    props.teamId,
+    props.label,
+    props.conversationType,
+  ],
+  () => {
+    if (!hasAppliedFiltersOrActiveFolders.value) fetchOtherStatusCounts();
+  },
+  { immediate: true }
+);
+
 useEmitter('fetch_conversation_stats', () => {
   if (hasAppliedFiltersOrActiveFolders.value) return;
   store.dispatch('conversationStats/get', conversationFilters.value);
@@ -891,7 +958,9 @@ watch(conversationFilters, (newVal, oldVal) => {
     class="flex flex-col flex-shrink-0 conversations-list-wrap bg-n-surface-1 relative"
     :class="[
       { hidden: !showConversationList },
-      isOnExpandedLayout ? 'basis-full' : 'w-[340px] 2xl:w-[412px]',
+      isOnExpandedLayout
+        ? 'basis-full'
+        : 'w-[340px] xl:w-[380px] 2xl:w-[412px]',
     ]"
   >
     <slot />
@@ -899,7 +968,6 @@ watch(conversationFilters, (newVal, oldVal) => {
       :page-title="pageTitle"
       :has-applied-filters="hasAppliedFilters"
       :has-active-folders="hasActiveFolders"
-      :active-status="activeStatus"
       :is-on-expanded-layout="isOnExpandedLayout"
       :conversation-stats="conversationStats"
       :is-list-loading="chatListLoading && !conversationList.length"
@@ -931,6 +999,12 @@ watch(conversationFilters, (newVal, oldVal) => {
       @close="onCloseDeleteFoldersModal"
     />
 
+    <ChatStatusTabs
+      v-if="!hasAppliedFiltersOrActiveFolders"
+      :active-status="activeStatus"
+      :counts="statusCounts"
+      @change-filter="onBasicFilterChange"
+    />
     <ChatTypeTabs
       v-if="!hasAppliedFiltersOrActiveFolders"
       :items="assigneeTabItems"
@@ -941,7 +1015,7 @@ watch(conversationFilters, (newVal, oldVal) => {
 
     <p
       v-if="!chatListLoading && !conversationList.length"
-      class="flex overflow-auto justify-center items-center p-4"
+      class="flex overflow-auto justify-center items-center px-6 py-8 text-sm text-center text-n-slate-11"
     >
       {{ $t('CHAT_LIST.LIST.404') }}
     </p>
@@ -956,6 +1030,7 @@ watch(conversationFilters, (newVal, oldVal) => {
       @select-all-conversations="toggleSelectAll"
     />
     <ConversationList
+      :class="{ 'max-md:pb-44': waitingCalls.length }"
       :conversation-list="conversationList"
       :is-loading="chatListLoading"
       :show-end-of-list-message="showEndOfListMessage"

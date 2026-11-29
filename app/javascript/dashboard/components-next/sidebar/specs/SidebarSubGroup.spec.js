@@ -167,6 +167,23 @@ describe('SidebarSubGroup', () => {
     );
     expect(wrapper.find('button').attributes('aria-expanded')).toBe('true');
     expect(wrapper.find('.sidebar-leaf').isVisible()).toBe(true);
-    expect(storedSections).toEqual({});
+    expect(storedSections).toEqual({ '1:Conversation:Teams': false });
+  });
+
+  it('starts minimized when the section defaults to collapsed and remembers opening it', async () => {
+    const wrapper = mountSubGroup({ defaultCollapsed: true });
+
+    expect(wrapper.find('button').attributes('aria-expanded')).toBe('false');
+
+    await wrapper.find('button').trigger('click');
+
+    expect(wrapper.find('button').attributes('aria-expanded')).toBe('true');
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(
+          LOCAL_STORAGE_KEYS.SIDEBAR_MINIMIZED_SECTIONS
+        )
+      )
+    ).toEqual({ '1:Conversation:Teams': false });
   });
 });

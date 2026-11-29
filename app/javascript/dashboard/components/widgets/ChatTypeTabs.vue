@@ -1,5 +1,7 @@
 <script setup>
+// Assignee filter of the conversation list (mine, unassigned, all), as a row of small toggle buttons with counts.
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 import wootConstants from 'dashboard/constants/globals';
 
@@ -15,6 +17,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['chatTabChange']);
+
+const { t } = useI18n();
 
 const activeTabIndex = computed(() => {
   return props.items.findIndex(item => item.key === props.activeTab);
@@ -43,22 +47,33 @@ const keyboardEvents = {
 };
 
 useKeyboardEvents(keyboardEvents);
+
+const formatCount = count => (count > 999 ? '999+' : String(count));
 </script>
 
 <template>
-  <woot-tabs
-    :index="activeTabIndex"
-    class="w-full px-3 -mt-1 py-0 [&_ul]:p-0 h-10"
-    @change="onTabChange"
+  <div
+    role="group"
+    :aria-label="t('CHAT_LIST.ASSIGNEE_FILTER_LABEL')"
+    class="flex flex-wrap items-center gap-2 px-3 pt-2.5 pb-3 border-b border-n-weak"
   >
-    <woot-tabs-item
+    <button
       v-for="(item, index) in items"
       :key="item.key"
-      class="text-sm [&_a]:font-medium"
-      :index="index"
-      :name="item.name"
-      :count="item.count"
-      is-compact
-    />
-  </woot-tabs>
+      type="button"
+      :aria-pressed="item.key === activeTab"
+      class="inline-flex items-center h-8 gap-1.5 px-3 rounded-lg border text-[0.8125rem] font-medium leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30"
+      :class="
+        item.key === activeTab
+          ? 'bg-n-slate-3 border-transparent text-n-slate-12'
+          : 'bg-n-solid-1 border-n-strong text-n-slate-11 shadow-sm hover:bg-n-slate-2 hover:text-n-slate-12'
+      "
+      @click="onTabChange(index)"
+    >
+      {{ item.name }}
+      <span class="text-xs font-normal tabular-nums text-n-slate-11">
+        {{ formatCount(item.count) }}
+      </span>
+    </button>
+  </div>
 </template>

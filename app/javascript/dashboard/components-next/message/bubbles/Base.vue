@@ -32,11 +32,7 @@ const isCaptainMessage = computed(
     (sender.value?.type ?? senderType.value) === SENDER_TYPES.CAPTAIN_ASSISTANT
 );
 
-const metaColorClass = computed(() =>
-  variant.value === MESSAGE_VARIANTS.PRIVATE
-    ? 'text-n-amber-12/50'
-    : 'text-n-slate-11'
-);
+const metaColorClass = 'text-n-slate-11';
 
 const emailMetaClass = computed(() =>
   variant.value === MESSAGE_VARIANTS.EMAIL ? 'px-3 pb-3' : ''
@@ -44,8 +40,9 @@ const emailMetaClass = computed(() =>
 
 const varaintBaseMap = {
   [MESSAGE_VARIANTS.AGENT]: 'bg-n-solid-blue text-n-slate-12',
+  // Private notes are a muted, dashed surface with a lock label; amber is kept for chats calling for an agent.
   [MESSAGE_VARIANTS.PRIVATE]:
-    'bg-n-solid-amber text-n-amber-12 [&_.prosemirror-mention-node]:font-semibold',
+    'bg-n-slate-2 border border-dashed border-n-slate-8 text-n-slate-12 [&_.prosemirror-mention-node]:font-semibold',
   [MESSAGE_VARIANTS.USER]: 'bg-n-slate-4 text-n-slate-12',
   [MESSAGE_VARIANTS.ACTIVITY]: 'bg-n-alpha-1 text-n-slate-11 text-sm',
   [MESSAGE_VARIANTS.BOT]: 'bg-n-solid-iris text-n-slate-12',
@@ -53,7 +50,7 @@ const varaintBaseMap = {
   [MESSAGE_VARIANTS.ERROR]: 'bg-n-ruby-4 text-n-ruby-12',
   [MESSAGE_VARIANTS.EMAIL]: 'w-full',
   [MESSAGE_VARIANTS.UNSUPPORTED]:
-    'bg-n-solid-amber/70 border border-dashed border-n-amber-12 text-n-amber-12',
+    'bg-n-slate-3 border border-dashed border-n-slate-8 text-n-slate-12',
 };
 
 const orientationMap = {
@@ -136,6 +133,23 @@ const replyToPreview = computed(() => {
         class="prose prose-bubble line-clamp-2"
       />
     </div>
+    <p
+      v-if="isCaptainMessage && variant !== MESSAGE_VARIANTS.PRIVATE"
+      class="flex items-center gap-1 mb-1 text-xs font-medium leading-4 text-n-slate-11"
+    >
+      <span
+        class="i-lucide-sparkles size-3 text-n-blue-11"
+        aria-hidden="true"
+      />
+      {{ t('CONVERSATION.AI_SENDER', { name: sender?.name || '' }) }}
+    </p>
+    <p
+      v-if="variant === MESSAGE_VARIANTS.PRIVATE"
+      class="flex items-center gap-1 mb-1 text-xs font-medium leading-4 text-n-slate-11"
+    >
+      <span class="i-lucide-lock size-3" aria-hidden="true" />
+      {{ t('CONVERSATION.REPLYBOX.PRIVATE_NOTE') }}
+    </p>
     <slot />
     <template v-if="shouldShowMeta">
       <CaptainGenerationDetails
