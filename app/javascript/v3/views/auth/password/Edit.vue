@@ -87,10 +87,10 @@ export default {
 
 <template>
   <div
-    class="flex flex-col justify-center w-full min-h-screen py-12 bg-n-brand/5 dark:bg-n-background sm:px-6 lg:px-8"
+    class="flex flex-col justify-center w-full min-h-screen py-12 bg-n-background sm:px-6 lg:px-8"
   >
     <form
-      class="bg-white shadow sm:mx-auto sm:w-full sm:max-w-lg dark:bg-n-solid-2 p-11 sm:shadow-lg sm:rounded-lg"
+      class="bg-n-solid-1 border border-n-strong rounded-xl shadow-sm sm:mx-auto sm:w-full sm:max-w-lg p-8 sm:p-10"
       @submit.prevent="submitForm"
     >
       <h1

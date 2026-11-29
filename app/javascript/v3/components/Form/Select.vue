@@ -64,11 +64,11 @@ export default {
       :selected="modelValue"
       :name="name"
       :class="{
-        'text-n-slate-9': !modelValue,
+        'text-n-slate-10': !modelValue,
         'text-n-slate-12': modelValue,
         'pl-9': icon,
       }"
-      class="block w-full px-3 py-2 pr-6 mb-0 border-0 shadow-sm appearance-none rounded-xl select-caret leading-6"
+      class="block w-full px-3 py-2 pr-6 mb-0 border-0 shadow-sm appearance-none rounded-lg select-caret leading-6 bg-n-solid-1 outline outline-1 outline-n-strong hover:outline-n-slate-7 focus:outline-n-brand focus:ring-[3px] focus:ring-n-brand/20"
       @input="onInput"
     >
       <option value="" disabled selected class="hidden">
