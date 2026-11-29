@@ -1,19 +1,10 @@
-<% content_for(:title) { t("administrate.actions.edit_resource", name: page.page_title) } %>
+<% record_url = polymorphic_path([namespace, page.resource]) %>
+<% content_for(:title) { t('super_admin.edit.title', name: page.page_title) } %>
 
-<header class="main-content__header">
-  <h1 class="main-content__page-title">
-    <%= content_for(:title) %>
-  </h1>
+<div class="max-w-3xl">
+  <%= render layout: 'page_header', locals: { title: t('super_admin.edit.title', name: page.page_title),
+                                              back_url: record_url, back_label: page.page_title } do %>
+  <% end %>
 
-  <div>
-    <%= link_to(
-          t("administrate.actions.show_resource", name: page.page_title),
-          [namespace, page.resource],
-          class: "button"
-        ) if accessible_action?(page.resource, :show) %>
-  </div>
-</header>
-
-<section class="main-content__body [&_.field-unit]:border-b [&_.field-unit]:border-n-weak [&_.field-unit]:pb-6">
-  <%= render "form", page: page %>
-</section>
+  <%= render 'form', page: page, cancel_url: record_url, divided: true %>
+</div>

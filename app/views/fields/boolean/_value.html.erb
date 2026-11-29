@@ -1,0 +1,7 @@
+<%# A boolean as a Yes / No badge. locals: field %>
+<% unless field.data.nil? %>
+  <span class="sa-badge <%= 'sa-badge-muted' unless field.data %>">
+    <span class="<%= field.data ? 'i-lucide-check text-n-teal-10' : 'i-lucide-minus' %> size-3.5" aria-hidden="true"></span>
+    <%= field.data ? t('super_admin.values.boolean.yes') : t('super_admin.values.boolean.no') %>
+  </span>
+<% end %>

@@ -1,0 +1,62 @@
+<%# The body of a show page: a details card with one row per attribute, then a card for each list-like attribute
+    (has_many lists, account features, Tuntas AI models) and one for the record's access token.
+    locals: page, extra_rows (optional html appended to the details), section_footers (optional { name => html }) %>
+<%
+  section_types = [Administrate::Field::HasMany, AccountFeaturesField, CaptainModelOverridesField]
+  sections, rows = page.attributes.values.flatten.partition { |attribute| section_types.any? { |type| attribute.is_a?(type) } }
+  token = rows.find { |attribute| attribute.name == 'access_token' }
+  rows -= [token] if token
+  footers = local_assigns.fetch(:section_footers, {})
+  label_for = lambda do |attribute|
+    t("helpers.label.#{page.resource_name}.#{attribute.name}", default: page.resource.class.human_attribute_name(attribute.name))
+  end
+%>
+
+<section class="sa-card" aria-labelledby="details-title">
+  <h2 id="details-title" class="sa-card-title px-6 pt-5"><%= t('super_admin.show.details') %></h2>
+  <dl class="sa-dl mt-3 border-t border-n-weak">
+    <% rows.each do |attribute| %>
+      <div class="sa-dl-row">
+        <dt class="attribute-label" id="<%= attribute.name %>"><%= label_for.call(attribute) %></dt>
+        <dd class="attribute-data attribute-data--<%= attribute.html_class %>"><%= render_field attribute, page: page %></dd>
+      </div>
+    <% end %>
+    <%= local_assigns[:extra_rows] %>
+  </dl>
+</section>
+
+<% if token %>
+  <section class="sa-card mt-6">
+    <h2 class="sa-card-title px-6 pt-5" id="<%= token.name %>"><%= label_for.call(token) %></h2>
+    <p class="sa-card-description px-6"><%= t("super_admin.access_token.hints.#{page.resource_name}", default: t('super_admin.access_token.hints.default')) %></p>
+    <div class="sa-card-content">
+      <% if token.data.present? %>
+        <%= render 'super_admin/application/secret_value', value: token.data.token, label: label_for.call(token) %>
+      <% else %>
+        <p class="text-sm text-n-slate-11"><%= t('super_admin.access_token.none') %></p>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<% sections.each do |attribute| %>
+  <% list = attribute.is_a?(Administrate::Field::HasMany) %>
+  <%# Clip the table to the rounded corners, but not when a footer form is there: its search dropdown opens below the card. %>
+  <section class="sa-card mt-6 <%= 'overflow-hidden' if list && footers[attribute.attribute].blank? %>">
+    <h2 class="sa-card-title px-6 pt-5" id="<%= attribute.name %>"><%= label_for.call(attribute) %></h2>
+    <% description = t("super_admin.show.sections.#{page.resource_name}.#{attribute.name}", default: '') %>
+    <% if description.present? %>
+      <p class="sa-card-description px-6"><%= description %></p>
+    <% end %>
+    <% if list && attribute.data.blank? %>
+      <p class="px-6 pb-5 pt-2 text-sm text-n-slate-11"><%= t('super_admin.show.empty_list') %></p>
+    <% else %>
+      <div class="<%= list ? 'mt-4 overflow-x-auto border-t border-n-strong' : 'sa-card-content' %> attribute-data attribute-data--<%= attribute.html_class %>">
+        <%= render_field attribute, page: page %>
+      </div>
+    <% end %>
+    <% if footers[attribute.attribute].present? %>
+      <div class="rounded-b-xl border-t border-n-strong bg-n-slate-2 px-6 py-5"><%= footers[attribute.attribute] %></div>
+    <% end %>
+  </section>
+<% end %>

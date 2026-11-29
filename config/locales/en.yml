@@ -613,19 +613,384 @@ en:
       subject: 'Finish setting up %{custom_domain}'
     ssl_status:
       custom_domain_not_configured: 'Custom domain is not configured'
+  # Super admin flashes after creating, saving or deleting a record (overrides the administrate gem's wording).
+  administrate:
+    controller:
+      create:
+        success: '%{resource} created.'
+      update:
+        success: '%{resource} saved.'
+      destroy:
+        success: '%{resource} deleted.'
+  # Super admin (Administrate) labels of table columns, show pages and form fields.
+  helpers:
+    label:
+      account:
+        id: 'ID'
+        name: 'Name'
+        locale: 'Language'
+        users: 'Users'
+        conversations: 'Conversations'
+        status: 'Status'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+        suspension_history: 'Suspension history'
+        account_users: 'Users'
+        custom_attributes: 'Custom attributes'
+        limits: 'Limits'
+        all_features: 'Features'
+        captain_models: 'Tuntas AI models'
+      user:
+        id: 'ID'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        name: 'Name'
+        display_name: 'Display name'
+        email: 'Email'
+        unconfirmed_email: 'Unconfirmed email'
+        accounts: 'Accounts'
+        type: 'Type'
+        password: 'Password'
+        confirmed_at: 'Confirmed at'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+        account_users: 'Accounts'
+        access_token: 'Access token'
+      platform_app:
+        id: 'ID'
+        name: 'Name'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+        access_token: 'Access token'
+      agent_bot:
+        id: 'ID'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        account: 'Account'
+        account_id: 'Account'
+        name: 'Name'
+        description: 'Description'
+        outgoing_url: 'Webhook URL'
+        access_token: 'Access token'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+      installation_config:
+        id: 'ID'
+        name: 'Name'
+        value: 'Value'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+      access_token:
+        id: 'ID'
+        owner: 'Owner'
+        token: 'Token'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+      account_user:
+        id: 'ID'
+        account: 'Account'
+        account_id: 'Account'
+        user: 'User'
+        user_id: 'User'
+        inviter: 'Invited by'
+        role: 'Role'
+        created_at: 'Created'
+        updated_at: 'Last updated'
+      platform_banner:
+        id: 'ID'
+        banner_message: 'Message'
+        banner_type: 'Type'
+        active: 'Active'
+        created_at: 'Created'
+        updated_at: 'Last updated'
   activerecord:
     attributes:
       account:
         captain_models: 'Tuntas AI models'
   super_admin:
+    layout:
+      document_title: 'Tuntas super admin'
+      skip_to_content: 'Skip to content'
+    navigation:
+      label: 'Super admin'
+      console: 'Super admin console'
+      dashboard: 'Dashboard'
+      settings: 'Settings'
+      settings_overview: 'Overview'
+      instance: 'Instance'
+      instance_health: 'Instance health'
+      push_diagnostics: 'Push diagnostics'
+      sidekiq: 'Background jobs'
+      agent_dashboard: 'Agent dashboard'
+      logout: 'Sign out'
+      version: 'Version %{version}'
+    resources:
+      accounts:
+        title: 'Accounts'
+        description: 'Each account is one company workspace with its own inboxes, agents and conversations.'
+        new: 'New account'
+        new_description: 'Create the workspace first; you add its users from the account page afterwards.'
+        empty_title: 'No accounts yet'
+        empty_body: "An account is one company's workspace in Tuntas, with its own inboxes, agents, contacts and conversations. Create one, then add its first administrator from the account page."
+      users:
+        title: 'Users'
+        description: 'Everyone who can sign in to this installation: agents, administrators and super admins.'
+        new: 'New user'
+        new_description: 'After you create the user, add them to an account from their page so they can sign in to it.'
+        empty_title: 'No users yet'
+        empty_body: 'Users are the people who sign in to Tuntas. Create one here, then add them to an account from their page.'
+      agent_bots:
+        title: 'Agent bots'
+        description: 'Bots that answer conversations through a webhook and the API.'
+        new: 'New agent bot'
+        new_description: 'Leave the account empty to offer the bot to every account on this installation.'
+        empty_title: 'No agent bots yet'
+        empty_body: "An agent bot handles conversations for you: Tuntas sends conversation events to the bot's webhook URL, and the bot replies through the API with its own access token. A bot without an account is available to every account."
+      platform_apps:
+        title: 'Platform apps'
+        description: 'API clients that manage this installation from another system through the Platform API.'
+        new: 'New platform app'
+        new_description: 'Name it after the system that will use it. Tuntas creates its access token when you save.'
+        empty_title: 'No platform apps yet'
+        empty_body_html: "A platform app is an API client for this installation's Platform API at %{api_path}. Another system, such as a provisioning script, an internal portal or a billing system, uses it to create accounts, users and agent bots in Tuntas without this console."
+        empty_token_html: 'Creating one gives you an access token. Send it in the %{header} header of every request; the app can only read and change the records it created.'
+        capabilities_title: 'What a platform app can do'
+        capabilities:
+          accounts: 'Create and update accounts'
+          users: 'Create users and their single sign-on links'
+          account_users: 'Add users to accounts'
+          agent_bots: 'Create agent bots'
+      installation_configs:
+        title: 'Installation configs'
+        description: 'Every editable setting of this installation as a raw name and value. The Settings pages cover the common ones.'
+        new: 'New config'
+        empty_title: 'No editable configs yet'
+        empty_body: 'Settings saved from the Settings pages appear here as raw values. Use those pages for the common settings.'
+      access_tokens:
+        title: 'Access tokens'
+        description: 'API tokens of users, agent bots and platform apps.'
+        empty_title: 'No access tokens yet'
+        empty_body: 'Tuntas creates a token for every user, agent bot and platform app. They appear here as soon as one exists.'
+      platform_banners:
+        title: 'Platform banners'
+        description: 'Announcements shown in the dashboard.'
+        new: 'New banner'
+        empty_title: 'No banners yet'
+        empty_body: 'Create a banner to announce maintenance, an outage or a change to every agent.'
+    index:
+      actions: 'Actions'
+      search_placeholder: 'Search %{resource}'
+      filter_label: 'Filter records'
+      filter_all: 'All records'
+      clear_filter: 'Clear filter'
+      no_results_title: 'No results for "%{term}"'
+      no_results_body: 'Check the spelling, or search by name or ID instead.'
+      no_filter_results_title: 'Nothing matches this filter'
+      no_filter_results_body: 'Pick another filter, or clear it to see every record.'
+      empty_title: 'No records yet'
+      empty_body: 'Records you create appear in this list.'
+    filters:
+      active: 'Active'
+      suspended: 'Suspended'
+      recent: 'Created in the last 30 days'
+      marked_for_deletion: 'Marked for deletion'
+      super_admin: 'Super admins'
+      confirmed: 'Confirmed'
+      unconfirmed: 'Not confirmed'
+      user: 'Users'
+      agent_bot: 'Agent bots'
+      platform_app: 'Platform apps'
+    actions:
+      edit: 'Edit'
+      delete: 'Delete'
+      confirm_delete: 'Delete this record? This cannot be undone.'
+      cancel: 'Cancel'
+      save: 'Save changes'
+      create: 'Create'
+    edit:
+      title: 'Edit %{name}'
+    show:
+      details: 'Details'
+      empty_list: 'None yet.'
+      sections:
+        account:
+          account_users: 'People who can sign in to this account, with their role.'
+          all_features: 'Features this account can use. Change them with Edit.'
+          captain_models: 'The model each Tuntas AI feature uses for this account.'
+        user:
+          account_users: 'Accounts this user belongs to, with their role in each.'
+    access_token:
+      none: 'No token yet.'
+      hints:
+        default: 'Send it in the api_access_token header of API requests. Keep it secret.'
+        platform_app: 'Send it in the api_access_token header of every Platform API request (/platform/api/v1). Anyone with this token can create and change accounts and users, so store it like a password.'
+        user: "The user's personal token for the application API (/api/v1), sent in the api_access_token header."
+        agent_bot: 'The bot sends it in the api_access_token header when it replies through the API.'
+    secret:
+      show: 'Show %{label}'
+      hide: 'Hide %{label}'
+      copy: 'Copy %{label}'
+      copied: 'Copied'
+    values:
+      boolean:
+        'yes': 'Yes'
+        'no': 'No'
+      status:
+        active: 'Active'
+        suspended: 'Suspended'
+      type:
+        none: 'Regular user'
+        SuperAdmin: 'Super admin'
+      role:
+        administrator: 'Administrator'
+        agent: 'Agent'
+      banner_type:
+        info: 'Info'
+        warning: 'Warning'
+        error: 'Error'
+    pagination:
+      label: 'Pagination'
+      position: 'Page %{page} of %{total}'
+      page: 'Page %{page}'
+      first: 'First page'
+      previous: 'Previous'
+      next: 'Next'
+      last: 'Last page'
+    flash:
+      invalid_action: 'The action could not be completed. Check that the record does not already exist, then try again.'
+      restart_required: '%{message}. Restart Tuntas web and worker processes to apply this change everywhere.'
+    dashboard:
+      title: 'Dashboard'
+      description: 'How this installation is used, at a glance.'
+      unavailable: 'Not available'
+      metrics:
+        accounts: 'Accounts'
+        users: 'Users'
+        inboxes: 'Inboxes'
+        conversations: 'Conversations'
+      chart:
+        title: 'New conversations'
+        description: 'Conversations created per day, last 30 days.'
+        aria_label: 'Conversations created per day over the last 30 days'
+        error: 'The statistics could not be loaded. Reload the page to try again.'
+    sign_in:
+      document_title: 'Sign in - Tuntas super admin'
+      title: 'Super admin sign in'
+      description: 'Manage accounts, users and instance-wide settings of this installation.'
+      email: 'Email'
+      email_placeholder: 'you@company.com'
+      password: 'Password'
+      submit: 'Sign in'
+      invalid_credentials: 'The email or password is incorrect. Check them and try again.'
+      agent_hint: 'Agent or account administrator?'
+      agent_link: 'Sign in to the dashboard'
+    account_users:
+      form:
+        title_account: 'Add a user to this account'
+        description_account: 'Search for an existing user and choose their role. Create the user under Users first if they are new.'
+        submit_account: 'Add user'
+        title_user: 'Add this user to an account'
+        description_user: 'Search for the account and choose the role this user gets there.'
+        submit_user: 'Add to account'
+    accounts:
+      seed:
+        title: 'Demo data'
+        description: 'Fill this account with sample contacts, conversations and reports for a demo. The data is created in the background.'
+        warning: 'This deletes all existing data in this account first.'
+        submit: 'Generate demo data'
+        confirm: 'Delete all data in this account and replace it with demo data?'
+      reset_cache:
+        title: 'Frontend cache'
+        description: 'Clears the cache keys in Redis that the dashboard uses for its offline data (IndexedDB). Agents get fresh data from the server on their next page load.'
+        submit: 'Reset frontend cache'
+      flash:
+        seeding: 'Demo data is being generated in the background.'
+        cache_cleared: 'Cache keys cleared'
+        deleting: 'Account deletion is in progress.'
+    settings:
+      title: 'Settings'
+      description: 'Installation details and the features available on this instance.'
+      installation_identifier: 'Installation identifier'
+      edition:
+        title: 'Edition'
+        enterprise: 'Enterprise edition: every feature is included, with no agent seat limits. Turn features on per account under Accounts.'
+        community_html: 'Community edition (%{flag} is set): premium features are turned off.'
+      help:
+        title: 'Need help?'
+        description: 'Deployment guide, known issues and bug reports live in the project repository.'
+        button: 'Report an issue'
+      features:
+        title: 'Features'
+        description: 'Features of this installation. Open one with Configure to set it up for every account.'
+        available: 'Available'
+        locked: 'Locked'
+        premium: 'Premium'
+        configure: 'Configure'
+        enterprise_only: 'Needs the Enterprise edition: remove DISABLE_ENTERPRISE from the environment and restart Tuntas.'
+      flash:
+        refreshed: 'Instance status refreshed'
+    # Settings page names come from app/helpers/super_admin/features.yml; super_admin.settings_pages translates them.
+    app_configs:
+      description: 'Settings that apply to the whole installation.'
+      descriptions:
+        general: 'Sign-ups, file uploads, webhooks and push notifications for the whole installation.'
+        captain: 'Connect Tuntas AI to an OpenAI-compatible endpoint and choose the models it uses. These settings apply to every account.'
+      saved: '%{name} settings updated successfully'
+      boolean:
+        enabled: 'Enabled'
+        disabled: 'Disabled'
+      llm:
+        test_connection: 'Test connection'
+        testing: 'Testing the connection…'
+        connected: 'Connected to %{api_base}: %{count} models. Pick the models below, then save.'
+        no_models: 'Connected to %{api_base}, but it lists no models. Type the model names below.'
+        failed: 'The connection check could not run (%{message}).'
+        session: 'HTTP %{status}; reload the page and sign in again if your session expired'
+        chat_models: 'Chat models'
+        embedding_models: 'Embedding models'
+        other_models: 'Other models'
+        current_model: '%{model} (current, not offered by this endpoint)'
+        type_model: 'Type a model name instead'
+    instance_status:
+      title: 'Instance health'
+      description: 'Versions and the state of the database and Redis behind this installation.'
+      groups:
+        application: 'Application'
+        database: 'Database'
+        redis: 'Redis'
+      metrics:
+        tuntas_version: 'Tuntas version'
+        git_sha: 'Git SHA'
+        tuntas_edition: 'Tuntas edition'
+        database_migrations: 'Database migrations'
+        postgres_alive: 'PostgreSQL connection'
+        redis_alive: 'Redis connection'
+        redis_version: 'Redis version'
+        redis_number_of_connected_clients: 'Connected clients'
+        redis_maxclients_setting: "'maxclients' setting"
+        redis_memory_used: 'Memory used'
+        redis_memory_peak: 'Peak memory'
+        redis_total_memory_available: 'Total system memory'
+        redis_maxmemory_setting: "'maxmemory' setting"
+        redis_maxmemory_policy_setting: "'maxmemory_policy' setting"
+      values:
+        connected: 'Connected'
+        not_connected: 'Not reachable'
+        migrations_completed: 'Up to date'
+        migrations_pending: 'Pending'
+        unknown: 'Unknown'
     account_features:
       label: 'Features'
       regular: 'Features'
       premium: 'Premium features'
+      enabled_count: '%{count} of %{total} on'
+      'on': 'on'
+      'off': 'off'
     account_limits:
       label: 'Limits'
       hint: 'Leave a field blank to use the installation default (unlimited unless configured).'
       defaults: 'Installation defaults'
+      placeholder: 'Installation default'
       keys:
         agents: 'Agents'
         captain_responses: 'Tuntas AI responses'
@@ -668,6 +1033,7 @@ en:
         copilot: 'Copilot'
         label_suggestion: 'Label suggestion'
         document_faq_generation: 'Document FAQ generation'
+        pdf_faq_generation: 'PDF FAQ generation'
         conversation_faq_generation: 'Conversation FAQ generation'
         conversation_faq_matching: 'Conversation FAQ matching'
         help_center_article_generation: 'Help center article generation'
@@ -682,8 +1048,55 @@ en:
       subscriptions_deleted:
         one: "Deleted %{count} subscription. The user's device will re-register on next app launch."
         other: "Deleted %{count} subscriptions. The users' devices will re-register on next app launch."
+      title: 'Push diagnostics'
+      description: "Send a test push notification to one user's registered devices to find out why notifications do not arrive. The results show the raw response from FCM, Web Push or the relay, so you can see exactly what failed."
+      user_id: 'ID %{id}'
+      accounts: 'Accounts:'
+      lookup:
+        title: 'Find the user'
+        description: 'Search by email address or user ID.'
+        label: 'Email address or user ID'
+        placeholder: 'user@example.com or 42'
+        submit: 'Look up'
+        not_found: 'No user found for "%{query}".'
+      devices:
+        title: 'Devices (%{count})'
+        warning: 'This sends a real push notification to every selected device. Use it only to diagnose a reported problem.'
+        empty: 'This user has no devices registered for push notifications.'
+        push_title: 'Notification title'
+        push_body: 'Notification text'
+        push_hint: 'The user sees this text as a real notification on their device.'
+        select_all: 'Select all devices'
+        select: 'Select subscription %{id}'
+        send: 'Send test push'
+        delete: 'Delete selected'
+        delete_confirm: "Delete the selected subscriptions? The user won't receive pushes on those devices until their app registers again."
+      columns:
+        id: 'ID'
+        subscription: 'Subscription'
+        type: 'Type'
+        device: 'Device or endpoint'
+        token: 'Push token'
+        details: 'Device details'
+        status: 'Status'
+        created: 'Created'
+        updated: 'Last updated'
+      results:
+        title: 'Results'
+        statuses:
+          success: 'Delivered'
+          failure: 'Failed'
+          skipped: 'Skipped'
     users:
       resend_confirmation:
         button: 'Resend confirmation email'
         sent: 'Confirmation email sent.'
         already_confirmed: 'User is already confirmed.'
+      mfa:
+        label: 'MFA'
+        enabled: 'Enabled'
+        disabled: 'Disabled'
+      impersonate:
+        title: 'Sign in as this user'
+        description: 'Opens the dashboard as %{name} in a new tab. Everything you do there is recorded as their action.'
+        button: 'Impersonate user'

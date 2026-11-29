@@ -1,179 +1,184 @@
-<% content_for(:title) do %>Push Diagnostics<% end %>
+<% content_for(:title) { t('super_admin.push_diagnostics.title') } %>
 
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title" id="page-title">Push Diagnostics</h1>
-</header>
+<%= render layout: 'super_admin/application/page_header', locals: { title: t('super_admin.push_diagnostics.title'),
+                                                                    description: t('super_admin.push_diagnostics.description') } do %>
+<% end %>
 
-<section class="main-content__body">
-  <p class="text-sm text-slate-600 mb-6">
-    Send a test push notification to a specific user's registered devices to diagnose delivery issues.
-    Results show the raw FCM / Web Push / relay response so you can see exactly what failed.
-  </p>
-
-  <div class="mb-8">
-    <h2 class="text-base font-semibold mb-2">1. Look up user</h2>
-    <%= form_with url: super_admin_push_diagnostics_path, method: :get, local: true, class: 'flex gap-2 items-center' do |f| %>
-      <%= f.text_field :user_query,
-                       value: @query,
-                       placeholder: 'user@example.com or numeric user ID',
-                       class: 'border border-slate-100 p-1.5 rounded-md w-80' %>
-      <%= f.submit 'Look up', class: 'border border-slate-200 bg-slate-50 px-3 py-1.5 rounded-md cursor-pointer' %>
-    <% end %>
-    <% if @query.present? && @user.nil? %>
-      <p class="text-sm text-red-600 mt-2">No user found for "<%= @query %>".</p>
-    <% end %>
-  </div>
-
-  <% if @user %>
-    <div class="mb-6 border border-slate-100 rounded-md p-4 bg-slate-25">
-      <p class="text-sm">
-        <strong><%= @user.name %></strong>
-        &middot; <%= @user.email %>
-        &middot; ID <%= @user.id %>
-      </p>
-      <% if @user.accounts.any? %>
-        <p class="text-xs text-slate-500 mt-1">
-          Accounts:
-          <% @user.accounts.each_with_index do |account, index| %>
-            <%= ', ' if index.positive? %>
-            <%= account.name %> (ID <%= account.id %>)
-          <% end %>
+<div class="space-y-6">
+  <section class="sa-card" aria-labelledby="push-lookup-title">
+    <div class="px-6 py-5">
+      <h2 id="push-lookup-title" class="sa-card-title"><%= t('super_admin.push_diagnostics.lookup.title') %></h2>
+      <p class="sa-card-description"><%= t('super_admin.push_diagnostics.lookup.description') %></p>
+      <%= form_with url: super_admin_push_diagnostics_path, method: :get, local: true, class: 'mt-4 flex flex-wrap items-center gap-2' do |f| %>
+        <%= f.label :user_query, t('super_admin.push_diagnostics.lookup.label'), class: 'sr-only' %>
+        <div class="relative w-full max-w-sm">
+          <span class="i-lucide-search pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-n-slate-10" aria-hidden="true"></span>
+          <%= f.text_field :user_query, value: @query, placeholder: t('super_admin.push_diagnostics.lookup.placeholder'), class: 'pl-9' %>
+        </div>
+        <%= f.button t('super_admin.push_diagnostics.lookup.submit'), type: 'submit', name: nil, class: 'sa-btn sa-btn-outline' %>
+      <% end %>
+      <% if @query.present? && @user.nil? %>
+        <p class="mt-3 flex items-center gap-1.5 text-sm text-n-ruby-11">
+          <span class="i-lucide-circle-alert size-4 shrink-0" aria-hidden="true"></span>
+          <%= t('super_admin.push_diagnostics.lookup.not_found', query: @query) %>
         </p>
       <% end %>
     </div>
 
-    <div class="mb-8">
-      <h2 class="text-base font-semibold mb-2">2. Select subscriptions (<%= @subscriptions.count %>)</h2>
-      <p class="text-xs text-amber-700 mb-3">
-        ⚠️ This sends a real push to every selected device. Use only when diagnosing a reported issue.
-      </p>
+    <% if @user %>
+      <div class="flex flex-wrap items-center gap-3 rounded-b-xl border-t border-n-strong bg-n-slate-2 px-6 py-4">
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-n-slate-4 text-sm font-semibold text-n-slate-12" aria-hidden="true">
+          <%= @user.name.to_s.strip.first&.upcase %>
+        </span>
+        <div class="min-w-0">
+          <p class="text-sm">
+            <%= link_to @user.name, super_admin_user_path(@user), class: 'font-medium text-n-slate-12' %>
+            <span class="text-n-slate-11">· <%= @user.email %> · <%= t('super_admin.push_diagnostics.user_id', id: @user.id) %></span>
+          </p>
+          <% if @user.accounts.any? %>
+            <p class="mt-0.5 text-[13px] text-n-slate-11">
+              <%= t('super_admin.push_diagnostics.accounts') %>
+              <%= safe_join(@user.accounts.map { |account| "#{account.name} (#{t('super_admin.push_diagnostics.user_id', id: account.id)})" }, ', ') %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+
+  <% if @user %>
+    <section class="sa-card overflow-hidden" aria-labelledby="push-devices-title">
+      <div class="px-6 pt-5">
+        <h2 id="push-devices-title" class="sa-card-title"><%= t('super_admin.push_diagnostics.devices.title', count: @subscriptions.count) %></h2>
+        <% if @subscriptions.any? %>
+          <p class="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-n-amber-12">
+            <span class="i-lucide-triangle-alert mt-0.5 size-3.5 shrink-0 text-n-amber-11" aria-hidden="true"></span>
+            <%= t('super_admin.push_diagnostics.devices.warning') %>
+          </p>
+        <% end %>
+      </div>
 
       <% if @subscriptions.empty? %>
-        <p class="text-sm text-slate-600">This user has no push subscriptions registered.</p>
+        <p class="px-6 pb-6 pt-3 text-sm text-n-slate-11"><%= t('super_admin.push_diagnostics.devices.empty') %></p>
       <% else %>
         <%= form_with url: super_admin_push_diagnostics_path, method: :post, local: true do |f| %>
           <%= f.hidden_field :user_id, value: @user.id %>
-          <div class="mb-4 max-w-2xl">
-            <div class="mb-3">
-              <%= label_tag :push_title, 'Title', class: 'block text-xs font-medium text-slate-600 mb-1' %>
-              <%= text_field_tag :push_title,
-                                  params[:push_title].presence || Notification::PushTestService.default_title,
-                                  class: 'border border-slate-100 p-1.5 rounded-md w-full text-sm' %>
+          <div class="grid gap-4 px-6 pb-5 pt-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+              <%= label_tag :push_title, t('super_admin.push_diagnostics.devices.push_title') %>
+              <%= text_field_tag :push_title, params[:push_title].presence || Notification::PushTestService.default_title %>
             </div>
-            <div>
-              <%= label_tag :push_body, 'Body', class: 'block text-xs font-medium text-slate-600 mb-1' %>
-              <%= text_area_tag :push_body,
-                                 params[:push_body].presence || Notification::PushTestService.default_body,
-                                 rows: 2,
-                                 class: 'border border-slate-100 p-1.5 rounded-md w-full text-sm' %>
+            <div class="space-y-1.5">
+              <%= label_tag :push_body, t('super_admin.push_diagnostics.devices.push_body') %>
+              <%= text_area_tag :push_body, params[:push_body].presence || Notification::PushTestService.default_body, rows: 2, class: 'min-h-9' %>
             </div>
-            <p class="text-xs text-slate-400 mt-1">Customers will see this text as a real push notification on their device.</p>
+            <p class="text-[13px] leading-5 text-n-slate-11 sm:col-span-2"><%= t('super_admin.push_diagnostics.devices.push_hint') %></p>
           </div>
-          <table class="w-full text-sm border border-slate-100 rounded-md">
-            <thead class="text-left text-xs text-slate-500 bg-slate-25">
+          <div class="overflow-x-auto border-t border-n-strong">
+            <table class="sa-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="w-10">
+                    <input type="checkbox" id="toggle-all" aria-label="<%= t('super_admin.push_diagnostics.devices.select_all') %>">
+                  </th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.id') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.type') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.device') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.token') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.details') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.created') %></th>
+                  <th scope="col"><%= t('super_admin.push_diagnostics.columns.updated') %></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @subscriptions.each do |sub| %>
+                  <% attrs = (sub.subscription_attributes || {}).stringify_keys %>
+                  <% if sub.browser_push? %>
+                    <% endpoint = attrs['endpoint'].to_s %>
+                    <% host = (begin; URI.parse(endpoint).host; rescue URI::InvalidURIError; nil; end) %>
+                    <% device_display = host.presence || endpoint.presence || '—' %>
+                    <% token_display = endpoint.present? ? "…#{endpoint.last(6)}" : '—' %>
+                  <% else %>
+                    <% device_display = attrs['device_id'].present? ? "…#{attrs['device_id'].to_s.last(6)}" : '—' %>
+                    <% token_display = attrs['push_token'].present? ? "…#{attrs['push_token'].to_s.last(6)}" : '—' %>
+                  <% end %>
+                  <% extra_attrs = attrs.except('endpoint', 'p256dh', 'auth', 'push_token', 'device_id') %>
+                  <tr>
+                    <td>
+                      <%= check_box_tag 'subscription_ids[]', sub.id, false, class: 'subscription-checkbox', id: "subscription_#{sub.id}",
+                                                                             aria: { label: t('super_admin.push_diagnostics.devices.select', id: sub.id) } %>
+                    </td>
+                    <td class="font-mono text-[13px]"><%= sub.id %></td>
+                    <td><span class="sa-badge"><%= sub.subscription_type %></span></td>
+                    <td class="break-all font-mono text-xs"><%= device_display %></td>
+                    <td class="break-all font-mono text-xs"><%= token_display %></td>
+                    <td class="text-xs">
+                      <% if extra_attrs.present? %>
+                        <% extra_attrs.each do |k, v| %>
+                          <div><span class="text-n-slate-11"><%= k %>:</span> <span class="font-mono"><%= v.to_s.truncate(40) %></span></div>
+                        <% end %>
+                      <% else %>
+                        <span class="text-n-slate-10">—</span>
+                      <% end %>
+                    </td>
+                    <td class="whitespace-nowrap font-mono text-xs"><time datetime="<%= sub.created_at.iso8601 %>"><%= sub.created_at.strftime('%Y-%m-%d %H:%M') %></time></td>
+                    <td class="whitespace-nowrap font-mono text-xs"><time datetime="<%= sub.updated_at.iso8601 %>"><%= sub.updated_at.strftime('%Y-%m-%d %H:%M') %></time></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+          <div class="sa-card-footer justify-between">
+            <%= submit_tag t('super_admin.push_diagnostics.devices.delete'),
+                           formaction: destroy_subscriptions_super_admin_push_diagnostics_path,
+                           formmethod: 'post',
+                           data: { confirm: t('super_admin.push_diagnostics.devices.delete_confirm') },
+                           class: 'sa-btn sa-btn-destructive-outline' %>
+            <%= f.submit t('super_admin.push_diagnostics.devices.send'), class: 'sa-btn sa-btn-primary' %>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+
+    <% if @results.present? %>
+      <section class="sa-card overflow-hidden" aria-labelledby="push-results-title">
+        <h2 id="push-results-title" class="sa-card-title px-6 pt-5"><%= t('super_admin.push_diagnostics.results.title') %></h2>
+        <div class="mt-4 overflow-x-auto border-t border-n-strong">
+          <table class="sa-table">
+            <thead>
               <tr>
-                <th class="px-3 py-2 align-middle first:!pl-4 last:!pr-4"><input type="checkbox" id="toggle-all"></th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">ID</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Type</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Device / endpoint</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Push token</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Device details</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Created</th>
-                <th class="px-3 py-2 first:!pl-4 last:!pr-4">Last updated</th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.subscription') %></th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.type') %></th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.device') %></th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.token') %></th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.status') %></th>
+                <th scope="col"><%= t('super_admin.push_diagnostics.columns.details') %></th>
               </tr>
             </thead>
             <tbody>
-              <% @subscriptions.each do |sub| %>
-                <% attrs = (sub.subscription_attributes || {}).stringify_keys %>
-                <% if sub.browser_push? %>
-                  <% endpoint = attrs['endpoint'].to_s %>
-                  <% host = (begin; URI.parse(endpoint).host; rescue URI::InvalidURIError; nil; end) %>
-                  <% device_display = host.presence || endpoint.presence || '—' %>
-                  <% token_display = endpoint.present? ? "…#{endpoint.last(6)}" : '—' %>
-                <% else %>
-                  <% device_display = attrs['device_id'].present? ? "…#{attrs['device_id'].to_s.last(6)}" : '—' %>
-                  <% token_display = attrs['push_token'].present? ? "…#{attrs['push_token'].to_s.last(6)}" : '—' %>
-                <% end %>
-                <% extra_attrs = attrs.except('endpoint', 'p256dh', 'auth', 'push_token', 'device_id') %>
-                <tr class="border-t border-slate-100 align-middle">
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4">
-                    <%= check_box_tag 'subscription_ids[]', sub.id, false, class: 'subscription-checkbox' %>
+              <% @results.each do |r| %>
+                <% dot = { success: 'sa-dot-success', failure: 'sa-dot-danger' }[r[:status]] %>
+                <tr class="align-top">
+                  <td class="font-mono text-[13px]"><%= r[:id] %></td>
+                  <td><%= r[:type] %></td>
+                  <td class="break-all font-mono text-xs"><%= r[:device] %></td>
+                  <td class="break-all font-mono text-xs"><%= r[:token_tail] %></td>
+                  <td>
+                    <span class="sa-badge">
+                      <span class="sa-badge-dot <%= dot %>" aria-hidden="true"></span>
+                      <%= t("super_admin.push_diagnostics.results.statuses.#{r[:status]}", default: r[:status].to_s) %>
+                    </span>
                   </td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4"><%= sub.id %></td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4"><%= sub.subscription_type %></td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4 font-mono text-xs break-all"><%= device_display %></td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4 font-mono text-xs break-all"><%= token_display %></td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4 text-xs align-top">
-                    <% if extra_attrs.present? %>
-                      <% extra_attrs.each do |k, v| %>
-                        <div><span class="text-slate-500"><%= k %>:</span> <span class="font-mono"><%= v.to_s.truncate(40) %></span></div>
-                      <% end %>
-                    <% else %>
-                      <span class="text-slate-400">—</span>
-                    <% end %>
-                  </td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4 whitespace-nowrap"><%= sub.created_at.strftime('%Y-%m-%d %H:%M') %></td>
-                  <td class="px-3 py-2 first:!pl-4 last:!pr-4 whitespace-nowrap">
-                    <%= sub.updated_at.strftime('%Y-%m-%d %H:%M') %>
-                    <span class="text-xs text-slate-400">(<%= time_ago_in_words(sub.updated_at) %> ago)</span>
-                  </td>
+                  <td class="whitespace-pre-wrap break-all font-mono text-xs"><%= r[:message] %></td>
                 </tr>
               <% end %>
             </tbody>
           </table>
-          <div class="mt-4 flex gap-2">
-            <%= f.submit 'Send Test Push to Selected',
-                         class: 'border border-slate-200 bg-slate-50 px-3 py-1.5 rounded-md cursor-pointer font-medium' %>
-            <%= submit_tag 'Delete Selected Subscriptions',
-                           formaction: destroy_subscriptions_super_admin_push_diagnostics_path,
-                           formmethod: 'post',
-                           data: { confirm: "Delete the selected subscription(s)? The user won't receive pushes on those devices until their app re-registers." },
-                           class: 'border border-red-200 bg-red-50 text-red-700 px-3 py-1.5 rounded-md cursor-pointer font-medium' %>
-          </div>
-        <% end %>
-      <% end %>
-    </div>
-
-    <% if @results.present? %>
-      <div class="mb-8">
-        <h2 class="text-base font-semibold mb-2">3. Results</h2>
-        <table class="w-full text-sm border border-slate-100 rounded-md">
-          <thead class="text-left text-xs text-slate-500 bg-slate-25">
-            <tr>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Sub ID</th>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Type</th>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Device</th>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Push token</th>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Status</th>
-              <th class="px-3 py-2 first:!pl-4 last:!pr-4">Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @results.each do |r| %>
-              <tr class="border-t border-slate-100 align-top">
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4"><%= r[:id] %></td>
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4"><%= r[:type] %></td>
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4 font-mono text-xs break-all"><%= r[:device] %></td>
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4 font-mono text-xs break-all"><%= r[:token_tail] %></td>
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4">
-                  <%
-                    color = {
-                      success: 'bg-green-100 text-green-800',
-                      failure: 'bg-red-100 text-red-800',
-                      skipped: 'bg-slate-100 text-slate-600'
-                    }[r[:status]]
-                  %>
-                  <span class="px-2 py-0.5 rounded-full text-xs <%= color %>"><%= r[:status] %></span>
-                </td>
-                <td class="px-3 py-2 first:!pl-4 last:!pr-4 font-mono text-xs break-all whitespace-pre-wrap"><%= r[:message] %></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
+        </div>
+      </section>
     <% end %>
   <% end %>
-</section>
+</div>
 
 <% content_for :javascript do %>
   <script>

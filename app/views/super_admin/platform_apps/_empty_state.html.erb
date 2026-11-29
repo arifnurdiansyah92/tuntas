@@ -1,0 +1,40 @@
+<%# Platform apps index without any app: what a platform app is, what creating one gives you, and the way to create one.
+    locals: page, search_term, new_label, can_create %>
+<% if search_term.present? %>
+  <%= render partial: 'super_admin/application/empty_state', locals: local_assigns %>
+<% else %>
+  <div class="mx-auto flex max-w-2xl flex-col items-center px-6 py-14 text-center">
+    <span class="mb-4 grid size-11 place-items-center rounded-xl border border-n-strong bg-n-solid-1 shadow-sm" aria-hidden="true">
+      <span class="i-lucide-blocks size-5 text-n-slate-11"></span>
+    </span>
+    <h2 class="text-base font-semibold text-n-slate-12"><%= t('super_admin.resources.platform_apps.empty_title') %></h2>
+    <p class="mt-2 text-sm leading-6 text-n-slate-11">
+      <%= t('super_admin.resources.platform_apps.empty_body_html', api_path: tag.code('/platform/api/v1', class: 'sa-code')) %>
+    </p>
+    <p class="mt-2 text-sm leading-6 text-n-slate-11">
+      <%= t('super_admin.resources.platform_apps.empty_token_html', header: tag.code('api_access_token', class: 'sa-code')) %>
+    </p>
+
+    <div class="mt-6 w-full rounded-lg border border-n-strong bg-n-slate-2 text-left">
+      <p class="border-b border-n-strong px-4 py-2.5 text-[13px] font-medium text-n-slate-12"><%= t('super_admin.resources.platform_apps.capabilities_title') %></p>
+      <ul class="divide-y divide-n-weak">
+        <% [%w[accounts POST /platform/api/v1/accounts],
+            %w[users POST /platform/api/v1/users],
+            ['account_users', 'POST', '/platform/api/v1/accounts/{id}/account_users'],
+            %w[agent_bots POST /platform/api/v1/agent_bots]].each do |capability, verb, path| %>
+          <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
+            <span class="text-sm text-n-slate-12"><%= t("super_admin.resources.platform_apps.capabilities.#{capability}") %></span>
+            <code class="font-mono text-xs text-n-slate-11"><%= verb %> <%= path %></code>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <% if can_create %>
+      <%= link_to [:new, namespace, page.resource_path.to_sym], class: 'sa-btn sa-btn-primary mt-6' do %>
+        <span class="i-lucide-plus size-4" aria-hidden="true"></span>
+        <%= new_label %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

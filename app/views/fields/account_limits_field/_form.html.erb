@@ -2,13 +2,15 @@
   <%= f.label field.attribute, t('super_admin.account_limits.label') %>
 </div>
 
-<div class="field-unit__field space-y-3">
-  <% AccountLimitsField::LIMIT_KEYS.each do |key| %>
-    <div>
-      <%= label_tag "account_limits_#{key}", t("super_admin.account_limits.keys.#{key}"), class: 'font-normal' %>
-      <%= number_field_tag "account[limits][#{key}]", field.value_for(key), id: "account_limits_#{key}", min: 0,
-                           class: 'mt-1 rounded border border-n-weak bg-white p-2' %>
-    </div>
-  <% end %>
-  <p class="text-xs text-n-slate-11"><%= t('super_admin.account_limits.hint') %></p>
+<div class="field-unit__field space-y-2">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <% AccountLimitsField::LIMIT_KEYS.each do |key| %>
+      <div class="space-y-1.5">
+        <%= label_tag "account_limits_#{key}", t("super_admin.account_limits.keys.#{key}"), class: 'font-normal text-n-slate-11' %>
+        <%= number_field_tag "account[limits][#{key}]", field.value_for(key), id: "account_limits_#{key}", min: 0,
+                             placeholder: t('super_admin.account_limits.placeholder') %>
+      </div>
+    <% end %>
+  </div>
+  <p class="text-[13px] leading-5 text-n-slate-11"><%= t('super_admin.account_limits.hint') %></p>
 </div>

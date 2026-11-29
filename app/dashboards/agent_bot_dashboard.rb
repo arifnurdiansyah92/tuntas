@@ -72,10 +72,8 @@ class AgentBotDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how agent bots are displayed
-  # across all pages of the admin dashboard.
-  #
-  # def display_resource(agent_bot)
-  #   "AgentBot ##{agent_bot.id}"
-  # end
+  # How agent bots are named across the super admin (page titles, links).
+  def display_resource(agent_bot)
+    "##{agent_bot.id} #{agent_bot.name}".strip
+  end
 end

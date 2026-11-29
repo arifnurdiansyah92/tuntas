@@ -1,7 +1,24 @@
 <%# Tests the API key and endpoint typed above (saved or not) and fills the model dropdowns below. %>
+<%
+  messages = {
+    testing: t('super_admin.app_configs.llm.testing'),
+    connected: t('super_admin.app_configs.llm.connected'),
+    no_models: t('super_admin.app_configs.llm.no_models'),
+    failed: t('super_admin.app_configs.llm.failed'),
+    session: t('super_admin.app_configs.llm.session'),
+    chat_models: t('super_admin.app_configs.llm.chat_models'),
+    embedding_models: t('super_admin.app_configs.llm.embedding_models'),
+    other_models: t('super_admin.app_configs.llm.other_models'),
+    current_model: t('super_admin.app_configs.llm.current_model')
+  }
+%>
 <div class="mt-4 flex flex-wrap items-center gap-3">
-  <button type="button" data-llm-check data-url="<%= super_admin_llm_connection_check_path %>">Test connection</button>
-  <span class="text-xs" data-llm-check-status role="status" aria-live="polite"></span>
+  <button type="button" class="sa-btn sa-btn-outline" data-llm-check data-url="<%= super_admin_llm_connection_check_path %>" data-messages="<%= messages.to_json %>">
+    <span class="i-lucide-plug size-4" aria-hidden="true" data-llm-check-icon></span>
+    <span class="i-lucide-loader-circle hidden size-4 animate-spin" aria-hidden="true" data-llm-check-spinner></span>
+    <%= t('super_admin.app_configs.llm.test_connection') %>
+  </button>
+  <span class="text-[13px] leading-5" data-llm-check-status role="status" aria-live="polite"></span>
 </div>
 
 <% content_for :javascript do %>
@@ -11,6 +28,9 @@
     if (!button) return;
 
     const status = document.querySelector('[data-llm-check-status]');
+    const messages = JSON.parse(button.dataset.messages);
+    const message = (key, values = {}) => Object.entries(values)
+      .reduce((text, [name, value]) => text.replaceAll(`%{${name}}`, value), messages[key]);
     // By name: form_with ids differ between field types (secret fields set their own).
     const valueOf = key => document.querySelector(`[name="app_config[${key}]"]`)?.value || '';
     const show = (element, visible) => { element.style.display = visible ? '' : 'none'; };
@@ -18,8 +38,14 @@
 
     const setStatus = (text, tone) => {
       status.textContent = text;
-      status.classList.remove('text-n-teal-10', 'text-n-ruby-11', 'text-n-slate-11');
-      status.classList.add({ ok: 'text-n-teal-10', error: 'text-n-ruby-11' }[tone] || 'text-n-slate-11');
+      status.classList.remove('text-n-teal-11', 'text-n-ruby-11', 'text-n-slate-11');
+      status.classList.add({ ok: 'text-n-teal-11', error: 'text-n-ruby-11' }[tone] || 'text-n-slate-11');
+    };
+
+    const setBusy = busy => {
+      button.disabled = busy;
+      button.querySelector('[data-llm-check-icon]').classList.toggle('hidden', busy);
+      button.querySelector('[data-llm-check-spinner]').classList.toggle('hidden', !busy);
     };
 
     const addGroup = (select, label, ids) => {
@@ -34,17 +60,17 @@
       const input = picker.querySelector('input');
       const select = picker.querySelector('select');
       const manual = picker.querySelector('[data-llm-model-manual]');
-      const label = picker.closest('.flex')?.querySelector('label');
+      const label = picker.closest('[data-config-field]')?.querySelector('label');
       const current = input.value.trim();
       const embeddings = models.filter(isEmbedding);
       const others = models.filter(id => !isEmbedding(id));
       const groups = picker.dataset.embedding === 'true'
-        ? [['Embedding models', embeddings], ['Other models', others]]
-        : [['Chat models', others], ['Embedding models', embeddings]];
+        ? [[messages.embedding_models, embeddings], [messages.other_models, others]]
+        : [[messages.chat_models, others], [messages.embedding_models, embeddings]];
 
       select.replaceChildren(new Option(picker.dataset.defaultLabel, ''));
       if (current && !models.includes(current)) {
-        select.append(new Option(`${current} (current, not offered by this endpoint)`, current));
+        select.append(new Option(message('current_model', { model: current }), current));
       }
       groups.forEach(([groupLabel, ids]) => addGroup(select, groupLabel, ids));
       select.value = current;
@@ -64,8 +90,8 @@
     };
 
     button.addEventListener('click', async () => {
-      button.disabled = true;
-      setStatus('Testing the connection…');
+      setBusy(true);
+      setStatus(messages.testing);
       try {
         const response = await fetch(button.dataset.url, {
           method: 'POST',
@@ -80,21 +106,21 @@
           }),
         });
         if (!(response.headers.get('content-type') || '').includes('json')) {
-          throw new Error(`HTTP ${response.status}; reload the page and sign in again if your session expired`);
+          throw new Error(message('session', { status: response.status }));
         }
         const result = await response.json();
         if (!result.ok) {
           setStatus(result.error, 'error');
         } else if (!result.models.length) {
-          setStatus(`Connected to ${result.api_base}, but it lists no models. Type the model names below.`, 'ok');
+          setStatus(message('no_models', { api_base: result.api_base }), 'ok');
         } else {
           document.querySelectorAll('[data-llm-model-picker]').forEach(picker => fillPicker(picker, result.models));
-          setStatus(`Connected to ${result.api_base}: ${result.models.length} models. Pick the models below, then Submit.`, 'ok');
+          setStatus(message('connected', { api_base: result.api_base, count: result.models.length }), 'ok');
         }
       } catch (error) {
-        setStatus(`The connection check could not run (${error.message}).`, 'error');
+        setStatus(message('failed', { message: error.message }), 'error');
       } finally {
-        button.disabled = false;
+        setBusy(false);
       }
     });
   });

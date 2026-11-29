@@ -3,6 +3,7 @@
 
 This partial is used on the `index` and `show` pages
 to display a collection of resources in an HTML table.
+Users are linked as `User` (`becomes`), so super admins (an STI subclass) get the users routes too.
 
 ## Local variables:
 
@@ -18,76 +19,72 @@ to display a collection of resources in an HTML table.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Collection
 %>
 
-<table aria-labelledby="<%= table_title %>">
+<%
+  resource_name = collection_presenter.resource_name
+  header_class = local_assigns.fetch(:resource_class) { resource_name.classify.constantize }
+  can_edit = existing_action?(resource_name, :edit)
+  can_destroy = existing_action?(resource_name, :destroy)
+%>
+
+<table class="sa-table" aria-labelledby="<%= table_title %>">
   <thead>
     <tr>
       <% collection_presenter.attribute_types.each do |attr_name, attr_type| %>
-        <th class="cell-label
-        cell-label--<%= attr_type.html_class %>
-        cell-label--<%= collection_presenter.ordered_html_class(attr_name) %>"
-        scope="col"
-        role="columnheader"
-        aria-sort="<%= sort_order(collection_presenter.ordered_html_class(attr_name)) %>">
-        <%= link_to(sanitized_order_params(page, collection_field_name).merge(
-          collection_presenter.order_params_for(attr_name, key: collection_field_name)
-        )) do %>
-        <%= t(
-          "helpers.label.#{collection_presenter.resource_name}.#{attr_name}",
-          default: attr_name.to_s,
-        ).titleize %>
-            <% if collection_presenter.ordered_by?(attr_name) %>
-              <span class="cell-label__sort-indicator cell-label__sort-indicator--<%= collection_presenter.ordered_html_class(attr_name) %>">
-                <svg aria-hidden="true">
-                  <use xlink:href="#icon-up-caret" />
-                </svg>
-              </span>
+        <% label = t("helpers.label.#{resource_name}.#{attr_name}", default: header_class.human_attribute_name(attr_name)) %>
+        <% direction = collection_presenter.ordered_html_class(attr_name) %>
+        <th class="cell-label cell-label--<%= attr_type.html_class %> cell-label--<%= direction %>"
+            scope="col"
+            aria-sort="<%= sort_order(direction) %>">
+          <% if attr_type.html_class == 'avatar-field' %>
+            <span class="sr-only"><%= label %></span>
+          <% else %>
+            <%= link_to(sanitized_order_params(page, collection_field_name).merge(
+                          collection_presenter.order_params_for(attr_name, key: collection_field_name)
+                        ), class: 'sa-sort-link') do %>
+              <%= label %>
+              <% if collection_presenter.ordered_by?(attr_name) %>
+                <span class="<%= direction == 'asc' ? 'i-lucide-arrow-up' : 'i-lucide-arrow-down' %> size-3.5" aria-hidden="true"></span>
+              <% end %>
             <% end %>
           <% end %>
         </th>
       <% end %>
-      <% [existing_action?(collection_presenter.resource_name, :edit),
-          existing_action?(collection_presenter.resource_name, :destroy)].count(true).times do %>
-        <th scope="col"></th>
+      <% if can_edit || can_destroy %>
+        <th scope="col"><span class="sr-only"><%= t('super_admin.index.actions') %></span></th>
       <% end %>
     </tr>
   </thead>
 
   <tbody>
     <% resources.each do |resource| %>
-      <tr class="js-table-row"
-          tabindex="0"
-          <% if existing_action? collection_presenter.resource_name, :show %>
-            <%= %(role=link data-url=#{polymorphic_path([namespace, resource])}) %>
-          <% end %>
-          >
+      <% record = resource.is_a?(User) ? resource.becomes(User) : resource %>
+      <% show_path = polymorphic_path([namespace, record]) if existing_action?(resource_name, :show) %>
+      <tr class="js-table-row" <% if show_path %>tabindex="0" role="link" data-url="<%= show_path %>"<% end %>>
         <% collection_presenter.attributes_for(resource).each do |attribute| %>
           <td class="cell-data cell-data--<%= attribute.html_class %>">
-            <% if authorized_action? resource, :show -%>
-              <a href="<%= polymorphic_path([namespace, resource]) -%>"
-                 class="action-show"
-                 >
-                <%= render_field attribute %>
-              </a>
+            <% if show_path && authorized_action?(resource, :show) -%>
+              <a href="<%= show_path %>" class="action-show" tabindex="-1"><%= render_field attribute %></a>
+            <% else -%>
+              <%= render_field attribute %>
             <% end -%>
           </td>
         <% end %>
 
-        <% if existing_action? collection_presenter.resource_name, :edit %>
-          <td><%= link_to(
-            t("administrate.actions.edit"),
-            [:edit, namespace, resource],
-            class: "action-edit",
-          ) if authorized_action? resource, :edit%></td>
-        <% end %>
-
-        <% if existing_action? collection_presenter.resource_name, :destroy %>
-          <td><%= link_to(
-            t("administrate.actions.destroy"),
-            [namespace, resource],
-            class: "text-color-red",
-            method: :delete,
-            data: { confirm: t("administrate.actions.confirm") }
-          ) if authorized_action? resource, :destroy %></td>
+        <% if can_edit || can_destroy %>
+          <td class="whitespace-nowrap text-right">
+            <div class="inline-flex items-center gap-1">
+              <% if can_edit && authorized_action?(resource, :edit) %>
+                <%= link_to t('super_admin.actions.edit'), [:edit, namespace, record], class: 'sa-btn sa-btn-ghost sa-btn-sm action-edit' %>
+              <% end %>
+              <% if can_destroy && authorized_action?(resource, :destroy) %>
+                <%= link_to t('super_admin.actions.delete'),
+                            [namespace, record],
+                            class: 'sa-btn sa-btn-ghost sa-btn-sm text-n-ruby-11 hover:bg-n-ruby-2',
+                            method: :delete,
+                            data: { confirm: t('super_admin.actions.confirm_delete') } %>
+              <% end %>
+            </div>
+          </td>
         <% end %>
       </tr>
     <% end %>

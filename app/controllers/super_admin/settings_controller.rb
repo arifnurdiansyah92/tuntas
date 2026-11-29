@@ -3,8 +3,6 @@ class SuperAdmin::SettingsController < SuperAdmin::ApplicationController
 
   def refresh
     Internal::CheckNewVersionsJob.perform_now
-    # rubocop:disable Rails/I18nLocaleTexts
-    redirect_to super_admin_settings_path, notice: 'Instance status refreshed'
-    # rubocop:enable Rails/I18nLocaleTexts
+    redirect_to super_admin_settings_path, notice: I18n.t('super_admin.settings.flash.refreshed')
   end
 end

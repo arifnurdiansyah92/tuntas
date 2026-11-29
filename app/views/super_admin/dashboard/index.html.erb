@@ -1,5 +1,28 @@
-<% content_for(:title) do %>
-  Admin Dashboard
+<% content_for(:title) { t('super_admin.dashboard.title') } %>
+
+<%= render layout: 'super_admin/application/page_header', locals: { title: t('super_admin.dashboard.title'),
+                                                                    description: t('super_admin.dashboard.description') } do %>
+  <%= link_to new_super_admin_user_path, class: 'sa-btn sa-btn-outline' do %>
+    <span class="i-lucide-user-plus size-4" aria-hidden="true"></span>
+    <%= t('super_admin.resources.users.new') %>
+  <% end %>
+  <%= link_to new_super_admin_account_path, class: 'sa-btn sa-btn-primary' do %>
+    <span class="i-lucide-plus size-4" aria-hidden="true"></span>
+    <%= t('super_admin.resources.accounts.new') %>
+  <% end %>
 <% end %>
 
-<%= render_vue_component('DashboardIndex', {}) %>
+<%= render_vue_component('DashboardIndex', {
+      locale: I18n.locale.to_s.tr('_', '-'),
+      labels: {
+        accounts: t('super_admin.dashboard.metrics.accounts'),
+        users: t('super_admin.dashboard.metrics.users'),
+        inboxes: t('super_admin.dashboard.metrics.inboxes'),
+        conversations: t('super_admin.dashboard.metrics.conversations'),
+        unavailable: t('super_admin.dashboard.unavailable'),
+        chartTitle: t('super_admin.dashboard.chart.title'),
+        chartDescription: t('super_admin.dashboard.chart.description'),
+        chartAria: t('super_admin.dashboard.chart.aria_label'),
+        error: t('super_admin.dashboard.chart.error')
+      }
+    }) %>

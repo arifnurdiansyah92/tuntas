@@ -1,0 +1,5 @@
+<% if page.current? %>
+  <span class="sa-page sa-page-current" aria-current="page"><%= page %></span>
+<% else %>
+  <%= link_to page, url, class: 'sa-page', rel: page.rel, aria: { label: t('super_admin.pagination.page', page: page) } %>
+<% end %>

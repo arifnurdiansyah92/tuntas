@@ -1,0 +1,32 @@
+<%#
+# New
+
+This view is the template for the "new resource" page.
+It displays a header, and then renders the `_form` partial
+to do the heavy lifting.
+
+## Local variables:
+
+- `page`:
+  An instance of [Administrate::Page::Form][1].
+  Contains helper methods to help display a form,
+  and knows which attributes should be displayed in the resource's form.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
+%>
+
+<%
+  copy_key = "super_admin.resources.#{page.resource_name.pluralize}"
+  # Some resources (account users) have no index page to go back to.
+  index_url = resource_index_route(page.resource_name.pluralize) if existing_action?(page.resource_name, :index)
+  title = t("#{copy_key}.new", default: t('administrate.actions.new_resource', name: page.resource_name.humanize.downcase))
+%>
+<% content_for(:title) { title } %>
+
+<div class="max-w-3xl">
+  <%= render layout: 'page_header', locals: { title: title, description: t("#{copy_key}.new_description", default: ''),
+                                              back_url: index_url, back_label: t("#{copy_key}.title", default: display_resource_name(page.resource_name)) } do %>
+  <% end %>
+
+  <%= render 'form', page: page, cancel_url: index_url || :back %>
+</div>

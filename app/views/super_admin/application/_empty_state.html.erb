@@ -1,0 +1,45 @@
+<%# What an empty index shows: why it is empty and what to do next. A resource can override this partial.
+    locals: page, search_term, new_label, can_create %>
+<%
+  resource_key = page.resource_path.pluralize
+  copy_key = "super_admin.resources.#{resource_key}"
+  icon = {
+    'accounts' => 'i-lucide-building-2',
+    'users' => 'i-lucide-users',
+    'agent_bots' => 'i-lucide-bot',
+    'installation_configs' => 'i-lucide-sliders-horizontal',
+    'access_tokens' => 'i-lucide-key-round',
+    'platform_banners' => 'i-lucide-megaphone'
+  }.fetch(resource_key, 'i-lucide-inbox')
+  filtered = search_term.to_s.end_with?(':')
+%>
+<div class="flex flex-col items-center px-6 py-14 text-center">
+  <span class="mb-4 grid size-11 place-items-center rounded-xl border border-n-strong bg-n-solid-1 shadow-sm" aria-hidden="true">
+    <span class="<%= search_term.present? ? 'i-lucide-search' : icon %> size-5 text-n-slate-11"></span>
+  </span>
+  <% if search_term.present? %>
+    <h2 class="text-base font-semibold text-n-slate-12">
+      <%= filtered ? t('super_admin.index.no_filter_results_title') : t('super_admin.index.no_results_title', term: search_term) %>
+    </h2>
+    <p class="mt-2 max-w-md text-sm leading-6 text-n-slate-11">
+      <%= filtered ? t('super_admin.index.no_filter_results_body') : t('super_admin.index.no_results_body') %>
+    </p>
+    <%= link_to clear_search_params, class: 'sa-btn sa-btn-outline mt-5' do %>
+      <span class="i-lucide-x size-4" aria-hidden="true"></span>
+      <%= filtered ? t('super_admin.index.clear_filter') : t('administrate.search.clear') %>
+    <% end %>
+  <% else %>
+    <h2 class="text-base font-semibold text-n-slate-12">
+      <%= t("#{copy_key}.empty_title", default: t('super_admin.index.empty_title')) %>
+    </h2>
+    <p class="mt-2 max-w-lg text-sm leading-6 text-n-slate-11">
+      <%= t("#{copy_key}.empty_body", default: t('super_admin.index.empty_body')) %>
+    </p>
+    <% if can_create %>
+      <%= link_to [:new, namespace, page.resource_path.to_sym], class: 'sa-btn sa-btn-primary mt-5' do %>
+        <span class="i-lucide-plus size-4" aria-hidden="true"></span>
+        <%= new_label %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

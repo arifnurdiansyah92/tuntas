@@ -1,9 +1,14 @@
-<section class="main-content__body">
- <hr/>
-  <%= form_for([:reset_cache, namespace, page.resource], method: :post, html: { class: "form" }) do |f| %>
-    <div class="form-actions">
-      <p class="pb-3">This will clear the IndexedDB cache keys from redis. <br>The next load will fetch the data from backend.</p>
-      <%= f.submit 'Reset Frontend Cache' %>
+<section class="sa-card mt-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+    <div class="min-w-0 max-w-2xl">
+      <h2 class="sa-card-title"><%= t('super_admin.accounts.reset_cache.title') %></h2>
+      <p class="sa-card-description"><%= t('super_admin.accounts.reset_cache.description') %></p>
     </div>
-  <% end %>
+    <%= form_for([:reset_cache, namespace, page.resource], method: :post, html: { class: 'shrink-0' }) do |f| %>
+      <%= f.button type: 'submit', class: 'sa-btn sa-btn-outline' do %>
+        <span class="i-lucide-refresh-cw size-4" aria-hidden="true"></span>
+        <%= t('super_admin.accounts.reset_cache.submit') %>
+      <% end %>
+    <% end %>
+  </div>
 </section>

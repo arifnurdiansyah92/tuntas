@@ -1,23 +1,45 @@
-<% content_for(:title) do %>
-  Instance Status
-<% end %>
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title" id="page-title">
-    <%= content_for(:title) %>
-  </h1>
-</header>
-<section class="main-content__body">
-  <table>
-  <tr>
-    <th>Metric</th>
-    <th>Value</th>
-  </tr>
-  <% @metrics.each do |key,value| %>
-   <tr>
-   <td> <%= key %> </td>
-   <td> <%= value %></td>
-  </tr>
-  <% end %>
-</table>
+<%# Instance health: the metrics of SuperAdmin::InstanceStatusesController, grouped into application, database and
+    Redis. Labels are translated by their parameterized name; health values show as status badges. %>
+<% content_for(:title) { t('super_admin.instance_status.title') } %>
 
-</section>
+<%= render layout: 'super_admin/application/page_header', locals: { title: t('super_admin.instance_status.title'),
+                                                                    description: t('super_admin.instance_status.description') } do %>
+<% end %>
+
+<%
+  metrics = @metrics.map { |name, value| [name.to_s.parameterize(separator: '_'), name, value] }
+  groups = metrics.group_by do |key, _name, _value|
+    if key.start_with?('redis') then 'redis'
+    elsif key.start_with?('postgres') then 'database'
+    else 'application'
+    end
+  end
+  health = {
+    'true' => ['sa-dot-success', 'connected'], 'false' => ['sa-dot-danger', 'not_connected'],
+    'completed' => ['sa-dot-success', 'migrations_completed'], 'pending' => ['sa-dot-warning', 'migrations_pending']
+  }
+%>
+
+<div class="space-y-6">
+  <% %w[application database redis].each do |group| %>
+    <% next if groups[group].blank? %>
+    <section class="sa-card" aria-labelledby="metrics-<%= group %>">
+      <h2 id="metrics-<%= group %>" class="sa-card-title px-6 pt-5"><%= t("super_admin.instance_status.groups.#{group}") %></h2>
+      <dl class="sa-dl mt-3 border-t border-n-weak">
+        <% groups[group].each do |key, name, value| %>
+          <div class="sa-dl-row">
+            <dt class="attribute-label"><%= t("super_admin.instance_status.metrics.#{key}", default: name) %></dt>
+            <dd class="attribute-data">
+              <% dot, status = health[value.to_s] %>
+              <% if status %>
+                <span class="sa-badge"><span class="sa-badge-dot <%= dot %>" aria-hidden="true"></span><%= t("super_admin.instance_status.values.#{status}") %></span>
+              <% else %>
+                <span class="<%= 'font-mono text-[13px]' unless key == 'tuntas_edition' %>"><%= value.presence || t('super_admin.instance_status.values.unknown') %></span>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+</div>

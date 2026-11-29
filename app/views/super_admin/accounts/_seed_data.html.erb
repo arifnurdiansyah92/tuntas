@@ -1,15 +1,18 @@
-<% if ENV.fetch('ENABLE_ACCOUNT_SEEDING', !Rails.env.production?)  %>
-<section class="main-content__body">
- <hr/>
-  <%= form_for([:seed, namespace, page.resource], method: :post, html: { class: "form" }) do |f| %>
-
-  <div class="form-actions">
-    <div class="pb-3">
-      <p>Click the button to generate seed data into this account for demos.</p>
-      <p class="text-color-red">Note: This will clear all the existing data in this account.</p>
+<% if ENV.fetch('ENABLE_ACCOUNT_SEEDING', !Rails.env.production?) %>
+  <section class="sa-card mt-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+      <div class="min-w-0 max-w-2xl">
+        <h2 class="sa-card-title"><%= t('super_admin.accounts.seed.title') %></h2>
+        <p class="sa-card-description"><%= t('super_admin.accounts.seed.description') %></p>
+        <p class="mt-2 flex items-start gap-1.5 text-[13px] leading-5 text-n-ruby-11">
+          <span class="i-lucide-triangle-alert mt-0.5 size-3.5 shrink-0" aria-hidden="true"></span>
+          <%= t('super_admin.accounts.seed.warning') %>
+        </p>
+      </div>
+      <%= form_for([:seed, namespace, page.resource], method: :post, html: { class: 'shrink-0' }) do |f| %>
+        <%= f.button t('super_admin.accounts.seed.submit'), type: 'submit', class: 'sa-btn sa-btn-destructive-outline',
+                                                          data: { confirm: t('super_admin.accounts.seed.confirm') } %>
+      <% end %>
     </div>
-  <%= f.submit 'Generate Seed Data' %>
-  </div>
-  <% end %>
-</section>
+  </section>
 <% end %>

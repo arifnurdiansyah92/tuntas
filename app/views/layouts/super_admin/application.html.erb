@@ -6,33 +6,35 @@ for every page that Administrate generates.
 
 By default, it renders:
 - Navigation
-- Content for a search bar
-  (if provided by a `content_for` block in a nested page)
 - Flashes
 - Links to stylesheets and JavaScripts
 %>
 
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" class="w-full h-full">
+<html lang="<%= I18n.locale %>" class="h-full">
 <head>
   <meta charset="utf-8">
   <meta name="ROBOTS" content="NOODP">
-  <meta name="viewport" content="initial-scale=1">
-  <title>
-    <%= content_for(:title) %> - <%= application_title %>
-  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= content_for(:title) %> - <%= t('super_admin.layout.document_title') %></title>
   <%= render "stylesheet" %>
   <%= vite_client_tag %>
   <%= vite_javascript_tag 'superadmin' %>
+  <%= vite_javascript_tag 'superadmin_pages' %>
   <%= csrf_meta_tags %>
 </head>
-<body class="antialiased w-full h-full">
+<body class="h-full">
+  <a href="#main-content" class="sr-only z-50 rounded-lg bg-n-solid-1 px-3 py-2 text-sm font-medium text-n-slate-12 shadow-sm focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+    <%= t('super_admin.layout.skip_to_content') %>
+  </a>
   <%= render "icons" %>
-  <div class="flex w-full h-full">
+  <div class="flex h-full w-full">
     <%= render "navigation" -%>
-    <main class="w-full overflow-auto" role="main">
-      <%= render "flashes" -%>
-      <%= yield %>
+    <main id="main-content" class="min-w-0 flex-1 overflow-y-auto" role="main" tabindex="-1">
+      <div class="mx-auto w-full max-w-6xl px-8 pb-16 pt-8">
+        <%= render "flashes" -%>
+        <%= yield %>
+      </div>
     </main>
   </div>
   <%= render "javascript" %>

@@ -1,0 +1,14 @@
+<%#
+# ActiveStorage Form Partial (administrate-field-active_storage)
+
+The current attachment, if any, above a file input that adds or replaces it.
+%>
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field space-y-2">
+  <% if field.attached? %>
+    <%= render partial: 'fields/active_storage/items', locals: { field: field } %>
+  <% end %>
+  <%= f.file_field field.attribute, multiple: field.many?, direct_upload: field.direct? %>
+</div>

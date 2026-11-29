@@ -1,0 +1,23 @@
+<%#
+# Select Form Partial
+
+A select whose options show translated labels (super_admin.values.<attribute>.<value>) and, for a locale,
+the language name, instead of raw values. The submitted values do not change.
+%>
+<%
+  option_label = lambda do |label, value|
+    language = LANGUAGES_CONFIG.values.find { |lang| lang[:iso_639_1_code] == value.to_s } if field.attribute == :locale
+    key = value.nil? ? 'none' : value
+    t("super_admin.values.#{field.attribute}.#{key}", default: language&.dig(:name)&.strip || label.to_s)
+  end
+  options = field.selectable_options.map do |option|
+    label, value = option.is_a?(Array) ? option : [option, option]
+    [option_label.call(label, value), value]
+  end
+%>
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field">
+  <%= f.select(field.attribute, options_for_select(options, field.data), include_blank: field.include_blank_option) %>
+</div>

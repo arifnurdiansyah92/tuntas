@@ -3,7 +3,8 @@
 
 This view is the template for the index page.
 It is responsible for rendering the search bar, header and pagination.
-It renders the `_table` partial to display details about the resources.
+It renders the `_collection` partial to display details about the resources,
+or the `_empty_state` partial (a resource can override it) when there are none.
 
 ## Local variables:
 
@@ -23,53 +24,45 @@ It renders the `_table` partial to display details about the resources.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Collection
 %>
 
-<% content_for(:title) do %>
-  <%= display_resource_name(page.resource_name) %>
+<%
+  copy_key = "super_admin.resources.#{page.resource_path.pluralize}"
+  title = t("#{copy_key}.title", default: display_resource_name(page.resource_name))
+  new_label = t("#{copy_key}.new", default: t('administrate.actions.new_resource', name: page.resource_name.humanize.downcase))
+  can_create = accessible_action?(new_resource, :new)
+%>
+<% content_for(:title) { title } %>
+
+<%= render layout: 'page_header', locals: { title: title, description: t("#{copy_key}.description", default: '') } do %>
+  <% if can_create %>
+    <%= link_to [:new, namespace, page.resource_path.to_sym], class: 'sa-btn sa-btn-primary' do %>
+      <span class="i-lucide-plus size-4" aria-hidden="true"></span>
+      <%= new_label %>
+    <% end %>
+  <% end %>
 <% end %>
 
-<header class="main-content__header" role="banner">
-  <div class="flex items-center justify-between w-full">
-    <h1 class="main-content__page-title m-0 mr-6" id="page-title">
-      <%= content_for(:title) %>
-    </h1>
-
-    <div class="flex items-center">
-      <% if show_search_bar %>
-        <div class="flex items-center">
-          <%= render("filters", page: page) %>
-          <div class="ml-3">
-            <%= render(
-              "search",
-              search_term: search_term,
-              resource_name: display_resource_name(page.resource_name)
-            ) %>
-          </div>
-        </div>
-      <% end %>
-
-      <div class="whitespace-nowrap ml-4">
-        <%= link_to(
-          t(
-            "administrate.actions.new_resource",
-            name: page.resource_name.titleize.downcase
-          ),
-          [:new, namespace, page.resource_path.to_sym],
-          class: "button",
-        ) if accessible_action?(new_resource, :new) %>
-      </div>
-    </div>
+<% if show_search_bar && (resources.any? || search_term.present?) %>
+  <div class="mb-4 flex flex-wrap items-center gap-2">
+    <%= render 'search', search_term: search_term, resource_name: title %>
+    <%= render 'filters', page: page %>
   </div>
-</header>
+<% end %>
 
-<section class="main-content__body main-content__body--flush">
-  <%= render(
-    "collection",
-    collection_presenter: page,
-    collection_field_name: resource_name,
-    page: page,
-    resources: resources,
-    table_title: "page-title"
-  ) %>
-
-  <%= paginate resources, param_name: '_page'%>
+<section class="sa-card overflow-hidden" aria-labelledby="page-title">
+  <% if resources.any? %>
+    <div class="overflow-x-auto">
+      <%= render(
+        'collection',
+        collection_presenter: page,
+        collection_field_name: resource_name,
+        page: page,
+        resources: resources,
+        table_title: 'page-title'
+      ) %>
+    </div>
+  <% else %>
+    <%= render 'empty_state', page: page, search_term: search_term, new_label: new_label, can_create: can_create %>
+  <% end %>
 </section>
+
+<%= render 'pagination', resources: resources %>

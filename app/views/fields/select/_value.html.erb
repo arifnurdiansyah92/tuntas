@@ -1,0 +1,17 @@
+<%# The value of a select field (status, user type, role, banner type, locale) on index and show pages.
+    Enumerations render as an outline badge with their translated label; the account status adds a status dot;
+    a locale shows its language name.
+    locals: field %>
+<% if field.data.present? %>
+  <% language = LANGUAGES_CONFIG.values.find { |lang| lang[:iso_639_1_code] == field.data.to_s } if field.attribute == :locale %>
+  <% label = t("super_admin.values.#{field.attribute}.#{field.data}", default: language&.dig(:name)&.strip || field.data.to_s) %>
+  <% if %i[status type role banner_type].include?(field.attribute) %>
+    <% dot = { 'active' => 'sa-dot-success', 'suspended' => 'sa-dot-danger' }[field.data.to_s] if field.attribute == :status %>
+    <span class="sa-badge">
+      <% if dot %><span class="sa-badge-dot <%= dot %>" aria-hidden="true"></span><% end %>
+      <%= label %>
+    </span>
+  <% else %>
+    <%= label %>
+  <% end %>
+<% end %>

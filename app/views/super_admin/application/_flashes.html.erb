@@ -1,20 +1,20 @@
 <%#
 # Flash Partial
 
-This partial renders flash messages on every page.
-
-## Relevant Helpers:
-
-- `flash`:
-  Returns a hash,
-  where the keys are the type of flash (alert, error, notice, etc)
-  and the values are the message to be displayed.
+Flash messages as alerts above the page. `notice` stays neutral because some controllers also put errors there;
+`success` (used for "restart required" messages), `alert` and `error` carry their status color.
 %>
 
 <% if flash.any? %>
-  <div class="flashes">
+  <div class="mb-6 space-y-2">
     <% flash.each do |key, value| -%>
-      <div class="flash flash-<%= key %>"><%= value.to_s.html_safe %></div>
+      <% next if value.blank? || !value.respond_to?(:html_safe) %>
+      <% variant = { 'success' => 'success', 'alert' => 'warning', 'error' => 'error' }.fetch(key.to_s, 'info') %>
+      <% icon = { 'success' => 'i-lucide-circle-check', 'warning' => 'i-lucide-triangle-alert', 'error' => 'i-lucide-circle-alert' }.fetch(variant, 'i-lucide-info') %>
+      <div class="sa-alert sa-alert-<%= variant %> flash flash-<%= key %>" role="<%= variant == 'error' ? 'alert' : 'status' %>">
+        <span class="sa-alert-icon <%= icon %>" aria-hidden="true"></span>
+        <div class="min-w-0 flex-1 break-words"><%= value.to_s.html_safe %></div>
+      </div>
     <% end -%>
   </div>
 <% end %>

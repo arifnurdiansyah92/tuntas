@@ -1,10 +1,10 @@
 <%# A model field that becomes a dropdown once "Test connection" has listed the endpoint's models.
     The text input stays the submitted field; the dropdown only writes into it. %>
 <div data-llm-model-picker data-default-label="<%= default_label %>" data-embedding="<%= key == 'CAPTAIN_EMBEDDING_MODEL' %>">
-  <%= form.text_field "app_config[#{key}]", value: value %>
-  <select id="app_config_<%= key %>_select" class="mt-2 border border-slate-100 p-1 rounded-md w-full" style="display: none"></select>
+  <%= form.text_field "app_config[#{key}]", value: value, placeholder: default_label %>
+  <select id="app_config_<%= key %>_select" style="display: none"></select>
   <button type="button" data-llm-model-manual style="display: none"
-          class="reset-base !bg-transparent !p-0 mt-1 text-xs !text-n-slate-11 underline">
-    Type a model name instead
+          class="mt-2 rounded-sm text-[13px] font-medium text-n-blue-11 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30">
+    <%= t('super_admin.app_configs.llm.type_model') %>
   </button>
 </div>

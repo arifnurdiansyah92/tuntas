@@ -8,12 +8,4 @@ module SuperAdmin::FeaturesHelper
     feature = available_features.values.find { |attributes| attributes[:config_key] == config_key }
     feature&.dig(:name) || config_key.to_s.titleize
   end
-
-  def self.plan_details
-    if TuntasApp.enterprise?
-      'Enterprise edition: every feature is included, with no agent seat limits. Turn features on per account under Accounts.'
-    else
-      'Community edition (<code>DISABLE_ENTERPRISE</code> is set): premium features are turned off.'
-    end
-  end
 end

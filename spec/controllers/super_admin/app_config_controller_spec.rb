@@ -27,7 +27,7 @@ RSpec.describe 'Super Admin Application Config API', type: :request do
 
         expect(response).to have_http_status(:success)
         page = Nokogiri::HTML(response.body)
-        expect(page.at_css('#page-title').text.squish).to eq('Configure Settings - Tuntas AI')
+        expect(page.at_css('#page-title').text.squish).to eq('Tuntas AI')
         expect(page.at_css('[data-llm-check]')['data-url']).to eq('/super_admin/llm_connection_check')
         expect(page.css('[data-llm-model-picker] input').pluck('name'))
           .to eq(%w[app_config[CAPTAIN_OPEN_AI_MODEL] app_config[CAPTAIN_EMBEDDING_MODEL]])

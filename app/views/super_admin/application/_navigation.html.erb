@@ -1,58 +1,74 @@
 <%#
 # Navigation
 
-This partial is used to display the navigation in Administrate.
-By default, the navigation contains navigation links
-for all resources in the admin dashboard,
-as defined by the routes in the `admin/` namespace
+The super admin sidebar: every resource in the `super_admin/` namespace that has an index page, then settings,
+instance tools and the way out. A new route in the namespace must be added to `hidden_resources` unless it is
+an index page that belongs in the sidebar; otherwise every page fails to render.
 %>
-
-<%= vite_client_tag %>
-<%= vite_javascript_tag 'superadmin_pages' %>
 
 <%
-  sidebar_icons = {
-    accounts: 'icon-building-4-line',
-    users: 'icon-user-follow-line',
-    platform_apps: 'icon-apps-2-line',
-    agent_bots: 'icon-robot-line',
-    platform_banners: 'icon-megaphone-line',
+  nav_icons = {
+    accounts: 'i-lucide-building-2',
+    users: 'i-lucide-users',
+    platform_apps: 'i-lucide-blocks',
+    agent_bots: 'i-lucide-bot',
+    platform_banners: 'i-lucide-megaphone',
   }
+  hidden_resources = %w[account_users access_tokens installation_configs dashboard devise/sessions app_configs
+                        llm_connection_checks instance_statuses settings push_diagnostics]
 %>
 
-<div class="border-slate-100 border-r w-56 flex-shrink-0 justify-between h-full flex flex-col" role="navigation">
-  <div>
-    <div class="flex mx-4 mb-4 border-slate-100 border-b py-6">
-      <%= link_to image_tag('/brand-assets/logo_thumbnail.svg', alt: 'Tuntas Admin Dashboard', class: 'h-10'), super_admin_root_url %>
-      <div class="flex flex-col ml-3">
-        <div class="text-sm">Tuntas <%= Tuntas.config[:version] %></div>
-        <div class="text-xs text-slate-700 mt-0.5">Super Admin Console</div>
-      </div>
-    </div>
+<nav aria-label="<%= t('super_admin.navigation.label') %>" class="flex h-full w-60 shrink-0 flex-col border-r border-n-weak bg-n-background">
+  <div class="flex h-14 shrink-0 items-center px-4">
+    <%= link_to super_admin_root_path, class: 'flex min-w-0 items-center gap-2.5 text-n-slate-12 hover:no-underline' do %>
+      <%= image_tag('/brand-assets/logo_thumbnail.svg', alt: '', class: 'size-7 shrink-0 rounded-md') %>
+      <span class="min-w-0">
+        <span class="block truncate text-sm font-semibold leading-5">Tuntas</span>
+        <span class="block truncate text-xs leading-4 text-n-slate-11"><%= t('super_admin.navigation.console') %></span>
+      </span>
+    <% end %>
+  </div>
 
-    <ul class="my-4">
-      <%= render partial: "nav_item", locals: { icon: 'icon-grid-line', url: super_admin_root_url, label: 'Dashboard' } %>
+  <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-3">
+    <ul class="space-y-0.5">
+      <%= render 'nav_item', icon: 'i-lucide-layout-dashboard', url: super_admin_root_path,
+                             label: t('super_admin.navigation.dashboard'), active: controller_path == 'super_admin/dashboard' %>
       <% Administrate::Namespace.new(namespace).resources.each do |resource| %>
-        <% next if ["account_users", "access_tokens", "installation_configs", "dashboard", "devise/sessions", "app_configs", "llm_connection_checks", "instance_statuses", "settings", "push_diagnostics"].include?  resource.resource %>
-        <% next if resource.resource == "platform_banners" && !TuntasApp.tuntas_cloud? %>
-        <%= render partial: "nav_item", locals: {
-            icon: sidebar_icons[resource.resource.to_sym],
-            url: resource_index_route(resource),
-            label: display_resource_name(resource),
-          }
-        %>
-
+        <% next if hidden_resources.include?(resource.resource) %>
+        <% next if resource.resource == 'platform_banners' && !TuntasApp.tuntas_cloud? %>
+        <%= render 'nav_item', icon: nav_icons[resource.resource.to_sym], url: resource_index_route(resource),
+                               label: t("super_admin.resources.#{resource.resource}.title", default: display_resource_name(resource)),
+                               active: controller_path == "super_admin/#{resource.resource}" %>
       <% end %>
       <%= render 'settings_menu', open: settings_open? %>
     </ul>
-  </div>
-  <div>
-    <ul class="my-4">
-      <%= render partial: "nav_item", locals: { icon: 'icon-mist-fill', url: sidekiq_web_url, label: 'Sidekiq Dashboard' } %>
-      <%= render partial: "nav_item", locals: { icon: 'icon-health-book-line', url: super_admin_instance_status_url, label: 'Instance Health' } %>
-      <%= render partial: "nav_item", locals: { icon: 'icon-mail-send-fill', url: super_admin_push_diagnostics_url, label: 'Push Diagnostics' } %>
-      <%= render partial: "nav_item", locals: { icon: 'icon-dashboard-line', url: '/', label: 'Agent Dashboard' } %>
-      <%= render partial: "nav_item", locals: { icon: 'icon-logout-circle-r-line', url: super_admin_logout_url, label: 'Logout' } %>
+
+    <p class="mb-1 mt-5 px-2 text-xs font-medium text-n-slate-10"><%= t('super_admin.navigation.instance') %></p>
+    <ul class="space-y-0.5">
+      <%= render 'nav_item', icon: 'i-lucide-heart-pulse', url: super_admin_instance_status_path,
+                             label: t('super_admin.navigation.instance_health'), active: controller_path == 'super_admin/instance_statuses' %>
+      <%= render 'nav_item', icon: 'i-lucide-bell-ring', url: super_admin_push_diagnostics_path,
+                             label: t('super_admin.navigation.push_diagnostics'), active: controller_path == 'super_admin/push_diagnostics' %>
+      <%= render 'nav_item', icon: 'i-lucide-layers', url: sidekiq_web_path, label: t('super_admin.navigation.sidekiq'), active: false %>
     </ul>
   </div>
-</div>
+
+  <div class="shrink-0 border-t border-n-weak px-2 py-2">
+    <ul class="space-y-0.5">
+      <%= render 'nav_item', icon: 'i-lucide-inbox', url: '/', label: t('super_admin.navigation.agent_dashboard'), active: false %>
+      <%= render 'nav_item', icon: 'i-lucide-log-out', url: super_admin_logout_path, label: t('super_admin.navigation.logout'), active: false %>
+    </ul>
+    <% if current_super_admin %>
+      <div class="mt-2 flex min-w-0 items-center gap-2.5 px-2 py-1.5">
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-n-slate-4 text-xs font-semibold text-n-slate-12" aria-hidden="true">
+          <%= current_super_admin.name.to_s.strip.first&.upcase %>
+        </span>
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-medium leading-5 text-n-slate-12"><%= current_super_admin.name %></span>
+          <span class="block truncate text-xs leading-4 text-n-slate-11"><%= current_super_admin.email %></span>
+        </span>
+      </div>
+    <% end %>
+    <p class="px-2 pt-1 text-xs text-n-slate-10"><%= t('super_admin.navigation.version', version: Tuntas.config[:version]) %></p>
+  </div>
+</nav>

@@ -2,21 +2,22 @@
   <%= f.label field.attribute, t('super_admin.captain_model_overrides.label') %>
 </div>
 
-<div class="field-unit__field space-y-4">
-  <p class="text-xs text-n-slate-11"><%= t('super_admin.captain_model_overrides.form.helper_text') %></p>
+<div class="field-unit__field space-y-5">
+  <p class="text-[13px] leading-5 text-n-slate-11"><%= t('super_admin.captain_model_overrides.form.helper_text') %></p>
   <% field.feature_groups.each do |group, features| %>
-    <fieldset class="space-y-3">
-      <legend class="font-medium text-n-slate-12"><%= t("super_admin.captain_model_overrides.form.#{group}") %></legend>
-      <% features.each do |feature| %>
-        <div>
-          <%= label_tag "account_captain_models_#{feature}", field.feature_label(feature), class: 'font-normal' %>
-          <%= select_tag "account[captain_models][#{feature}]",
-                         options_for_select(field.model_options(feature), field.selected_model(feature)),
-                         include_blank: field.blank_option_label(feature),
-                         id: "account_captain_models_#{feature}",
-                         class: 'mt-1 rounded border border-n-weak bg-white p-2' %>
-        </div>
-      <% end %>
+    <fieldset class="rounded-lg border border-n-strong">
+      <legend class="ml-3 px-1 text-[13px] font-medium text-n-slate-11"><%= t("super_admin.captain_model_overrides.form.#{group}") %></legend>
+      <div class="grid gap-x-4 gap-y-4 px-4 pb-4 pt-2 sm:grid-cols-2">
+        <% features.each do |feature| %>
+          <div class="min-w-0 space-y-1.5">
+            <%= label_tag "account_captain_models_#{feature}", field.feature_label(feature), class: 'font-normal' %>
+            <%= select_tag "account[captain_models][#{feature}]",
+                           options_for_select(field.model_options(feature), field.selected_model(feature)),
+                           include_blank: field.blank_option_label(feature),
+                           id: "account_captain_models_#{feature}" %>
+          </div>
+        <% end %>
+      </div>
     </fieldset>
   <% end %>
 </div>

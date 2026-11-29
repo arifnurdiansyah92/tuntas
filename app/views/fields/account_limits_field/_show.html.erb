@@ -1,10 +1,10 @@
 <% if field.to_s.present? %>
-  <ul>
+  <ul class="space-y-1">
     <% AccountLimitsField::LIMIT_KEYS.each do |key| %>
       <% next if field.value_for(key).blank? %>
-      <li><%= t("super_admin.account_limits.keys.#{key}") %>: <%= field.value_for(key) %></li>
+      <li><span class="text-n-slate-11"><%= t("super_admin.account_limits.keys.#{key}") %>:</span> <%= field.value_for(key) %></li>
     <% end %>
   </ul>
 <% else %>
-  <p class="text-sm text-n-slate-11"><%= t('super_admin.account_limits.defaults') %></p>
+  <span class="text-n-slate-11"><%= t('super_admin.account_limits.defaults') %></span>
 <% end %>

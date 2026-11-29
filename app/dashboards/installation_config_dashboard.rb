@@ -57,10 +57,8 @@ class InstallationConfigDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how installation configs are displayed
-  # across all pages of the admin dashboard.
-  #
-  # def display_resource(installation_config)
-  #   "InstallationConfig ##{installation_config.id}"
-  # end
+  # How installation configs are named across the super admin (page titles, links).
+  def display_resource(installation_config)
+    installation_config.name
+  end
 end

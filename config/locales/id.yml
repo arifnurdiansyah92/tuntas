@@ -591,48 +591,589 @@ id:
       subject: 'Finish setting up %{custom_domain}'
     ssl_status:
       custom_domain_not_configured: 'Custom domain is not configured'
+  # Super admin flashes after creating, saving or deleting a record (overrides the administrate gem's wording).
+  administrate:
+    controller:
+      create:
+        success: '%{resource} sudah dibuat.'
+      update:
+        success: '%{resource} sudah disimpan.'
+      destroy:
+        success: '%{resource} sudah dihapus.'
+  # Super admin (Administrate) labels of table columns, show pages and form fields.
+  helpers:
+    label:
+      account:
+        id: 'ID'
+        name: 'Nama'
+        locale: 'Bahasa'
+        users: 'Pengguna'
+        conversations: 'Percakapan'
+        status: 'Status'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+        suspension_history: 'Riwayat penangguhan'
+        account_users: 'Pengguna'
+        custom_attributes: 'Atribut kustom'
+        limits: 'Batas'
+        all_features: 'Fitur'
+        captain_models: 'Model Tuntas AI'
+      user:
+        id: 'ID'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        name: 'Nama'
+        display_name: 'Nama tampilan'
+        email: 'Email'
+        unconfirmed_email: 'Email belum dikonfirmasi'
+        accounts: 'Akun'
+        type: 'Jenis'
+        password: 'Kata sandi'
+        confirmed_at: 'Dikonfirmasi pada'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+        account_users: 'Akun'
+        access_token: 'Token akses'
+      platform_app:
+        id: 'ID'
+        name: 'Nama'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+        access_token: 'Token akses'
+      agent_bot:
+        id: 'ID'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        account: 'Akun'
+        account_id: 'Akun'
+        name: 'Nama'
+        description: 'Deskripsi'
+        outgoing_url: 'URL webhook'
+        access_token: 'Token akses'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+      installation_config:
+        id: 'ID'
+        name: 'Nama'
+        value: 'Nilai'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+      access_token:
+        id: 'ID'
+        owner: 'Pemilik'
+        token: 'Token'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+      account_user:
+        id: 'ID'
+        account: 'Akun'
+        account_id: 'Akun'
+        user: 'Pengguna'
+        user_id: 'Pengguna'
+        inviter: 'Diundang oleh'
+        role: 'Peran'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+      platform_banner:
+        id: 'ID'
+        banner_message: 'Pesan'
+        banner_type: 'Jenis'
+        active: 'Aktif'
+        created_at: 'Dibuat'
+        updated_at: 'Terakhir diperbarui'
+  activerecord:
+    models:
+      account: 'Akun'
+      user: 'Pengguna'
+      platform_app: 'Aplikasi platform'
+      agent_bot: 'Bot agen'
+      installation_config: 'Konfigurasi instalasi'
+      account_user: 'Pengguna akun'
+      access_token: 'Token akses'
+      platform_banner: 'Banner platform'
+    attributes:
+      account:
+        captain_models: 'Model Tuntas AI'
   super_admin:
+    layout:
+      document_title: 'Super admin Tuntas'
+      skip_to_content: 'Langsung ke konten'
+    navigation:
+      label: 'Super admin'
+      console: 'Konsol super admin'
+      dashboard: 'Dasbor'
+      settings: 'Pengaturan'
+      settings_overview: 'Ringkasan'
+      instance: 'Instans'
+      instance_health: 'Kesehatan instans'
+      push_diagnostics: 'Diagnostik push'
+      sidekiq: 'Antrean tugas'
+      agent_dashboard: 'Dasbor agen'
+      logout: 'Keluar'
+      version: 'Versi %{version}'
+    resources:
+      accounts:
+        title: 'Akun'
+        description: 'Setiap akun adalah ruang kerja satu perusahaan, dengan kotak masuk, agen, dan percakapannya sendiri.'
+        new: 'Akun baru'
+        new_description: 'Buat ruang kerjanya lebih dulu; penggunanya ditambahkan dari halaman akun setelah itu.'
+        empty_title: 'Belum ada akun'
+        empty_body: 'Akun adalah ruang kerja satu perusahaan di Tuntas, lengkap dengan kotak masuk, agen, kontak, dan percakapannya sendiri. Buat akun, lalu tambahkan administrator pertamanya dari halaman akun.'
+      users:
+        title: 'Pengguna'
+        description: 'Semua orang yang bisa masuk ke instalasi ini: agen, administrator, dan super admin.'
+        new: 'Pengguna baru'
+        new_description: 'Setelah pengguna dibuat, tambahkan ke sebuah akun dari halamannya agar ia bisa masuk ke akun tersebut.'
+        empty_title: 'Belum ada pengguna'
+        empty_body: 'Pengguna adalah orang yang masuk ke Tuntas. Buat pengguna di sini, lalu tambahkan ke akun dari halaman pengguna tersebut.'
+      agent_bots:
+        title: 'Bot agen'
+        description: 'Bot yang menjawab percakapan melalui webhook dan API.'
+        new: 'Bot agen baru'
+        new_description: 'Kosongkan akun agar bot tersedia untuk semua akun di instalasi ini.'
+        empty_title: 'Belum ada bot agen'
+        empty_body: 'Bot agen menangani percakapan untuk Anda: Tuntas mengirim event percakapan ke URL webhook bot, lalu bot membalas lewat API dengan token aksesnya sendiri. Bot tanpa akun tersedia untuk semua akun.'
+      platform_apps:
+        title: 'Aplikasi platform'
+        description: 'Klien API yang mengelola instalasi ini dari sistem lain melalui Platform API.'
+        new: 'Aplikasi platform baru'
+        new_description: 'Beri nama sesuai sistem yang akan memakainya. Tuntas membuat token aksesnya saat Anda menyimpan.'
+        empty_title: 'Belum ada aplikasi platform'
+        empty_body_html: 'Aplikasi platform adalah klien API untuk Platform API instalasi ini di %{api_path}. Sistem lain, misalnya skrip provisioning, portal internal, atau sistem penagihan, memakainya untuk membuat akun, pengguna, dan bot agen di Tuntas tanpa membuka konsol ini.'
+        empty_token_html: 'Setelah dibuat, Anda mendapat token akses. Kirim token itu di header %{header} pada setiap permintaan; aplikasi hanya bisa membaca dan mengubah data yang dibuatnya sendiri.'
+        capabilities_title: 'Yang bisa dilakukan aplikasi platform'
+        capabilities:
+          accounts: 'Membuat dan memperbarui akun'
+          users: 'Membuat pengguna beserta tautan masuk SSO-nya'
+          account_users: 'Menambahkan pengguna ke akun'
+          agent_bots: 'Membuat bot agen'
+      installation_configs:
+        title: 'Konfigurasi instalasi'
+        description: 'Semua pengaturan instalasi yang bisa diubah, dalam bentuk nama dan nilai mentah. Halaman Pengaturan mencakup yang paling sering dipakai.'
+        new: 'Konfigurasi baru'
+        empty_title: 'Belum ada konfigurasi yang bisa diubah'
+        empty_body: 'Pengaturan yang disimpan dari halaman Pengaturan muncul di sini sebagai nilai mentah. Gunakan halaman tersebut untuk pengaturan umum.'
+      access_tokens:
+        title: 'Token akses'
+        description: 'Token API milik pengguna, bot agen, dan aplikasi platform.'
+        empty_title: 'Belum ada token akses'
+        empty_body: 'Tuntas membuat token untuk setiap pengguna, bot agen, dan aplikasi platform. Token muncul di sini begitu salah satunya dibuat.'
+      platform_banners:
+        title: 'Banner platform'
+        description: 'Pengumuman yang tampil di dasbor.'
+        new: 'Banner baru'
+        empty_title: 'Belum ada banner'
+        empty_body: 'Buat banner untuk mengumumkan pemeliharaan, gangguan, atau perubahan kepada semua agen.'
+    index:
+      actions: 'Tindakan'
+      search_placeholder: 'Cari %{resource}'
+      filter_label: 'Filter data'
+      filter_all: 'Semua data'
+      clear_filter: 'Hapus filter'
+      no_results_title: 'Tidak ada hasil untuk "%{term}"'
+      no_results_body: 'Periksa ejaannya, atau cari berdasarkan nama atau ID.'
+      no_filter_results_title: 'Tidak ada data yang cocok dengan filter ini'
+      no_filter_results_body: 'Pilih filter lain, atau hapus filter untuk melihat semua data.'
+      empty_title: 'Belum ada data'
+      empty_body: 'Data yang Anda buat akan muncul di daftar ini.'
+    filters:
+      active: 'Aktif'
+      suspended: 'Ditangguhkan'
+      recent: 'Dibuat dalam 30 hari terakhir'
+      marked_for_deletion: 'Ditandai untuk dihapus'
+      super_admin: 'Super admin'
+      confirmed: 'Sudah dikonfirmasi'
+      unconfirmed: 'Belum dikonfirmasi'
+      user: 'Pengguna'
+      agent_bot: 'Bot agen'
+      platform_app: 'Aplikasi platform'
+    actions:
+      edit: 'Ubah'
+      delete: 'Hapus'
+      confirm_delete: 'Hapus data ini? Tindakan ini tidak bisa dibatalkan.'
+      cancel: 'Batal'
+      save: 'Simpan perubahan'
+      create: 'Buat'
+    edit:
+      title: 'Ubah %{name}'
+    show:
+      details: 'Detail'
+      empty_list: 'Belum ada.'
+      sections:
+        account:
+          account_users: 'Orang yang bisa masuk ke akun ini, beserta perannya.'
+          all_features: 'Fitur yang bisa dipakai akun ini. Ubah melalui tombol Ubah.'
+          captain_models: 'Model yang dipakai setiap fitur Tuntas AI untuk akun ini.'
+        user:
+          account_users: 'Akun tempat pengguna ini terdaftar, beserta perannya di masing-masing akun.'
+    access_token:
+      none: 'Belum ada token.'
+      hints:
+        default: 'Kirim token ini di header api_access_token pada permintaan API. Jaga kerahasiaannya.'
+        platform_app: 'Kirim token ini di header api_access_token pada setiap permintaan Platform API (/platform/api/v1). Siapa pun yang memegang token ini bisa membuat dan mengubah akun serta pengguna, jadi simpan seperti kata sandi.'
+        user: 'Token pribadi pengguna untuk API aplikasi (/api/v1), dikirim di header api_access_token.'
+        agent_bot: 'Bot mengirim token ini di header api_access_token saat membalas lewat API.'
+    secret:
+      show: 'Tampilkan %{label}'
+      hide: 'Sembunyikan %{label}'
+      copy: 'Salin %{label}'
+      copied: 'Tersalin'
+    values:
+      boolean:
+        'yes': 'Ya'
+        'no': 'Tidak'
+      status:
+        active: 'Aktif'
+        suspended: 'Ditangguhkan'
+      type:
+        none: 'Pengguna biasa'
+        SuperAdmin: 'Super admin'
+      role:
+        administrator: 'Administrator'
+        agent: 'Agen'
+      banner_type:
+        info: 'Info'
+        warning: 'Peringatan'
+        error: 'Kesalahan'
+    pagination:
+      label: 'Navigasi halaman'
+      position: 'Halaman %{page} dari %{total}'
+      page: 'Halaman %{page}'
+      first: 'Halaman pertama'
+      previous: 'Sebelumnya'
+      next: 'Berikutnya'
+      last: 'Halaman terakhir'
+    flash:
+      invalid_action: 'Tindakan tidak bisa diselesaikan. Pastikan datanya belum ada, lalu coba lagi.'
+      restart_required: '%{message}. Mulai ulang proses web dan worker Tuntas agar perubahan ini berlaku di semua tempat.'
+    dashboard:
+      title: 'Dasbor'
+      description: 'Gambaran singkat pemakaian instalasi ini.'
+      unavailable: 'Tidak tersedia'
+      metrics:
+        accounts: 'Akun'
+        users: 'Pengguna'
+        inboxes: 'Kotak masuk'
+        conversations: 'Percakapan'
+      chart:
+        title: 'Percakapan baru'
+        description: 'Percakapan yang dibuat per hari, 30 hari terakhir.'
+        aria_label: 'Percakapan yang dibuat per hari selama 30 hari terakhir'
+        error: 'Statistik tidak bisa dimuat. Muat ulang halaman untuk mencoba lagi.'
+    sign_in:
+      document_title: 'Masuk - Super admin Tuntas'
+      title: 'Masuk sebagai super admin'
+      description: 'Kelola akun, pengguna, dan pengaturan seluruh instalasi ini.'
+      email: 'Email'
+      email_placeholder: 'nama@perusahaan.co.id'
+      password: 'Kata sandi'
+      submit: 'Masuk'
+      invalid_credentials: 'Email atau kata sandi salah. Periksa lagi, lalu coba kembali.'
+      agent_hint: 'Agen atau administrator akun?'
+      agent_link: 'Masuk ke dasbor'
+    account_users:
+      form:
+        title_account: 'Tambahkan pengguna ke akun ini'
+        description_account: 'Cari pengguna yang sudah ada dan pilih perannya. Jika penggunanya baru, buat dulu di menu Pengguna.'
+        submit_account: 'Tambahkan pengguna'
+        title_user: 'Tambahkan pengguna ini ke akun'
+        description_user: 'Cari akunnya dan pilih peran pengguna ini di akun tersebut.'
+        submit_user: 'Tambahkan ke akun'
+    accounts:
+      seed:
+        title: 'Data demo'
+        description: 'Isi akun ini dengan contoh kontak, percakapan, dan laporan untuk keperluan demo. Datanya dibuat di latar belakang.'
+        warning: 'Semua data yang ada di akun ini akan dihapus lebih dulu.'
+        submit: 'Buat data demo'
+        confirm: 'Hapus semua data di akun ini dan ganti dengan data demo?'
+      reset_cache:
+        title: 'Cache frontend'
+        description: 'Menghapus kunci cache di Redis yang dipakai dasbor untuk data offline-nya (IndexedDB). Agen mendapat data baru dari server saat halaman dimuat berikutnya.'
+        submit: 'Reset cache frontend'
+      flash:
+        seeding: 'Data demo sedang dibuat di latar belakang.'
+        cache_cleared: 'Kunci cache sudah dihapus'
+        deleting: 'Akun sedang dihapus.'
+    settings:
+      title: 'Pengaturan'
+      description: 'Detail instalasi dan fitur yang tersedia di instans ini.'
+      installation_identifier: 'ID instalasi'
+      edition:
+        title: 'Edisi'
+        enterprise: 'Edisi Enterprise: semua fitur tersedia, tanpa batas jumlah agen. Aktifkan fitur per akun di menu Akun.'
+        community_html: 'Edisi Community (%{flag} diatur): fitur premium dimatikan.'
+      help:
+        title: 'Butuh bantuan?'
+        description: 'Panduan deployment, masalah yang sudah diketahui, dan laporan bug ada di repositori proyek.'
+        button: 'Laporkan masalah'
+      features:
+        title: 'Fitur'
+        description: 'Fitur instalasi ini. Buka dengan Atur untuk menyiapkannya bagi semua akun.'
+        available: 'Tersedia'
+        locked: 'Terkunci'
+        premium: 'Premium'
+        configure: 'Atur'
+        enterprise_only: 'Butuh edisi Enterprise: hapus DISABLE_ENTERPRISE dari environment, lalu mulai ulang Tuntas.'
+        # The English names and descriptions are in app/helpers/super_admin/features.yml.
+        items:
+          saml:
+            description: 'Atur ketersediaan Single Sign-On SAML.'
+          custom_branding:
+            name: 'Branding kustom'
+            description: 'Terapkan branding Anda sendiri pada instalasi ini.'
+          audit_logs:
+            name: 'Log audit'
+            description: 'Lacak aktivitas akun dengan log audit yang lengkap.'
+          disable_branding:
+            name: 'Sembunyikan branding'
+            description: 'Sembunyikan branding pada widget live chat dan email keluar.'
+          help_center:
+            name: 'Pusat bantuan'
+            description: 'Agen bisa membuat artikel pusat bantuan dan menerbitkannya di portal.'
+          captain:
+            description: 'Percakapan dengan pelanggan yang dibantu AI.'
+          live_chat:
+            name: 'Live chat'
+            description: 'Tingkatkan pengalaman pelanggan dengan live chat di situs web Anda.'
+          email:
+            description: 'Kelola percakapan email pelanggan dari Tuntas.'
+          sms:
+            description: 'Kelola percakapan SMS pelanggan dari Tuntas.'
+          messenger:
+            description: 'Tetap terhubung dengan pelanggan di Facebook dan Instagram.'
+          instagram:
+            description: 'Tetap terhubung dengan pelanggan di Instagram.'
+          tiktok:
+            description: 'Tetap terhubung dengan pelanggan di TikTok.'
+          whatsapp:
+            description: 'Kelola percakapan WhatsApp Business dari Tuntas.'
+          telegram:
+            description: 'Kelola percakapan Telegram pelanggan dari Tuntas.'
+          line:
+            description: 'Kelola percakapan Line pelanggan dari Tuntas.'
+          google:
+            description: 'Pengaturan integrasi Google OAuth.'
+          microsoft:
+            description: 'Pengaturan email Microsoft.'
+          linear:
+            description: 'Pengaturan integrasi Linear.'
+          notion:
+            description: 'Pengaturan integrasi Notion.'
+          slack:
+            description: 'Pengaturan integrasi Slack.'
+          whatsapp_embedded:
+            description: 'Pengaturan integrasi WhatsApp Embedded Signup.'
+          shopify:
+            description: 'Pengaturan integrasi Shopify.'
+      flash:
+        refreshed: 'Status instans sudah diperbarui'
+    # Settings page names; the English ones are in app/helpers/super_admin/features.yml.
+    settings_pages:
+      general: 'Umum'
+      custom_branding: 'Branding kustom'
+    app_configs:
+      description: 'Pengaturan yang berlaku untuk seluruh instalasi.'
+      descriptions:
+        general: 'Pendaftaran, unggahan file, webhook, dan notifikasi push untuk seluruh instalasi.'
+        captain: 'Hubungkan Tuntas AI ke endpoint yang kompatibel dengan OpenAI dan pilih model yang dipakainya. Pengaturan ini berlaku untuk semua akun.'
+      saved: 'Pengaturan %{name} berhasil diperbarui'
+      boolean:
+        enabled: 'Aktif'
+        disabled: 'Nonaktif'
+      llm:
+        test_connection: 'Uji koneksi'
+        testing: 'Menguji koneksi…'
+        connected: 'Terhubung ke %{api_base}: %{count} model. Pilih model di bawah, lalu simpan.'
+        no_models: 'Terhubung ke %{api_base}, tetapi tidak ada model yang tercantum. Ketik nama model di bawah.'
+        failed: 'Uji koneksi tidak bisa dijalankan (%{message}).'
+        session: 'HTTP %{status}; muat ulang halaman dan masuk lagi jika sesi Anda sudah berakhir'
+        chat_models: 'Model chat'
+        embedding_models: 'Model embedding'
+        other_models: 'Model lain'
+        current_model: '%{model} (saat ini, tidak tersedia di endpoint ini)'
+        type_model: 'Ketik nama model sendiri'
+        defaults:
+          CAPTAIN_OPEN_AI_MODEL: 'Default (model bawaan tiap fitur)'
+          CAPTAIN_EMBEDDING_MODEL: 'Default (%{model})'
+      # Field titles and descriptions; the English ones are in config/installation_config.yml.
+      fields:
+        ENABLE_ACCOUNT_SIGNUP:
+          title: 'Izinkan pendaftaran akun'
+          description: 'Izinkan orang mendaftar dan membuat akun baru sendiri.'
+        FIREBASE_PROJECT_ID:
+          title: 'ID proyek Firebase'
+          description: 'ID proyek Firebase.'
+        FIREBASE_CREDENTIALS:
+          title: 'Kredensial Firebase'
+          description: 'Isi file JSON kredensial Firebase Anda.'
+        WEBHOOK_TIMEOUT:
+          title: 'Batas waktu permintaan webhook (detik)'
+          description: 'Waktu maksimum Tuntas menunggu respons webhook sebelum permintaan dianggap gagal.'
+        MAXIMUM_FILE_UPLOAD_SIZE:
+          title: 'Batas ukuran lampiran (MB)'
+          description: 'Ukuran lampiran maksimum dalam MB yang boleh diunggah.'
+        WIDGET_TOKEN_EXPIRY:
+          title: 'Masa berlaku token widget'
+          description: 'Masa berlaku token dalam hari.'
+        CAPTAIN_OPEN_AI_API_KEY:
+          title: 'Kunci API'
+          description: 'Kunci API untuk endpoint kompatibel OpenAI yang dipakai Tuntas AI. Untuk server yang tidak butuh kunci (misalnya Ollama), isi dengan nilai apa saja.'
+        CAPTAIN_OPEN_AI_ENDPOINT:
+          title: 'Endpoint API (opsional)'
+          description: 'URL dasar API yang kompatibel dengan OpenAI, misalnya https://openrouter.ai/api/ atau http://localhost:11434/ (Ollama). /v1 ditambahkan kecuali URL sudah diakhiri /v1. Default: https://api.openai.com/'
+        CAPTAIN_OPEN_AI_MODEL:
+          title: 'Model'
+          description: 'Model chat untuk semua fitur Tuntas AI. Kosongkan untuk memakai model OpenAI bawaan tiap fitur (config/llm.yml); pilih model jika endpoint bukan OpenAI. Model per akun diatur di menu Akun.'
+        CAPTAIN_EMBEDDING_MODEL:
+          title: 'Model embedding (opsional)'
+          description: 'Model embedding yang dipakai Tuntas AI untuk mencari dokumen dan FAQ. Model harus menghasilkan vektor 1536 dimensi (ukuran kolom database). Default: text-embedding-3-small; pilih model yang tersedia di endpoint jika bukan OpenAI. Tanpa model embedding yang berfungsi, FAQ dicari berdasarkan kata kunci.'
+        CAPTAIN_FIRECRAWL_API_KEY:
+          title: 'Kunci API FireCrawl (opsional)'
+          description: 'Kunci API FireCrawl yang dipakai Tuntas AI untuk merayapi situs web yang ditambahkan sebagai dokumen.'
+    instance_status:
+      title: 'Kesehatan instans'
+      description: 'Versi serta kondisi database dan Redis di balik instalasi ini.'
+      groups:
+        application: 'Aplikasi'
+        database: 'Database'
+        redis: 'Redis'
+      metrics:
+        tuntas_version: 'Versi Tuntas'
+        git_sha: 'Git SHA'
+        tuntas_edition: 'Edisi Tuntas'
+        database_migrations: 'Migrasi database'
+        postgres_alive: 'Koneksi PostgreSQL'
+        redis_alive: 'Koneksi Redis'
+        redis_version: 'Versi Redis'
+        redis_number_of_connected_clients: 'Klien terhubung'
+        redis_maxclients_setting: "Pengaturan 'maxclients'"
+        redis_memory_used: 'Memori terpakai'
+        redis_memory_peak: 'Puncak memori'
+        redis_total_memory_available: 'Total memori sistem'
+        redis_maxmemory_setting: "Pengaturan 'maxmemory'"
+        redis_maxmemory_policy_setting: "Pengaturan 'maxmemory_policy'"
+      values:
+        connected: 'Terhubung'
+        not_connected: 'Tidak terjangkau'
+        migrations_completed: 'Sudah terbaru'
+        migrations_pending: 'Tertunda'
+        unknown: 'Tidak diketahui'
+    account_features:
+      label: 'Fitur'
+      regular: 'Fitur'
+      premium: 'Fitur premium'
+      enabled_count: '%{count} dari %{total} aktif'
+      'on': 'aktif'
+      'off': 'nonaktif'
+    account_limits:
+      label: 'Batas'
+      hint: 'Kosongkan kolom untuk memakai default instalasi (tanpa batas kecuali dikonfigurasi).'
+      defaults: 'Default instalasi'
+      placeholder: 'Default instalasi'
+      keys:
+        agents: 'Agen'
+        captain_responses: 'Respons Tuntas AI'
+        captain_documents: 'Dokumen Tuntas AI'
     account_suspension:
       categories:
         spam: 'Spam'
-        non_payment: 'Non-payment'
-        other: 'Other'
+        non_payment: 'Belum membayar'
+        other: 'Lainnya'
       form:
-        category: 'Suspension category'
-        category_prompt: 'Select a category'
-        reason: 'Suspension reason'
-        reason_hint: 'Enter a reason of up to 256 characters.'
+        category: 'Kategori penangguhan'
+        category_prompt: 'Pilih kategori'
+        reason: 'Alasan penangguhan'
+        reason_hint: 'Tulis alasan, maksimal 256 karakter.'
       history:
-        suspended_at: 'Suspended at'
+        suspended_at: 'Ditangguhkan pada'
         category: 'Kategori'
-        reason: 'Reason'
-        empty: 'No suspension history recorded.'
+        reason: 'Alasan'
+        empty: 'Belum ada riwayat penangguhan.'
     captain_model_overrides:
+      label: 'Model Tuntas AI'
       form:
-        helper_text: 'Leave a model blank to use the YAML default for that AI feature.'
-        use_default: 'Use default: %{model} (%{model_id})'
+        helper_text: 'Kosongkan model agar fitur AI tersebut memakai rute default-nya.'
+        customer_features: 'Fitur untuk pelanggan'
+        internal_features: 'Fitur internal'
+        use_default: 'Pakai default: %{model} (%{model_id})'
+        use_installation_model: 'Pakai model instalasi: %{model} (%{model_id})'
       show:
-        summary: 'View model routing'
-        provider: 'Provider'
+        summary: 'Lihat rute model'
+        provider: 'Penyedia'
         model: 'Model'
       sources:
-        account_override: 'Account override'
+        account_override: 'Pengaturan akun'
+        installation_override: 'Pengaturan instalasi'
         default: 'Default'
       features:
+        conversation_completion: 'Evaluator penyelesaian percakapan tidak aktif'
         editor: 'Editor'
         assistant: 'Asisten'
         copilot: 'Copilot'
-        label_suggestion: 'Label suggestion'
-        document_faq_generation: 'Document FAQ generation'
-        conversation_faq_generation: 'Conversation FAQ generation'
-        conversation_faq_matching: 'Conversation FAQ matching'
-        help_center_article_generation: 'Help center article generation'
-        onboarding_content_generation: 'Onboarding content generation'
-        help_center_query_translation: 'Help center query translation'
-        audio_transcription: 'Audio transcription'
-        help_center_search: 'Help center search'
+        label_suggestion: 'Saran label'
+        document_faq_generation: 'Pembuatan FAQ dari dokumen'
+        pdf_faq_generation: 'Pembuatan FAQ dari PDF'
+        conversation_faq_generation: 'Pembuatan FAQ dari percakapan'
+        conversation_faq_matching: 'Pencocokan FAQ percakapan'
+        help_center_article_generation: 'Pembuatan artikel pusat bantuan'
+        onboarding_content_generation: 'Pembuatan konten onboarding'
+        help_center_query_translation: 'Terjemahan kueri pusat bantuan'
+        audio_transcription: 'Transkripsi audio'
+        help_center_search: 'Pencarian pusat bantuan'
     push_diagnostics:
-      user_not_found: 'User not found.'
-      no_subscriptions_to_test: 'Select at least one subscription to test.'
-      no_subscriptions_to_delete: 'Select at least one subscription to delete.'
-      subscriptions_deleted: "Deleted %{count} subscription(s). The user's device(s) will re-register on next app launch."
+      user_not_found: 'Pengguna tidak ditemukan.'
+      no_subscriptions_to_test: 'Pilih minimal satu langganan untuk diuji.'
+      no_subscriptions_to_delete: 'Pilih minimal satu langganan untuk dihapus.'
+      subscriptions_deleted: 'Menghapus %{count} langganan. Perangkat pengguna akan mendaftar ulang saat aplikasinya dibuka berikutnya.'
+      title: 'Diagnostik push'
+      description: 'Kirim notifikasi push percobaan ke perangkat terdaftar milik satu pengguna untuk mencari tahu mengapa notifikasi tidak sampai. Hasilnya menampilkan respons mentah dari FCM, Web Push, atau relay, sehingga Anda bisa melihat persis apa yang gagal.'
+      user_id: 'ID %{id}'
+      accounts: 'Akun:'
+      lookup:
+        title: 'Cari pengguna'
+        description: 'Cari berdasarkan alamat email atau ID pengguna.'
+        label: 'Alamat email atau ID pengguna'
+        placeholder: 'pengguna@contoh.com atau 42'
+        submit: 'Cari'
+        not_found: 'Tidak ada pengguna untuk "%{query}".'
+      devices:
+        title: 'Perangkat (%{count})'
+        warning: 'Ini mengirim notifikasi push sungguhan ke setiap perangkat yang dipilih. Gunakan hanya untuk mendiagnosis masalah yang dilaporkan.'
+        empty: 'Pengguna ini belum punya perangkat yang terdaftar untuk notifikasi push.'
+        push_title: 'Judul notifikasi'
+        push_body: 'Isi notifikasi'
+        push_hint: 'Pengguna melihat teks ini sebagai notifikasi sungguhan di perangkatnya.'
+        select_all: 'Pilih semua perangkat'
+        select: 'Pilih langganan %{id}'
+        send: 'Kirim push percobaan'
+        delete: 'Hapus yang dipilih'
+        delete_confirm: 'Hapus langganan yang dipilih? Pengguna tidak akan menerima push di perangkat itu sampai aplikasinya mendaftar ulang.'
+      columns:
+        id: 'ID'
+        subscription: 'Langganan'
+        type: 'Jenis'
+        device: 'Perangkat atau endpoint'
+        token: 'Token push'
+        details: 'Detail perangkat'
+        status: 'Status'
+        created: 'Dibuat'
+        updated: 'Terakhir diperbarui'
+      results:
+        title: 'Hasil'
+        statuses:
+          success: 'Terkirim'
+          failure: 'Gagal'
+          skipped: 'Dilewati'
+    users:
+      resend_confirmation:
+        button: 'Kirim ulang email konfirmasi'
+        sent: 'Email konfirmasi sudah dikirim.'
+        already_confirmed: 'Pengguna sudah dikonfirmasi.'
+      mfa:
+        label: 'Autentikasi dua faktor (MFA)'
+        enabled: 'Aktif'
+        disabled: 'Nonaktif'
+      impersonate:
+        title: 'Masuk sebagai pengguna ini'
+        description: 'Membuka dasbor sebagai %{name} di tab baru. Semua yang Anda lakukan di sana tercatat sebagai tindakannya.'
+        button: 'Masuk sebagai pengguna'

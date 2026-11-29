@@ -1,103 +1,109 @@
-<% content_for(:title) do %>
-  Configure Settings - <%= @config_title %>
-<% end %>
+<%# One settings page (config/installation_config.yml keys of one feature). Field titles and descriptions come from
+    installation_config.yml (the English source) unless super_admin.app_configs.fields has a translation. %>
+<%
+  title = t("super_admin.settings_pages.#{@config}", default: @config_title)
+  field_text = lambda do |key, part, fallback|
+    t("super_admin.app_configs.fields.#{key}.#{part}", default: fallback.to_s)
+  end
+%>
+<% content_for(:title) { title } %>
 
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title" id="page-title">
-    <%= content_for(:title) %>
-  </h1>
-</header>
+<div class="max-w-3xl">
+  <%= render layout: 'super_admin/application/page_header', locals: {
+        title: title,
+        description: t("super_admin.app_configs.descriptions.#{@config}", default: t('super_admin.app_configs.description')),
+        back_url: super_admin_settings_path,
+        back_label: t('super_admin.navigation.settings')
+      } do %>
+  <% end %>
 
-<style>
-.eye-icon.eye-hide path {
-  d: path('M3 3l18 18M10.5 10.677a2 2 0 002.823 2.823M7.362 7.561C5.68 8.74 4.279 10.42 3 12c1.889 2.991 5.282 6 9 6 1.55 0 3.043-.523 4.395-1.35M12 6c4.008 0 6.701 3.009 9 6a15.66 15.66 0 01-1.078 1.5');
-}
-</style>
-
-<section class="main-content__body">
-  <%= form_with url: super_admin_app_config_url(config: @config) , method: :post do |form| %>
-    <% @allowed_configs.each do |key| %>
-      <div class="flex mb-8">
-        <div class="field-unit__label">
-          <%= form.label "app_config[#{key}]", @installation_configs[key]&.dig('display_title') || key %>
-        </div>
-        <div class="-mt-2 field-unit__field ">
-          <% if @installation_configs[key]&.dig('type') == 'boolean' %>
-            <%= form.select "app_config[#{key}]",
-              [["True", true], ["False", false]],
-              { selected: ActiveModel::Type::Boolean.new.cast(@app_config[key]) },
-              class: "mt-2 border border-slate-100 p-1 rounded-md"
-            %>
-          <% elsif @installation_configs[key]&.dig('type') == 'code' %>
-            <%= form.text_area "app_config[#{key}]",
-                value: @app_config[key],
-                rows: 12,
-                wrap: 'off',
-                class: "mt-2 border font-mono text-xs border-slate-100 p-1 rounded-md overflow-scroll"
-            %>
-          <% elsif @installation_configs[key]&.dig('type') == 'secret' %>
-            <div class="relative">
-              <%= form.password_field "app_config[#{key}]",
-                  id: "app_config_#{key}",
-                  value: @app_config[key],
-                  class: "mt-2 border border-slate-100 p-1.5 pr-8 rounded-md w-full"
-              %>
-              <button
-                type="button"
-                class="absolute reset-base !bg-white top-1/2 !outline-0 !text-n-slate-11 -translate-y-1/2 right-2 p-1 hover:!bg-n-slate-5 rounded-sm toggle-password"
-                data-target="app_config_<%= key %>"
-              >
-                <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z"/>
-                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"/>
-                </svg>
-              </button>
+  <%= form_with url: super_admin_app_config_url(config: @config), method: :post do |form| %>
+    <div class="sa-card">
+      <div class="divide-y divide-n-weak">
+        <% @allowed_configs.each do |key| %>
+          <% config = @installation_configs[key] || {} %>
+          <% description = field_text.call(key, 'description', config['description']) %>
+          <div class="space-y-2 px-6 py-5" data-config-field="<%= key %>">
+            <div class="field-unit__label">
+              <%= form.label "app_config[#{key}]", field_text.call(key, 'title', config['display_title'] || key) %>
             </div>
-          <% elsif @installation_configs[key]&.dig('type') == 'select' && @installation_configs[key]&.dig('options').present? %>
-            <%= form.select "app_config[#{key}]",
-              @installation_configs[key]['options'].map { |val, label| [label, val] },
-              { selected: @app_config[key] },
-              class: "mt-2 border border-slate-100 p-1 rounded-md"
-            %>
-          <% elsif @llm_model_fields.key?(key) %>
-            <%= render 'llm_model_field', form: form, key: key, value: @app_config[key], default_label: @llm_model_fields[key] %>
-        <% else %>
-          <%= form.text_field "app_config[#{key}]", value: @app_config[key] %>
+            <div class="field-unit__field">
+              <% if config['type'] == 'boolean' %>
+                <%= form.select "app_config[#{key}]",
+                  [[t('super_admin.app_configs.boolean.enabled'), true], [t('super_admin.app_configs.boolean.disabled'), false]],
+                  { selected: ActiveModel::Type::Boolean.new.cast(@app_config[key]) },
+                  class: 'max-w-xs'
+                %>
+              <% elsif config['type'] == 'code' %>
+                <%= form.text_area "app_config[#{key}]",
+                    value: @app_config[key],
+                    rows: 12,
+                    wrap: 'off',
+                    class: 'overflow-auto font-mono text-xs leading-5'
+                %>
+              <% elsif config['type'] == 'secret' %>
+                <div class="relative">
+                  <%= form.password_field "app_config[#{key}]",
+                      id: "app_config_#{key}",
+                      value: @app_config[key],
+                      autocomplete: 'off',
+                      class: 'pr-11'
+                  %>
+                  <button type="button"
+                          class="toggle-password sa-btn sa-btn-ghost sa-btn-icon absolute right-1 top-1/2 size-7 -translate-y-1/2 text-n-slate-11"
+                          data-target="app_config_<%= key %>"
+                          aria-pressed="false"
+                          aria-label="<%= t('super_admin.secret.show', label: field_text.call(key, 'title', config['display_title'] || key)) %>"
+                          data-label-show="<%= t('super_admin.secret.show', label: field_text.call(key, 'title', config['display_title'] || key)) %>"
+                          data-label-hide="<%= t('super_admin.secret.hide', label: field_text.call(key, 'title', config['display_title'] || key)) %>">
+                    <span class="i-lucide-eye pointer-events-none size-4" data-icon="show" aria-hidden="true"></span>
+                    <span class="i-lucide-eye-off pointer-events-none hidden size-4" data-icon="hide" aria-hidden="true"></span>
+                  </button>
+                </div>
+              <% elsif config['type'] == 'select' && config['options'].present? %>
+                <%= form.select "app_config[#{key}]",
+                  config['options'].map { |val, label| [label, val] },
+                  { selected: @app_config[key] },
+                  class: 'max-w-sm'
+                %>
+              <% elsif @llm_model_fields.key?(key) %>
+                <%= render 'llm_model_field', form: form, key: key, value: @app_config[key],
+                                              default_label: t("super_admin.app_configs.llm.defaults.#{key}", default: @llm_model_fields[key],
+                                                                                                              model: LlmConstants::DEFAULT_EMBEDDING_MODEL) %>
+              <% else %>
+                <%= form.text_field "app_config[#{key}]", value: @app_config[key] %>
+              <% end %>
+              <% if description.present? %>
+                <p class="mt-2 text-[13px] leading-5 text-n-slate-11"><%= description %></p>
+              <% end %>
+              <% if @config == 'captain' && key == 'CAPTAIN_OPEN_AI_ENDPOINT' %>
+                <%= render 'llm_connection_check' %>
+              <% end %>
+            </div>
+          </div>
         <% end %>
-          <%if @installation_configs[key]&.dig('description').present? %>
-            <p class="pt-2 text-xs italic text-slate-400">
-              <%= @installation_configs[key]&.dig('description') %>
-            </p>
-          <% end %>
-          <% if @config == 'captain' && key == 'CAPTAIN_OPEN_AI_ENDPOINT' %>
-            <%= render 'llm_connection_check' %>
-          <% end %>
-        </div>
       </div>
-    <% end %>
-    <div class="form-actions">
-      <%= form.submit "Submit" %>
+      <div class="sa-card-footer">
+        <%= link_to t('super_admin.actions.cancel'), super_admin_settings_path, class: 'sa-btn sa-btn-outline' %>
+        <%= form.button t('super_admin.actions.save'), type: 'submit', class: 'sa-btn sa-btn-primary' %>
+      </div>
     </div>
   <% end %>
-</section>
+</div>
 
 <% content_for :javascript do %>
   <script>
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.toggle-password').forEach(button => {
       button.addEventListener('click', () => {
-        const targetId = button.dataset.target;
-        const input = document.getElementById(targetId);
-        const type = input.type === 'password' ? 'text' : 'password';
-        input.type = type;
-
-        // Toggle icon
-        const svg = button.querySelector('.eye-icon');
-        if (type === 'password') {
-          svg.classList.remove('eye-hide')
-        } else {
-          svg.classList.add('eye-hide')
-        }
+        const input = document.getElementById(button.dataset.target);
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.querySelectorAll('[data-icon]').forEach(icon => {
+          icon.classList.toggle('hidden', icon.dataset.icon !== (reveal ? 'hide' : 'show'));
+        });
+        button.setAttribute('aria-pressed', String(reveal));
+        button.setAttribute('aria-label', reveal ? button.dataset.labelHide : button.dataset.labelShow);
       });
     });
   });

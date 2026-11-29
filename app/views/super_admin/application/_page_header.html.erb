@@ -1,0 +1,18 @@
+<%# Page title, optional description and back link; the block holds the page actions (primary action last).
+    Render with `render layout: 'super_admin/application/page_header', locals: { title: ... } do ... end`.
+    locals: title, description (optional), back_url and back_label (optional) %>
+<% if local_assigns[:back_url].present? %>
+  <%= link_to back_url, class: 'mb-3 inline-flex items-center gap-1 text-sm font-medium text-n-slate-11 hover:text-n-slate-12 hover:no-underline' do %>
+    <span class="i-lucide-chevron-left size-4" aria-hidden="true"></span>
+    <%= back_label %>
+  <% end %>
+<% end %>
+<header class="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+  <div class="min-w-0 max-w-3xl">
+    <h1 id="page-title" class="break-words text-xl font-semibold leading-7 tracking-tight text-n-slate-12"><%= title %></h1>
+    <% if local_assigns[:description].present? %>
+      <p class="mt-1 text-sm leading-6 text-n-slate-11"><%= description %></p>
+    <% end %>
+  </div>
+  <div class="flex shrink-0 flex-wrap items-center gap-2"><%= yield %></div>
+</header>

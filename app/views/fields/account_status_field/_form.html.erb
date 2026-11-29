@@ -5,10 +5,10 @@
 <div class="field-unit__field" data-account-suspension-form data-original-status="<%= field.original_status %>" data-has-suspension-history="<%= field.resource.suspension_history.present? %>">
   <%= f.select(
         field.attribute,
-        options_for_select(field.selectable_options, field.data),
+        options_for_select(field.selectable_options.map { |label, value| [t("super_admin.values.status.#{value}", default: label), value] }, field.data),
         { include_blank: field.include_blank_option },
         {
-          class: 'rounded border border-n-weak bg-white p-2',
+          class: 'max-w-xs',
           data: { account_status_select: true }
         }
       ) %>
@@ -30,9 +30,9 @@
       suspension_selected = field.data == 'suspended'
     %>
 
-    <div class="mt-6 space-y-4 <%= 'hidden' unless suspension_selected %>" data-account-suspension-fields>
-      <div>
-        <%= label_tag :account_suspension_category, t('super_admin.account_suspension.form.category'), class: 'font-normal' %>
+    <div class="mt-4 space-y-4 rounded-lg border border-n-strong bg-n-slate-2 p-4 <%= 'hidden' unless suspension_selected %>" data-account-suspension-fields>
+      <div class="space-y-1.5">
+        <%= label_tag :account_suspension_category, t('super_admin.account_suspension.form.category') %>
         <%= select_tag(
               'account[suspension_category]',
               options_for_select(
@@ -41,13 +41,13 @@
               ),
               id: :account_suspension_category,
               disabled: !suspension_selected,
-              class: 'mt-1 rounded border border-n-weak bg-white p-2',
+              class: 'max-w-xs',
               data: { suspension_category: true }
             ) %>
       </div>
 
-      <div>
-        <%= label_tag :account_suspension_reason, t('super_admin.account_suspension.form.reason'), class: 'font-normal' %>
+      <div class="space-y-1.5">
+        <%= label_tag :account_suspension_reason, t('super_admin.account_suspension.form.reason') %>
         <%= text_area_tag(
               'account[suspension_reason]',
               reason,
@@ -55,10 +55,9 @@
               rows: 4,
               maxlength: 256,
               disabled: !suspension_selected,
-              class: 'mt-1 rounded border border-n-weak bg-white p-2',
               data: { suspension_reason: true }
             ) %>
-        <p class="mt-1 text-xs text-n-slate-11"><%= t('super_admin.account_suspension.form.reason_hint') %></p>
+        <p class="text-[13px] leading-5 text-n-slate-11"><%= t('super_admin.account_suspension.form.reason_hint') %></p>
       </div>
     </div>
   <% end %>

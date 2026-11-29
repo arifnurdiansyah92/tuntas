@@ -22,13 +22,16 @@ class SuperAdmin::DashboardController < SuperAdmin::ApplicationController
     end
   end
 
-  # Exact COUNT(*) scans the whole table; the planner estimate is instant
-  # and close enough for dashboard display.
+  EXACT_COUNT_LIMIT = 100_000
+
+  # Exact COUNT(*) scans the whole table; on a large table the planner estimate is instant and close enough for
+  # dashboard display. A small table is counted exactly: there the estimate lags far behind (it only moves on
+  # vacuum/analyze), and the count is cheap.
   def conversations_count_estimate
     estimate = ActiveRecord::Base.connection.select_value(
       "SELECT reltuples::bigint FROM pg_class WHERE relname = 'conversations'"
     ).to_i
     # reltuples is -1 until the table is first vacuumed/analyzed
-    estimate.negative? ? Conversation.count : estimate
+    estimate < EXACT_COUNT_LIMIT ? Conversation.count : estimate
   end
 end

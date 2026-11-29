@@ -75,10 +75,10 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
   end
 
   def success_notice
-    message = "#{@config_title} settings updated successfully"
+    message = I18n.t('super_admin.app_configs.saved', name: I18n.t("super_admin.settings_pages.#{@config}", default: @config_title))
     return message unless restart_required_config_saved?
 
-    "#{message.delete_suffix('.')}. Restart Tuntas web and worker processes to apply this change everywhere."
+    I18n.t('super_admin.flash.restart_required', message: message.delete_suffix('.'))
   end
 
   def success_flash

@@ -1,214 +1,461 @@
-@import 'shared/assets/fonts/inter';
+// Super admin console (Administrate ERB views) in the product's shadcn/ui language. It shares the dashboard tokens
+// (_next-colors) and fonts (Geist), so the console follows any palette change. The `sa-*` classes are the building
+// blocks the ERB views use; the Administrate classes the gem's own partials render (field-unit, attribute-*,
+// selectize) are styled to match. Pages are light only: nothing in the console sets the `dark` class.
+// scss-lint:disable SelectorFormat, QualifyingElement, PseudoElement, NestingDepth, SelectorDepth, PropertySpelling
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-body {
-  font-family: Inter, -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-}
+@import 'shared/assets/fonts/geist';
+@import '../next-colors';
 
 @layer base {
-  // FIXME: Use a common color file for all packs
-  // scss-lint:disable PropertySortOrder
-  :root {
-    --slate-1: 252 252 253;
-    --slate-2: 249 249 251;
-    --slate-3: 240 240 243;
-    --slate-4: 232 232 236;
-    --slate-5: 224 225 230;
-    --slate-6: 217 217 224;
-    --slate-7: 205 206 214;
-    --slate-8: 185 187 198;
-    --slate-9: 139 141 152;
-    --slate-10: 128 131 141;
-    --slate-11: 96 100 108;
-    --slate-12: 28 32 36;
-
-    --iris-1: 253 253 255;
-    --iris-2: 248 248 255;
-    --iris-3: 240 241 254;
-    --iris-4: 230 231 255;
-    --iris-5: 218 220 255;
-    --iris-6: 203 205 255;
-    --iris-7: 184 186 248;
-    --iris-8: 155 158 240;
-    --iris-9: 91 91 214;
-    --iris-10: 81 81 205;
-    --iris-11: 87 83 198;
-    --iris-12: 39 41 98;
-
-    --ruby-1: 255 252 253;
-    --ruby-2: 255 247 248;
-    --ruby-3: 254 234 237;
-    --ruby-4: 255 220 225;
-    --ruby-5: 255 206 214;
-    --ruby-6: 248 191 200;
-    --ruby-7: 239 172 184;
-    --ruby-8: 229 146 163;
-    --ruby-9: 229 70 102;
-    --ruby-10: 220 59 93;
-    --ruby-11: 202 36 77;
-    --ruby-12: 100 23 43;
-
-    --amber-1: 254 253 251;
-    --amber-2: 254 251 233;
-    --amber-3: 255 247 194;
-    --amber-4: 255 238 156;
-    --amber-5: 251 229 119;
-    --amber-6: 243 214 115;
-    --amber-7: 233 193 98;
-    --amber-8: 226 163 54;
-    --amber-9: 255 197 61;
-    --amber-10: 255 186 24;
-    --amber-11: 171 100 0;
-    --amber-12: 79 52 34;
-
-    --teal-1: 250 254 253;
-    --teal-2: 243 251 249;
-    --teal-3: 224 248 243;
-    --teal-4: 204 243 234;
-    --teal-5: 184 234 224;
-    --teal-6: 161 222 210;
-    --teal-7: 131 205 193;
-    --teal-8: 83 185 171;
-    --teal-9: 18 165 148;
-    --teal-10: 13 155 138;
-    --teal-11: 0 133 115;
-    --teal-12: 13 61 56;
-
-    --gray-1: 252 252 252;
-    --gray-2: 249 249 249;
-    --gray-3: 240 240 240;
-    --gray-4: 232 232 232;
-    --gray-5: 224 224 224;
-    --gray-6: 217 217 217;
-    --gray-7: 206 206 206;
-    --gray-8: 187 187 187;
-    --gray-9: 141 141 141;
-    --gray-10: 131 131 131;
-    --gray-11: 100 100 100;
-    --gray-12: 32 32 32;
-
-    --background-color: 253 253 253;
-    --text-blue: 8 109 224;
-    --border-container: 236 236 236;
-    --border-strong: 235 235 235;
-    --border-weak: 234 234 234;
-    --solid-1: 255 255 255;
-    --solid-2: 255 255 255;
-    --solid-3: 255 255 255;
-    --solid-active: 255 255 255;
-    --solid-amber: 252 232 193;
-    --solid-blue: 218 236 255;
-    --solid-iris: 230 231 255;
-
-    --alpha-1: 67, 67, 67, 0.06;
-    --alpha-2: 201, 202, 207, 0.15;
-    --alpha-3: 255, 255, 255, 0.96;
-    --black-alpha-1: 0, 0, 0, 0.12;
-    --black-alpha-2: 0, 0, 0, 0.04;
-    --border-blue: 39, 129, 246, 0.5;
-    --white-alpha: 255, 255, 255, 0.8;
+  * {
+    @apply border-n-strong;
   }
 
-  .dark {
-    --slate-1: 17 17 19;
-    --slate-2: 24 25 27;
-    --slate-3: 33 34 37;
-    --slate-4: 39 42 45;
-    --slate-5: 46 49 53;
-    --slate-6: 54 58 63;
-    --slate-7: 67 72 78;
-    --slate-8: 90 97 105;
-    --slate-9: 105 110 119;
-    --slate-10: 119 123 132;
-    --slate-11: 176 180 186;
-    --slate-12: 237 238 240;
+  // Tailwind's preflight already sets Geist (fontFamily.sans) on html.
+  html {
+    accent-color: rgb(var(--brand));
+    caret-color: rgb(var(--brand));
+    scrollbar-color: rgb(var(--slate-7)) transparent;
+  }
 
-    --iris-1: 19 19 30;
-    --iris-2: 23 22 37;
-    --iris-3: 32 34 72;
-    --iris-4: 38 42 101;
-    --iris-5: 48 51 116;
-    --iris-6: 61 62 130;
-    --iris-7: 74 74 149;
-    --iris-8: 89 88 177;
-    --iris-9: 91 91 214;
-    --iris-10: 84 114 228;
-    --iris-11: 158 177 255;
-    --iris-12: 224 223 254;
+  body {
+    @apply bg-n-surface-1 text-sm text-n-slate-12 antialiased;
+  }
 
-    --ruby-1: 25 17 19;
-    --ruby-2: 30 21 23;
-    --ruby-3: 58 20 30;
-    --ruby-4: 78 19 37;
-    --ruby-5: 94 26 46;
-    --ruby-6: 111 37 57;
-    --ruby-7: 136 52 71;
-    --ruby-8: 179 68 90;
-    --ruby-9: 229 70 102;
-    --ruby-10: 236 90 114;
-    --ruby-11: 255 148 157;
-    --ruby-12: 254 210 225;
+  ::selection {
+    background-color: rgb(var(--blue-5));
+    color: rgb(var(--slate-12));
+  }
 
-    --amber-1: 22 18 12;
-    --amber-2: 29 24 15;
-    --amber-3: 48 32 8;
-    --amber-4: 63 39 0;
-    --amber-5: 77 48 0;
-    --amber-6: 92 61 5;
-    --amber-7: 113 79 25;
-    --amber-8: 143 100 36;
-    --amber-9: 255 197 61;
-    --amber-10: 255 214 10;
-    --amber-11: 255 202 22;
-    --amber-12: 255 231 179;
+  a {
+    @apply rounded-sm text-n-blue-11 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+  }
 
-    --teal-1: 13 21 20;
-    --teal-2: 17 28 27;
-    --teal-3: 13 45 42;
-    --teal-4: 2 59 55;
-    --teal-5: 8 72 67;
-    --teal-6: 20 87 80;
-    --teal-7: 28 105 97;
-    --teal-8: 32 126 115;
-    --teal-9: 18 165 148;
-    --teal-10: 14 179 158;
-    --teal-11: 11 216 182;
-    --teal-12: 173 240 221;
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
 
-    --gray-1: 17 17 17;
-    --gray-2: 25 25 25;
-    --gray-3: 34 34 34;
-    --gray-4: 42 42 42;
-    --gray-5: 49 49 49;
-    --gray-6: 58 58 58;
-    --gray-7: 72 72 72;
-    --gray-8: 96 96 96;
-    --gray-9: 110 110 110;
-    --gray-10: 123 123 123;
-    --gray-11: 180 180 180;
-    --gray-12: 238 238 238;
+  code,
+  kbd,
+  pre,
+  samp {
+    @apply font-mono;
+  }
 
-    --background-color: 18 18 19;
-    --border-strong: 52 52 52;
-    --border-weak: 38 38 42;
-    --solid-1: 23 23 26;
-    --solid-2: 29 30 36;
-    --solid-3: 44 45 54;
-    --solid-active: 53 57 66;
-    --solid-amber: 42 37 30;
-    --solid-blue: 16 49 91;
-    --solid-iris: 38 42 101;
-    --text-blue: 126 182 255;
+  label {
+    @apply text-sm font-medium text-n-slate-12;
+  }
 
-    --alpha-1: 36, 36, 36, 0.8;
-    --alpha-2: 139, 147, 182, 0.15;
-    --alpha-3: 36, 38, 45, 0.9;
-    --black-alpha-1: 0, 0, 0, 0.3;
-    --black-alpha-2: 0, 0, 0, 0.2;
-    --border-blue: 39, 129, 246, 0.5;
-    --border-container: 236, 236, 236, 0;
-    --white-alpha: 255, 255, 255, 0.1;
+  [type='color'],
+  [type='date'],
+  [type='datetime-local'],
+  [type='email'],
+  [type='month'],
+  [type='number'],
+  [type='password'],
+  [type='search'],
+  [type='tel'],
+  [type='text'],
+  [type='time'],
+  [type='url'],
+  [type='week'],
+  input:not([type]),
+  select,
+  textarea {
+    @apply block h-9 w-full min-w-0 rounded-lg border border-n-strong bg-n-solid-1 px-3 text-sm text-n-slate-12 shadow-sm outline-none transition-[border-color,box-shadow];
+    @apply placeholder:text-n-slate-10 hover:border-n-slate-7 focus-visible:border-n-brand focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+    @apply disabled:cursor-not-allowed disabled:bg-n-slate-2 disabled:text-n-slate-11 disabled:hover:border-n-strong;
+  }
+
+  textarea {
+    @apply h-auto min-h-20 py-2 leading-6;
+  }
+
+  select {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+
+  select[multiple],
+  select[size] {
+    @apply h-auto bg-none py-1 pr-3;
+  }
+
+  [type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  [type='checkbox'],
+  [type='radio'] {
+    @apply size-4 shrink-0 cursor-pointer align-middle focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+  }
+
+  [type='file'] {
+    @apply block w-full cursor-pointer text-sm text-n-slate-11;
+    @apply file:mr-3 file:h-9 file:cursor-pointer file:rounded-lg file:border file:border-solid file:border-n-strong file:bg-n-solid-1 file:px-3 file:text-sm file:font-medium file:text-n-slate-12 file:shadow-sm hover:file:bg-n-slate-3;
+  }
+
+  // A submit the gem renders without classes still reads as the primary action.
+  [type='submit']:not([class]) {
+    @apply inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-n-brand px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-n-brand/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+  }
+}
+
+@layer components {
+  // Buttons: 36px, 8px radius, one shadow on solid and outline variants.
+  .sa-btn {
+    @apply inline-flex h-9 shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium no-underline transition-colors;
+    @apply hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .sa-btn-primary {
+    @apply bg-n-brand text-white shadow-sm hover:bg-n-brand/90;
+  }
+
+  .sa-btn-outline {
+    @apply border border-n-strong bg-n-solid-1 text-n-slate-12 shadow-sm hover:bg-n-slate-3;
+  }
+
+  .sa-btn-ghost {
+    @apply text-n-slate-12 hover:bg-n-slate-3;
+  }
+
+  .sa-btn-destructive {
+    @apply bg-n-ruby-11 text-white shadow-sm hover:bg-n-ruby-11/90;
+  }
+
+  .sa-btn-destructive-outline {
+    @apply border border-n-strong bg-n-solid-1 text-n-ruby-11 shadow-sm hover:border-n-ruby-6 hover:bg-n-ruby-2;
+  }
+
+  .sa-btn-sm {
+    @apply h-8 gap-1.5 px-3;
+  }
+
+  .sa-btn-icon {
+    @apply size-9 px-0;
+  }
+
+  .sa-btn-icon.sa-btn-sm {
+    @apply size-8;
+  }
+
+  // Cards
+  .sa-card {
+    @apply rounded-xl border border-n-strong bg-n-solid-1 shadow-sm;
+  }
+
+  .sa-card-header {
+    @apply flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-6 pt-5;
+  }
+
+  .sa-card-title {
+    @apply text-base font-semibold leading-6 text-n-slate-12;
+  }
+
+  .sa-card-description {
+    @apply mt-1 text-sm leading-5 text-n-slate-11;
+  }
+
+  .sa-card-content {
+    @apply px-6 py-5;
+  }
+
+  .sa-card-footer {
+    @apply flex flex-wrap items-center justify-end gap-2 border-t border-n-strong px-6 py-4;
+  }
+
+  // Badges: 22px, 6px radius. Status color sits in the dot or icon; the text stays ink for contrast.
+  .sa-badge {
+    @apply inline-flex h-[22px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-n-strong bg-n-solid-1 px-2 text-xs font-medium leading-none text-n-slate-12;
+  }
+
+  .sa-badge-muted {
+    @apply border-transparent bg-n-slate-3 text-n-slate-11;
+  }
+
+  .sa-badge-brand {
+    @apply border-n-blue-6 bg-n-blue-2 text-n-blue-11;
+  }
+
+  .sa-badge-dot {
+    @apply size-1.5 shrink-0 rounded-full bg-n-slate-8;
+  }
+
+  .sa-dot-success {
+    @apply bg-n-teal-10;
+  }
+
+  .sa-dot-danger {
+    @apply bg-n-ruby-9;
+  }
+
+  .sa-dot-warning {
+    @apply bg-n-amber-11;
+  }
+
+  // Alerts (flashes, form errors, notes): full 1px border, icon in the status color.
+  .sa-alert {
+    @apply flex items-start gap-3 rounded-lg border border-n-strong bg-n-solid-1 px-4 py-3 text-sm leading-5 text-n-slate-12;
+  }
+
+  .sa-alert-icon {
+    @apply mt-0.5 size-4 shrink-0;
+  }
+
+  .sa-alert-success .sa-alert-icon {
+    @apply text-n-teal-10;
+  }
+
+  .sa-alert-info .sa-alert-icon {
+    @apply text-n-slate-11;
+  }
+
+  .sa-alert-warning {
+    @apply border-n-amber-6 bg-n-amber-2;
+  }
+
+  .sa-alert-warning .sa-alert-icon {
+    @apply text-n-amber-11;
+  }
+
+  .sa-alert-error {
+    @apply border-n-ruby-6 bg-n-ruby-2 text-n-ruby-12;
+  }
+
+  .sa-alert-error .sa-alert-icon {
+    @apply text-n-ruby-11;
+  }
+
+  // Tables: muted 40px header, row borders, hover.
+  .sa-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .sa-table thead tr {
+    @apply border-b border-n-strong;
+  }
+
+  .sa-table th {
+    @apply h-10 whitespace-nowrap px-3 align-middle text-sm font-medium text-n-slate-11;
+  }
+
+  .sa-table td {
+    @apply px-3 py-3 align-middle text-n-slate-12;
+  }
+
+  .sa-table th:first-child,
+  .sa-table td:first-child {
+    @apply pl-6;
+  }
+
+  .sa-table th:last-child,
+  .sa-table td:last-child {
+    @apply pr-6;
+  }
+
+  .sa-table tbody tr {
+    @apply border-b border-n-weak transition-colors last:border-b-0 hover:bg-n-slate-2;
+  }
+
+  .sa-table tbody tr[data-url] {
+    @apply cursor-pointer;
+  }
+
+  .sa-table tbody tr:focus-visible {
+    @apply bg-n-slate-2 outline-none;
+    box-shadow: inset 0 0 0 2px rgb(var(--brand) / 0.5);
+  }
+
+  .sa-table .action-show {
+    @apply no-underline;
+    color: inherit;
+  }
+
+  .sa-table tbody a:not(.sa-btn) {
+    @apply text-n-slate-12 decoration-n-slate-7;
+  }
+
+  .sa-table .cell-data--number,
+  .sa-table .cell-label--number {
+    @apply w-px whitespace-nowrap text-right;
+  }
+
+  .sa-table .cell-data--avatar-field img {
+    @apply size-8 max-w-none rounded-full object-cover;
+  }
+
+  .sa-sort-link {
+    @apply -mx-1 inline-flex items-center gap-1 rounded-md px-1 py-0.5 no-underline hover:text-n-slate-12 hover:no-underline;
+    color: inherit;
+  }
+
+  // Sidebar navigation, like the dashboard's.
+  .sa-nav-item {
+    @apply flex h-8 min-w-0 items-center gap-2 rounded-lg px-2 text-sm text-n-slate-11 no-underline transition-colors;
+    @apply hover:bg-n-alpha-2 hover:text-n-slate-12 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+  }
+
+  .sa-nav-item[aria-current='page'] {
+    @apply bg-n-alpha-2 font-medium text-n-slate-12;
+  }
+
+  .sa-nav-item[aria-current='page'] .sa-nav-icon {
+    @apply text-n-blue-11;
+  }
+
+  .sa-nav-icon {
+    @apply size-4 shrink-0;
+  }
+
+  // Definition lists on show pages: label column and value column, one row per attribute.
+  .sa-dl {
+    @apply divide-y divide-n-weak;
+  }
+
+  .sa-dl-row {
+    @apply grid gap-1 px-6 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6;
+  }
+
+  .sa-dl .attribute-label {
+    @apply text-sm text-n-slate-11;
+  }
+
+  .sa-dl .attribute-data {
+    @apply min-w-0 break-words text-sm text-n-slate-12;
+  }
+
+  .sa-dl .attribute-data--avatar-field img {
+    @apply size-10 rounded-full object-cover;
+  }
+
+  // Pagination (kaminari theme `super_admin`).
+  .sa-page {
+    @apply inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-2.5 text-sm font-medium text-n-slate-12 no-underline transition-colors;
+    @apply hover:bg-n-slate-3 hover:no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-n-brand/30;
+  }
+
+  .sa-page-current {
+    @apply border border-n-strong bg-n-solid-1 shadow-sm hover:bg-n-solid-1;
+  }
+
+  .sa-page-gap {
+    @apply text-n-slate-10 hover:bg-transparent;
+  }
+
+  // A short code sample or value in running text.
+  .sa-code {
+    @apply rounded-md bg-n-slate-3 px-1.5 py-0.5 font-mono text-[13px] text-n-slate-12;
+  }
+}
+
+// Markup the Administrate gem renders itself (form fields, nested has_one blocks, selectize).
+.field-unit {
+  @apply grid gap-2;
+}
+
+.field-unit__label label {
+  @apply leading-5;
+}
+
+.field-unit--required .field-unit__label label::after {
+  @apply text-n-ruby-11;
+  content: ' *';
+}
+
+.field-unit__field {
+  @apply min-w-0 text-sm text-n-slate-12;
+}
+
+.field-unit__hint {
+  @apply text-[13px] leading-5 text-n-slate-11;
+}
+
+.field-unit--boolean .field-unit__field,
+.field-unit--account-features-field .field-unit__field label {
+  @apply flex items-center gap-2;
+}
+
+.attribute--nested {
+  @apply rounded-lg border border-n-strong bg-n-slate-2 p-4;
+
+  legend {
+    @apply px-1 text-sm font-medium;
+  }
+
+  .attribute-label {
+    @apply mt-2 text-[13px] text-n-slate-11;
+  }
+
+  .attribute-data {
+    @apply text-sm;
+  }
+}
+
+.attachments-listing {
+  @apply mb-3 space-y-2 text-sm;
+
+  img {
+    @apply max-h-24 rounded-lg border border-n-strong;
+  }
+
+  hr {
+    @apply hidden;
+  }
+}
+
+.remove-attachment-link {
+  @apply text-n-ruby-11;
+}
+
+.selectize-control {
+  @apply relative;
+
+  &.single .selectize-input,
+  &.multi .selectize-input {
+    @apply flex min-h-9 w-full cursor-pointer flex-wrap items-center gap-1 rounded-lg border border-n-strong bg-n-solid-1 px-3 py-1 text-sm text-n-slate-12 shadow-sm;
+    background-image: none;
+  }
+
+  // selectize turns an active single input into inline-block, which adds a line's descender below it.
+  &.single .selectize-input.input-active {
+    @apply flex;
+  }
+
+  &.single .selectize-input::after {
+    @apply right-3 border-n-slate-10 border-x-transparent border-b-transparent;
+  }
+
+  .selectize-input.focus {
+    @apply border-n-brand shadow-none ring-[3px] ring-n-brand/30;
+  }
+
+  // A short inner input keeps the control at 36px while it is being typed into.
+  .selectize-input > input {
+    @apply h-5 border-0 p-0 text-sm leading-5 shadow-none ring-0;
+  }
+
+  .selectize-dropdown {
+    @apply z-20 mt-1 overflow-hidden rounded-lg border border-n-strong bg-n-solid-1 text-sm text-n-slate-12 shadow-md;
+
+    .option,
+    .optgroup-header {
+      @apply px-3 py-2;
+    }
+
+    .active {
+      @apply bg-n-slate-3 text-n-slate-12;
+    }
+
+    .highlight {
+      @apply rounded-sm bg-n-blue-4 text-n-slate-12;
+    }
   }
 }

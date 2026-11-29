@@ -2,14 +2,14 @@
   <%= f.label field.attribute, t('super_admin.account_features.label') %>
 </div>
 
-<div class="field-unit__field space-y-6">
+<div class="field-unit__field space-y-5">
   <% [[t('super_admin.account_features.regular'), field.regular_features],
       [t('super_admin.account_features.premium'), field.premium_features]].each do |heading, features| %>
-    <fieldset class="space-y-2">
-      <legend class="font-medium text-n-slate-12"><%= heading %></legend>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <fieldset class="rounded-lg border border-n-strong">
+      <legend class="ml-3 px-1 text-[13px] font-medium text-n-slate-11"><%= heading %></legend>
+      <div class="grid grid-cols-1 gap-x-4 gap-y-1 px-4 pb-3 pt-1 sm:grid-cols-2">
         <% features.each do |(name, display_name), enabled| %>
-          <label class="flex items-center gap-2 font-normal" for="enabled_features_<%= name %>">
+          <label class="flex min-h-8 cursor-pointer items-center gap-2.5 rounded-md text-sm font-normal text-n-slate-12" for="enabled_features_<%= name %>">
             <%= check_box_tag "enabled_features[feature_#{name}]", '1', enabled, id: "enabled_features_#{name}" %>
             <%= display_name.presence || name.humanize %>
           </label>

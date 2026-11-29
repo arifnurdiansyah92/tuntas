@@ -1,0 +1,22 @@
+<%# Super admin pagination: page position on the left, page links on the right (shadcn/ui pagination).
+    Inside paginator.render the receiver is the paginator, not the view, so the view's t() helper is not reachable: use I18n.t. %>
+<%= paginator.render do -%>
+  <nav class="mt-4 flex flex-wrap items-center justify-between gap-3" aria-label="<%= I18n.t('super_admin.pagination.label') %>">
+    <p class="text-sm text-n-slate-11"><%= I18n.t('super_admin.pagination.position', page: current_page.to_i, total: total_pages) %></p>
+    <div class="flex flex-wrap items-center gap-1">
+      <%= first_page_tag unless current_page.first? %>
+      <%= prev_page_tag unless current_page.first? %>
+      <% each_page do |page| -%>
+        <% if page.display_tag? -%>
+          <%= page_tag page %>
+        <% elsif !page.was_truncated? -%>
+          <%= gap_tag %>
+        <% end -%>
+      <% end -%>
+      <% unless current_page.out_of_range? %>
+        <%= next_page_tag unless current_page.last? %>
+        <%= last_page_tag unless current_page.last? %>
+      <% end %>
+    </div>
+  </nav>
+<% end -%>

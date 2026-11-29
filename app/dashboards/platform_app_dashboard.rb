@@ -54,10 +54,8 @@ class PlatformAppDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how platform apps are displayed
-  # across all pages of the admin dashboard.
-  #
-  # def display_resource(platform_app)
-  #   "PlatformApp ##{platform_app.id}"
-  # end
+  # How platform apps are named across the super admin (page titles, links).
+  def display_resource(platform_app)
+    "##{platform_app.id} #{platform_app.name}".strip
+  end
 end

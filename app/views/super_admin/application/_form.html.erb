@@ -1,0 +1,68 @@
+<%#
+# Form Partial
+
+This partial is rendered on a resource's `new` and `edit` pages,
+and renders all form fields for a resource's editable attributes in a card.
+
+## Local variables:
+
+- `page`:
+  An instance of [Administrate::Page::Form][1].
+  Contains helper methods to display a form,
+  and knows which attributes should be displayed in the resource's form.
+- `cancel_url`: where Cancel goes (the record, or the index for a new one).
+- `divided` (optional): rule a line between fields, for long forms.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
+%>
+
+<%= form_for([namespace, page.resource], html: { class: 'form' }) do |f| %>
+  <div class="sa-card">
+    <% if page.resource.errors.any? %>
+      <div id="error_explanation" class="sa-alert sa-alert-error mx-6 mt-5" role="alert">
+        <span class="sa-alert-icon i-lucide-circle-alert" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <p class="font-medium">
+            <%= t(
+              'administrate.form.errors',
+              pluralized_errors: pluralize(page.resource.errors.count, t('administrate.form.error')),
+              resource_name: display_resource_name(page.resource_name, singular: true).downcase
+            ) %>
+          </p>
+          <ul class="mt-1 list-disc space-y-0.5 pl-5">
+            <% page.resource.errors.full_messages.each do |message| %>
+              <li class="flash-error"><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="space-y-6 px-6 py-6 <%= '[&_.field-unit:not(:last-child)]:border-b [&_.field-unit:not(:last-child)]:border-n-weak [&_.field-unit:not(:last-child)]:pb-6' if local_assigns[:divided] %>">
+      <% page.attributes(controller.action_name).each do |title, attributes| -%>
+        <fieldset class="space-y-6 <%= 'field-unit--nested' if title.present? %>">
+          <% if title.present? %>
+            <legend class="text-sm font-semibold text-n-slate-12"><%= t "helpers.label.#{f.object_name}.#{title}", default: title %></legend>
+          <% end %>
+
+          <% attributes.each do |attribute| %>
+            <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+              <%= render_field attribute, f: f %>
+              <% hint_key = "administrate.field_hints.#{page.resource_name}.#{attribute.name}" %>
+              <% if I18n.exists?(hint_key) -%>
+                <div class="field-unit__hint"><%= I18n.t(hint_key) %></div>
+              <% end -%>
+            </div>
+          <% end %>
+        </fieldset>
+      <% end -%>
+    </div>
+
+    <div class="sa-card-footer">
+      <%= link_to t('super_admin.actions.cancel'), local_assigns[:cancel_url] || :back, class: 'sa-btn sa-btn-outline' %>
+      <%= f.button type: 'submit', class: 'sa-btn sa-btn-primary' do %>
+        <%= page.resource.persisted? ? t('super_admin.actions.save') : t('super_admin.actions.create') %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

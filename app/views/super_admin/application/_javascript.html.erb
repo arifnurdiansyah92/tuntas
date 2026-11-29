@@ -10,6 +10,8 @@ by providing a `content_for(:javascript)` block.
 <% Administrate::Engine.javascripts.each do |js_path| %>
   <%= javascript_include_tag js_path %>
 <% end %>
+<%# Reveal and copy buttons of masked secrets (super_admin/application/_secret_value). %>
+<%= javascript_include_tag 'secretField' %>
 
 <%= yield :javascript %>
 

@@ -1,8 +1,12 @@
-<section class="main-content__body">
- <hr/>
-  <div class="form-actions">
-  <p class="text-color-red">Caution: Any actions executed after impersonate will appear as if performed by the impersonated user - [<%= page.resource.name %> ]</p>
-    <a class='button' target='_blank' href='<%= page.resource.generate_sso_link_with_impersonation %>'>Impersonate user </a>
+<section class="sa-card mt-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+    <div class="min-w-0 max-w-2xl">
+      <h2 class="sa-card-title"><%= t('super_admin.users.impersonate.title') %></h2>
+      <p class="sa-card-description"><%= t('super_admin.users.impersonate.description', name: page.resource.name) %></p>
+    </div>
+    <a class="sa-btn sa-btn-outline" target="_blank" rel="noopener" href="<%= page.resource.generate_sso_link_with_impersonation %>">
+      <span class="i-lucide-square-arrow-out-up-right size-4" aria-hidden="true"></span>
+      <%= t('super_admin.users.impersonate.button') %>
+    </a>
   </div>
 </section>
-
