@@ -86,7 +86,7 @@
 ## Project-Specific
 
 - **Translations**:
-  - Source strings live in `en.yml` (backend) and `en.json` (frontend); non-English locales are a frozen upstream snapshot maintained manually (no Crowdin pipeline on this fork) — `id` (Bahasa Indonesia) is the priority locale to keep current
+  - Source strings live in `en.yml` (backend) and `en.json` (frontend); every string you add or change is also written in `id` (Bahasa Indonesia), the priority locale. Other non-English locales are a frozen upstream snapshot maintained manually (no Crowdin pipeline on this fork)
   - Preserve product and brand names, OAuth scopes, API values, and other machine-readable identifiers unless an official localized form exists
 - **Frontend**:
   - Use `components-next/` for message bubbles (the rest is being deprecated)

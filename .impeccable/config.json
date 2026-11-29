@@ -1,0 +1,30 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-28T23:53:51.687Z",
+        "reason": "Agent: the user asked for the current shadcn/ui look (PRODUCT.md brand commitment); Geist is shadcn's default face and the locked Antrean Loket sketch sets it; Operate surface"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-28T23:53:51.785Z",
+        "reason": "Agent: shadcn/ui's mono pair for Geist, used only for queue numbers and timers per the direction contract"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-11-29T01:18:16.285Z",
+        "reason": "Agent: decision-round sketches (gitignored, not shipped; three are unchosen directions); the flagged value is the detector misreading the sketches' CSS font variable for Geist Mono"
+      }
+    ]
+  }
+}

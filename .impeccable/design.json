@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "title": "Design System: Tuntas",
+  "extensions": {
+    "colorMeta": {
+      "brand-green": { "role": "primary", "displayName": "Counter Green", "canonical": "rgb(var(--brand)) = rgb(14 122 95); dark rgb(14 122 95)", "tonalRamp": ["#093329", "#0A6851", "#0B6C54", "#0E7A5F", "#5EAC91", "#ACD8C8", "#D6EEE5", "#F2FAF7"] },
+      "brand-green-text": { "role": "primary", "displayName": "Deep Counter Green", "canonical": "rgb(var(--blue-11)) = rgb(10 104 81); dark rgb(92 207 168) #5CCFA8", "tonalRamp": ["#093329", "#0A6851", "#0B6C54", "#0E7A5F", "#5EAC91", "#ACD8C8", "#D6EEE5", "#F2FAF7"] },
+      "brand-green-tint": { "role": "primary", "displayName": "Mint Tint", "canonical": "rgb(var(--solid-iris)) = rgb(230 245 239); dark rgb(15 42 35) #0F2A23", "tonalRamp": ["#093329", "#0A6851", "#0B6C54", "#0E7A5F", "#5EAC91", "#ACD8C8", "#D6EEE5", "#F2FAF7"] },
+      "brand-green-bubble": { "role": "primary", "displayName": "Mint Bubble", "canonical": "rgb(var(--solid-blue)) = rgb(214 238 229); dark rgb(15 42 35) #0F2A23", "tonalRamp": ["#093329", "#0A6851", "#0B6C54", "#0E7A5F", "#5EAC91", "#ACD8C8", "#D6EEE5", "#F2FAF7"] },
+      "called-amber": { "role": "secondary", "displayName": "Call Amber", "canonical": "rgb(var(--called)) = rgb(245 158 11); dark same", "tonalRamp": ["#4F3422", "#AB6400", "#B45309", "#F59E0B", "#E9C162", "#FDE68A", "#FFF7C2", "#FFFBEB"] },
+      "called-surface": { "role": "secondary", "displayName": "Call Surface", "canonical": "rgb(var(--called-surface)) = rgb(255 251 235); dark rgb(41 30 9) #291E09", "tonalRamp": ["#4F3422", "#AB6400", "#B45309", "#F59E0B", "#E9C162", "#FDE68A", "#FFF7C2", "#FFFBEB"] },
+      "called-border": { "role": "secondary", "displayName": "Call Border", "canonical": "rgb(var(--called-border)) = rgb(253 230 138); dark rgb(92 61 5) #5C3D05", "tonalRamp": ["#4F3422", "#AB6400", "#B45309", "#F59E0B", "#E9C162", "#FDE68A", "#FFF7C2", "#FFFBEB"] },
+      "called-text": { "role": "secondary", "displayName": "Call Text", "canonical": "rgb(var(--called-text)) = rgb(180 83 9); dark rgb(251 191 36) #FBBF24", "tonalRamp": ["#4F3422", "#AB6400", "#B45309", "#F59E0B", "#E9C162", "#FDE68A", "#FFF7C2", "#FFFBEB"] },
+      "counter-ink": { "role": "secondary", "displayName": "Counter Ink", "canonical": "rgb(var(--display)) = rgb(31 41 51); dark rgb(39 39 42) #27272A with a called-border ring", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "rgb(var(--slate-12)) = rgb(31 41 51); dark rgb(250 250 250) #FAFAFA", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "ground": { "role": "neutral", "displayName": "White Ground", "canonical": "rgb(var(--solid-1)) / rgb(var(--surface-1)) = rgb(255 255 255); dark solid-1 #111113, surface-1 #09090B", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "canvas": { "role": "neutral", "displayName": "Canvas", "canonical": "rgb(var(--background-color)) / rgb(var(--slate-2)) = rgb(250 250 250); dark background #18181B, slate-2 #111113", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-muted": { "role": "neutral", "displayName": "Zinc Muted", "canonical": "rgb(var(--slate-3)) = rgb(244 244 245); dark #18181B", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-border": { "role": "neutral", "displayName": "Zinc Border", "canonical": "rgb(var(--border-strong)) = rgb(228 228 231); dark #27272A", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-border-weak": { "role": "neutral", "displayName": "Weak Border", "canonical": "rgb(var(--border-weak)) = rgb(239 239 241); dark #1F1F23", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-border-hover": { "role": "neutral", "displayName": "Hover Border", "canonical": "rgb(var(--slate-7)) = rgb(212 212 216); dark #34343A", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-dashed": { "role": "neutral", "displayName": "Dashed Zinc", "canonical": "rgb(var(--slate-8)) = rgb(161 161 170); dark #3F3F46", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-muted-text": { "role": "neutral", "displayName": "Muted Text", "canonical": "rgb(var(--slate-10)) = rgb(113 113 122); dark #86868F", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "zinc-secondary-text": { "role": "neutral", "displayName": "Secondary Text", "canonical": "rgb(var(--slate-11)) = rgb(92 92 101); dark #A1A1AA", "tonalRamp": ["#1F2933", "#5C5C65", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA"] },
+      "error-ruby": { "role": "neutral", "displayName": "Error Ruby", "canonical": "rgb(var(--ruby-9)) = rgb(229 70 102); dark same", "tonalRamp": ["#64172B", "#CA244D", "#E54666", "#E592A3", "#F8BFC8", "#FFDCE1", "#FEEAED", "#FFF7F8"] },
+      "error-ruby-text": { "role": "neutral", "displayName": "Error Ruby Text", "canonical": "rgb(var(--ruby-11)) = rgb(202 36 77); dark rgb(255 148 157) #FF949D", "tonalRamp": ["#64172B", "#CA244D", "#E54666", "#E592A3", "#F8BFC8", "#FFDCE1", "#FEEAED", "#FFF7F8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The queue number on the call strip's counter display; 1.5rem floating or below sm, 1.25rem in a strip under 26rem." },
+      "queue-number": { "displayName": "Queue Number", "purpose": "The left column of each conversation row (0.875rem compact); semibold when called." },
+      "headline": { "displayName": "Headline", "purpose": "The contact name in the conversation header." },
+      "title": { "displayName": "Title", "purpose": "Card headings such as the Tuntas AI handoff card; unread row names." },
+      "body": { "displayName": "Body", "purpose": "Message bubbles and form text." },
+      "body-dense": { "displayName": "Body Dense", "purpose": "Tab and chip labels, message previews (400), the call strip's name line (600)." },
+      "label": { "displayName": "Label", "purpose": "Badges, channel names, wait times, metadata and counts." }
+    },
+    "shadows": [
+      { "name": "hairline", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Raised controls (solid and outline buttons, inputs, active tab, inactive chips) and cards." },
+      { "name": "float", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "The floating call strip only." },
+      { "name": "focus", "value": "0 0 0 3px rgb(14 122 95 / 0.3)", "purpose": "Focus-visible ring on buttons, chips, links and super admin fields." }
+    ],
+    "motion": [
+      { "name": "state-change", "value": "150ms ease-out", "purpose": "Color and background transitions on buttons, tabs, chips and rows." },
+      { "name": "press", "value": "scale(0.98); scale(0.97) on xs/sm buttons", "purpose": "Button active state." },
+      { "name": "call-strip-enter", "value": "200ms ease-out, translateY(-8px) and opacity 0 to rest", "purpose": "The call strip arrives once per call." },
+      { "name": "call-strip-leave", "value": "150ms ease-in, opacity to 0", "purpose": "The call strip leaves when the call is opened." },
+      { "name": "call-blink", "value": "5s ease-out infinite; the plate dips to 72% at 4% of the cycle", "purpose": "The counter plate blinks once per ring (the ringer repeats every 5 s). Disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" },
+      { "name": "3xl", "value": "1900px" },
+      { "name": "container: conversation header single row", "value": "40rem (container width)" },
+      { "name": "container: call strip icon-only mute", "value": "34rem (container width)" },
+      { "name": "container: call strip hides channel", "value": "26rem (container width)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on a surface, such as Ambil alih (take over).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 11V6a2 2 0 0 0-4 0v5\"/><path d=\"M14 10V4a2 2 0 0 0-4 0v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>Ambil alih</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: rgb(var(--brand, 14 122 95)); color: #fff; font: 500 14px/20px Geist, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: all 150ms ease-out; } .ds-btn-primary:hover { background: rgb(var(--brand, 14 122 95) / 0.9); } .ds-btn-primary:focus-visible { outline: none; background: rgb(var(--brand, 14 122 95) / 0.9); box-shadow: 0 0 0 3px rgb(var(--brand, 14 122 95) / 0.3); } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions next to the primary one, such as Selesaikan (resolve) and Buka (open).",
+      "html": "<button class=\"ds-btn-outline\">Selesaikan</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; outline: 1px solid rgb(var(--border-strong, 228 228 231)); border-radius: 8px; background: rgb(var(--solid-1, 255 255 255)); color: rgb(var(--slate-12, 31 41 51)); font: 500 14px/20px Geist, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: all 150ms ease-out; } .ds-btn-outline:hover { background: rgb(var(--slate-3, 244 244 245)); } .ds-btn-outline:focus-visible { background: rgb(var(--slate-3, 244 244 245)); box-shadow: 0 0 0 3px rgb(var(--brand, 14 122 95) / 0.3); } .ds-btn-outline:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "36px field used across the dashboard and super admin.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Cari...\" />",
+      "css": ".ds-input { display: block; width: 100%; height: 36px; padding: 8px 12px; border: 0; outline: 1px solid rgb(var(--border-strong, 228 228 231)); outline-offset: -1px; border-radius: 8px; background: rgb(var(--solid-1, 255 255 255)); color: rgb(var(--slate-12, 31 41 51)); font: 400 14px/20px Geist, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: outline-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: rgb(var(--slate-10, 113 113 122)); } .ds-input:hover { outline-color: rgb(var(--slate-7, 212 212 216)); } .ds-input:focus, .ds-input:focus-visible { outline-color: rgb(var(--brand, 14 122 95)); box-shadow: 0 0 0 3px rgb(var(--brand, 14 122 95) / 0.2); }"
+    },
+    {
+      "name": "Status Tabs",
+      "kind": "nav",
+      "refersTo": "status-tabs-track",
+      "description": "Conversation status tabs on a muted track with tabular counts.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\">Terbuka <span class=\"ds-tab-count\">7</span></button><button class=\"ds-tab\" role=\"tab\">Ditangani AI <span class=\"ds-tab-count\">11</span></button><button class=\"ds-tab\" role=\"tab\">Selesai</button></div>",
+      "css": ".ds-tabs { display: flex; height: 36px; padding: 3px; border-radius: 8px; background: rgb(var(--slate-3, 244 244 245)); } .ds-tab { flex: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: rgb(var(--slate-11, 92 92 101)); font: 500 13px/20px Geist, system-ui, sans-serif; cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-tab:hover { color: rgb(var(--slate-12, 31 41 51)); } .ds-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(var(--brand, 14 122 95) / 0.4); } .ds-tab-active { background: rgb(var(--solid-1, 255 255 255)); color: rgb(var(--slate-12, 31 41 51)); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-tab-count { font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; color: rgb(var(--slate-11, 92 92 101)); }"
+    },
+    {
+      "name": "Assignee Chip",
+      "kind": "chip",
+      "refersTo": "assignee-chip",
+      "description": "Toggle chips that filter the list by assignee.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Milik saya <span class=\"ds-chip-count\">2</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Belum ditugaskan <span class=\"ds-chip-count\">4</span></button><button class=\"ds-chip ds-chip-active\" aria-pressed=\"true\">Semua <span class=\"ds-chip-count\">7</span></button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid rgb(var(--border-strong, 228 228 231)); border-radius: 8px; background: rgb(var(--solid-1, 255 255 255)); color: rgb(var(--slate-11, 92 92 101)); font: 500 13px/20px Geist, system-ui, sans-serif; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-chip:hover { background: rgb(var(--slate-2, 250 250 250)); color: rgb(var(--slate-12, 31 41 51)); } .ds-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(var(--brand, 14 122 95) / 0.3); } .ds-chip-active { background: rgb(var(--slate-3, 244 244 245)); border-color: transparent; color: rgb(var(--slate-12, 31 41 51)); box-shadow: none; } .ds-chip-count { font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; color: rgb(var(--slate-11, 92 92 101)); }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-outline",
+      "description": "Row badges: outline by default, muted fill, dashed for unassigned.",
+      "html": "<span class=\"ds-badge\">Ditugaskan ke Anda</span> <span class=\"ds-badge ds-badge-muted\">Ditunda</span> <span class=\"ds-badge ds-badge-dashed\">Belum ditugaskan</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border: 1px solid rgb(var(--border-strong, 228 228 231)); border-radius: 6px; background: rgb(var(--solid-1, 255 255 255)); color: rgb(var(--slate-12, 31 41 51)); font: 500 12px/16px Geist, system-ui, sans-serif; white-space: nowrap; } .ds-badge-muted { background: rgb(var(--slate-3, 244 244 245)); border-color: transparent; } .ds-badge-dashed { background: transparent; border-style: dashed; border-color: rgb(var(--slate-8, 161 161 170)); color: rgb(var(--slate-11, 92 92 101)); }"
+    },
+    {
+      "name": "Conversation Row",
+      "kind": "card",
+      "refersTo": "queue-number-called",
+      "description": "A list row led by its queue number; the second row shows the called state.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-row-q\"><span class=\"ds-qnum\">#013</span><span class=\"ds-row-ch\">Website</span></div><div class=\"ds-row-main\"><div class=\"ds-row-top\"><b>Jane Doe</b><span class=\"ds-row-time\">1j</span></div><p class=\"ds-row-prev\">Halo Kak Jane, pesanan #KS-1042 sudah dikirim</p></div></div><div class=\"ds-row\"><div class=\"ds-row-q\"><span class=\"ds-qnum ds-qnum-called\">#007</span><span class=\"ds-row-ch\">WhatsApp</span></div><div class=\"ds-row-main\"><div class=\"ds-row-top\"><b>Fajar Nugroho</b><span class=\"ds-row-wait\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(245 158 11)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/></svg>Menunggu 7:56</span></div><p class=\"ds-row-prev\">Kak, mau pesan 3 Kintamani 200 g</p></div></div>",
+      "css": ".ds-row { display: flex; gap: 12px; padding: 12px 8px 12px 10px; border-radius: 8px; font-family: Geist, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease-out; } .ds-row:hover { background: rgb(var(--slate-2, 250 250 250)); } .ds-row-q { display: flex; flex-direction: column; gap: 2px; width: 60px; flex: none; } .ds-qnum { font: 500 18px/24px 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; color: rgb(var(--slate-12, 31 41 51)); align-self: flex-start; } .ds-qnum-called { margin: 0 -4px; padding: 0 4px; border-radius: 6px; background: rgb(var(--display, 31 41 51)); color: rgb(var(--called, 245 158 11)); font-weight: 600; } .ds-row-ch { font-size: 12px; line-height: 16px; color: rgb(var(--slate-11, 92 92 101)); } .ds-row-main { flex: 1; min-width: 0; } .ds-row-top { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: rgb(var(--slate-12, 31 41 51)); } .ds-row-top b { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-row-time { font-size: 12px; color: rgb(var(--slate-10, 113 113 122)); font-variant-numeric: tabular-nums; } .ds-row-wait { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: rgb(var(--called-text, 180 83 9)); font-variant-numeric: tabular-nums; } .ds-row-prev { margin: 2px 0 0; font-size: 13px; line-height: 20px; color: rgb(var(--slate-11, 92 92 101)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
+    },
+    {
+      "name": "Call Strip",
+      "kind": "custom",
+      "refersTo": "call-strip",
+      "description": "Signature: the chat calling for a human, on a counter display, until an agent opens it.",
+      "html": "<section class=\"ds-call\" role=\"status\"><span class=\"ds-call-display\">#007</span><div class=\"ds-call-body\"><p class=\"ds-call-who\">Fajar Nugroho <span>· WhatsApp CS</span></p><p class=\"ds-call-why\">Menunggu 7:56:16 · Chat baru</p></div><button class=\"ds-call-btn ds-call-ghost\">Matikan bunyi</button><button class=\"ds-call-btn ds-call-outline\">Buka</button></section>",
+      "css": ".ds-call { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; background: rgb(var(--called-surface, 255 251 235)); border-bottom: 1px solid rgb(var(--called-border, 253 230 138)); font-family: Geist, system-ui, sans-serif; } .ds-call-display { flex: none; padding: 4px 10px; border-radius: 8px; background: rgb(var(--display, 31 41 51)); color: rgb(var(--called, 245 158 11)); font: 600 28px/32px 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; animation: ds-call-blink 5s ease-out infinite; } @keyframes ds-call-blink { 0%, 12% { background-color: rgb(var(--display, 31 41 51)); } 4% { background-color: rgb(var(--display, 31 41 51) / 0.72); } } @media (prefers-reduced-motion: reduce) { .ds-call-display { animation: none; } } .ds-call-body { flex: 1; min-width: 0; } .ds-call-who { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: rgb(var(--slate-12, 31 41 51)); } .ds-call-who span { font-weight: 400; color: rgb(var(--slate-11, 92 92 101)); } .ds-call-why { margin: 0; font-size: 12px; line-height: 16px; color: rgb(var(--called-text, 180 83 9)); font-variant-numeric: tabular-nums; } .ds-call-btn { height: 32px; padding: 0 12px; border: 0; border-radius: 8px; font: 500 14px/20px Geist, system-ui, sans-serif; color: rgb(var(--slate-12, 31 41 51)); cursor: pointer; transition: all 150ms ease-out; } .ds-call-ghost { background: transparent; } .ds-call-ghost:hover { background: rgb(var(--slate-3, 244 244 245)); } .ds-call-outline { background: rgb(var(--solid-1, 255 255 255)); outline: 1px solid rgb(var(--border-strong, 228 228 231)); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-call-outline:hover { background: rgb(var(--slate-3, 244 244 245)); } .ds-call-btn:focus-visible { box-shadow: 0 0 0 3px rgb(var(--brand, 14 122 95) / 0.3); }"
+    },
+    {
+      "name": "Tuntas AI Handoff Card",
+      "kind": "card",
+      "refersTo": "handoff-card",
+      "description": "Signature: what Tuntas AI recorded when it handed the chat to a human.",
+      "html": "<section class=\"ds-handoff\"><div class=\"ds-handoff-head\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-handoff-icon\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/></svg><h3>Diserahkan Tuntas AI</h3><span>Sena pukul 23.40</span></div><dl><dt>Alasan</dt><dd>Pelanggan minta dibantu CS: pesanan INV-2041 sudah 5 hari.</dd></dl></section>",
+      "css": ".ds-handoff { padding: 12px 16px; border: 1px solid rgb(var(--border-strong, 228 228 231)); border-radius: 12px; background: rgb(var(--solid-1, 255 255 255)); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: Geist, system-ui, sans-serif; } .ds-handoff-head { display: flex; align-items: center; gap: 8px; } .ds-handoff-icon { color: rgb(var(--blue-11, 10 104 81)); flex: none; } .ds-handoff h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: rgb(var(--slate-12, 31 41 51)); } .ds-handoff-head span { margin-inline-start: auto; font-size: 12px; color: rgb(var(--slate-11, 92 92 101)); font-variant-numeric: tabular-nums; } .ds-handoff dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0 0; font-size: 13px; line-height: 20px; } .ds-handoff dt { font-size: 12px; color: rgb(var(--slate-11, 92 92 101)); } .ds-handoff dd { margin: 0; color: rgb(var(--slate-12, 31 41 51)); }"
+    },
+    {
+      "name": "Message Bubbles",
+      "kind": "custom",
+      "refersTo": "bubble-ai",
+      "description": "Customer, Tuntas AI (with the AI mark) and private-note bubbles.",
+      "html": "<div class=\"ds-msgs\"><div class=\"ds-bubble ds-bubble-customer\">Sudah lewat estimasi. Tolong dibantu CS ya.</div><div class=\"ds-bubble ds-bubble-ai\"><span class=\"ds-bubble-by\">Sena · Tuntas AI</span>Baik, aku teruskan ke tim CS ya.</div><div class=\"ds-bubble ds-bubble-note\"><span class=\"ds-bubble-by\">Catatan Pribadi</span>Cek status INV-2041 di gudang.</div></div>",
+      "css": ".ds-msgs { display: flex; flex-direction: column; gap: 8px; font: 400 14px/1.6 Geist, system-ui, sans-serif; color: rgb(var(--slate-12, 31 41 51)); } .ds-bubble { max-width: 80%; padding: 10px 16px; border-radius: 12px; } .ds-bubble-customer { align-self: flex-start; background: rgb(var(--slate-4, 239 239 241)); } .ds-bubble-ai { align-self: flex-end; background: rgb(var(--solid-iris, 230 245 239)); } .ds-bubble-note { align-self: flex-end; background: rgb(var(--slate-2, 250 250 250)); border: 1px dashed rgb(var(--slate-8, 161 161 170)); } .ds-bubble-by { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: rgb(var(--slate-11, 92 92 101)); margin-bottom: 2px; } .ds-bubble-ai .ds-bubble-by { color: rgb(var(--blue-11, 10 104 81)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Antrean Loket (the service counter)",
+    "overview": "The inbox is a service counter. Every waiting customer holds a queue number (the conversation number, #007), the wait is visible, and a chat that needs a human calls loudly until someone opens it. Everything around that counter is plain shadcn/ui: a white ground, zinc neutrals, one brand green, Geist type, 8px controls, one hairline shadow. The quietness is deliberate; it is what lets the one loud thing, the call, be unmissable for agents who work whole shifts with the tab in the background.\n\nDensity is that of an operations tool: 13px scanning text in lists and tabs, 14px reading text in the thread, 36px controls, rows that carry a number, a name, a wait, a one-line preview and a single status badge. Familiar beats clever. Patterns are the standard shadcn set (tabs on a muted track, outline badges, outline and solid buttons); the system's character comes from the queue column, the counter display and the called state, not from ornament.\n\nThe same tokens carry four surfaces: the agent dashboard, the settings and Tuntas AI pages, the super admin console (Administrate ERB views restyled with sa-* classes, light only) and the customer widget, where each inbox's own widget_color themes the header, primary button and customer bubbles. Dark mode works by redefining the same rgb-triplet tokens under .dark; components never know which mode they are in.",
+    "keyCharacteristics": [
+      "Queue numbers in Geist Mono as the left column of every conversation row and in the conversation header.",
+      "Amber exists only for the called state: tinted strip, ink counter display, amber number.",
+      "Brand green for primary actions, the Tuntas AI mark, focus rings and selection; nothing else is colored.",
+      "Flat zinc surfaces with a single 1px/2px shadow on raised controls and cards.",
+      "Layout that responds to its container's width, not the window's.",
+      "Every string in English and Indonesian; dates and times in the interface language."
+    ],
+    "rules": [
+      { "name": "The Called-Only Amber Rule", "body": "Amber is spent on one meaning: a chat that is calling for a human. A screen with no call has no amber on it. Warnings, snoozes and statuses use zinc or ruby, never the called tokens.", "section": "colors" },
+      { "name": "The One Green Rule", "body": "Brand green marks the primary action, the Tuntas AI mark and focus. Fills use n-brand; text and icons in green use n-blue-11. No second accent hue is introduced.", "section": "colors" },
+      { "name": "The Token-Only Rule", "body": "Components use n-* utilities or rgb(var(--token)), never raw hex, so the .dark redefinition reaches them. A color that needs a dark variant gets a token pair in _next-colors.scss first.", "section": "colors" },
+      { "name": "The Mono-Is-Data Rule", "body": "Geist Mono is for queue numbers, timers and other data a person compares at a glance. It never sets labels, headings or prose.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Every count, wait time and timestamp is tabular-nums (globally on table and time), so numbers do not jitter as they tick.", "section": "typography" },
+      { "name": "The Container-Not-Window Rule", "body": "Anything that lives inside the conversation pane lays out by the pane's width (container-type: inline-size), because opening the contact panel narrows the pane without changing the window.", "section": "layout" },
+      { "name": "The One Shadow Rule", "body": "Surfaces use the hairline shadow or none. A heavier shadow means \"this floats over the page\", which only the floating call strip does.", "section": "elevation" },
+      { "name": "The Dashed-Means-Unowned Rule", "body": "A dashed border says \"nobody owns this yet\" or \"the customer cannot see this\": the unassigned badge and the private note. It is not used decoratively.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do write every UI string in English (en.yml / en.json) and Indonesian (id.yml / id.json); the Indonesian UI must never fall back to English.",
+      "Do name the product \"Tuntas\" and the AI \"Tuntas AI\" in every visible string, and read the product name from useBranding, never hardcoded.",
+      "Do show the conversation number as a queue number (#007) in Geist Mono wherever a conversation is identified.",
+      "Do format dates and times in the interface language through shared/helpers/timeHelper.js (Indonesian: \"28 Nov 2026, 17.13\", 24-hour with a dot).",
+      "Do use n-brand for green fills and n-blue-11 for green text and icons.",
+      "Do add a light and a dark value in _next-colors.scss before using a new color, and check the screen in dark mode.",
+      "Do keep controls at 36px with 8px radius, badges and tab items at 6px, cards at 12px.",
+      "Do lay out pane-level components with container queries."
+    ],
+    "donts": [
+      "Don't use amber, n-called* or n-display for anything except a chat calling for a human.",
+      "Don't set labels, headings or prose in Geist Mono; it is for numbers, timers and data.",
+      "Don't write raw hex or rgb values in components; dark mode only works through the tokens.",
+      "Don't introduce a second accent hue or color the sidebar's active item.",
+      "Don't use shadows heavier than the hairline except on something that floats over the page.",
+      "Don't use dashed borders except for unowned (unassigned) and customer-invisible (private note) states.",
+      "Don't add choreography to rows and panels; only the call strip moves, and reduced motion stops it."
+    ]
+  }
+}
