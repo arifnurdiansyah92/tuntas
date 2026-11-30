@@ -1,0 +1,6 @@
+# HTTPS in front of Tuntas: Caddy gets and renews the certificate for TUNTAS_DOMAIN and redirects HTTP to HTTPS.
+# WebSockets (/cable) pass through reverse_proxy as is.
+{$TUNTAS_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy rails:3000
+}

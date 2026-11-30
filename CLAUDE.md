@@ -25,7 +25,7 @@ bundle exec rails db:seed          # seed minimal data
 docker/rig/rig.sh ci               # everything CI runs, in Docker (see docs/local-rig.md)
 ```
 
-Note: this Windows host has Node/pnpm and Docker but **no Ruby toolchain** — run Rails/RSpec work through the Docker rig (`docker/rig/`, from a WSL-native copy; see docs/local-rig.md). The GitHub CI workflow is manual-only (`workflow_dispatch`) to save Actions minutes: verify locally, and don't re-enable push/PR triggers.
+Note: this Windows host has Node/pnpm and Docker but **no Ruby toolchain** — run Rails/RSpec work through the Docker rig (`docker/rig/`, from a WSL-native copy; see docs/local-rig.md). The GitHub CI workflow is manual-only (`workflow_dispatch`) to save Actions minutes: verify locally, and don't re-enable push/PR triggers. The separate `Deploy` workflow does run on pushes to `tuntas`: it builds the image and rolls it out to the production VPS at https://tuntas.inkode.co.id (see `deployment/vps/README.md`), so every push to `tuntas` ships.
 
 ## Architecture
 

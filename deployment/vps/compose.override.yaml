@@ -1,0 +1,26 @@
+# Server overlay for docker-compose.production.yaml (see deployment/vps/README.md): runs the image the Deploy workflow
+# built (TUNTAS_IMAGE) instead of building on the server, and puts Caddy in front for HTTPS (Let's Encrypt, automatic).
+services:
+  rails:
+    image: ${TUNTAS_IMAGE:-ghcr.io/arifnurdiansyah92/tuntas:latest}
+  sidekiq:
+    image: ${TUNTAS_IMAGE:-ghcr.io/arifnurdiansyah92/tuntas:latest}
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    depends_on:
+      - rails
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      - TUNTAS_DOMAIN=${TUNTAS_DOMAIN:?set TUNTAS_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

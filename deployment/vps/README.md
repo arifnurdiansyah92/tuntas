@@ -1,0 +1,47 @@
+# Production VPS (tuntas.inkode.co.id)
+
+Tuntas runs on a single Ubuntu 24.04 VPS (`ubuntu@149.41.200.65`, 2 CPU, 3.6 GB RAM + 4 GB swap) with Docker Compose,
+behind Caddy for HTTPS. The `Deploy` workflow (`.github/workflows/deploy.yml`) builds the image on GitHub, pushes it
+to `ghcr.io/arifnurdiansyah92/tuntas` and rolls it out here over SSH.
+
+## How a deploy works
+
+1. A push to `tuntas` that changes the app (Markdown, `docs/` and `.impeccable/` are ignored), or
+   `gh workflow run Deploy --ref tuntas`, starts the workflow.
+2. `build` builds `docker/Dockerfile` and pushes `:<commit sha>` and `:latest` (layer cache in GitHub Actions).
+3. `deploy` copies `docker-compose.production.yaml` and this folder's `compose.override.yaml`, `Caddyfile` and
+   `deploy.sh` to `/opt/tuntas`, logs the server in to GHCR with the run's token, runs `deploy.sh <image>` and logs out.
+4. `deploy.sh` pulls the image, runs `db:tuntas_prepare` (creates the database on the first run, migrates after),
+   restarts `rails` and `sidekiq`, starts Caddy, and waits until `rails` is healthy (the job fails otherwise).
+
+## Server layout (`/opt/tuntas`)
+
+| File | Source |
+|---|---|
+| `.env` | Created once on the server (secrets generated there, `chmod 600`); never in git. `TUNTAS_DOMAIN` is the Caddy site. |
+| `docker-compose.production.yaml`, `compose.override.yaml`, `Caddyfile`, `deploy.sh` | Copied from the repo by each deploy. |
+| `.deployed-image` | The image the last successful deploy rolled out. |
+
+Docker volumes hold the data: `postgres_data`, `storage_data` (attachments), `redis_data`, `caddy_data` (certificates).
+Back up the first two.
+
+## GitHub secrets
+
+`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (a key only for this workflow, in `~ubuntu/.ssh/authorized_keys`) and
+`VPS_KNOWN_HOSTS` (`ssh-keyscan` of the host, so the job never trusts an unknown host).
+
+## Everyday commands (on the server)
+
+```bash
+cd /opt/tuntas
+alias dc='docker compose -f docker-compose.production.yaml -f compose.override.yaml'
+dc ps                      # status
+dc logs -f rails           # logs (also sidekiq, caddy)
+./deploy.sh "$(cat .deployed-image)"   # redeploy the current image; pass another tag to roll back
+dc exec rails bundle exec rails c       # console
+```
+
+## DNS
+
+`tuntas.inkode.co.id` needs an `A` record to `149.41.200.65` (in Cloudflare: DNS only, grey cloud, so Let's Encrypt
+can verify the server). Caddy obtains the certificate on its own once the record resolves.

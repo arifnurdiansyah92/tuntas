@@ -216,7 +216,14 @@ service dan perintah `cwctl` (`cwctl --upgrade`, `cwctl --ssl`, `cwctl --logs we
 Repo/branch bisa diganti via `TUNTAS_REPO_URL`, `TUNTAS_BRANCH`, dan `TUNTAS_RAW_URL`
 (mis. untuk mirror internal). Event pemakaian ke hub hanya dikirim bila `ENABLE_HUB_TELEMETRY=true`.
 
-## 8. Verifikasi rilis
+## 8. Production di VPS (tuntas.inkode.co.id)
+
+Instance production berjalan di VPS Ubuntu dengan Docker Compose dan Caddy (HTTPS otomatis). Workflow
+`Deploy` membangun image di GitHub, mendorongnya ke `ghcr.io/arifnurdiansyah92/tuntas`, lalu me-roll out
+ke VPS lewat SSH setiap ada push ke `tuntas` (atau manual: `gh workflow run Deploy --ref tuntas`).
+Tata letak server, secret, dan perintah harian: `deployment/vps/README.md`.
+
+## 9. Verifikasi rilis
 
 CI GitHub Actions hanya berjalan manual (`gh workflow run CI --ref tuntas`). Verifikasi rutin
 dilakukan lokal dengan rig Docker — lihat `docs/local-rig.md`:
