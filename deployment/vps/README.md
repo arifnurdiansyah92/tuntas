@@ -43,5 +43,6 @@ dc exec rails bundle exec rails c       # console
 
 ## DNS
 
-`tuntas.inkode.co.id` needs an `A` record to `149.41.200.65` (in Cloudflare: DNS only, grey cloud, so Let's Encrypt
-can verify the server). Caddy obtains the certificate on its own once the record resolves.
+`tuntas.inkode.co.id` is an `A` record to `149.41.200.65`, proxied by Cloudflare (orange cloud). Caddy still holds a
+Let's Encrypt certificate for the origin, so Cloudflare's SSL mode can be Full (strict). The Caddyfile trusts
+Cloudflare's address ranges for the visitor IP (`CF-Connecting-IP`); update them if Cloudflare publishes new ones.
