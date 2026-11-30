@@ -307,6 +307,7 @@ id:
       status:
         resolved: 'Percakapan ditandai selesai oleh %{user_name}'
         contact_resolved: 'Percakapan diselesaikan oleh %{contact_name}'
+        new_visit_resolved: 'Percakapan diselesaikan karena %{contact_name} memulai chat baru'
         open: 'Percakapan telah dibuka kembali oleh %{user_name}'
         pending: 'Percakapan telah ditandai sebagai tertunda oleh %{user_name}'
         snoozed: 'Percakapan telah ditunda oleh %{user_name}'

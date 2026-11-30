@@ -42,9 +42,13 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
     end
   end
 
+  # A message continues the visitor's latest chat only while it is open and from the same visit; otherwise it starts a
+  # new chat and closes the old one (Widget::ConversationVisitService).
   def set_conversation
-    return unless conversation.nil?
+    visit = conversation_visit
+    return visit.remember_visit! if visit.continue?
 
+    visit.end_previous_chat!
     @conversation = create_conversation
     apply_labels if permitted_params[:labels].present?
   end
@@ -62,8 +66,9 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
     }
   end
 
+  # The visitor's earlier chats in this inbox stay visible above the current one, as history.
   def message_finder
-    @message_finder ||= MessageFinder.new(conversation, message_finder_params)
+    @message_finder ||= Widget::MessageHistoryFinder.new(conversations, message_finder_params)
   end
 
   def message_update_params

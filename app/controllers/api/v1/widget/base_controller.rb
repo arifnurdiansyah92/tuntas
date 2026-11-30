@@ -5,7 +5,20 @@ class Api::V1::Widget::BaseController < ApplicationController
   before_action :set_web_widget
   before_action :set_contact
 
+  VISIT_HEADER = 'X-Tuntas-Visit'.freeze
+  VISIT_ID_FORMAT = /\A[A-Za-z0-9-]{8,64}\z/
+
   private
+
+  # The widget's visit id (see Widget::ConversationVisitService); ignored unless it looks like one.
+  def visit_id
+    value = request.headers[VISIT_HEADER].to_s
+    value if value.match?(VISIT_ID_FORMAT)
+  end
+
+  def conversation_visit
+    Widget::ConversationVisitService.new(conversation: conversation, visit_id: visit_id)
+  end
 
   def conversations
     if @contact_inbox.hmac_verified?
@@ -38,8 +51,9 @@ class Api::V1::Widget::BaseController < ApplicationController
         browser_language: browser.accept_language&.first&.code,
         browser: browser_params,
         initiated_at: timestamp_params,
-        referer: permitted_params[:message][:referer_url]
-      },
+        referer: permitted_params[:message][:referer_url],
+        visit_id: visit_id
+      }.compact,
       custom_attributes: permitted_params[:custom_attributes].presence || {}
     }
   end

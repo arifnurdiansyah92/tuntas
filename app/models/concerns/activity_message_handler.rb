@@ -81,14 +81,13 @@ module ActivityMessageHandler
   end
 
   def user_status_change_activity_content(user_name)
-    if user_name
-      I18n.t("conversations.activity.status.#{status}", user_name: user_name)
-    elsif Current.contact.present? && resolved?
-      I18n.t('conversations.activity.status.contact_resolved', contact_name: Current.contact.name.capitalize)
-    elsif resolved?
-      message_data = auto_resolve_message_key(auto_resolve_after || 0)
-      I18n.t("conversations.activity.status.#{message_data[:key]}", count: message_data[:count])
-    end
+    return I18n.t("conversations.activity.status.#{status}", user_name: user_name) if user_name
+    return unless resolved?
+    return I18n.t('conversations.activity.status.new_visit_resolved', contact_name: contact.name.to_s.capitalize) if resolved_for_new_visit
+    return I18n.t('conversations.activity.status.contact_resolved', contact_name: Current.contact.name.capitalize) if Current.contact.present?
+
+    message_data = auto_resolve_message_key(auto_resolve_after || 0)
+    I18n.t("conversations.activity.status.#{message_data[:key]}", count: message_data[:count])
   end
 
   def automation_status_change_activity_content

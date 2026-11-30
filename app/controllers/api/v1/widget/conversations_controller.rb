@@ -8,6 +8,8 @@ class Api::V1::Widget::ConversationsController < Api::V1::Widget::BaseController
 
   def create
     ActiveRecord::Base.transaction do
+      # A new chat from the pre-chat form closes the visitor's previous one, like a message in a new visit does.
+      conversation_visit.end_previous_chat!
       # Recorded before the contact update, which can merge this visitor into an existing contact.
       @contact_inbox.record_identity_source!('pre_chat_form') if pre_chat_contact_details?
       process_update_contact

@@ -212,6 +212,83 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
     end
   end
 
+  describe 'visits (a new chat once the visitor comes back)' do
+    let(:post_message) do
+      lambda do |visit_id|
+        headers = { 'X-Auth-Token' => token }
+        headers['X-Tuntas-Visit'] = visit_id if visit_id
+        post api_v1_widget_messages_url,
+             params: { website_token: web_widget.website_token, message: { content: 'halo', timestamp: Time.current } },
+             headers: headers,
+             as: :json
+      end
+    end
+
+    it 'continues the open chat within the same visit and records the visit on it' do
+      post_message.call('visit-aaaa-1111')
+      post_message.call('visit-aaaa-1111')
+
+      expect(contact_inbox.conversations.count).to eq(1)
+      expect(conversation.reload.additional_attributes['visit_id']).to eq('visit-aaaa-1111')
+      expect(conversation.messages.incoming.where(content: 'halo').count).to eq(2)
+    end
+
+    it 'starts a new chat in a new visit and resolves the previous one' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+
+      expect { post_message.call('visit-bbbb-2222') }.to change(contact_inbox.conversations, :count).by(1)
+
+      new_chat = contact_inbox.conversations.order(:id).last
+      expect(conversation.reload).to be_resolved
+      expect(new_chat).to be_open
+      expect(new_chat.additional_attributes['visit_id']).to eq('visit-bbbb-2222')
+      expect(new_chat.messages.incoming.last.content).to eq('halo')
+      expect(response.parsed_body['conversation_id']).to eq(new_chat.display_id)
+      expect(Conversations::ActivityMessageJob).to have_been_enqueued.with(
+        conversation,
+        hash_including(content: "Conversation was resolved because #{contact.name.capitalize} started a new chat")
+      )
+    end
+
+    it 'starts a new chat after the previous one was resolved, even in the same visit' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+      conversation.resolved!
+
+      expect { post_message.call('visit-aaaa-1111') }.to change(contact_inbox.conversations, :count).by(1)
+      expect(conversation.reload).to be_resolved
+    end
+
+    it 'keeps an older chat without a recorded visit going' do
+      expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+      expect(conversation.reload.additional_attributes['visit_id']).to eq('visit-bbbb-2222')
+    end
+
+    it 'keeps the open chat when the widget sends no visit' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+
+      expect { post_message.call(nil) }.not_to change(contact_inbox.conversations, :count)
+    end
+
+    it 'ignores a malformed visit id' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+
+      expect { post_message.call('bad visit!') }.not_to change(contact_inbox.conversations, :count)
+    end
+
+    it 'shows the earlier chats as history' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+      post_message.call('visit-bbbb-2222')
+
+      get api_v1_widget_messages_url,
+          params: { website_token: web_widget.website_token },
+          headers: { 'X-Auth-Token' => token },
+          as: :json
+
+      conversation_ids = response.parsed_body['payload'].pluck('conversation_id').uniq
+      expect(conversation_ids).to contain_exactly(conversation.display_id, contact_inbox.conversations.order(:id).last.display_id)
+    end
+  end
+
   describe 'PUT /api/v1/widget/messages' do
     context 'when put request targets a message from another visitor in the same inbox' do
       it 'does not update the foreign message' do

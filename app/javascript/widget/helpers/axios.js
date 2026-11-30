@@ -13,3 +13,13 @@ export const setHeader = (value, key = 'X-Auth-Token') => {
 export const removeHeader = key => {
   delete API.defaults.headers.common[key];
 };
+
+// Sends the current visit id (helpers/visitSession) with every request; read per request because another tab can
+// start the visit this one joins.
+export const sendVisitHeader = (header, getVisitId) => {
+  API.interceptors.request.use(config => {
+    const visitId = getVisitId();
+    if (visitId) config.headers[header] = visitId;
+    return config;
+  });
+};

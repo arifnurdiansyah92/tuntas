@@ -13,6 +13,23 @@ import {
 import { ON_CONVERSATION_CREATED } from 'widget/constants/widgetBusEvents';
 import { createTemporaryMessage, getNonDeletedMessages } from './helpers';
 import { emitter } from 'shared/helpers/mitt';
+import { SET_CONVERSATION_ATTRIBUTES } from 'widget/store/types';
+
+// A message sent in a new visit, or after the chat was resolved, starts a new conversation on the server. Switch to it
+// at once so replies in it are not dropped as "another conversation", then load its real status.
+const followConversation = ({ commit, dispatch, rootGetters }, message) => {
+  const activeId =
+    rootGetters['conversationAttributes/getConversationParams']?.id;
+  const { conversation_id: conversationId } = message || {};
+  if (!conversationId || conversationId === activeId) return;
+  commit(
+    `conversationAttributes/${SET_CONVERSATION_ATTRIBUTES}`,
+    { id: conversationId, status: 'open' },
+    { root: true }
+  );
+  dispatch('conversationAttributes/getAttributes', {}, { root: true });
+};
+
 export const actions = {
   createConversation: async ({ commit, dispatch }, params) => {
     commit('setConversationUIFlag', { isCreating: true });
@@ -41,7 +58,7 @@ export const actions = {
     });
   },
   sendMessageWithData: async (
-    { commit },
+    { commit, dispatch, rootGetters },
     { message, pendingCustomAttributes = {}, pendingLabels = [] }
   ) => {
     const { id, content, replyTo, meta = {} } = message;
@@ -65,6 +82,7 @@ export const actions = {
       // [VITE] Don't delete this manually, since `pushMessageToConversation` does the replacement for us anyway
       // commit('deleteMessage', message.id);
       commit('pushMessageToConversation', { ...data, status: 'sent' });
+      followConversation({ commit, dispatch, rootGetters }, data);
     } catch (error) {
       commit('pushMessageToConversation', { ...message, status: 'failed' });
       commit('updateMessageMeta', {
@@ -78,7 +96,10 @@ export const actions = {
     commit('setLastMessageId');
   },
 
-  sendAttachment: async ({ commit, state: conversationState }, params) => {
+  sendAttachment: async (
+    { commit, dispatch, rootGetters, state: conversationState },
+    params
+  ) => {
     const {
       attachment: { thumbUrl, fileType },
       meta = {},
@@ -114,6 +135,7 @@ export const actions = {
         tempId: tempMessage.id,
       });
       commit('pushMessageToConversation', { ...data, status: 'sent' });
+      followConversation({ commit, dispatch, rootGetters }, data);
     } catch (error) {
       commit('pushMessageToConversation', { ...tempMessage, status: 'failed' });
       commit('updateMessageMeta', {

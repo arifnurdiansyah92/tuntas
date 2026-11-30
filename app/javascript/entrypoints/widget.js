@@ -10,6 +10,11 @@ import router from '../widget/router';
 import { directive as onClickaway } from 'vue3-click-away';
 import { domPurifyConfig } from '../shared/helpers/HTMLSanitizer';
 import { plugin, defaultConfig } from '@formkit/vue';
+import { sendVisitHeader } from '../widget/helpers/axios';
+import {
+  startVisitSession,
+  VISIT_HEADER,
+} from '../widget/helpers/visitSession';
 
 import {
   startsWithPlus,
@@ -46,6 +51,9 @@ app.use(
 // Vue.config.productionTip = false;
 
 window.onload = () => {
+  // Before the app mounts, so its first requests already carry the visit.
+  const visit = startVisitSession(window.tuntasWebChannel?.websiteToken);
+  if (visit) sendVisitHeader(VISIT_HEADER, () => visit.id);
   window.WOOT_WIDGET = app.mount('#app');
   window.actionCable = new ActionCableConnector(
     window.WOOT_WIDGET,
