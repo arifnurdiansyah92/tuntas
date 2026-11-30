@@ -11,7 +11,7 @@ import { initOnEvents } from 'shared/helpers/AudioNotificationHelper';
 // AI handoff), it is unassigned or assigned to the current agent, and no agent has opened it since the wait started.
 // Later customer messages in a chat a human already answered use the regular message alert instead.
 export const CALL_SOUND_URL = '/audio/dashboard/call.mp3';
-// The call sound (an old telephone bell, two "kring-kring" in 3.2 s) restarts as soon as it ends: no quiet gap.
+// The call sound (a deadline alarm: groups of five rising beeps at 2.6-3.4 kHz, 3.2 s) restarts as soon as it ends.
 export const RING_INTERVAL_MS = 3200;
 const TITLE_FLASH_MS = 1500;
 
