@@ -380,6 +380,19 @@ RSpec.describe Captain::CustomTool, type: :model do
         expect(headers['X-Tuntas-Contact-Inbox-Verified']).to eq(conversation.contact_inbox.hmac_verified.to_s)
       end
 
+      it 'sends the contact identifier only while the contact inbox is HMAC verified' do
+        state[:contact][:identifier] = 'playfast-42'
+
+        state[:contact_inbox][:hmac_verified] = true
+        expect(tool.build_metadata_headers(state)['X-Tuntas-Contact-Identifier']).to eq('playfast-42')
+
+        state[:contact_inbox][:hmac_verified] = false
+        expect(tool.build_metadata_headers(state)).not_to have_key('X-Tuntas-Contact-Identifier')
+
+        state[:contact_inbox] = nil
+        expect(tool.build_metadata_headers(state)).not_to have_key('X-Tuntas-Contact-Identifier')
+      end
+
       it 'handles missing conversation gracefully' do
         state[:conversation] = nil
 

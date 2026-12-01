@@ -116,6 +116,42 @@ RSpec.describe '/api/v1/widget/contacts', type: :request do
     end
   end
 
+  describe 'PATCH /api/v1/widget/contact on a verified contact without HMAC enforcement' do
+    let(:contact) { create(:contact, account: account, identifier: 'playfast-1') }
+
+    before { contact_inbox.update!(hmac_verified: true) }
+
+    it 'drops the verification when the identifier changes without a hash' do
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, identifier: 'playfast-2' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.hmac_verified).to be(false)
+    end
+
+    it 'keeps the verification for a signed identifier change' do
+      identifier_hash = OpenSSL::HMAC.hexdigest('sha256', web_widget.hmac_token, 'playfast-2')
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, identifier: 'playfast-2', identifier_hash: identifier_hash },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(contact_inbox.reload.hmac_verified).to be(true)
+    end
+
+    it 'keeps the verification for an email-only update' do
+      patch '/api/v1/widget/contact',
+            params: { website_token: web_widget.website_token, email: 'other@test.com' },
+            headers: { 'X-Auth-Token' => token },
+            as: :json
+
+      expect(contact_inbox.reload.hmac_verified).to be(true)
+    end
+  end
+
   describe 'PATCH /api/v1/widget/contact with HMAC enforcement' do
     let(:web_widget) { create(:channel_widget, account: account, hmac_mandatory: true) }
     let!(:victim) { create(:contact, account: account, identifier: 'victim-identifier', name: 'Victim') }

@@ -118,6 +118,15 @@ RSpec.describe Captain::Llm::AssistantChatService do
       expect(service.handed_off?).to be(true)
     end
 
+    # Custom tools read the verification flag from this state (X-Tuntas-Contact-Inbox-Verified / -Identifier).
+    it 'gives tools the contact inbox verification, as the V2 runner does' do
+      conversation.contact_inbox.update!(hmac_verified: true)
+      service = described_class.new(assistant: assistant, conversation: conversation)
+      service.generate_response(message_history: [{ role: 'user', content: 'Halo' }])
+
+      expect(service.send(:tool_state)[:contact_inbox]).to eq(id: conversation.contact_inbox.id, hmac_verified: true)
+    end
+
     it 'reports no handoff when the reply did not use the handoff tool' do
       service = described_class.new(assistant: assistant, conversation: conversation)
       service.generate_response(message_history: [{ role: 'user', content: 'Halo' }])

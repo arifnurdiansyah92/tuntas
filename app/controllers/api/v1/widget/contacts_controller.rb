@@ -9,6 +9,7 @@ class Api::V1::Widget::ContactsController < Api::V1::Widget::BaseController
   def update
     # The pre-chat form shown before a campaign conversation sends the visitor's details here.
     @contact_inbox.record_identity_source!('pre_chat_form') if visitor_details?
+    drop_verification_on_unsigned_identifier_change
     identify_contact(@contact)
   end
 
@@ -44,6 +45,16 @@ class Api::V1::Widget::ContactsController < Api::V1::Widget::BaseController
       discard_invalid_attrs: true
     )
     @contact = contact_identify_action.perform
+  end
+
+  # Without HMAC enforcement an update may set a new identifier with no identifier_hash. The contact inbox was
+  # verified for the old identity only, so it must not stay verified for the new one.
+  def drop_verification_on_unsigned_identifier_change
+    identifier = permitted_params[:identifier]
+    return if identifier.blank? || identifier == @contact.identifier || should_verify_hmac?
+    return unless @contact_inbox.hmac_verified?
+
+    @contact_inbox.update!(hmac_verified: false)
   end
 
   def a_different_contact?

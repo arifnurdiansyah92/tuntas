@@ -54,8 +54,18 @@ module Captain::Toolable
       'X-Tuntas-Contact-Inbox-Verified' => contact_inbox_verified_header(state),
       'X-Tuntas-Contact-Id' => state.dig(:contact, :id)&.to_s,
       'X-Tuntas-Contact-Email' => state.dig(:contact, :email).presence,
-      'X-Tuntas-Contact-Phone' => state.dig(:contact, :phone_number).presence
+      'X-Tuntas-Contact-Phone' => state.dig(:contact, :phone_number).presence,
+      'X-Tuntas-Contact-Identifier' => verified_contact_identifier(state)
     }.compact
+  end
+
+  # The contact's identifier is what the website signed with the inbox HMAC (setUser). Only send it while that
+  # signature holds, so a tool can trust it as the customer's identity; the email and phone can be edited by the
+  # visitor without HMAC and must never be used for that.
+  def verified_contact_identifier(state)
+    return unless state.dig(:contact_inbox, :hmac_verified)
+
+    state.dig(:contact, :identifier).presence
   end
 
   def contact_inbox_verified_header(state)

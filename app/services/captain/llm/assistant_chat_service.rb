@@ -81,6 +81,8 @@ class Captain::Llm::AssistantChatService
     state[:conversation] = Captain::Assistant::AgentRunnerService::CONVERSATION_STATE_ATTRIBUTES
                            .index_with { |attribute| @conversation.public_send(attribute) }
     state[:channel_type] = @conversation.inbox.channel_type
+    contact_inbox = @conversation.contact_inbox
+    state[:contact_inbox] = { id: contact_inbox.id, hmac_verified: contact_inbox.hmac_verified } if contact_inbox.present?
     contact = @conversation.contact
     if contact.present?
       state[:contact] = Captain::Assistant::AgentRunnerService::CONTACT_STATE_ATTRIBUTES
