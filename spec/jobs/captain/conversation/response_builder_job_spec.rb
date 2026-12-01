@@ -66,7 +66,8 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
         described_class.perform_now(conversation, assistant)
 
         expect(conversation.reload.status).to eq('open')
-        expect(conversation.messages.outgoing.where(private: false).last.content).to eq(I18n.t('conversations.captain.handoff'))
+        expect(conversation.messages.outgoing.where(private: false).order(:id).pluck(:content))
+          .to eq(['Baik, saya teruskan ke tim CS.', I18n.t('conversations.captain.handoff')])
         expect(account.reload.usage_limits[:captain][:responses][:consumed]).to eq(0)
       end
 
@@ -330,6 +331,18 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
           expect(conversation.reload.status).to eq('open')
           expect(conversation.messages.outgoing.last.content).to eq(I18n.t('conversations.captain.handoff'))
           expect(account.reload.usage_limits[:captain][:responses][:consumed]).to eq(0)
+        end
+
+        it "sends the assistant's reply before the handoff message so its explanation is not lost" do
+          allow(mock_llm_chat_service).to receive(:generate_response)
+            .and_return({ 'response' => 'Tukar game tidak bisa kalau akses normal. Aku teruskan ke admin ya.' })
+          allow(mock_action_classifier_service).to receive(:classify).and_return({ 'action' => 'handoff' })
+
+          described_class.perform_now(conversation, assistant)
+
+          expect(conversation.reload.status).to eq('open')
+          expect(conversation.messages.outgoing.where(private: false).order(:id).pluck(:content))
+            .to eq(['Tukar game tidak bisa kalau akses normal. Aku teruskan ke admin ya.', I18n.t('conversations.captain.handoff')])
         end
 
         it 'skips the classifier when the legacy handoff token is returned' do

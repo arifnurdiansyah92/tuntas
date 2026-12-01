@@ -30,10 +30,10 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     response = v1_chat_service.generate_response(message_history: history)
     text = response['response'].to_s
 
-    return v1_handoff('tool', handed_off: true) if v1_chat_service.handed_off?
+    return v1_handoff('tool', handed_off: true, reply: text) if v1_chat_service.handed_off?
     return v1_handoff('response') if handoff_reply?(text)
     return unless @conversation.reload.pending?
-    return v1_handoff('classifier') if classifier_requests_handoff?(history, text)
+    return v1_handoff('classifier', reply: text) if classifier_requests_handoff?(history, text)
 
     text = review_false_promises(history, text)
     return if text.nil?
@@ -93,12 +93,14 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
   # handoff time so a later human reply is tracked as a reply to the customer.
   # handed_off: the handoff tool already handed over while the reply was generated (as in V2, that reply is
   # dropped), so only tell the customer, without counting a response credit.
-  def v1_handoff(source, reason: 'handoff', handed_off: false)
+  # reply: the model's own reply on this turn. It carries what the customer still needs to hear (the policy, an
+  # apology, which details to send), so it goes out before the handoff message instead of being dropped.
+  def v1_handoff(source, reason: 'handoff', handed_off: false, reply: nil)
     Rails.logger.info(
       "Captain response builder handoff account_id=#{@account.id} " \
       "conversation_id=#{@conversation.display_id} source=#{source} reason=#{reason}"
     )
-    create_assistant_message(@assistant.handoff_message, preserve_waiting_since: handed_off)
+    [reply.presence, @assistant.handoff_message].compact.each { |content| create_assistant_message(content, preserve_waiting_since: handed_off) }
     return if handed_off
 
     @conversation.bot_handoff!
