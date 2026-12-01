@@ -14,6 +14,7 @@ class Captain::Llm::AssistantChatService
     model = Llm::FeatureRouter.resolve(feature: 'assistant', account: @assistant.account).fetch(:model)
 
     instrument_agent_session(session_instrumentation_params(model)) do
+      @knowledge_query = knowledge_query(message_history)
       chat = build_chat(model)
       history = additional_message.present? ? message_history + [{ role: 'user', content: additional_message }] : message_history
       replay_history(chat, history[0...-1])
@@ -105,8 +106,17 @@ class Captain::Llm::AssistantChatService
       @assistant.name,
       @assistant.config['instructions']
     )
+    prompt += Captain::Llm::AssistantKnowledgePrompt.new(assistant: @assistant, query: @knowledge_query).to_s
     prompt += contact_information_section if @assistant.config['feature_contact_attributes']
     prompt
+  end
+
+  # The customer's last few messages, so a short follow-up ("berapa harganya?") keeps its topic.
+  def knowledge_query(message_history)
+    message_history.select { |message| message[:role].to_s == 'user' }
+                   .last(Captain::Llm::AssistantKnowledgePrompt::QUERY_MESSAGES)
+                   .filter_map { |message| extract_content(message).first.presence }
+                   .join("\n")
   end
 
   def contact_information_section

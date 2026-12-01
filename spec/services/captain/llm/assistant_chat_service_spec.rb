@@ -26,6 +26,7 @@ RSpec.describe Captain::Llm::AssistantChatService do
     allow(mock_chat).to receive(:on_tool_call).and_return(mock_chat)
     allow(mock_chat).to receive(:on_tool_result).and_return(mock_chat)
     allow(mock_chat).to receive(:messages).and_return([])
+    allow(Captain::AssistantResponse).to receive(:search).and_return([])
   end
 
   describe 'instrumentation metadata' do
@@ -292,6 +293,43 @@ RSpec.describe Captain::Llm::AssistantChatService do
         service = described_class.new(assistant: assistant, conversation: conversation)
         service.generate_response(message_history: [{ role: 'user', content: 'Hello' }])
       end
+    end
+  end
+
+  describe 'knowledge and rules in system prompt' do
+    let(:faq) do
+      create(:captain_assistant_response, assistant: assistant, account: account,
+                                          question: 'Can Premium play every game?', answer: 'Yes, every game in the catalog.')
+    end
+
+    def prompt_for(history)
+      prompt = nil
+      allow(mock_chat).to receive(:ask).and_return(mock_response)
+      allow(mock_chat).to receive(:with_instructions) { |instructions| (prompt = instructions) && mock_chat }
+      described_class.new(assistant: assistant, conversation: conversation).generate_response(message_history: history)
+      prompt
+    end
+
+    it 'puts the FAQs matching the latest customer messages in the prompt' do
+      allow(Captain::AssistantResponse).to receive(:search).and_return([faq])
+
+      prompt = prompt_for([{ role: 'user', content: 'Hi' }, { role: 'assistant', content: 'Hello!' },
+                           { role: 'user', content: 'Does Premium cover all games?' }])
+
+      expect(Captain::AssistantResponse).to have_received(:search).with("Hi\nDoes Premium cover all games?", limit: 5)
+      expect(prompt).to include('[Retrieved Knowledge]', 'Q: Can Premium play every game?', 'A: Yes, every game in the catalog.')
+    end
+
+    it 'still answers when the knowledge lookup fails' do
+      allow(Captain::AssistantResponse).to receive(:search).and_raise(StandardError, 'embedding down')
+
+      expect(prompt_for([{ role: 'user', content: 'Hello' }])).not_to include('[Retrieved Knowledge]')
+    end
+
+    it 'includes the response guidelines and guardrails' do
+      assistant.update!(response_guidelines: ['Answer in Indonesian'], guardrails: ['Never share passwords'])
+
+      expect(prompt_for([{ role: 'user', content: 'Hello' }])).to include('- Answer in Indonesian', '- Never share passwords')
     end
   end
 
