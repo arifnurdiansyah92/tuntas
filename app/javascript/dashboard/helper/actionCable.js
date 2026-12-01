@@ -44,6 +44,7 @@ class ActionCableConnector extends BaseActionCableConnector {
       'user:logout': this.onLogout,
       'page:reload': this.onReload,
       'assignee.changed': this.onAssigneeChanged,
+      'conversation.bot_handoff': this.onBotHandoff,
       'conversation.typing_on': this.onTypingOn,
       'conversation.typing_off': this.onTypingOff,
       'conversation.contact_changed': this.onConversationContactChange,
@@ -109,7 +110,18 @@ class ActionCableConnector extends BaseActionCableConnector {
     const { id } = payload;
     if (id) {
       this.app.$store.dispatch('updateConversation', payload);
+      DashboardAudioNotificationHelper.onConversationNeedsAgent(payload, {
+        assignedOnly: true,
+      });
     }
+    this.fetchConversationStats();
+  };
+
+  // The AI handed the conversation to a human: no incoming message rings for it, so ring here.
+  onBotHandoff = payload => {
+    if (!payload?.id) return;
+    this.app.$store.dispatch('updateConversation', payload);
+    DashboardAudioNotificationHelper.onConversationNeedsAgent(payload);
     this.fetchConversationStats();
   };
 

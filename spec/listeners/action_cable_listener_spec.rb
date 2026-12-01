@@ -225,6 +225,19 @@ describe ActionCableListener do
     end
   end
 
+  describe '#conversation_bot_handoff' do
+    let!(:event) { Events::Base.new(:'conversation.bot_handoff', Time.zone.now, conversation: conversation) }
+
+    it 'tells the inbox members, not the contact' do
+      expect(ActionCableBroadcastJob).to receive(:perform_later).with(
+        [agent.pubsub_token, admin.pubsub_token],
+        'conversation.bot_handoff',
+        conversation.push_event_data.merge(account_id: account.id)
+      )
+      listener.conversation_bot_handoff(event)
+    end
+  end
+
   describe '#conversation_updated' do
     let(:event_name) { :'conversation.updated' }
     let!(:event) { Events::Base.new(event_name, Time.zone.now, conversation: conversation, user: agent, is_private: false) }

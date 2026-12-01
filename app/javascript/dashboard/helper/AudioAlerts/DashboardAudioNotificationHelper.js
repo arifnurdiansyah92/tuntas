@@ -12,12 +12,14 @@ import {
 } from './AudioMessageHelper';
 import WindowVisibilityHelper from './WindowVisibilityHelper';
 import { useAlert } from 'dashboard/composables';
+import wootConstants from 'dashboard/constants/globals';
 
 const NOTIFICATION_TIME = 30000;
 const ALERT_DURATION = 10000;
 const ALERT_PATH_PREFIX = '/audio/dashboard/';
 const DEFAULT_TONE = 'ding';
 const DEFAULT_ALERT_TYPE = ['none'];
+const AGENT_ALERT_GAP = 10000;
 
 export class DashboardAudioNotificationHelper {
   constructor(store) {
@@ -41,6 +43,7 @@ export class DashboardAudioNotificationHelper {
     };
 
     this.currentUser = null;
+    this.agentAlertTimes = {};
   }
 
   intializeAudio = () => {
@@ -166,6 +169,41 @@ export class DashboardAudioNotificationHelper {
     }
 
     return shouldPlayAudio.some(Boolean);
+  };
+
+  // Rings for a conversation that now needs an agent without a new incoming message: the AI handed it to a
+  // human (conversation.bot_handoff), or it was assigned to the current user (assignee.changed, assignedOnly).
+  // Both usually arrive together for one handoff, so a conversation rings at most once per AGENT_ALERT_GAP.
+  onConversationNeedsAgent = (conversation, { assignedOnly = false } = {}) => {
+    if (!this.currentUser || !conversation?.id) return;
+    if (conversation.status !== wootConstants.STATUS_TYPE.OPEN) return;
+    if (!this.store.hasConversationPermission(this.currentUser)) return;
+
+    const assigneeId = conversation.meta?.assignee?.id;
+    if (assignedOnly && assigneeId !== this.currentUser.id) return;
+    const asMessage = { conversation: { assignee_id: assigneeId } };
+    if (!this.shouldNotifyOnMessage(asMessage)) return;
+
+    if (WindowVisibilityHelper.isWindowVisible()) {
+      if (this.notificationConfig.playAlertOnlyWhenHidden) return;
+      // Already looking at it (e.g. the agent just assigned it to themselves).
+      if (
+        this.store.isMessageFromCurrentConversation({
+          conversation_id: conversation.id,
+        })
+      ) {
+        return;
+      }
+    }
+
+    const now = Date.now();
+    if (now - (this.agentAlertTimes[conversation.id] || 0) < AGENT_ALERT_GAP) {
+      return;
+    }
+    this.agentAlertTimes[conversation.id] = now;
+
+    this.playAudioAlert();
+    showBadgeOnFavicon();
   };
 
   onNewMessage = message => {

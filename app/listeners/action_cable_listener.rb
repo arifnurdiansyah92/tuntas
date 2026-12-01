@@ -70,10 +70,7 @@ class ActionCableListener < BaseListener
   end
 
   def conversation_read(event)
-    conversation, account = extract_conversation_and_account(event)
-    tokens = user_tokens(account, conversation.inbox.members)
-
-    broadcast(account, tokens, CONVERSATION_READ, conversation.push_event_data)
+    broadcast_conversation_to_agents(event, CONVERSATION_READ)
   end
 
   def conversation_status_changed(event)
@@ -132,24 +129,21 @@ class ActionCableListener < BaseListener
   end
 
   def assignee_changed(event)
-    conversation, account = extract_conversation_and_account(event)
-    tokens = user_tokens(account, conversation.inbox.members)
+    broadcast_conversation_to_agents(event, ASSIGNEE_CHANGED)
+  end
 
-    broadcast(account, tokens, ASSIGNEE_CHANGED, conversation.push_event_data)
+  # The AI handed the conversation to a human. Agents get no incoming message for it (the customer's last
+  # message arrived while the AI still held the conversation), so the dashboard rings on this event instead.
+  def conversation_bot_handoff(event)
+    broadcast_conversation_to_agents(event, CONVERSATION_BOT_HANDOFF)
   end
 
   def team_changed(event)
-    conversation, account = extract_conversation_and_account(event)
-    tokens = user_tokens(account, conversation.inbox.members)
-
-    broadcast(account, tokens, TEAM_CHANGED, conversation.push_event_data)
+    broadcast_conversation_to_agents(event, TEAM_CHANGED)
   end
 
   def conversation_contact_changed(event)
-    conversation, account = extract_conversation_and_account(event)
-    tokens = user_tokens(account, conversation.inbox.members)
-
-    broadcast(account, tokens, CONVERSATION_CONTACT_CHANGED, conversation.push_event_data)
+    broadcast_conversation_to_agents(event, CONVERSATION_CONTACT_CHANGED)
   end
 
   def contact_created(event)
@@ -183,6 +177,12 @@ class ActionCableListener < BaseListener
   end
 
   private
+
+  # Broadcasts the conversation to the agents of its inbox (not to the contact).
+  def broadcast_conversation_to_agents(event, event_name)
+    conversation, account = extract_conversation_and_account(event)
+    broadcast(account, user_tokens(account, conversation.inbox.members), event_name, conversation.push_event_data)
+  end
 
   def account_token(account)
     "account_#{account.id}"
