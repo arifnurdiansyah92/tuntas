@@ -300,7 +300,7 @@ RSpec.describe Captain::Llm::AssistantChatService do
     let(:empty) { instance_double(RubyLLM::Message, content: '{"reasoning": "nothing"}') }
     let(:answer) { instance_double(RubyLLM::Message, content: '{"response": "Pakai Authenticator ya."}') }
 
-    it 'asks once more before giving up' do
+    it 'asks once more, without JSON mode, before giving up' do
       allow(mock_chat).to receive(:ask).and_return(empty, answer)
 
       result = described_class.new(assistant: assistant, conversation: conversation)
@@ -308,6 +308,16 @@ RSpec.describe Captain::Llm::AssistantChatService do
 
       expect(result['response']).to eq('Pakai Authenticator ya.')
       expect(mock_chat).to have_received(:ask).twice
+      expect(mock_chat).to have_received(:with_params).with(response_format: { type: 'json_object' }).once
+    end
+
+    it 'uses a plain-text retry reply as the answer' do
+      allow(mock_chat).to receive(:ask).and_return(empty, instance_double(RubyLLM::Message, content: 'Bisa, Steam Deck aman.'))
+
+      result = described_class.new(assistant: assistant, conversation: conversation)
+                              .generate_response(message_history: [{ role: 'user', content: 'Steam Deck?' }])
+
+      expect(result['response']).to eq('Bisa, Steam Deck aman.')
     end
 
     it 'returns the empty reply when the second try is empty too' do

@@ -19,11 +19,12 @@ class Captain::Llm::AssistantChatService
       history = additional_message.present? ? message_history + [{ role: 'user', content: additional_message }] : message_history
       replay_history(chat, history[0...-1])
       reply = parse_response(ask_current_message(chat, history.last))
-      # Models now and then return an empty reply (often right after a tool call); an empty reply hands the
-      # customer to a human, so ask once more on a fresh chat first.
+      # Some models return an empty reply now and then; in JSON mode DeepSeek sometimes emits only whitespace.
+      # An empty reply hands the customer to a human, so ask once more first, without JSON mode (the prompt
+      # still asks for JSON, and a plain-text reply is used as is).
       next reply if reply['response'].present? || handed_off?
 
-      retry_chat = build_chat(model)
+      retry_chat = build_chat(model, json_mode: false)
       replay_history(retry_chat, history[0...-1])
       parse_response(ask_current_message(retry_chat, history.last))
     end
@@ -51,11 +52,10 @@ class Captain::Llm::AssistantChatService
     }
   end
 
-  def build_chat(model)
-    chat = Llm::Config.chat(model: model)
-                      .with_temperature(temperature)
-                      .with_params(response_format: { type: 'json_object' })
-                      .with_instructions(system_prompt)
+  def build_chat(model, json_mode: true)
+    chat = Llm::Config.chat(model: model).with_temperature(temperature)
+    chat = chat.with_params(response_format: { type: 'json_object' }) if json_mode
+    chat = chat.with_instructions(system_prompt)
     chat = chat.on_end_message { |message| record_generation(chat, message) }
     @assistant.send(:agent_tools).reduce(chat) { |current_chat, tool| current_chat.with_tool(wrap_tool(tool)) }
   end
