@@ -14,6 +14,11 @@ export const initializeAnalyticsEvents = () => {
   });
 };
 
+// Audio alerts for a user who never changed them: ring for every conversation, even while the dashboard
+// tab is in front, so a customer handed over by Tuntas AI is never missed. A choice the user made wins.
+export const DEFAULT_AUDIO_ALERT_TYPE = 'all';
+export const DEFAULT_ALWAYS_PLAY_AUDIO_ALERT = true;
+
 export const initializeAudioAlerts = user => {
   const { ui_settings: uiSettings } = user || {};
   const {
@@ -27,9 +32,10 @@ export const initializeAudioAlerts = user => {
 
   DashboardAudioNotificationHelper.set({
     currentUser: user,
-    audioAlertType: audioAlertType || 'none',
+    audioAlertType: audioAlertType || DEFAULT_AUDIO_ALERT_TYPE,
     audioAlertTone: audioAlertTone || 'ding',
-    alwaysPlayAudioAlert: alwaysPlayAudioAlert || false,
+    alwaysPlayAudioAlert:
+      alwaysPlayAudioAlert ?? DEFAULT_ALWAYS_PLAY_AUDIO_ALERT,
     alertIfUnreadConversationExist: alertIfUnreadConversationExist || false,
   });
 };

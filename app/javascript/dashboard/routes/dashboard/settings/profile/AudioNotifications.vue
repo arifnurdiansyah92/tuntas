@@ -9,7 +9,11 @@ import { useStore } from 'dashboard/composables/store';
 const store = useStore();
 import { useI18n } from 'vue-i18n';
 import camelcaseKeys from 'camelcase-keys';
-import { initializeAudioAlerts } from 'dashboard/helper/scriptHelpers';
+import {
+  initializeAudioAlerts,
+  DEFAULT_AUDIO_ALERT_TYPE,
+  DEFAULT_ALWAYS_PLAY_AUDIO_ALERT,
+} from 'dashboard/helper/scriptHelpers';
 import { useStoreGetters } from 'dashboard/composables/store';
 import { CALL_SOUND_URL } from 'dashboard/composables/useQueueCalls';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
@@ -31,8 +35,11 @@ const i18nKeyPrefix = 'PROFILE_SETTINGS.FORM.AUDIO_NOTIFICATIONS_SECTION';
 const initializeNotificationUISettings = newUISettings => {
   const updatedUISettings = camelcaseKeys(newUISettings);
 
-  audioAlert.value = updatedUISettings.enableAudioAlerts;
-  playAudioWhenTabIsInactive.value = !updatedUISettings.alwaysPlayAudioAlert;
+  audioAlert.value =
+    updatedUISettings.enableAudioAlerts || DEFAULT_AUDIO_ALERT_TYPE;
+  playAudioWhenTabIsInactive.value = !(
+    updatedUISettings.alwaysPlayAudioAlert ?? DEFAULT_ALWAYS_PLAY_AUDIO_ALERT
+  );
   alertIfUnreadConversationExist.value =
     updatedUISettings.alertIfUnreadAssignedConversationExist;
   audioAlertConditions.value = [
