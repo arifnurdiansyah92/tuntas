@@ -296,6 +296,31 @@ RSpec.describe Captain::Llm::AssistantChatService do
     end
   end
 
+  describe 'empty replies' do
+    let(:empty) { instance_double(RubyLLM::Message, content: '{"reasoning": "nothing"}') }
+    let(:answer) { instance_double(RubyLLM::Message, content: '{"response": "Pakai Authenticator ya."}') }
+
+    it 'asks once more before giving up' do
+      allow(mock_chat).to receive(:ask).and_return(empty, answer)
+
+      result = described_class.new(assistant: assistant, conversation: conversation)
+                              .generate_response(message_history: [{ role: 'user', content: 'Kode invalid' }])
+
+      expect(result['response']).to eq('Pakai Authenticator ya.')
+      expect(mock_chat).to have_received(:ask).twice
+    end
+
+    it 'returns the empty reply when the second try is empty too' do
+      allow(mock_chat).to receive(:ask).and_return(empty)
+
+      result = described_class.new(assistant: assistant, conversation: conversation)
+                              .generate_response(message_history: [{ role: 'user', content: 'Kode invalid' }])
+
+      expect(result['response']).to be_blank
+      expect(mock_chat).to have_received(:ask).twice
+    end
+  end
+
   describe 'knowledge and rules in system prompt' do
     let(:faq) do
       create(:captain_assistant_response, assistant: assistant, account: account,

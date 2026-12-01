@@ -18,8 +18,14 @@ class Captain::Llm::AssistantChatService
       chat = build_chat(model)
       history = additional_message.present? ? message_history + [{ role: 'user', content: additional_message }] : message_history
       replay_history(chat, history[0...-1])
-      response = ask_current_message(chat, history.last)
-      parse_response(response)
+      reply = parse_response(ask_current_message(chat, history.last))
+      # Models now and then return an empty reply (often right after a tool call); an empty reply hands the
+      # customer to a human, so ask once more on a fresh chat first.
+      next reply if reply['response'].present? || handed_off?
+
+      retry_chat = build_chat(model)
+      replay_history(retry_chat, history[0...-1])
+      parse_response(ask_current_message(retry_chat, history.last))
     end
   end
 
