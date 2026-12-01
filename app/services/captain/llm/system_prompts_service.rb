@@ -53,6 +53,10 @@ class Captain::Llm::SystemPromptsService
       base = <<~PROMPT
         You classify a support assistant's reply to decide the next conversation action: continue, handoff, or resolve.
         Base the decision on the conversation context and the reply being classified.
+        Choose handoff only when the reply tells the customer they are being passed to a human (an agent, admin or
+        the team), or the customer explicitly asked for a human and the reply does not refuse. Do not hand off to
+        second-guess a reply that answers the question: the assistant answers from a knowledge base you cannot see,
+        so a reply with steps or an explanation is continue.
       PROMPT
       if custom_instructions.present?
         base += 'Account custom instructions are provided inside <account_custom_instructions> tags. ' \
