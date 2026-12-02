@@ -20,6 +20,14 @@ const ALERT_PATH_PREFIX = '/audio/dashboard/';
 const DEFAULT_TONE = 'ding';
 const DEFAULT_ALERT_TYPE = ['none'];
 const AGENT_ALERT_GAP = 10000;
+// An agent with the dashboard on screen but no input for this long is away from the desk: alerts ring as if
+// the tab were hidden, also for the conversation left open on screen.
+const AGENT_IDLE_AFTER = 60000;
+
+// Someone is at the dashboard right now: the tab is visible and focused, and there was recent input.
+const isAgentWatching = () =>
+  WindowVisibilityHelper.isWindowVisible() &&
+  !WindowVisibilityHelper.isUserIdle(AGENT_IDLE_AFTER);
 
 export class DashboardAudioNotificationHelper {
   constructor(store) {
@@ -102,7 +110,7 @@ export class DashboardAudioNotificationHelper {
 
   shouldPlayAlert = () => {
     if (this.notificationConfig.playAlertOnlyWhenHidden) {
-      return !WindowVisibilityHelper.isWindowVisible();
+      return !isAgentWatching();
     }
     return true;
   };
@@ -184,7 +192,7 @@ export class DashboardAudioNotificationHelper {
     const asMessage = { conversation: { assignee_id: assigneeId } };
     if (!this.shouldNotifyOnMessage(asMessage)) return;
 
-    if (WindowVisibilityHelper.isWindowVisible()) {
+    if (isAgentWatching()) {
       if (this.notificationConfig.playAlertOnlyWhenHidden) return;
       // Already looking at it (e.g. the agent just assigned it to themselves).
       if (
@@ -234,7 +242,7 @@ export class DashboardAudioNotificationHelper {
       return;
     }
 
-    if (WindowVisibilityHelper.isWindowVisible()) {
+    if (isAgentWatching()) {
       // If the user looking at the conversation, then dismiss the alert
       if (this.store.isMessageFromCurrentConversation(message)) {
         return;

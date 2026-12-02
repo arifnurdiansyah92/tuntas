@@ -9,7 +9,10 @@ vi.mock('../faviconHelper', () => ({
   initFaviconSwitcher: vi.fn(),
 }));
 vi.mock('../WindowVisibilityHelper', () => ({
-  default: { isWindowVisible: vi.fn(() => false) },
+  default: {
+    isWindowVisible: vi.fn(() => false),
+    isUserIdle: vi.fn(() => false),
+  },
 }));
 
 const ME = 7;
@@ -34,6 +37,7 @@ describe('DashboardAudioNotificationHelper#onConversationNeedsAgent', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     WindowVisibilityHelper.isWindowVisible.mockReturnValue(false);
+    WindowVisibilityHelper.isUserIdle.mockReturnValue(false);
     helper = new DashboardAudioNotificationHelper({});
     helper.store = {
       hasConversationPermission: () => true,
@@ -105,6 +109,55 @@ describe('DashboardAudioNotificationHelper#onConversationNeedsAgent', () => {
 
     helper.store.isMessageFromCurrentConversation.mockReturnValue(false);
     helper.onConversationNeedsAgent(conversation());
+    expect(helper.playAudioAlert).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('DashboardAudioNotificationHelper#onNewMessage', () => {
+  let helper;
+  const incoming = { conversation_id: 42, message_type: 0, sender: { id: 99 } };
+
+  beforeEach(() => {
+    WindowVisibilityHelper.isWindowVisible.mockReturnValue(true);
+    WindowVisibilityHelper.isUserIdle.mockReturnValue(false);
+    helper = new DashboardAudioNotificationHelper({});
+    helper.store = {
+      hasConversationPermission: () => true,
+      isMessageFromPendingConversation: () => false,
+      isMessageFromCurrentConversation: vi.fn(() => true),
+      hasUnreadConversation: () => false,
+    };
+    helper.currentUser = { id: ME };
+    helper.playAudioAlert = vi.fn();
+    helper.notificationConfig = {
+      ...helper.notificationConfig,
+      audioAlertType: ['all'],
+      playAlertOnlyWhenHidden: false,
+    };
+  });
+
+  it('stays quiet for the open conversation while the agent is at the dashboard', () => {
+    helper.onNewMessage(incoming);
+
+    expect(helper.playAudioAlert).not.toHaveBeenCalled();
+  });
+
+  it('rings for the open conversation once the agent has been idle', () => {
+    WindowVisibilityHelper.isUserIdle.mockReturnValue(true);
+
+    helper.onNewMessage(incoming);
+
+    expect(helper.playAudioAlert).toHaveBeenCalledTimes(1);
+  });
+
+  it('treats an idle agent like a hidden tab for "only when hidden"', () => {
+    helper.notificationConfig.playAlertOnlyWhenHidden = true;
+    helper.store.isMessageFromCurrentConversation.mockReturnValue(false);
+    helper.onNewMessage(incoming);
+    expect(helper.playAudioAlert).not.toHaveBeenCalled();
+
+    WindowVisibilityHelper.isUserIdle.mockReturnValue(true);
+    helper.onNewMessage(incoming);
     expect(helper.playAudioAlert).toHaveBeenCalledTimes(1);
   });
 });

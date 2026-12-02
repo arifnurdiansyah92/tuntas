@@ -78,6 +78,33 @@ describe('WindowVisibilityHelper', () => {
     });
   });
 
+  describe('isUserIdle', () => {
+    it('counts idle time from the last input', () => {
+      vi.useFakeTimers();
+      const helper = new WindowVisibilityHelper();
+      vi.advanceTimersByTime(61000);
+      expect(helper.isUserIdle(60000)).toBe(true);
+
+      helper.markActive();
+      expect(helper.isUserIdle(60000)).toBe(false);
+      vi.useRealTimers();
+    });
+
+    it('tracks input on the document', () => {
+      const listen = vi.spyOn(document, 'addEventListener');
+      const helper = new WindowVisibilityHelper();
+      expect(listen).toHaveBeenCalledWith('mousemove', helper.markActive, {
+        capture: true,
+        passive: true,
+      });
+      expect(listen).toHaveBeenCalledWith('keydown', helper.markActive, {
+        capture: true,
+        passive: true,
+      });
+      listen.mockRestore();
+    });
+  });
+
   describe('isWindowVisible', () => {
     it('should return true when document is visible and window is focused', () => {
       const helper = new WindowVisibilityHelper();
