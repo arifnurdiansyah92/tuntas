@@ -42,8 +42,9 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
     end
   end
 
-  # A message continues the visitor's latest chat only while it is open and from the same visit; otherwise it starts a
-  # new chat and closes the old one (Widget::ConversationVisitService).
+  # A message continues the visitor's latest open chat when it is from the same visit or still going (the team owes a
+  # reply, or it was recently active); otherwise it starts a new chat and closes the old one
+  # (Widget::ConversationVisitService).
   def set_conversation
     visit = conversation_visit
     return visit.remember_visit! if visit.continue?

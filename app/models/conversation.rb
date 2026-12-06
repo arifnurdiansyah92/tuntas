@@ -64,7 +64,8 @@ class Conversation < ApplicationRecord
   include PushDataHelper
   include ConversationMuteHelpers
 
-  # Set when a website visitor's new visit closes this chat (Widget::ConversationVisitService), for the activity note.
+  # Set when a website visitor's new chat closes this one (Widget::ConversationVisitService): the activity note says so
+  # and no CSAT survey is sent. Async listeners reload the conversation, so the events of that save carry the flag.
   attr_accessor :resolved_for_new_visit
 
   CONVERSATION_UPDATED_ADDITIONAL_ATTRIBUTE_KEYS = %w[conversation_language].freeze
@@ -422,9 +423,10 @@ class Conversation < ApplicationRecord
   end
 
   def dispatcher_dispatch(event_name, changed_attributes = nil)
-    Rails.configuration.dispatcher.dispatch(event_name, Time.zone.now, conversation: self, notifiable_assignee_change: notifiable_assignee_change?,
-                                                                       changed_attributes: changed_attributes,
-                                                                       performed_by: Current.executed_by)
+    data = { conversation: self, notifiable_assignee_change: notifiable_assignee_change?, changed_attributes: changed_attributes,
+             performed_by: Current.executed_by }
+    data[:resolved_for_new_visit] = true if resolved_for_new_visit
+    Rails.configuration.dispatcher.dispatch(event_name, Time.zone.now, **data)
   end
 
   def set_unread_count_deletion_data

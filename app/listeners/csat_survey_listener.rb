@@ -3,6 +3,8 @@ class CsatSurveyListener < BaseListener
     conversation = extract_conversation_and_account(event)[0]
 
     return unless conversation.resolved?
+    # The visitor started a new chat (Widget::ConversationVisitService); a survey about the old one would interrupt it.
+    return if event.data[:resolved_for_new_visit]
 
     CsatSurveyService.new(conversation: conversation).perform
   end

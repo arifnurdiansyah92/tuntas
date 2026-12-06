@@ -1,7 +1,8 @@
 // A "visit" is one stay on the website, like a tawk.to session: it survives page refreshes and spans every tab of the
 // site that is open at the same time, and it ends once all of them are closed. The widget sends the visit id with each
 // request; a customer's message in a new visit starts a new chat (which rings for the team) instead of continuing the
-// previous one, while the earlier chats stay visible as history.
+// previous one, unless that chat is still going: waiting for the team's reply or active in the last hour (see
+// Widget::ConversationVisitService). The earlier chats stay visible as history.
 //
 // Every open tab keeps a heartbeat in localStorage and removes it when the page goes away. A page load continues the
 // stored visit when it is a refresh of a tab that was already in it (the tab id lives in sessionStorage, which survives

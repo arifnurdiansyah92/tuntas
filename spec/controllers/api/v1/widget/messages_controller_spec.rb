@@ -233,8 +233,41 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
       expect(conversation.messages.incoming.where(content: 'halo').count).to eq(2)
     end
 
-    it 'starts a new chat in a new visit and resolves the previous one' do
-      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+    it 'continues an open chat that was active in the last hour, even in a new visit' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 45.minutes.ago)
+
+      expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+
+      expect(conversation.reload).to be_open
+      expect(conversation.additional_attributes['visit_id']).to eq('visit-bbbb-2222')
+      expect(conversation.messages.incoming.last.content).to eq('halo')
+    end
+
+    it 'continues a chat waiting for the team to reply in a new visit, however long it was idle' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: 5.hours.ago, last_activity_at: 5.hours.ago)
+
+      expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+      expect(conversation.reload).to be_open
+    end
+
+    it 'continues and reopens a snoozed chat waiting for the team to reply in a new visit' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, status: :snoozed,
+                           waiting_since: 5.hours.ago, last_activity_at: 5.hours.ago)
+
+      expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+      expect(conversation.reload).to be_open
+    end
+
+    it 'starts a new chat in a new visit once a pending Tuntas AI chat was idle for an hour' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, status: :pending,
+                           waiting_since: 61.minutes.ago, last_activity_at: 61.minutes.ago)
+
+      expect { post_message.call('visit-bbbb-2222') }.to change(contact_inbox.conversations, :count).by(1)
+      expect(conversation.reload).to be_resolved
+    end
+
+    it 'starts a new chat in a new visit once the team replied and the chat was idle for an hour, and resolves it' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 61.minutes.ago)
 
       expect { post_message.call('visit-bbbb-2222') }.to change(contact_inbox.conversations, :count).by(1)
 
@@ -250,6 +283,26 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
       )
     end
 
+    it 'sends no CSAT survey for the chat that a new visit closes' do
+      web_widget.inbox.update!(csat_survey_enabled: true)
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 61.minutes.ago)
+
+      perform_enqueued_jobs(only: EventDispatcherJob) { post_message.call('visit-bbbb-2222') }
+
+      expect(conversation.reload).to be_resolved
+      expect(conversation.messages.where(content_type: :input_csat)).to be_empty
+    end
+
+    it 'sends the CSAT survey when that chat is later reopened and resolved' do
+      web_widget.inbox.update!(csat_survey_enabled: true)
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 61.minutes.ago)
+      perform_enqueued_jobs(only: EventDispatcherJob) { post_message.call('visit-bbbb-2222') }
+      conversation.reload.open!
+
+      expect { perform_enqueued_jobs(only: EventDispatcherJob) { conversation.resolved! } }
+        .to change { conversation.messages.where(content_type: :input_csat).count }.from(0).to(1)
+    end
+
     it 'starts a new chat after the previous one was resolved, even in the same visit' do
       conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
       conversation.resolved!
@@ -259,6 +312,8 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
     end
 
     it 'keeps an older chat without a recorded visit going' do
+      conversation.update!(waiting_since: nil, last_activity_at: 61.minutes.ago)
+
       expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
       expect(conversation.reload.additional_attributes['visit_id']).to eq('visit-bbbb-2222')
     end
@@ -276,7 +331,7 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
     end
 
     it 'shows the earlier chats as history' do
-      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' })
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 61.minutes.ago)
       post_message.call('visit-bbbb-2222')
 
       get api_v1_widget_messages_url,

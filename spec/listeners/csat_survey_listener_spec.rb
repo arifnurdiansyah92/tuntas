@@ -63,5 +63,14 @@ describe CsatSurveyListener do
         listener.conversation_status_changed(event)
       end
     end
+
+    context 'when the conversation was resolved because the visitor started a new chat' do
+      it 'does not trigger CSAT survey service' do
+        event = Events::Base.new(event_name, Time.zone.now, conversation: resolved_conversation, resolved_for_new_visit: true)
+
+        expect(CsatSurveyService).not_to receive(:new)
+        listener.conversation_status_changed(event)
+      end
+    end
   end
 end

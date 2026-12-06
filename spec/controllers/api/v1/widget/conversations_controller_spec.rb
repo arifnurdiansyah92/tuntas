@@ -240,6 +240,20 @@ RSpec.describe '/api/v1/widget/conversations/toggle_typing', type: :request do
       expect(response).to have_http_status(:success)
       expect(contact_inbox.reload.identity_source).to be_nil
     end
+
+    it 'sends no CSAT survey for the previous chat it closes' do
+      web_widget.inbox.update!(csat_survey_enabled: true)
+
+      perform_enqueued_jobs(only: EventDispatcherJob) do
+        post '/api/v1/widget/conversations',
+             headers: { 'X-Auth-Token' => token },
+             params: conversation_params,
+             as: :json
+      end
+
+      expect(conversation.reload).to be_resolved
+      expect(conversation.messages.where(content_type: :input_csat)).to be_empty
+    end
   end
 
   describe 'POST /api/v1/widget/conversations/toggle_typing' do
