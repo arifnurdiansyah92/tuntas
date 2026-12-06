@@ -164,8 +164,12 @@ class Captain::Llm::ConversationFaqService
     )
   end
 
+  # Conversations from channels that do not detect a language (API inboxes, many website chats) fall back to the
+  # assistant's faq_language, so suggestions match the language of its knowledge rather than the dashboard's.
   def conversation_language
-    conversation.additional_attributes&.dig('conversation_language').presence || conversation.account.locale
+    conversation.additional_attributes&.dig('conversation_language').presence ||
+      assistant.config['faq_language'].presence ||
+      conversation.account.locale
   end
 
   def base_language
