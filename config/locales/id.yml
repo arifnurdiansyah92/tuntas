@@ -346,7 +346,7 @@ id:
         not_sent_due_to_messaging_window: 'Auto-resolve message not sent due to outgoing message restrictions'
       muted: '%{user_name} me-mute percakapan'
       unmuted: '%{user_name} telah un-mute percakapan'
-      auto_resolution_message: 'Resolving the conversation as it has been inactive for a while. Please start a new conversation if you need further assistance.'
+      auto_resolution_message: 'Percakapan ini ditutup karena tidak aktif selama beberapa waktu. Jika Anda masih memerlukan bantuan, silakan kirim pesan baru.'
     templates:
       greeting_message_body: '%{account_name} biasanya membalas dalam beberapa jam.'
       ways_to_reach_you_message_body: 'Beri tim cara untuk menghubungi Anda.'
