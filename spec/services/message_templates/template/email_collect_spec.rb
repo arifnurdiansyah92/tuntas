@@ -14,5 +14,11 @@ describe MessageTemplates::Template::EmailCollect do
 
       expect { described_class.new(conversation: conversation).perform }.not_to(change { conversation.messages.count })
     end
+
+    it 'creates nothing when the conversation was resolved after the caller loaded it' do
+      Conversation.find(conversation.id).resolved!
+
+      expect { described_class.new(conversation: conversation).perform }.not_to(change { conversation.messages.count })
+    end
   end
 end

@@ -3,10 +3,12 @@ class MessageTemplates::Template::EmailCollect
 
   def perform
     ActiveRecord::Base.transaction do
-      # Messages created together (as around a handoff) run their hooks in parallel jobs: under the conversation's row
-      # lock only the first adds the prompt. The lock is on a fresh copy, since with_lock would reload the caller's
-      # conversation (raising if it has unsaved changes) and lose the saved changes its own commit callbacks still read.
-      next if Conversation.lock.find(conversation.id).messages.input_email.exists?
+      # Messages created together (as around a handoff) run their hooks in parallel jobs, and the caller's copy of the
+      # conversation can be stale: both checks read a fresh copy under its row lock, so only the first run adds the
+      # prompt, and never in a resolved chat. with_lock would reload the caller's copy instead, raising if it has unsaved
+      # changes and losing the saved changes its own commit callbacks still read.
+      locked = Conversation.lock.find(conversation.id)
+      next if locked.resolved? || locked.messages.input_email.exists?
 
       conversation.messages.create!(ways_to_reach_you_message_params)
       conversation.messages.create!(email_input_box_template_message_params)

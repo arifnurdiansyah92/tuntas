@@ -213,6 +213,17 @@ RSpec.describe Captain::InboxPendingConversationsResolutionJob, type: :job do
       expect(public_message.content).to eq(I18n.t('conversations.activity.auto_resolution_message'))
     end
 
+    it 'does not ask a web widget visitor without an email for one' do
+      resolvable_pending_conversation.contact.update!(email: nil)
+      create(:message, conversation: resolvable_pending_conversation, message_type: :incoming, account: resolvable_pending_conversation.account,
+                       created_at: 2.hours.ago)
+
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload).to be_resolved
+      expect(resolvable_pending_conversation.messages.input_email).to be_empty
+    end
+
     it 'adds the correct activity message after resolution' do
       described_class.perform_now(inbox)
 
