@@ -409,6 +409,19 @@ RSpec.describe MessageTemplates::HookExecutionService do
     end
   end
 
+  context 'when Captain resolves the chat without a handoff' do
+    it 'does not ask for the email once the conversation is resolved' do
+      contact.update!(email: nil)
+      inbox.update!(enable_email_collect: true)
+      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      conversation.resolved!
+
+      create(:message, conversation: conversation, message_type: :activity, account: account, content: 'Conversation was marked resolved')
+
+      expect(conversation.messages.input_email).to be_empty
+    end
+  end
+
   context 'when Captain is not configured' do
     before do
       CaptainInbox.where(inbox: inbox).destroy_all

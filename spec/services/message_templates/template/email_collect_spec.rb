@@ -8,5 +8,11 @@ describe MessageTemplates::Template::EmailCollect do
       described_class.new(conversation: conversation).perform
       expect(conversation.messages.count).to eq(2)
     end
+
+    it 'creates nothing when another hook run sent the email prompt after the caller checked' do
+      create(:message, conversation: conversation, account: conversation.account, message_type: :template, content_type: :input_email)
+
+      expect { described_class.new(conversation: conversation).perform }.not_to(change { conversation.messages.count })
+    end
   end
 end
