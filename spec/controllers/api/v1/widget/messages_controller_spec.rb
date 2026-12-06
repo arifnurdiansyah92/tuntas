@@ -243,6 +243,16 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
       expect(conversation.messages.incoming.last.content).to eq('halo')
     end
 
+    it 'continues a pending Tuntas AI chat that was active in the last hour, even in a new visit' do
+      conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, status: :pending,
+                           waiting_since: nil, last_activity_at: 45.minutes.ago)
+
+      expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+
+      expect(conversation.reload.additional_attributes['visit_id']).to eq('visit-bbbb-2222')
+      expect(conversation.messages.incoming.last.content).to eq('halo')
+    end
+
     it 'continues a chat waiting for the team to reply in a new visit, however long it was idle' do
       conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: 5.hours.ago, last_activity_at: 5.hours.ago)
 
