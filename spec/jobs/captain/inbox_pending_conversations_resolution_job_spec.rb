@@ -213,6 +213,15 @@ RSpec.describe Captain::InboxPendingConversationsResolutionJob, type: :job do
       expect(public_message.content).to eq(I18n.t('conversations.activity.auto_resolution_message'))
     end
 
+    it 'writes the default resolution message in the account locale' do
+      resolvable_pending_conversation.account.update!(locale: 'id')
+
+      described_class.perform_now(inbox)
+
+      public_message = resolvable_pending_conversation.messages.where(private: false).outgoing.last
+      expect(public_message.content).to eq(I18n.t('conversations.activity.auto_resolution_message', locale: :id))
+    end
+
     it 'does not ask a web widget visitor without an email for one' do
       resolvable_pending_conversation.contact.update!(email: nil)
       create(:message, conversation: resolvable_pending_conversation, message_type: :incoming, account: resolvable_pending_conversation.account,

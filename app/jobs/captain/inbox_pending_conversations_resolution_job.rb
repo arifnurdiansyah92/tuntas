@@ -112,7 +112,8 @@ class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
   end
 
   def send_resolution_message(conversation)
-    content = @captain_assistant.config['resolution_message'].presence || I18n.t('conversations.activity.auto_resolution_message')
+    content = @captain_assistant.config['resolution_message'].presence ||
+              I18n.t('conversations.activity.auto_resolution_message', locale: conversation.account.locale)
     create_public_message(conversation, content)
   end
 
