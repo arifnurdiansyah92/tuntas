@@ -118,6 +118,8 @@ class Campaign < ApplicationRecord
     return unless inbox
 
     errors.add :inbox, 'Unsupported Inbox type' unless ['Website', 'Twilio SMS', 'Sms', 'Whatsapp'].include? inbox.inbox_type
+    # A QR-linked number only answers customers who wrote first; a campaign is exactly the bulk send that gets it banned.
+    errors.add :inbox, 'WhatsApp QR inboxes can only reply to customers' if inbox.channel.try(:whatsapp_web?)
   end
 
   # TO-DO we clean up with better validations when campaigns evolve into more inboxes

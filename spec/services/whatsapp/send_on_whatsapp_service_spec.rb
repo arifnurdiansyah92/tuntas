@@ -395,5 +395,37 @@ describe Whatsapp::SendOnWhatsappService do
           ).to_return(status: 200, body: success_response, headers: { 'content-type' => 'application/json' })
       end
     end
+
+    context 'when the inbox is linked by QR code' do
+      around { |example| with_modified_env(WHATSAPP_WEB_GATEWAY_SECRET: 'test-secret') { example.run } }
+
+      let(:qr_channel) { create(:channel_whatsapp, provider: 'whatsapp_web', provider_config: {}, message_templates: []) }
+      let(:contact_inbox) { create(:contact_inbox, inbox: qr_channel.inbox, source_id: '6281234567890') }
+      let(:conversation) { create(:conversation, contact_inbox: contact_inbox, inbox: qr_channel.inbox) }
+
+      it 'does not reply once 24 hours have passed since the customer last wrote' do
+        create(:message, message_type: :incoming, content: 'Halo', conversation: conversation, account: conversation.account,
+                         created_at: 25.hours.ago)
+        message = create(:message, message_type: :outgoing, content: 'Maaf telat', conversation: conversation, account: conversation.account)
+
+        described_class.new(message: message).perform
+
+        expect(message.reload).to have_attributes(status: 'failed', external_error: I18n.t('errors.whatsapp_web.outside_window'))
+        expect(a_request(:post, %r{/messages})).not_to have_been_made
+      end
+
+      it 'replies through the gateway within 24 hours of the customer message' do
+        create(:message, message_type: :incoming, content: 'Halo', conversation: conversation, account: conversation.account,
+                         created_at: 2.hours.ago)
+        message = create(:message, message_type: :outgoing, content: 'Halo kak', conversation: conversation, account: conversation.account)
+        stub_request(:post, "http://wa-gateway:8090/sessions/#{qr_channel.provider_config['session_id']}/messages")
+          .with(body: { to: '6281234567890', text: 'Halo kak' })
+          .to_return(status: 200, body: { id: '3EB0OUT', timestamp: 1_765_260_300_000 }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+        described_class.new(message: message).perform
+
+        expect(message.reload.source_id).to eq('3EB0OUT')
+      end
+    end
   end
 end

@@ -4,6 +4,10 @@ class Webhooks::WhatsappController < ActionController::API
   before_action :verify_meta_signature!, only: :process_payload
 
   def process_payload
+    # A QR inbox's events come only from the signed gateway webhook (Webhooks::WhatsappWebController); this endpoint
+    # verifies nothing for non-Cloud providers, so it must not feed such an inbox.
+    return head :unauthorized if whatsapp_channel&.whatsapp_web?
+
     if inactive_whatsapp_number?
       Rails.logger.warn("Rejected webhook for inactive WhatsApp number: #{params[:phone_number]}")
       render json: { error: 'Inactive WhatsApp number' }, status: :unprocessable_entity

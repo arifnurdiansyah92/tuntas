@@ -9,7 +9,14 @@ class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
     return send_template_message if template_params.present?
     return send_session_message if message.conversation.can_reply?
 
-    message.update!(status: :failed, external_error: I18n.t('errors.whatsapp.message_outside_messaging_window'))
+    message.update!(status: :failed, external_error: outside_window_error)
+  end
+
+  # A QR-linked inbox has no templates to fall back on, so its message says to wait for the customer instead.
+  def outside_window_error
+    return I18n.t('errors.whatsapp_web.outside_window') if channel.whatsapp_web?
+
+    I18n.t('errors.whatsapp.message_outside_messaging_window')
   end
 
   def send_template_message

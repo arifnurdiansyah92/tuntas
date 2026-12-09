@@ -169,6 +169,15 @@ en:
         sdp_offer_required: 'sdp_offer is required'
         contact_phone_required: 'Contact phone number is required'
         permission_request_failed: 'Failed to send call permission request'
+    whatsapp_web:
+      outside_window: 'Not sent: more than 24 hours have passed since the customer last wrote. You can reply again once they send a new message.'
+      not_connected: 'Not sent: WhatsApp is not connected to this inbox. Scan the QR code in the inbox settings.'
+      session_not_found: 'Not sent: WhatsApp is not connected to this inbox. Scan the QR code in the inbox settings.'
+      invalid_recipient: 'Not sent: this contact has no WhatsApp address.'
+      send_failed: 'Not sent: WhatsApp rejected the message.'
+      file_too_large: 'Not sent: the file is larger than the 100 MB WhatsApp allows.'
+      gateway_unavailable: 'Not sent: the WhatsApp connection service cannot be reached.'
+      templates_unsupported: 'WhatsApp (Scan QR) inboxes cannot send template messages.'
     openai:
       invalid_api_key: 'OpenAI API key is invalid or revoked. Please check your key in your OpenAI dashboard.'
     inboxes:

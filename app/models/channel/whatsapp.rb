@@ -31,20 +31,28 @@ class Channel::Whatsapp < ApplicationRecord
   encrypts :business_management_token if Tuntas.encryption_configured?
 
   # default at the moment is 360dialog lets change later.
-  PROVIDERS = %w[default whatsapp_cloud].freeze
+  # whatsapp_web: a number linked by scanning a QR code, served by the wa-gateway service (see Whatsapp::WebGateway).
+  PROVIDERS = %w[default whatsapp_cloud whatsapp_web].freeze
   before_validation :ensure_webhook_verify_token
+  before_validation :ensure_whatsapp_web_session_id, if: :whatsapp_web?
 
   validates :provider, inclusion: { in: PROVIDERS }
   validates :phone_number, presence: true, uniqueness: true
   validate :validate_provider_config
+  validate :whatsapp_web_identity_unchanged, on: :update
 
   after_create :sync_templates
   after_update_commit :log_credentials_transfer, if: :saved_change_to_provider_config?
   before_destroy :teardown_webhooks
   after_commit :setup_webhooks, on: :create, if: :should_auto_setup_webhooks?
+  after_destroy_commit :teardown_whatsapp_web_session, if: :whatsapp_web?
 
   def name
     'Whatsapp'
+  end
+
+  def whatsapp_web?
+    provider == 'whatsapp_web'
   end
 
   # Mirrors Channel::TwilioSms#voice_enabled? so the call subsystem can duck-type across providers.
@@ -69,8 +77,11 @@ class Channel::Whatsapp < ApplicationRecord
   end
 
   def provider_service
-    if provider == 'whatsapp_cloud'
+    case provider
+    when 'whatsapp_cloud'
       Whatsapp::Providers::WhatsappCloudService.new(whatsapp_channel: self)
+    when 'whatsapp_web'
+      Whatsapp::Providers::WhatsappWebService.new(whatsapp_channel: self)
     else
       Whatsapp::Providers::Whatsapp360DialogService.new(whatsapp_channel: self)
     end
@@ -147,6 +158,26 @@ class Channel::Whatsapp < ApplicationRecord
 
   def ensure_webhook_verify_token
     provider_config['webhook_verify_token'] ||= SecureRandom.hex(16) if provider == 'whatsapp_cloud'
+  end
+
+  # The gateway session is this inbox's WhatsApp login. It is generated here and never changes, so an admin API call
+  # cannot point the inbox at another inbox's session.
+  def ensure_whatsapp_web_session_id
+    session_id = provider_config_was.to_h['session_id'].presence if persisted?
+    self.provider_config = provider_config.to_h.merge('session_id' => session_id || SecureRandom.uuid)
+  end
+
+  def teardown_whatsapp_web_session
+    Channels::Whatsapp::WebSessionTeardownJob.perform_later(provider_config['session_id'])
+  end
+
+  # A QR inbox is tied to one linked number: switching the provider would leave that number linked (and could carry a
+  # session id across providers), and pairing is checked against the phone number. A new number is a new inbox.
+  def whatsapp_web_identity_unchanged
+    return unless provider_was == 'whatsapp_web' || whatsapp_web?
+
+    errors.add(:provider, 'cannot be changed for a WhatsApp QR inbox') if provider_changed?
+    errors.add(:phone_number, 'cannot be changed for a WhatsApp QR inbox') if phone_number_changed?
   end
 
   def validate_provider_config

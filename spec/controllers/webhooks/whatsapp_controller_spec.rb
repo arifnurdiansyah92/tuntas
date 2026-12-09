@@ -89,6 +89,18 @@ RSpec.describe 'Webhooks::WhatsappController', type: :request do
       expect(response).to have_http_status(:success)
     end
 
+    it 'refuses unsigned payloads for a WhatsApp QR inbox, whose events only come from the signed gateway webhook' do
+      qr_channel = with_modified_env(WHATSAPP_WEB_GATEWAY_SECRET: 'test-secret') do
+        create(:channel_whatsapp, provider: 'whatsapp_web', provider_config: {}, message_templates: [])
+      end
+      allow(Webhooks::WhatsappEventsJob).to receive(:perform_later)
+
+      post_unsigned_whatsapp_webhook("/webhooks/whatsapp/#{qr_channel.phone_number}", body)
+
+      expect(response).to have_http_status(:unauthorized)
+      expect(Webhooks::WhatsappEventsJob).not_to have_received(:perform_later)
+    end
+
     it 'skips signature validation for 360dialog channels' do
       dialog_channel = create(:channel_whatsapp, provider: 'default', sync_templates: false, validate_provider_config: false)
       allow(Webhooks::WhatsappEventsJob).to receive(:perform_later)

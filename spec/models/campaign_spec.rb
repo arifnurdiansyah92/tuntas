@@ -244,5 +244,17 @@ RSpec.describe Campaign do
         'must belong to the same account as the campaign'
       )
     end
+
+    it 'does not allow a WhatsApp QR inbox, which may only reply to customers' do
+      qr_inbox = with_modified_env(WHATSAPP_WEB_GATEWAY_SECRET: 'test-secret') do
+        create(:channel_whatsapp, account: account, provider: 'whatsapp_web', provider_config: {}, message_templates: []).inbox
+      end
+      account.enable_features!(:whatsapp_campaign)
+
+      campaign = build(:campaign, inbox: qr_inbox, account: account)
+
+      expect(campaign).not_to be_valid
+      expect(campaign.errors[:inbox]).to be_present
+    end
   end
 end

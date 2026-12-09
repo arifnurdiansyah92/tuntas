@@ -16,4 +16,9 @@ class Whatsapp::MessageDedupLock
   def acquire!
     ::Redis::Alfred.set(@key, true, nx: true, ex: @ttl)
   end
+
+  # For a worker that failed before storing the message, so a retry can process it again.
+  def release!
+    ::Redis::Alfred.delete(@key)
+  end
 end

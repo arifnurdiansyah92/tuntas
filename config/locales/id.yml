@@ -152,6 +152,15 @@ id:
         sdp_offer_required: 'sdp_offer diperlukan'
         contact_phone_required: 'Nomor telepon kontak wajib diisi'
         permission_request_failed: 'Permintaan izin panggilan gagal dikirim'
+    whatsapp_web:
+      outside_window: 'Tidak terkirim: sudah lebih dari 24 jam sejak pesan terakhir pelanggan. Anda bisa membalas lagi setelah pelanggan mengirim pesan baru.'
+      not_connected: 'Tidak terkirim: WhatsApp belum terhubung ke inbox ini. Pindai kode QR di pengaturan inbox.'
+      session_not_found: 'Tidak terkirim: WhatsApp belum terhubung ke inbox ini. Pindai kode QR di pengaturan inbox.'
+      invalid_recipient: 'Tidak terkirim: kontak ini tidak punya alamat WhatsApp.'
+      send_failed: 'Tidak terkirim: WhatsApp menolak pesan ini.'
+      file_too_large: 'Tidak terkirim: berkas melebihi batas 100 MB dari WhatsApp.'
+      gateway_unavailable: 'Tidak terkirim: layanan koneksi WhatsApp tidak bisa dihubungi.'
+      templates_unsupported: 'Inbox WhatsApp (Scan QR) tidak bisa mengirim pesan template.'
     openai:
       invalid_api_key: 'Kunci API OpenAI tidak sah atau dicabut. Silakan periksa kunci Anda di dasbor OpenAI Anda.'
     inboxes:

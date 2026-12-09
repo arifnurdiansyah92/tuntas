@@ -72,6 +72,15 @@ RSpec.describe ContactInbox do
         )
       end
 
+      it 'accepts a WhatsApp LID as the source id of a whatsapp contact' do
+        whatsapp_inbox = create(:channel_whatsapp, sync_templates: false, validate_provider_config: false).inbox
+        contact = create(:contact, account: whatsapp_inbox.account)
+
+        expect(build(:contact_inbox, contact: contact, inbox: whatsapp_inbox, source_id: '987654321098765@lid')).to be_valid
+        expect(build(:contact_inbox, contact: contact, inbox: whatsapp_inbox, source_id: 'abc@lid')).not_to be_valid
+        expect(build(:contact_inbox, contact: contact, inbox: whatsapp_inbox, source_id: '987654321098765@s.whatsapp.net')).not_to be_valid
+      end
+
       it 'validates twilio sms channel source_id' do
         twilio_sms_inbox = create(:channel_twilio_sms).inbox
         contact = create(:contact)

@@ -338,4 +338,57 @@ RSpec.describe Channel::Whatsapp do
       expect(channel.inbound_calls_enabled?).to be false
     end
   end
+
+  describe 'QR (whatsapp_web) provider' do
+    around { |example| with_modified_env(WHATSAPP_WEB_GATEWAY_SECRET: 'test-secret') { example.run } }
+
+    let(:channel) do
+      create(:channel_whatsapp, provider: 'whatsapp_web', provider_config: { 'session_id' => 'chosen-by-client' }, message_templates: [])
+    end
+
+    it 'generates its own gateway session id instead of trusting the client' do
+      expect(channel.provider_config['session_id']).to match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
+    end
+
+    it 'keeps the session id when an update tries to change it' do
+      session_id = channel.provider_config['session_id']
+
+      channel.update!(provider_config: { 'session_id' => 'someone-elses-session' })
+
+      expect(channel.reload.provider_config['session_id']).to eq(session_id)
+    end
+
+    it 'cannot be switched to another provider, which would leave the number linked and reuse the session' do
+      stub_request(:any, /graph\.facebook\.com/).to_return(status: 200, body: { data: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      expect(channel.update(provider: 'whatsapp_cloud')).to be(false)
+      expect(channel.reload.provider).to eq('whatsapp_web')
+    end
+
+    it 'cannot change its phone number, which pairing is checked against' do
+      expect(channel.update(phone_number: '+6289999999999')).to be(false)
+    end
+
+    it 'cannot turn an existing inbox into a QR inbox' do
+      cloud = create(:channel_whatsapp, provider: 'whatsapp_cloud', validate_provider_config: false, sync_templates: false)
+
+      expect(cloud.update(provider: 'whatsapp_web')).to be(false)
+    end
+
+    it 'cannot be created while the gateway is not configured' do
+      with_modified_env(WHATSAPP_WEB_GATEWAY_SECRET: nil) do
+        expect(build(:channel_whatsapp, provider: 'whatsapp_web', provider_config: {})).not_to be_valid
+      end
+    end
+
+    it 'stores no message templates' do
+      expect(channel.reload.message_templates).to eq([])
+    end
+
+    it 'removes the gateway session once the channel is deleted' do
+      session_id = channel.provider_config['session_id']
+
+      expect { channel.destroy! }.to have_enqueued_job(Channels::Whatsapp::WebSessionTeardownJob).with(session_id)
+    end
+  end
 end
