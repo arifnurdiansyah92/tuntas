@@ -255,6 +255,11 @@ export default {
     },
     messagePlaceHolder() {
       if (this.isEditorDisabled) {
+        if (this.isAWhatsAppWebChannel) {
+          return this.$t(
+            'CONVERSATION.FOOTER.MESSAGING_RESTRICTED_WHATSAPP_WEB'
+          );
+        }
         if (this.isAWhatsAppChannel) {
           return this.$t('CONVERSATION.FOOTER.MESSAGING_RESTRICTED_WHATSAPP');
         }
@@ -419,7 +424,8 @@ export default {
       return `draft-${this.conversationIdByRoute}-${this.effectiveReplyMode}`;
     },
     audioRecordFormat() {
-      if (this.isAWhatsAppCloudChannel) {
+      // OGG/Opus arrives on WhatsApp as a voice note
+      if (this.isAWhatsAppCloudChannel || this.isAWhatsAppWebChannel) {
         return AUDIO_FORMATS.OGG;
       }
       if (this.isAWhatsAppChannel || this.isATelegramChannel) {
@@ -871,7 +877,8 @@ export default {
         const isOnWhatsApp =
           this.isATwilioWhatsAppChannel ||
           this.isAWhatsAppCloudChannel ||
-          this.is360DialogWhatsAppChannel;
+          this.is360DialogWhatsAppChannel ||
+          this.isAWhatsAppWebChannel;
         // Instagram and TikTok do not support sending text and attachments in the same message.
         // For Instagram, combining them causes duplicate messages due to separate echo events per component.
         // For TikTok, the API rejects messages that mix text and media.

@@ -1,9 +1,12 @@
-import { shallowMount } from '@vue/test-utils';
+import { flushPromises, shallowMount } from '@vue/test-utils';
 import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
+import { AUDIO_FORMATS } from 'shared/constants/messages';
 import { nextTick } from 'vue';
 import { createStore } from 'vuex';
 import ReplyBox from '../ReplyBox.vue';
 import WhatsappTemplates from '../WhatsappTemplates/Modal.vue';
+
+const createPendingMessageAndSend = vi.fn();
 
 const CHANNELS = [
   { name: 'WhatsApp Cloud', inbox: { channel_type: 'Channel::Whatsapp' } },
@@ -62,6 +65,9 @@ const buildStore = ({
       'draftMessages/setReplyEditorMode': ({ commit }, { mode }) =>
         commit('setReplyEditorMode', mode),
       'draftMessages/set': ({ commit }, payload) => commit('setDraft', payload),
+      'draftMessages/delete': () => {},
+      createPendingMessageAndSend: (_, payload) =>
+        createPendingMessageAndSend(payload),
     },
     getters: {
       getSelectedChat: s => s.chat,
@@ -326,6 +332,58 @@ describe('ReplyBox', () => {
         editorId: 'draft-1-REPLY',
         modelValue: 'half typed reply',
       });
+    });
+  });
+
+  describe('WhatsApp (Scan QR)', () => {
+    const inbox = {
+      channel_type: 'Channel::Whatsapp',
+      provider: 'whatsapp_web',
+    };
+
+    it('says when replies open again after the 24-hour window closed', () => {
+      const { wrapper } = mountWith({
+        inbox,
+        chat: { can_reply: false, status: 'open' },
+        templates: [],
+      });
+
+      expect(topPanel(wrapper).isEditorDisabled).toBe(true);
+      expect(editor(wrapper).placeholder).toBe(
+        'CONVERSATION.FOOTER.MESSAGING_RESTRICTED_WHATSAPP_WEB'
+      );
+    });
+
+    it('records voice messages as OGG so they arrive as voice notes', () => {
+      const { wrapper } = mountWith({ inbox, templates: [] });
+
+      expect(wrapper.vm.audioRecordFormat).toBe(AUDIO_FORMATS.OGG);
+    });
+
+    it('sends each attachment as its own message, captioned once', async () => {
+      const { wrapper } = mountWith({ inbox, templates: [] });
+      const photo = new File(['photo'], 'photo.jpg', { type: 'image/jpeg' });
+      const invoice = new File(['pdf'], 'invoice.pdf', {
+        type: 'application/pdf',
+      });
+      wrapper.vm.attachedFiles = [
+        { resource: { file: photo } },
+        { resource: { file: invoice } },
+      ];
+      wrapper.vm.message = 'Here you go';
+
+      wrapper.vm.confirmOnSendReply();
+      await flushPromises();
+
+      expect(
+        createPendingMessageAndSend.mock.calls.map(([payload]) => [
+          payload.message,
+          payload.files,
+        ])
+      ).toEqual([
+        ['Here you go', [photo]],
+        ['', [invoice]],
+      ]);
     });
   });
 

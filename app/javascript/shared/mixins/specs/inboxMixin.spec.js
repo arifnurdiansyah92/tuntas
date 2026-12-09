@@ -269,6 +269,23 @@ describe('inboxMixin', () => {
       expect(wrapper.vm.is360DialogWhatsAppChannel).toBe(true);
     });
 
+    it('isAWhatsAppWebChannel returns true only for the whatsapp_web provider', () => {
+      const webInbox = shallowMount(
+        getComponentConfigForInbox('Channel::Whatsapp', {
+          provider: 'whatsapp_web',
+        })
+      );
+      const cloudInbox = shallowMount(
+        getComponentConfigForInbox('Channel::Whatsapp', {
+          provider: 'whatsapp_cloud',
+        })
+      );
+
+      expect(webInbox.vm.isAWhatsAppWebChannel).toBe(true);
+      expect(webInbox.vm.isAWhatsAppChannel).toBe(true);
+      expect(cloudInbox.vm.isAWhatsAppWebChannel).toBe(false);
+    });
+
     it('isAWhatsAppChannel returns true if channel type is WhatsApp', () => {
       const Component = getComponentConfigForInbox('Channel::Whatsapp');
       const wrapper = shallowMount(Component);

@@ -1,5 +1,5 @@
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
-import { groupTemplates } from '../templateUtils';
+import { INBOX_TYPES, TWILIO_CHANNEL_MEDIUM } from 'dashboard/helper/inbox';
+import { groupTemplates, isTemplateInbox } from '../templateUtils';
 
 const whatsappInbox = ({
   id,
@@ -142,5 +142,38 @@ describe('#groupTemplates', () => {
       '[{"type":"BODY","text":"First body"}]',
       '[{"type":"BODY","text":"Second body"}]',
     ]);
+  });
+});
+
+describe('#isTemplateInbox', () => {
+  it('keeps WhatsApp inboxes that have templates and leaves out Scan QR ones', () => {
+    expect(
+      isTemplateInbox({
+        channel_type: INBOX_TYPES.WHATSAPP,
+        provider: 'whatsapp_cloud',
+      })
+    ).toBe(true);
+    expect(
+      isTemplateInbox({
+        channel_type: INBOX_TYPES.WHATSAPP,
+        provider: 'default',
+      })
+    ).toBe(true);
+    expect(
+      isTemplateInbox({
+        channel_type: INBOX_TYPES.TWILIO,
+        medium: TWILIO_CHANNEL_MEDIUM.WHATSAPP,
+      })
+    ).toBe(true);
+    expect(
+      isTemplateInbox({
+        channel_type: INBOX_TYPES.WHATSAPP,
+        provider: 'whatsapp_web',
+      })
+    ).toBe(false);
+    expect(
+      isTemplateInbox({ channel_type: INBOX_TYPES.TWILIO, medium: 'sms' })
+    ).toBe(false);
+    expect(isTemplateInbox({ channel_type: INBOX_TYPES.WEB })).toBe(false);
   });
 });

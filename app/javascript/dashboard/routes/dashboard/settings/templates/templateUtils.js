@@ -1,5 +1,5 @@
 import { TemplateTypeDetector } from 'dashboard/services/TemplateTypeDetector';
-import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { INBOX_TYPES, TWILIO_CHANNEL_MEDIUM } from 'dashboard/helper/inbox';
 import {
   PLATFORMS,
   TEMPLATE_TYPES,
@@ -19,6 +19,13 @@ const TEMPLATE_TYPE_KEYS = {
   [TEMPLATE_TYPES.TWILIO_CALL_TO_ACTION]: 'CALL_TO_ACTION',
   [TEMPLATE_TYPES.TWILIO_CARD]: 'CATALOG',
 };
+
+// Inboxes whose WhatsApp templates this page lists. WhatsApp (Scan QR) inboxes have none.
+export const isTemplateInbox = inbox =>
+  (inbox.channel_type === INBOX_TYPES.WHATSAPP &&
+    inbox.provider !== 'whatsapp_web') ||
+  (inbox.channel_type === INBOX_TYPES.TWILIO &&
+    inbox.medium === TWILIO_CHANNEL_MEDIUM.WHATSAPP);
 
 export const groupTemplates = templateRecords => {
   const groupedTemplates = new Map();

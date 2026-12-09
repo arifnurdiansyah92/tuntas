@@ -64,8 +64,13 @@ const audienceList = computed(() =>
   mapToOptions(formState.labels.value, 'id', 'title')
 );
 
+// WhatsApp (Scan QR) inboxes are reply-only and cannot send campaigns
 const inboxOptions = computed(() =>
-  mapToOptions(formState.inboxes.value, 'id', 'name')
+  mapToOptions(
+    formState.inboxes.value?.filter(inbox => inbox.provider !== 'whatsapp_web'),
+    'id',
+    'name'
+  )
 );
 
 const templateOptions = computed(() => {

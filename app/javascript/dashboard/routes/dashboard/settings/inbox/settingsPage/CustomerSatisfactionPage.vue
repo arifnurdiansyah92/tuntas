@@ -29,13 +29,15 @@ const store = useStore();
 const labels = useMapGetter('labels/getLabels');
 const { captainEnabled } = useCaptain();
 
-const { isAWhatsAppChannel, isATwilioWhatsAppChannel } = useInbox(
-  props.inbox?.id
-);
+const { isAWhatsAppChannel, isATwilioWhatsAppChannel, isAWhatsAppWebChannel } =
+  useInbox(props.inbox?.id);
 
-// Computed to check if it's any type of WhatsApp channel (Cloud or Twilio)
+// WhatsApp channels that send the survey as an approved template (Cloud or Twilio).
+// WhatsApp (Scan QR) has no templates, so it sends the survey like other channels.
 const isAnyWhatsAppChannel = computed(
-  () => isAWhatsAppChannel.value || isATwilioWhatsAppChannel.value
+  () =>
+    (isAWhatsAppChannel.value || isATwilioWhatsAppChannel.value) &&
+    !isAWhatsAppWebChannel.value
 );
 
 const isUpdating = ref(false);

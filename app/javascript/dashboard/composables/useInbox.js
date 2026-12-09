@@ -123,6 +123,14 @@ export const useInbox = (inboxId = null) => {
     );
   });
 
+  // WhatsApp (Scan QR): a number linked as a device through the WhatsApp gateway
+  const isAWhatsAppWebChannel = computed(() => {
+    return (
+      channelType.value === INBOX_TYPES.WHATSAPP &&
+      whatsAppAPIProvider.value === 'whatsapp_web'
+    );
+  });
+
   const isAWhatsAppChannel = computed(() => {
     return (
       channelType.value === INBOX_TYPES.WHATSAPP ||
@@ -157,6 +165,7 @@ export const useInbox = (inboxId = null) => {
     isATwilioWhatsAppChannel,
     isAWhatsAppCloudChannel,
     is360DialogWhatsAppChannel,
+    isAWhatsAppWebChannel,
     isAnEmailChannel,
     isAnInstagramChannel,
     isATiktokChannel,

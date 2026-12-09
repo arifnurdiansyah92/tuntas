@@ -8,6 +8,7 @@ import EmptyState from '../../../../components/widgets/EmptyState.vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import DuplicateInboxBanner from './channels/instagram/DuplicateInboxBanner.vue';
 import EmailInboxFinish from './channels/emailChannels/EmailInboxFinish.vue';
+import WhatsappWebConnection from './components/WhatsappWebConnection.vue';
 import { useInbox } from 'dashboard/composables/useInbox';
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
 
@@ -36,6 +37,7 @@ const {
   isAFacebookInbox,
   isATelegramChannel,
   isATwilioWhatsAppChannel,
+  isAWhatsAppWebChannel,
 } = useInbox(route.params.inbox_id);
 
 const hasDuplicateInstagramInbox = computed(() => {
@@ -97,6 +99,10 @@ const message = computed(() => {
     )}`;
   }
 
+  if (isAWhatsAppWebChannel.value) {
+    return t('INBOX_MGMT.WHATSAPP_WEB.FINISH_MESSAGE');
+  }
+
   return t('INBOX_MGMT.FINISH.MESSAGE');
 });
 
@@ -127,8 +133,12 @@ async function generateQRCode(platform, identifier) {
 async function generateQRCodes() {
   if (!currentInbox.value) return;
 
-  // WhatsApp (both Cloud and Twilio)
-  if (currentInbox.value.phone_number && isAWhatsAppChannel.value) {
+  // WhatsApp (both Cloud and Twilio). A Scan QR inbox shows its pairing QR instead.
+  if (
+    currentInbox.value.phone_number &&
+    isAWhatsAppChannel.value &&
+    !isAWhatsAppWebChannel.value
+  ) {
     // For Twilio WhatsApp, phone_number format is "whatsapp:+1234567890"
     // Extract just the phone number part for QR code generation
     const phoneNumber = currentInbox.value.phone_number.replace(
@@ -228,6 +238,11 @@ onMounted(() => {
           v-if="isAnEmailChannel && !currentInbox.provider"
           :inbox="currentInbox"
           :inbox-id="$route.params.inbox_id"
+        />
+        <WhatsappWebConnection
+          v-if="isAWhatsAppWebChannel"
+          :inbox="currentInbox"
+          class="mx-auto mt-8 max-w-3xl text-start"
         />
         <div
           v-if="isAWhatsAppChannel && qrCodes.whatsapp"

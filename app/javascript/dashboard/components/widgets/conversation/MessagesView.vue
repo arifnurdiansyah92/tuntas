@@ -185,6 +185,9 @@ export default {
       return META_RESTRICTION_STATUS_URL;
     },
     replyWindowBannerMessage() {
+      if (this.isAWhatsAppWebChannel) {
+        return this.$t('CONVERSATION.WHATSAPP_WEB_CAN_REPLY');
+      }
       if (this.isAWhatsAppChannel) {
         return this.$t('CONVERSATION.TWILIO_WHATSAPP_CAN_REPLY');
       }
@@ -207,6 +210,10 @@ export default {
       return this.$t('CONVERSATION.CANNOT_REPLY');
     },
     replyWindowLink() {
+      // WhatsApp (Scan QR) keeps the window by choice, not by a provider policy
+      if (this.isAWhatsAppWebChannel) {
+        return '';
+      }
       if (this.isAFacebookInbox || this.isAnInstagramChannel) {
         return REPLY_POLICY.FACEBOOK;
       }

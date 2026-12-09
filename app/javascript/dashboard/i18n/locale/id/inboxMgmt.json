@@ -254,12 +254,15 @@
           "WHATSAPP_CLOUD_DESC": "Penyiapan cepat melalui Meta",
           "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Penyiapan manual dengan kredensial Cloud API",
           "TWILIO_DESC": "Hubungkan lewat kredensial Twilio",
-          "360_DIALOG": "360Dialog"
+          "360_DIALOG": "360Dialog",
+          "WHATSAPP_WEB": "WhatsApp (Scan QR)",
+          "WHATSAPP_WEB_DESC": "Tautkan nomor yang sudah ada dengan memindai kode QR"
         },
         "SELECT_PROVIDER": {
           "TITLE": "Pilih penyedia API Anda",
           "DESCRIPTION": "Pilih penyedia WhatsApp Anda. Anda dapat terhubung langsung melalui Meta tanpa penyiapan, atau melalui Twilio menggunakan kredensial akun Anda.",
-          "RESTRICTION_DESCRIPTION": "Pilih penyedia WhatsApp Anda. Anda dapat menghubungkan WhatsApp Cloud secara manual dengan kredensial Cloud API, atau melalui Twilio menggunakan kredensial akun Anda."
+          "RESTRICTION_DESCRIPTION": "Pilih penyedia WhatsApp Anda. Anda dapat menghubungkan WhatsApp Cloud secara manual dengan kredensial Cloud API, atau melalui Twilio menggunakan kredensial akun Anda.",
+          "DESCRIPTION_WITH_QR": "Pilih cara menghubungkan WhatsApp: API resmi lewat Meta atau Twilio, atau nomor yang sudah ada dengan memindai kode QR."
         },
         "INBOX_NAME": {
           "LABEL": "Nama Kotak Masuk",
@@ -341,6 +344,17 @@
           "ERROR_MESSAGE": "Kami tidak dapat menyimpan saluran WhatsApp",
           "MANUAL_RESTRICTION_WARNING": "WhatsApp Embedded Signup sementara tidak tersedia karena masalah di level API dari pihak Meta, bukan masalah di Tuntas. Penyiapan manual hanya berfungsi untuk nomor yang sudah terhubung ke WhatsApp Cloud API. Nomor yang menggunakan koeksistensi aplikasi WhatsApp Business belum didukung di alur ini. Kami bekerja sama dengan Meta untuk menyelesaikan masalah ini secepat mungkin. Terima kasih atas kesabaran Anda.",
           "STATUS_LINK": "Lihat pembaruan status"
+        }
+      },
+      "WHATSAPP_WEB": {
+        "TITLE": "Hubungkan WhatsApp lewat kode QR",
+        "DESC": "Tuntas masuk ke nomor Anda sebagai perangkat tertaut, seperti WhatsApp Web. WhatsApp di HP tetap berjalan seperti biasa.",
+        "PHONE_PLACEHOLDER": "Nomor yang akan memindai QR, mis. +6281234567890",
+        "RULES": {
+          "TITLE": "Inbox khusus membalas",
+          "UNOFFICIAL": "Ini bukan WhatsApp Business API resmi. Pakai untuk menjawab pelanggan yang menghubungi Anda. Tidak bisa untuk broadcast, campaign, atau template.",
+          "WINDOW": "Agen dan Tuntas AI bisa membalas sampai 24 jam sejak pesan terakhir pelanggan. Dengan begitu perilaku nomor tetap wajar seperti orang biasa dan risiko diblokir lebih rendah.",
+          "SAME_NUMBER": "Pindai hanya dengan HP yang memakai nomor ini. Pindaian dari nomor lain akan ditolak."
         }
       },
       "VOICE": {
@@ -663,7 +677,8 @@
       "ACCOUNT_HEALTH": "Kesehatan akun",
       "CSAT": "CSAT",
       "VOICE": "Suara",
-      "CALLS": "Panggilan"
+      "CALLS": "Panggilan",
+      "WHATSAPP_CONNECTION": "Koneksi WhatsApp"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -697,6 +712,49 @@
         "HELP_TEXT": "Ditampilkan kepada kontak yang belum menyetujui untuk menerima panggilan. Kosongkan untuk menggunakan pesan default.",
         "PLACEHOLDER": "Kami ingin menghubungi Anda terkait percakapan Anda."
       }
+    },
+    "WHATSAPP_WEB": {
+      "TITLE": "Koneksi WhatsApp",
+      "DESCRIPTION": "Tautkan {phone} ke inbox ini sebagai perangkat tertaut.",
+      "STATUS": {
+        "CONNECTED": "Terhubung sebagai {phone}",
+        "CONNECTING": "Menghubungkan ke WhatsApp…",
+        "NOT_PAIRED": "Belum tertaut",
+        "PAIRING": "Pindai kode QR",
+        "DISCONNECTED": "Terputus"
+      },
+      "PREPARING_QR": "Menyiapkan kode QR…",
+      "STEPS": {
+        "OPEN": "Buka WhatsApp di HP yang memakai nomor {phone}.",
+        "LINKED_DEVICES": "Ketuk Menu atau Setelan, lalu Perangkat tertaut.",
+        "SCAN": "Ketuk Tautkan perangkat, lalu arahkan HP ke kode ini."
+      },
+      "QR_REFRESH": "Kode berganti sendiri setiap beberapa detik.",
+      "ERRORS": {
+        "QR_TIMEOUT": "Kode QR kedaluwarsa sebelum dipindai.",
+        "PHONE_MISMATCH": "HP yang dipakai memindai memakai nomor lain. Pindai dengan HP yang memakai nomor {phone}.",
+        "LOGGED_OUT": "WhatsApp dikeluarkan dari HP. Pindai ulang kode QR untuk menghubungkan lagi.",
+        "STREAM_REPLACED": "Koneksi lain mengambil alih sesi ini. Hubungkan ulang untuk melanjutkan.",
+        "TEMPORARY_BAN": "WhatsApp membatasi nomor ini untuk sementara. Tunggu sampai pembatasan berakhir, lalu hubungkan ulang.",
+        "CLIENT_OUTDATED": "Layanan koneksi WhatsApp perlu diperbarui. Hubungi admin Tuntas Anda.",
+        "CONNECT_FAILURE": "WhatsApp menolak koneksi. Coba hubungkan ulang.",
+        "PAIRING_FAILED": "Penautan gagal. Coba lagi.",
+        "GATEWAY_UNAVAILABLE": "Layanan koneksi WhatsApp sedang tidak bisa dihubungi."
+      },
+      "BUTTONS": {
+        "SHOW_QR": "Tampilkan kode QR",
+        "NEW_QR": "Tampilkan kode QR baru",
+        "RECONNECT": "Hubungkan ulang",
+        "DISCONNECT": "Putuskan WhatsApp"
+      },
+      "DISCONNECT_CONFIRM": {
+        "TITLE": "Putuskan WhatsApp?",
+        "DESCRIPTION": "Tuntas berhenti menerima dan mengirim pesan nomor ini sampai ada yang memindai kode QR lagi. WhatsApp di HP tetap berjalan.",
+        "CONFIRM": "Putuskan",
+        "CANCEL": "Batal"
+      },
+      "REAUTH_BANNER": "WhatsApp terputus dari inbox ini. Buka tab Koneksi WhatsApp dan pindai ulang kode QR.",
+      "FINISH_MESSAGE": "Inbox sudah siap. Tautkan WhatsApp dengan memindai kode QR di bawah."
     },
     "CHANNEL_PREFERENCES": "Preferensi channel",
     "WIDGET_FEATURES": "Fitur widget",

@@ -254,12 +254,15 @@
           "WHATSAPP_CLOUD_DESC": "Quick setup through Meta",
           "WHATSAPP_CLOUD_MANUAL_SETUP_DESC": "Manual setup with Cloud API credentials",
           "TWILIO_DESC": "Connect via Twilio credentials",
-          "360_DIALOG": "360Dialog"
+          "360_DIALOG": "360Dialog",
+          "WHATSAPP_WEB": "WhatsApp (Scan QR)",
+          "WHATSAPP_WEB_DESC": "Link an existing number by scanning a QR code"
         },
         "SELECT_PROVIDER": {
           "TITLE": "Select your API provider",
           "DESCRIPTION": "Choose your WhatsApp provider. You can connect directly through Meta which requires no setup, or connect through Twilio using your account credentials.",
-          "RESTRICTION_DESCRIPTION": "Choose your WhatsApp provider. You can connect WhatsApp Cloud manually using your Cloud API credentials, or connect through Twilio using your account credentials."
+          "RESTRICTION_DESCRIPTION": "Choose your WhatsApp provider. You can connect WhatsApp Cloud manually using your Cloud API credentials, or connect through Twilio using your account credentials.",
+          "DESCRIPTION_WITH_QR": "Choose how to connect WhatsApp: the official API through Meta or Twilio, or an existing number by scanning a QR code."
         },
         "INBOX_NAME": {
           "LABEL": "Inbox Name",
@@ -341,6 +344,17 @@
           "ERROR_MESSAGE": "We were not able to save the WhatsApp channel",
           "MANUAL_RESTRICTION_WARNING": "WhatsApp Embedded Signup is temporarily unavailable due to an API-level issue on Meta’s side, not a problem with Tuntas. Manual setup works only for numbers already connected to WhatsApp Cloud API. Numbers using WhatsApp Business app coexistence are not supported in this flow yet. We’re working closely with Meta to resolve the issue as quickly as possible. Thanks for your patience.",
           "STATUS_LINK": "View status updates"
+        }
+      },
+      "WHATSAPP_WEB": {
+        "TITLE": "Connect WhatsApp by QR code",
+        "DESC": "Tuntas joins your number as a linked device, like WhatsApp Web. WhatsApp on the phone keeps working as usual.",
+        "PHONE_PLACEHOLDER": "The number you will scan with, e.g. +6281234567890",
+        "RULES": {
+          "TITLE": "A reply-only inbox",
+          "UNOFFICIAL": "This is not the official WhatsApp Business API. Use it to answer customers who message you. It cannot send broadcasts, campaigns or templates.",
+          "WINDOW": "Agents and Tuntas AI can reply until 24 hours after the customer's last message. This keeps the number's behaviour close to a person's and lowers the risk of a ban.",
+          "SAME_NUMBER": "Scan only with the phone that uses this number. A scan from another number is rejected."
         }
       },
       "VOICE": {
@@ -663,7 +677,8 @@
       "ACCOUNT_HEALTH": "Account Health",
       "CSAT": "CSAT",
       "VOICE": "Voice",
-      "CALLS": "Calls"
+      "CALLS": "Calls",
+      "WHATSAPP_CONNECTION": "WhatsApp connection"
     },
     "VOICE_CONFIGURATION": {
       "ENABLE_VOICE": {
@@ -697,6 +712,49 @@
         "HELP_TEXT": "Shown to the contact when they haven't yet consented to receive calls. Leave blank to use the default.",
         "PLACEHOLDER": "We would like to call you regarding your conversation."
       }
+    },
+    "WHATSAPP_WEB": {
+      "TITLE": "WhatsApp connection",
+      "DESCRIPTION": "Link {phone} to this inbox as a linked device.",
+      "STATUS": {
+        "CONNECTED": "Connected as {phone}",
+        "CONNECTING": "Connecting to WhatsApp…",
+        "NOT_PAIRED": "Not linked yet",
+        "PAIRING": "Scan the QR code",
+        "DISCONNECTED": "Disconnected"
+      },
+      "PREPARING_QR": "Preparing the QR code…",
+      "STEPS": {
+        "OPEN": "Open WhatsApp on the phone that uses {phone}.",
+        "LINKED_DEVICES": "Tap Menu or Settings, then Linked devices.",
+        "SCAN": "Tap Link a device and point the phone at this code."
+      },
+      "QR_REFRESH": "The code changes by itself every few seconds.",
+      "ERRORS": {
+        "QR_TIMEOUT": "The QR code expired before it was scanned.",
+        "PHONE_MISMATCH": "The phone you scanned with uses another number. Scan with the phone that uses {phone}.",
+        "LOGGED_OUT": "WhatsApp was unlinked from the phone. Scan the QR code again to reconnect.",
+        "STREAM_REPLACED": "Another connection took over this session. Reconnect to continue.",
+        "TEMPORARY_BAN": "WhatsApp has temporarily restricted this number. Wait until the restriction ends, then reconnect.",
+        "CLIENT_OUTDATED": "The WhatsApp connection service needs an update. Contact your Tuntas administrator.",
+        "CONNECT_FAILURE": "WhatsApp refused the connection. Try reconnecting.",
+        "PAIRING_FAILED": "Linking failed. Try again.",
+        "GATEWAY_UNAVAILABLE": "The WhatsApp connection service can't be reached right now."
+      },
+      "BUTTONS": {
+        "SHOW_QR": "Show QR code",
+        "NEW_QR": "Show a new QR code",
+        "RECONNECT": "Reconnect",
+        "DISCONNECT": "Unlink WhatsApp"
+      },
+      "DISCONNECT_CONFIRM": {
+        "TITLE": "Unlink WhatsApp?",
+        "DESCRIPTION": "Tuntas stops receiving and sending this number's messages until someone scans a QR code again. WhatsApp on the phone keeps working.",
+        "CONFIRM": "Unlink",
+        "CANCEL": "Cancel"
+      },
+      "REAUTH_BANNER": "WhatsApp is disconnected from this inbox. Open the WhatsApp connection tab and scan the QR code again.",
+      "FINISH_MESSAGE": "Your inbox is ready. Link WhatsApp by scanning the QR code below."
     },
     "CHANNEL_PREFERENCES": "Channel Preferences",
     "WIDGET_FEATURES": "Widget features",

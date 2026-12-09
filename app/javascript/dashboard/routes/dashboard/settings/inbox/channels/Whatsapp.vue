@@ -6,6 +6,7 @@ import Twilio from './Twilio.vue';
 import ThreeSixtyDialogWhatsapp from './360DialogWhatsapp.vue';
 import CloudWhatsapp from './CloudWhatsapp.vue';
 import WhatsappEmbeddedSignup from './WhatsappEmbeddedSignup.vue';
+import WhatsappWeb from './WhatsappWeb.vue';
 import ChannelSelector from 'dashboard/components/ChannelSelector.vue';
 import Banner from 'dashboard/components-next/banner/Banner.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -27,6 +28,7 @@ const PROVIDER_TYPES = {
   WHATSAPP_EMBEDDED: 'whatsapp_embedded',
   WHATSAPP_MANUAL: 'whatsapp_manual',
   THREE_SIXTY_DIALOG: '360dialog',
+  WHATSAPP_WEB: 'whatsapp_web',
 };
 
 const hasWhatsappAppId = computed(() => {
@@ -35,6 +37,11 @@ const hasWhatsappAppId = computed(() => {
     window.tuntasConfig.whatsappAppId !== 'none'
   );
 });
+
+// True when the WhatsApp gateway is configured on this installation
+const isWhatsappWebEnabled = computed(
+  () => window.tuntasConfig?.whatsappWebEnabled === true
+);
 
 const selectedProvider = computed(() => route.query.provider);
 
@@ -84,13 +91,26 @@ const availableProviders = computed(() => [
     description: t('INBOX_MGMT.ADD.WHATSAPP.PROVIDERS.TWILIO_DESC'),
     icon: 'i-woot-twilio',
   },
+  ...(isWhatsappWebEnabled.value
+    ? [
+        {
+          key: PROVIDER_TYPES.WHATSAPP_WEB,
+          title: t('INBOX_MGMT.ADD.WHATSAPP.PROVIDERS.WHATSAPP_WEB'),
+          description: t('INBOX_MGMT.ADD.WHATSAPP.PROVIDERS.WHATSAPP_WEB_DESC'),
+          icon: 'i-lucide-qr-code',
+        },
+      ]
+    : []),
 ]);
 
-const providerSelectionDescription = computed(() =>
-  isWhatsappEmbeddedSignupDisabled.value
+const providerSelectionDescription = computed(() => {
+  if (isWhatsappWebEnabled.value) {
+    return t('INBOX_MGMT.ADD.WHATSAPP.SELECT_PROVIDER.DESCRIPTION_WITH_QR');
+  }
+  return isWhatsappEmbeddedSignupDisabled.value
     ? t('INBOX_MGMT.ADD.WHATSAPP.SELECT_PROVIDER.RESTRICTION_DESCRIPTION')
-    : t('INBOX_MGMT.ADD.WHATSAPP.SELECT_PROVIDER.DESCRIPTION')
-);
+    : t('INBOX_MGMT.ADD.WHATSAPP.SELECT_PROVIDER.DESCRIPTION');
+});
 
 const selectProvider = providerValue => {
   const targetProvider =
@@ -135,7 +155,7 @@ const requestEmbeddedSignupAccess = () => {
         </p>
       </div>
 
-      <div class="flex gap-6 justify-start">
+      <div class="flex flex-wrap gap-6 justify-start">
         <ChannelSelector
           v-for="provider in availableProviders"
           :key="provider.key"
@@ -265,6 +285,9 @@ const requestEmbeddedSignupAccess = () => {
         />
         <ThreeSixtyDialogWhatsapp
           v-else-if="selectedProvider === PROVIDER_TYPES.THREE_SIXTY_DIALOG"
+        />
+        <WhatsappWeb
+          v-else-if="selectedProvider === PROVIDER_TYPES.WHATSAPP_WEB"
         />
         <CloudWhatsapp v-else />
       </div>

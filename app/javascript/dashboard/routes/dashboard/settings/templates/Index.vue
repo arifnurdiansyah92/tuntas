@@ -7,7 +7,6 @@ import { vOnClickOutside } from '@vueuse/components';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
-import { INBOX_TYPES, TWILIO_CHANNEL_MEDIUM } from 'dashboard/helper/inbox';
 import InboxesAPI from 'dashboard/api/inboxes';
 import Button from 'dashboard/components-next/button/Button.vue';
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
@@ -20,6 +19,7 @@ import {
   formatTemplateDate,
   formatTemplateLanguage,
   groupTemplates,
+  isTemplateInbox,
   templateTypeKey,
 } from './templateUtils';
 
@@ -78,14 +78,7 @@ const typeLabels = computed(() => ({
   COPY_CODE: t('WHATSAPP_TEMPLATE_MGMT.TYPES.COPY_CODE'),
 }));
 
-const whatsappInboxes = computed(() =>
-  inboxes.value.filter(
-    inbox =>
-      inbox.channel_type === INBOX_TYPES.WHATSAPP ||
-      (inbox.channel_type === INBOX_TYPES.TWILIO &&
-        inbox.medium === TWILIO_CHANNEL_MEDIUM.WHATSAPP)
-  )
-);
+const whatsappInboxes = computed(() => inboxes.value.filter(isTemplateInbox));
 
 const inboxOptions = computed(() => [
   {

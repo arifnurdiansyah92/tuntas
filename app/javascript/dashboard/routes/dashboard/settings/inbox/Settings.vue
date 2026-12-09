@@ -29,6 +29,7 @@ import CustomerSatisfactionPage from './settingsPage/CustomerSatisfactionPage.vu
 import CollaboratorsPage from './settingsPage/CollaboratorsPage.vue';
 import BotConfiguration from './components/BotConfiguration.vue';
 import AccountHealth from './components/AccountHealth.vue';
+import WhatsappWebConnection from './components/WhatsappWebConnection.vue';
 import WhatsappManualMigrationDialog from './components/WhatsappManualMigrationDialog.vue';
 import WhatsappManualMigrationBanner from './components/WhatsappManualMigrationBanner.vue';
 import { FEATURE_FLAGS } from '../../../../featureFlags';
@@ -80,6 +81,7 @@ export default {
     ColorPicker,
     SelectInput,
     AccountHealth,
+    WhatsappWebConnection,
     WhatsappManualMigrationDialog,
     WhatsappManualMigrationBanner,
     Widget,
@@ -170,6 +172,9 @@ export default {
       if (this.isATwilioWhatsAppChannel) {
         return this.$t('INBOX_MGMT.ADD.WHATSAPP.PROVIDERS.TWILIO');
       }
+      if (this.isAWhatsAppWebChannel) {
+        return this.$t('INBOX_MGMT.ADD.WHATSAPP.PROVIDERS.WHATSAPP_WEB');
+      }
       return '';
     },
     tabs() {
@@ -219,6 +224,16 @@ export default {
           {
             key: 'configuration',
             name: this.$t('INBOX_MGMT.TABS.CONFIGURATION'),
+          },
+        ];
+      }
+
+      if (this.isAWhatsAppWebChannel) {
+        visibleToAllChannelTabs = [
+          ...visibleToAllChannelTabs,
+          {
+            key: 'whatsapp-connection',
+            name: this.$t('INBOX_MGMT.TABS.WHATSAPP_CONNECTION'),
           },
         ];
       }
@@ -295,7 +310,11 @@ export default {
       return getInboxIconByType(type, medium, 'line', voiceEnabled);
     },
     bannerMaxWidth() {
-      const narrowTabs = ['collaborators', 'bot-configuration'];
+      const narrowTabs = [
+        'collaborators',
+        'bot-configuration',
+        'whatsapp-connection',
+      ];
       const wideIfWebWidget = ['configuration', 'inbox-settings'];
       if (narrowTabs.includes(this.selectedTabKey)) return 'max-w-4xl';
       if (wideIfWebWidget.includes(this.selectedTabKey)) {
@@ -361,6 +380,9 @@ export default {
     },
     tiktokUnauthorized() {
       return this.isATiktokChannel && this.inbox.reauthorization_required;
+    },
+    whatsappWebUnauthorized() {
+      return this.isAWhatsAppWebChannel && this.inbox.reauthorization_required;
     },
     // Check if a instagram inbox exists with the same instagram_id
     hasDuplicateInstagramInbox() {
@@ -831,6 +853,20 @@ export default {
           class="mb-4"
           :class="bannerMaxWidth"
         />
+        <Banner
+          v-if="whatsappWebUnauthorized"
+          color="amber"
+          class="mx-6 mb-4"
+          :class="bannerMaxWidth"
+        >
+          <div class="flex items-start gap-3 text-start">
+            <Icon
+              icon="i-lucide-triangle-alert"
+              class="flex-shrink-0 size-4 mt-0.5"
+            />
+            <span>{{ $t('INBOX_MGMT.WHATSAPP_WEB.REAUTH_BANNER') }}</span>
+          </div>
+        </Banner>
         <DuplicateInboxBanner
           v-if="hasDuplicateInstagramInbox"
           :content="$t('INBOX_MGMT.ADD.INSTAGRAM.DUPLICATE_INBOX_BANNER')"
@@ -1402,6 +1438,12 @@ export default {
           :class="isAWebWidgetInbox ? 'max-w-7xl' : 'max-w-4xl'"
         >
           <ConfigurationPage :inbox="inbox" />
+        </div>
+        <div
+          v-if="selectedTabKey === 'whatsapp-connection'"
+          class="mx-6 max-w-4xl"
+        >
+          <WhatsappWebConnection :inbox="inbox" />
         </div>
         <div
           v-if="selectedTabKey === 'voice-configuration'"

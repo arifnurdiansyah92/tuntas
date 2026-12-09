@@ -53,6 +53,11 @@ const mockStore = createStore({
               voice_enabled: true,
             },
             15: { id: 15, channel_type: INBOX_TYPES.TIKTOK },
+            16: {
+              id: 16,
+              channel_type: INBOX_TYPES.WHATSAPP,
+              provider: 'whatsapp_web',
+            },
           };
           return inboxes[id] || null;
         },
@@ -101,6 +106,7 @@ describe('useInbox', () => {
 
       expect(wrapper.vm.isAWhatsAppCloudChannel).toBe(true);
       expect(wrapper.vm.isAWhatsAppChannel).toBe(true);
+      expect(wrapper.vm.isAWhatsAppWebChannel).toBe(false);
     });
 
     it('returns correct inbox object', () => {
@@ -176,6 +182,19 @@ describe('useInbox', () => {
       expect(wrapper.vm.is360DialogWhatsAppChannel).toBe(true);
       expect(wrapper.vm.isAWhatsAppChannel).toBe(true);
       expect(wrapper.vm.isAWhatsAppCloudChannel).toBe(false);
+      expect(wrapper.vm.isAWhatsAppWebChannel).toBe(false);
+    });
+
+    it('identifies WhatsApp (Scan QR) channel correctly', () => {
+      const wrapper = mount(createTestComponent(16), {
+        global: { plugins: [mockStore] },
+      });
+
+      expect(wrapper.vm.isAWhatsAppWebChannel).toBe(true);
+      expect(wrapper.vm.isAWhatsAppChannel).toBe(true);
+      expect(wrapper.vm.isAWhatsAppCloudChannel).toBe(false);
+      expect(wrapper.vm.is360DialogWhatsAppChannel).toBe(false);
+      expect(wrapper.vm.isATwilioWhatsAppChannel).toBe(false);
     });
 
     it('identifies all other channel types correctly', () => {
@@ -275,6 +294,7 @@ describe('useInbox', () => {
         'isATwilioWhatsAppChannel',
         'isAWhatsAppCloudChannel',
         'is360DialogWhatsAppChannel',
+        'isAWhatsAppWebChannel',
         'isAnEmailChannel',
         'isAnInstagramChannel',
         'isATiktokChannel',
