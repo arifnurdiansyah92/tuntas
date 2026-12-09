@@ -1,0 +1,26 @@
+{
+  "event": "message",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "contacts": [
+      {
+        "wa_id": "6281234567890",
+        "profile": { "name": "Budi Santoso" }
+      }
+    ],
+    "messages": [
+      {
+        "id": "3EB0F00DFACE00000001",
+        "from": "6281234567890",
+        "timestamp": "1765260060",
+        "type": "image",
+        "image": {
+          "id": "3EB0F00DFACE00000001",
+          "mime_type": "image/jpeg",
+          "caption": "Bukti transfer"
+        },
+        "context": { "id": "3EB0A1B2C3D4E5F60718" }
+      }
+    ]
+  }
+}

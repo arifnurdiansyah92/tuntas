@@ -1,0 +1,14 @@
+{
+  "event": "status",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "statuses": [
+      {
+        "id": "3EB0D00D000000000004",
+        "status": "read",
+        "timestamp": "1765260240",
+        "recipient_id": "6281234567890"
+      }
+    ]
+  }
+}

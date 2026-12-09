@@ -1,0 +1,21 @@
+{
+  "event": "message",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "contacts": [
+      {
+        "user_id": "987654321098765@lid",
+        "profile": { "name": "Sari" }
+      }
+    ],
+    "messages": [
+      {
+        "id": "3EB0C0FFEE0000000002",
+        "from_user_id": "987654321098765@lid",
+        "timestamp": "1765260120",
+        "type": "text",
+        "text": { "body": "Kak, mau tanya stok" }
+      }
+    ]
+  }
+}

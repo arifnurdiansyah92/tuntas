@@ -1,0 +1,17 @@
+{
+  "event": "message",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "message_echoes": [
+      {
+        "id": "3EB0BEEF000000000003",
+        "from": "6285000000001",
+        "to": "6281234567890",
+        "to_user_id": "123456789012345@lid",
+        "timestamp": "1765260180",
+        "type": "text",
+        "text": { "body": "Baik kak, kami cek dulu ya" }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "event": "session",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "id": "8d7d2c1e-0000-4000-8000-000000000001",
+    "status": "connected",
+    "qr": null,
+    "qr_expires_at": null,
+    "phone": "6285000000001",
+    "push_name": "Toko Contoh",
+    "error": null
+  }
+}

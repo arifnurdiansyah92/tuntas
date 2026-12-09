@@ -1,0 +1,23 @@
+{
+  "event": "message",
+  "session_id": "8d7d2c1e-0000-4000-8000-000000000001",
+  "data": {
+    "contacts": [
+      {
+        "wa_id": "6281234567890",
+        "user_id": "123456789012345@lid",
+        "profile": { "name": "Budi Santoso" }
+      }
+    ],
+    "messages": [
+      {
+        "id": "3EB0A1B2C3D4E5F60718",
+        "from": "6281234567890",
+        "from_user_id": "123456789012345@lid",
+        "timestamp": "1765260000",
+        "type": "text",
+        "text": { "body": "Halo, pesanan saya belum sampai" }
+      }
+    ]
+  }
+}
