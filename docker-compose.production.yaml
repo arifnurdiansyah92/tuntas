@@ -63,6 +63,32 @@ services:
       timeout: 5s
       retries: 20
 
+  # WhatsApp inboxes linked by scanning a QR code (services/wa-gateway, docs/whatsapp-qr.md). Optional: start it with
+  # COMPOSE_PROFILES=whatsapp-web (or by naming the service) after setting WHATSAPP_WEB_GATEWAY_SECRET in .env.
+  # Internal only: Rails reaches it at http://wa-gateway:8090, it posts events back to rails:3000.
+  wa-gateway:
+    image: tuntas/wa-gateway:latest
+    build:
+      context: services/wa-gateway
+    profiles: ['whatsapp-web']
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - WHATSAPP_WEB_GATEWAY_SECRET=${WHATSAPP_WEB_GATEWAY_SECRET:-}
+      # Its own database on the same server (created on first start); it holds the WhatsApp logins — back it up like a secret.
+      # The password goes in PGPASSWORD so it never has to be URL-safe.
+      - DATABASE_URL=postgres://postgres@postgres:5432/tuntas_whatsapp_web?sslmode=disable
+      - PGPASSWORD=${POSTGRES_PASSWORD:-}
+      - WEBHOOK_URL=http://rails:3000/webhooks/whatsapp_web
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8090/healthz > /dev/null || exit 1']
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: always
+
   redis:
     image: redis:alpine
     restart: always

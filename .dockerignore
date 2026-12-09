@@ -19,6 +19,8 @@ coverage
 .pnpm-store
 tests/playwright/node_modules
 local
+# Separate images (e.g. services/wa-gateway, built by its own Dockerfile)
+services
 # Local editor / AI-agent state (gitignored, never part of an image)
 .claude
 .codex

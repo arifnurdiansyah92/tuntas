@@ -5,6 +5,8 @@ services:
     image: ${TUNTAS_IMAGE:-ghcr.io/arifnurdiansyah92/tuntas:latest}
   sidekiq:
     image: ${TUNTAS_IMAGE:-ghcr.io/arifnurdiansyah92/tuntas:latest}
+  wa-gateway:
+    image: ${WA_GATEWAY_IMAGE:-ghcr.io/arifnurdiansyah92/tuntas-wa-gateway:latest}
   caddy:
     image: caddy:2-alpine
     restart: always

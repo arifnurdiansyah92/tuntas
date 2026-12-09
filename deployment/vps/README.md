@@ -8,11 +8,14 @@ to `ghcr.io/arifnurdiansyah92/tuntas` and rolls it out here over SSH.
 
 1. A push to `tuntas` that changes the app (Markdown, `docs/` and `.impeccable/` are ignored), or
    `gh workflow run Deploy --ref tuntas`, starts the workflow.
-2. `build` builds `docker/Dockerfile` and pushes `:<commit sha>` and `:latest` (layer cache in GitHub Actions).
+2. `build` builds `docker/Dockerfile` and pushes `:<commit sha>` and `:latest` (layer cache in GitHub Actions), and the
+   WhatsApp QR gateway (`services/wa-gateway`) as `ghcr.io/arifnurdiansyah92/tuntas-wa-gateway`.
 3. `deploy` copies `docker-compose.production.yaml` and this folder's `compose.override.yaml`, `Caddyfile` and
-   `deploy.sh` to `/opt/tuntas`, logs the server in to GHCR with the run's token, runs `deploy.sh <image>` and logs out.
+   `deploy.sh` to `/opt/tuntas`, logs the server in to GHCR with the run's token, runs
+   `deploy.sh <image> <gateway image>` and logs out.
 4. `deploy.sh` pulls the image, runs `db:tuntas_prepare` (creates the database on the first run, migrates after),
-   restarts `rails` and `sidekiq`, starts Caddy, and waits until `rails` is healthy (the job fails otherwise).
+   restarts `rails` and `sidekiq`, starts Caddy, and waits until `rails` is healthy (the job fails otherwise). When
+   `.env` sets `WHATSAPP_WEB_GATEWAY_SECRET` it also rolls out `wa-gateway` and waits for it (docs/whatsapp-qr.md).
 
 ## Server layout (`/opt/tuntas`)
 
@@ -21,9 +24,11 @@ to `ghcr.io/arifnurdiansyah92/tuntas` and rolls it out here over SSH.
 | `.env` | Created once on the server (secrets generated there, `chmod 600`); never in git. `TUNTAS_DOMAIN` is the Caddy site. |
 | `docker-compose.production.yaml`, `compose.override.yaml`, `Caddyfile`, `deploy.sh` | Copied from the repo by each deploy. |
 | `.deployed-image` | The image the last successful deploy rolled out. |
+| `.deployed-gateway-image` | The WhatsApp QR gateway image the last successful deploy rolled out (rollbacks reuse it). |
 
 Docker volumes hold the data: `postgres_data`, `storage_data` (attachments), `redis_data`, `caddy_data` (certificates).
-Back up the first two.
+Back up the first two. `postgres_data` also holds `tuntas_whatsapp_web`, the WhatsApp QR gateway's database with the
+linked numbers' WhatsApp logins: treat its backups as secrets.
 
 ## GitHub secrets
 
