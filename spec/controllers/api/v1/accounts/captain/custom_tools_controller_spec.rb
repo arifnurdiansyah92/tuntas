@@ -43,7 +43,7 @@ RSpec.describe 'Api::V1::Accounts::Captain::CustomTools', type: :request do
       end
 
       it 'returns all custom tools including disabled' do
-        create(:captain_custom_tool, account: account, enabled: true)
+        tool = create(:captain_custom_tool, account: account, enabled: true)
         create(:captain_custom_tool, account: account, enabled: false)
         get "/api/v1/accounts/#{account.id}/captain/custom_tools",
             headers: admin.create_new_auth_token,
@@ -51,6 +51,7 @@ RSpec.describe 'Api::V1::Accounts::Captain::CustomTools', type: :request do
 
         expect(response).to have_http_status(:success)
         expect(json_response[:payload].length).to eq(2)
+        expect(json_response[:payload].first).to include(created_at: tool.created_at.to_i, updated_at: tool.updated_at.to_i)
       end
     end
   end

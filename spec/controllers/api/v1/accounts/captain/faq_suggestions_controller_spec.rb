@@ -38,6 +38,20 @@ RSpec.describe 'Api::V1::Accounts::Captain::FaqSuggestions', type: :request do
       expect(response.parsed_body['meta']).to include('total_count' => 1)
     end
 
+    # The dashboard renders these with dynamicTime, which reads unix seconds; an ISO string blanked the whole list.
+    it 'sends timestamps as unix seconds and the assistant name' do
+      get "/api/v1/accounts/#{account.id}/captain/faq_suggestions",
+          params: { assistant_id: assistant.id },
+          headers: admin.create_new_auth_token,
+          as: :json
+
+      expect(response.parsed_body['payload'].first).to include(
+        'created_at' => suggestion.created_at.to_i,
+        'updated_at' => suggestion.updated_at.to_i,
+        'assistant' => { 'id' => assistant.id, 'name' => assistant.name }
+      )
+    end
+
     it 'returns only suggestions backed by conversations the agent can access' do
       create(:inbox_member, user: agent, inbox: inbox)
       hidden_inbox = create(:inbox, account: account)
@@ -69,8 +83,10 @@ RSpec.describe 'Api::V1::Accounts::Captain::FaqSuggestions', type: :request do
 
       expect(response).to have_http_status(:success)
       expect(response.parsed_body).to include('id' => suggestion.id, 'question' => suggestion.question)
+      observation = suggestion.observations.first
       expect(response.parsed_body['observations']).to contain_exactly(
-        include('conversation' => include('id' => conversation.id, 'display_id' => conversation.display_id))
+        include('generated_question' => observation.generated_question, 'created_at' => observation.created_at.to_i,
+                'conversation' => include('id' => conversation.id, 'display_id' => conversation.display_id))
       )
     end
 

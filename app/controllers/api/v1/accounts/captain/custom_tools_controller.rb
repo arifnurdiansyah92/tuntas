@@ -54,8 +54,7 @@ class Api::V1::Accounts::Captain::CustomToolsController < Api::V1::Accounts::Cap
   end
 
   def custom_tool_json(custom_tool)
-    custom_tool.as_json(
-      only: [:id, :title, :description, :slug, :endpoint_url, :http_method, :enabled, :param_schema, :account_id, :created_at, :updated_at]
-    )
+    custom_tool.as_json(only: [:id, :title, :description, :slug, :endpoint_url, :http_method, :enabled, :param_schema, :account_id])
+               .merge(timestamps(custom_tool))
   end
 end

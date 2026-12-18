@@ -112,9 +112,7 @@ class Api::V1::Accounts::Captain::AssistantsController < Api::V1::Accounts::Capt
   end
 
   def assistant_json(assistant)
-    assistant.as_json(
-      only: [:id, :name, :description, :response_guidelines, :guardrails, :config, :account_id, :created_at, :updated_at]
-    )
+    assistant.as_json(only: [:id, :name, :description, :response_guidelines, :guardrails, :config, :account_id]).merge(timestamps(assistant))
   end
 
   def faq_stats_payload

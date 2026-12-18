@@ -53,6 +53,7 @@ RSpec.describe 'Api::V1::Accounts::Captain::Assistants', type: :request do
 
         expect(response).to have_http_status(:success)
         expect(json_response[:id]).to eq(assistant.id)
+        expect(json_response).to include(created_at: assistant.created_at.to_i, updated_at: assistant.updated_at.to_i)
       end
     end
   end

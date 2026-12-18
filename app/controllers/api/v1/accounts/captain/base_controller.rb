@@ -19,6 +19,12 @@ class Api::V1::Accounts::Captain::BaseController < Api::V1::Accounts::BaseContro
     scope.offset((page - 1) * RESULTS_PER_PAGE).limit(RESULTS_PER_PAGE)
   end
 
+  # The dashboard reads Captain timestamps as unix seconds (dynamicTime, messageTimestamp). The ISO strings as_json gives
+  # are an invalid date there, and the card that shows one fails to render.
+  def timestamps(record)
+    { 'created_at' => record.created_at.to_i, 'updated_at' => record.updated_at.to_i }
+  end
+
   def accessible_conversations
     Conversations::PermissionFilterService.new(Current.account.conversations, Current.user, Current.account).perform
   end

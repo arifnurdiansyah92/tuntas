@@ -97,8 +97,9 @@ class Api::V1::Accounts::Captain::DocumentsController < Api::V1::Accounts::Capta
   end
 
   def document_json(document)
-    document.as_json(only: [:id, :name, :external_link, :content, :status, :assistant_id, :account_id, :created_at, :updated_at])
+    document.as_json(only: [:id, :name, :external_link, :content, :status, :assistant_id, :account_id])
             .merge(
+              timestamps(document),
               'assistant' => { 'id' => document.assistant_id },
               'sync_status' => document.sync_status,
               'last_synced_at' => document.last_synced_at&.to_i,

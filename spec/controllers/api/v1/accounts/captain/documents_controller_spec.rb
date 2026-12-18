@@ -40,6 +40,8 @@ RSpec.describe 'Api::V1::Accounts::Captain::Documents', type: :request do
           expect(response).to have_http_status(:ok)
           expect(json_response[:payload].length).to eq(25)
           expect(json_response[:meta]).to eq({ page: 1, total_count: 30 })
+          document = Captain::Document.find(json_response[:payload].first[:id])
+          expect(json_response[:payload].first).to include(created_at: document.created_at.to_i, updated_at: document.updated_at.to_i)
         end
 
         it 'returns the second page of documents' do

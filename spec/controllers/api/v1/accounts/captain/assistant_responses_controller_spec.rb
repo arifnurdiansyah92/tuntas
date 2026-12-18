@@ -116,6 +116,8 @@ RSpec.describe 'Api::V1::Accounts::Captain::AssistantResponses', type: :request 
 
         expect(response).to have_http_status(:ok)
         expect(json_response[:payload].length).to eq(25)
+        newest = Captain::AssistantResponse.order(id: :desc).first
+        expect(json_response[:payload].first).to include(created_at: newest.created_at.to_i, updated_at: newest.updated_at.to_i)
       end
 
       it 'returns second page of responses' do

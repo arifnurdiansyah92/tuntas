@@ -6,7 +6,7 @@ class Api::V1::Accounts::Captain::FaqSuggestionsController < Api::V1::Accounts::
     total_count = suggestions.count
 
     render json: {
-      payload: paginate(suggestions.order(id: :desc)).map { |suggestion| suggestion_json(suggestion) },
+      payload: paginate(suggestions.includes(:assistant).order(id: :desc)).map { |suggestion| suggestion_json(suggestion) },
       meta: pagination_meta(total_count)
     }
   end
@@ -54,7 +54,8 @@ class Api::V1::Accounts::Captain::FaqSuggestionsController < Api::V1::Accounts::
   end
 
   def suggestion_json(suggestion)
-    suggestion.as_json(only: [:id, :question, :answer, :status, :language, :source_count, :assistant_id, :account_id, :created_at, :updated_at])
+    suggestion.as_json(only: [:id, :question, :answer, :status, :language, :source_count, :assistant_id, :account_id])
+              .merge(timestamps(suggestion), 'assistant' => { 'id' => suggestion.assistant_id, 'name' => suggestion.assistant.name })
   end
 
   def observations_json(suggestion)
@@ -64,6 +65,8 @@ class Api::V1::Accounts::Captain::FaqSuggestionsController < Api::V1::Accounts::
 
       {
         id: observation.id,
+        generated_question: observation.generated_question,
+        created_at: observation.created_at.to_i,
         conversation: observation.conversation.as_json(only: [:id, :display_id, :status, :inbox_id])
       }
     end

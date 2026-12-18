@@ -70,7 +70,7 @@ class Api::V1::Accounts::Captain::AssistantResponsesController < Api::V1::Accoun
   end
 
   def response_json(response)
-    json = response.as_json(only: [:id, :question, :answer, :status, :account_id, :created_at, :updated_at])
+    json = response.as_json(only: [:id, :question, :answer, :status, :account_id]).merge(timestamps(response))
     json['assistant'] = { 'id' => response.assistant_id }
     json['documentable'] = documentable_json(response)
     json['used_in_conversations_count'] = usage_count(response) if expose_usage?(response)
