@@ -47,11 +47,17 @@ class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
   end
 
   def process_conversation(conversation, inbox, mode)
-    if mode == 'evaluated' && account.feature_enabled?('captain_tasks')
+    if mode == 'evaluated' && account.feature_enabled?('captain_tasks') && !assistant_had_last_word?(conversation)
       evaluated_action(conversation, inbox)
     else
       time_based_resolve(conversation)
     end
+  end
+
+  # The customer went quiet after the assistant's reply. The LLM check read that as "still waiting for the customer"
+  # and handed such chats to the team, where nothing was left to do, so they are resolved without asking it.
+  def assistant_had_last_word?(conversation)
+    conversation.messages.where(message_type: [:incoming, :outgoing], private: false).last&.sender_type == 'Captain::Assistant'
   end
 
   def time_based_resolve(conversation)

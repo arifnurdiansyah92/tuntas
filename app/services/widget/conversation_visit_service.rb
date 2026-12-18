@@ -3,14 +3,13 @@
 # The widget sends a visit id (app/javascript/widget/helpers/visitSession.js) that survives refreshes and spans the
 # site's open tabs, and changes once the visitor closed them all. A message continues the latest chat while that chat is
 # not resolved and either belongs to the same visit or is still going: the team owes the visitor a reply, or the chat
-# had activity in the last RECENT_ACTIVITY_WINDOW (some mobile browsers start a new visit on every page load).
+# was active more recently than Tuntas AI closes an idle chat (some mobile browsers start a new visit on every page
+# load, and customers come back hours later after installing something).
 # Otherwise it starts a new chat, which rings for the team like any new one. The previous chat, if still open, is
 # resolved without a CSAT survey, so the team does not see two open chats from one visitor. The visitor still sees the
 # earlier chats as history (Api::V1::Widget::MessagesController#index).
 class Widget::ConversationVisitService
   VISIT_KEY = 'visit_id'.freeze
-  # Matches Tuntas AI's default inactivity auto-close (Captain::Assistant::DEFAULT_INACTIVITY_THRESHOLD_MINUTES).
-  RECENT_ACTIVITY_WINDOW = 60.minutes
 
   pattr_initialize [:conversation, :visit_id]
 
@@ -47,6 +46,13 @@ class Widget::ConversationVisitService
   # The team owes the visitor a reply while the chat is with the team (not pending with a bot such as Tuntas AI) and
   # the visitor's latest message has no human reply yet (Message#update_waiting_since).
   def ongoing?
-    (!conversation.pending? && conversation.waiting_since.present?) || conversation.last_activity_at > RECENT_ACTIVITY_WINDOW.ago
+    (!conversation.pending? && conversation.waiting_since.present?) || conversation.last_activity_at > recent_activity_window.ago
+  end
+
+  # The inbox assistant's inactivity timer (Captain::Assistant#inactivity_threshold_minutes): a chat it has not closed
+  # yet continues. Inboxes without an assistant use its default.
+  def recent_activity_window
+    minutes = conversation.inbox.captain_assistant&.inactivity_threshold_minutes || Captain::Assistant::DEFAULT_INACTIVITY_THRESHOLD_MINUTES
+    minutes.to_i.minutes
   end
 end

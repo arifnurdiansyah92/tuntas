@@ -442,6 +442,38 @@ RSpec.describe Captain::InboxPendingConversationsResolutionJob, type: :job do
     end
   end
 
+  context 'when the customer went quiet after the assistant replied' do
+    before do
+      allow(inbox.account).to receive(:feature_enabled?).and_call_original
+      allow(inbox.account).to receive(:feature_enabled?).with('captain_tasks').and_return(true)
+      captain_assistant.update!(config: captain_assistant.config.merge('resolution_message' => 'Chat kami tutup dulu ya kak.'))
+      create(:message, conversation: resolvable_pending_conversation, message_type: :incoming, content: 'Gamenya tidak bisa dibuka')
+      create(:message, conversation: resolvable_pending_conversation, message_type: :outgoing, sender: captain_assistant,
+                       content: 'Coba verifikasi file game di Steam dulu ya kak.')
+      resolvable_pending_conversation.update!(last_activity_at: 2.hours.ago)
+      allow(Captain::ConversationCompletionService).to receive(:new)
+    end
+
+    it 'resolves the conversation with the resolution message without asking the LLM' do
+      described_class.perform_now(inbox)
+
+      expect(Captain::ConversationCompletionService).not_to have_received(:new)
+      expect(resolvable_pending_conversation.reload.status).to eq('resolved')
+      expect(resolvable_pending_conversation.messages.where(private: false).outgoing.last.content).to eq('Chat kami tutup dulu ya kak.')
+    end
+
+    it 'still asks the LLM when the customer wrote last' do
+      create(:message, conversation: resolvable_pending_conversation, message_type: :incoming, content: 'Sudah, masih belum bisa')
+      resolvable_pending_conversation.update!(last_activity_at: 2.hours.ago)
+      mock_service = instance_double(Captain::ConversationCompletionService, perform: { complete: true, reason: 'Answered' })
+      allow(Captain::ConversationCompletionService).to receive(:new).and_return(mock_service)
+
+      described_class.perform_now(inbox)
+
+      expect(mock_service).to have_received(:perform)
+    end
+  end
+
   context 'when the LLM evaluation cannot be read' do
     before do
       allow(inbox.account).to receive(:feature_enabled?).and_call_original

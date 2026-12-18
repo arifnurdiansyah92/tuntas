@@ -276,6 +276,28 @@ RSpec.describe '/api/v1/widget/messages', type: :request do
       expect(conversation.reload).to be_resolved
     end
 
+    context 'when Tuntas AI in the inbox keeps idle chats for three hours' do
+      before do
+        assistant = create(:captain_assistant, account: account, config: { 'auto_resolve_after' => 180 })
+        create(:captain_inbox, inbox: web_widget.inbox, captain_assistant: assistant)
+      end
+
+      it 'continues a pending chat idle for two hours in a new visit' do
+        conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, status: :pending,
+                             waiting_since: nil, last_activity_at: 2.hours.ago)
+
+        expect { post_message.call('visit-bbbb-2222') }.not_to change(contact_inbox.conversations, :count)
+        expect(conversation.reload.messages.incoming.last.content).to eq('halo')
+      end
+
+      it 'starts a new chat in a new visit once the chat was idle for longer' do
+        conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, status: :pending,
+                             waiting_since: nil, last_activity_at: 181.minutes.ago)
+
+        expect { post_message.call('visit-bbbb-2222') }.to change(contact_inbox.conversations, :count).by(1)
+      end
+    end
+
     it 'starts a new chat in a new visit once the team replied and the chat was idle for an hour, and resolves it' do
       conversation.update!(additional_attributes: { 'visit_id' => 'visit-aaaa-1111' }, waiting_since: nil, last_activity_at: 61.minutes.ago)
 

@@ -71,9 +71,9 @@ class Captain::Assistant < ApplicationRecord
     config['auto_resolve_mode'] = value
   end
 
+  # How long an idle conversation stays with the assistant before it is resolved, for V1 and V2 alike. The widget keeps
+  # a returning visitor in their chat for as long (Widget::ConversationVisitService).
   def inactivity_threshold_minutes
-    return DEFAULT_INACTIVITY_THRESHOLD_MINUTES unless account.feature_enabled?('captain_integration_v2')
-
     auto_resolve_after.presence || DEFAULT_INACTIVITY_THRESHOLD_MINUTES
   end
 

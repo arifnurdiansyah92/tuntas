@@ -13,12 +13,19 @@ RSpec.describe Captain::Assistant, type: :model do
 
       expect(assistant.inactivity_threshold_minutes).to eq(60)
 
-      assistant.auto_resolve_after = 5
       assistant.send_inactivity_resolution_message = false
       assistant.account.disable_features('captain_integration_v2')
 
-      expect(assistant.inactivity_threshold_minutes).to eq(60)
       expect(assistant.send_inactivity_resolution_message?).to be(true)
+    end
+
+    it 'uses the inactivity timer with and without Captain V2' do
+      assistant.auto_resolve_after = 180
+
+      expect(assistant.inactivity_threshold_minutes).to eq(180)
+
+      assistant.account.enable_features('captain_integration_v2')
+      expect(assistant.inactivity_threshold_minutes).to eq(180)
     end
 
     it 'validates the inactivity timer range' do
