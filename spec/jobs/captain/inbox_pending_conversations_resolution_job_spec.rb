@@ -442,6 +442,31 @@ RSpec.describe Captain::InboxPendingConversationsResolutionJob, type: :job do
     end
   end
 
+  context 'when the LLM evaluation cannot be read' do
+    before do
+      allow(inbox.account).to receive(:feature_enabled?).and_call_original
+      allow(inbox.account).to receive(:feature_enabled?).with('captain_tasks').and_return(true)
+      mock_service = instance_double(Captain::ConversationCompletionService)
+      allow(mock_service).to receive(:perform).and_return({ complete: nil, reason: 'Invalid response format' })
+      allow(Captain::ConversationCompletionService).to receive(:new).and_return(mock_service)
+    end
+
+    it 'resolves the inactive conversation by time instead of handing it off' do
+      described_class.perform_now(inbox)
+
+      expect(resolvable_pending_conversation.reload.status).to eq('resolved')
+      expect(resolvable_pending_conversation.messages.where(private: true)).to be_empty
+    end
+
+    it 'emits a captain resolved event with the time_based source' do
+      allow(Captain::ConversationEvents).to receive(:resolved)
+
+      described_class.perform_now(inbox)
+
+      expect(Captain::ConversationEvents).to have_received(:resolved).with(hash_including(source: 'time_based'))
+    end
+  end
+
   describe 'evaluated action transaction safety' do
     let(:job) { described_class.new }
     let(:conversation) { resolvable_pending_conversation.reload }

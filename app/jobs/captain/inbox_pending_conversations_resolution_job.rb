@@ -68,6 +68,9 @@ class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
     ).perform
     # Skip the auto-action when the conversation saw new activity while the LLM evaluated it.
     return if conversation.reload.last_activity_at > @inactivity_cutoff_time
+    # An answer the model gave in an unreadable form decides nothing, so it must not hand the chat to the team: the
+    # conversation is resolved the way it is whenever no evaluation is available (time-based).
+    return time_based_resolve(conversation) if result[:complete].nil?
 
     if result[:complete]
       resolve_conversation(conversation, inbox, result[:reason])

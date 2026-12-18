@@ -244,26 +244,39 @@ RSpec.describe Captain::ConversationCompletionService do
       end
     end
 
-    context 'when LLM returns non-hash response' do
-      let(:mock_response) do
-        instance_double(
-          RubyLLM::Message,
-          content: 'unexpected string response',
-          input_tokens: 100,
-          output_tokens: 20
-        )
-      end
+    context 'when the model does not answer with the schema' do
+      let(:unreadable) { instance_double(RubyLLM::Message, content: 'unexpected string response') }
 
       before do
         create(:message, conversation: conversation, message_type: :incoming, content: 'Hello')
-        allow(mock_chat).to receive(:ask).and_return(mock_response)
       end
 
-      it 'returns incomplete as safe default' do
-        result = service.perform
+      it 'reads a JSON answer wrapped in code fences' do
+        fenced = "```json\n{\"complete\": false, \"reason\": \"Waiting for the order number\"}\n```"
+        allow(mock_chat).to receive(:ask).and_return(instance_double(RubyLLM::Message, content: fenced))
 
-        expect(result[:complete]).to be false
-        expect(result[:reason]).to eq('Invalid response format')
+        expect(service.perform).to eq(complete: false, reason: 'Waiting for the order number')
+      end
+
+      it 'asks once more after an unreadable answer' do
+        readable = instance_double(RubyLLM::Message, content: { 'complete' => true, 'reason' => 'Answered' })
+        allow(mock_chat).to receive(:ask).and_return(unreadable, readable)
+
+        expect(service.perform).to eq(complete: true, reason: 'Answered')
+        expect(mock_chat).to have_received(:ask).twice
+      end
+
+      it 'decides nothing when the second answer cannot be read either' do
+        blank = instance_double(RubyLLM::Message, content: "  \n")
+        allow(mock_chat).to receive(:ask).and_return(unreadable, blank)
+
+        expect(service.perform).to eq(complete: nil, reason: 'Invalid response format')
+      end
+
+      it 'does not read an answer without a true or false "complete" as a decision' do
+        allow(mock_chat).to receive(:ask).and_return(instance_double(RubyLLM::Message, content: { 'reason' => 'Unsure' }))
+
+        expect(service.perform[:complete]).to be_nil
       end
     end
 
