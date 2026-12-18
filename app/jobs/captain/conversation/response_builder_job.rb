@@ -9,7 +9,8 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     @assistant = assistant
     @account = conversation.account
     @responding_to_message_id = responding_to_message_id
-    return unless conversation.pending?
+    # The job of a newer customer message answers the whole burst, with the full history.
+    return if !conversation.pending? || newer_customer_message_arrived?
 
     Current.executed_by = assistant
     captain_v2? ? perform_v2 : perform_v1
@@ -31,17 +32,24 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
     text = response['response'].to_s
 
     return v1_handoff('tool', handed_off: true, reply: text) if v1_chat_service.handed_off?
+    # The customer wrote again while this reply was generated: the newer message's job answers both instead.
+    return if newer_customer_message_arrived?
     return v1_handoff('response') if handoff_reply?(text)
+
+    deliver_v1_reply(history, text)
+  rescue StandardError => e
+    handle_v1_error(e)
+  end
+
+  def deliver_v1_reply(history, text)
     return unless @conversation.reload.pending?
     return v1_handoff('classifier', reply: text) if classifier_requests_handoff?(history, text)
 
     text = review_false_promises(history, text)
-    return if text.nil?
+    return if text.nil? || newer_customer_message_arrived?
 
     create_assistant_message(text)
     @account.increment_response_usage
-  rescue StandardError => e
-    handle_v1_error(e)
   end
 
   def v1_chat_service
@@ -201,16 +209,13 @@ class Captain::Conversation::ResponseBuilderJob < ApplicationJob
 
   def fresh_response?(runner)
     return false if runner.response_discarded?
-    return true if @responding_to_message_id.blank?
 
     !newer_customer_message_arrived?
   end
 
+  # Jobs queued before every job carried its message id have none to compare.
   def newer_customer_message_arrived?
-    @conversation.messages
-                 .where(message_type: :incoming)
-                 .where(id: (@responding_to_message_id + 1)..)
-                 .any? { |message| message.content_attributes.with_indifferent_access.dig('email', 'auto_reply').blank? }
+    @responding_to_message_id.present? && @conversation.messages.captain_response_triggering.exists?(id: (@responding_to_message_id + 1)..)
   end
 
   def create_assistant_message(content, preserve_waiting_since: false, additional_attributes: nil)

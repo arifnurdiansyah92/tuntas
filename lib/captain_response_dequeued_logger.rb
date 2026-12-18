@@ -3,7 +3,7 @@ class CaptainResponseDequeuedLogger
   JOB_CLASS = 'Captain::Conversation::ResponseBuilderJob'.freeze
 
   def call(_worker, job, queue)
-    log_dequeued(job, queue) if captain_v2_response_job?(job)
+    log_dequeued(job, queue) if captain_response_job?(job)
     yield
   end
 
@@ -18,7 +18,7 @@ class CaptainResponseDequeuedLogger
     )
   end
 
-  def captain_v2_response_job?(job)
+  def captain_response_job?(job)
     return false unless job['wrapped'] == JOB_CLASS
 
     !job.dig('args', 0, 'arguments', 2).nil?

@@ -112,6 +112,51 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
         described_class.perform_now(conversation, assistant)
       end
 
+      context 'when the customer sends a burst of messages' do
+        it 'stands down when a newer customer message arrived before it ran' do
+          create(:message, conversation: conversation, content: 'ini screenshotnya', message_type: :incoming)
+
+          described_class.perform_now(conversation, assistant, responding_to_message.id)
+
+          expect(mock_llm_chat_service).not_to have_received(:generate_response)
+          expect(conversation.messages.outgoing).to be_empty
+        end
+
+        it 'drops its reply when the customer wrote again while it was generated' do
+          allow(mock_llm_chat_service).to receive(:generate_response) do
+            create(:message, conversation: conversation, content: 'masih belum bisa', message_type: :incoming)
+            { 'response' => 'Aku cek dulu ya kak.' }
+          end
+
+          described_class.perform_now(conversation, assistant, responding_to_message.id)
+
+          expect(conversation.messages.outgoing).to be_empty
+          expect(account.reload.usage_limits[:captain][:responses][:consumed]).to eq(0)
+        end
+
+        it 'answers the latest message with the whole burst in the history' do
+          latest = create(:message, conversation: conversation, content: 'ini screenshotnya', message_type: :incoming)
+
+          described_class.perform_now(conversation, assistant, latest.id)
+
+          expect(mock_llm_chat_service).to have_received(:generate_response).with(
+            message_history: [{ content: 'Hello', role: 'user' }, { content: 'ini screenshotnya', role: 'user' }]
+          )
+          expect(conversation.messages.outgoing.where(sender: assistant).count).to eq(1)
+        end
+
+        it 'does not count an automatic reply echo of the WhatsApp app as a newer customer message' do
+          greeting = build(:message, conversation: conversation, message_type: :outgoing, content: 'Pesan sudah kami terima',
+                                     content_attributes: { external_echo: true, external_auto_reply: true })
+          greeting.sender = nil
+          greeting.save!
+
+          described_class.perform_now(conversation, assistant, responding_to_message.id)
+
+          expect(conversation.messages.outgoing.where(sender: assistant).last.content).to eq('Hey, welcome to Captain Specs')
+        end
+      end
+
       it 'leaves the automatic greeting of the WhatsApp app out of the message history' do
         greeting = build(:message, conversation: conversation, message_type: :outgoing, content: 'Pesan sudah kami terima',
                                    content_attributes: { external_echo: true, external_auto_reply: true })

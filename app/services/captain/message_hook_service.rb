@@ -2,7 +2,10 @@
 # eligibility, enforces the response quota, and schedules the response builder.
 # Invoked from MessageTemplates::HookExecutionService on every created message.
 class Captain::MessageHookService
-  BASE_WAIT_SECONDS = 1
+  # Customers often send a burst: a photo and then the question, or two quick lines. Every message schedules a
+  # response a moment later, and the job of an older message in the burst stands down, so the latest one answers the
+  # whole burst once (Captain::Conversation::ResponseBuilderJob).
+  BURST_WAIT_SECONDS = 3
   ATTACHMENT_BURST_WINDOW = 30.seconds
 
   pattr_initialize [:message!]
@@ -65,23 +68,13 @@ class Captain::MessageHookService
   end
 
   def schedule_response_job
-    wait = attachment_wait_seconds
-    job = wait.positive? ? Captain::Conversation::ResponseBuilderJob.set(wait: wait.seconds) : Captain::Conversation::ResponseBuilderJob
-
-    if captain_v2?
-      job.perform_later(conversation, assistant, message.id)
-    else
-      job.perform_later(conversation, assistant)
-    end
+    Captain::Conversation::ResponseBuilderJob.set(wait: response_wait_seconds.seconds).perform_later(conversation, assistant, message.id)
   end
 
-  # A message carrying attachments waits a moment so multi-file uploads land in
-  # one response. Captain V2 stretches the wait across the whole recent burst.
-  def attachment_wait_seconds
-    attachment_count = captain_v2? ? burst_attachment_count : message.attachments.size
-    return 0 if attachment_count.zero?
-
-    BASE_WAIT_SECONDS + attachment_count
+  # Attachments add a second each so multi-file uploads land in one response. Captain V2 counts the attachments of the
+  # whole recent burst.
+  def response_wait_seconds
+    BURST_WAIT_SECONDS + (captain_v2? ? burst_attachment_count : message.attachments.size)
   end
 
   def burst_attachment_count

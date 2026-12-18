@@ -21,26 +21,24 @@ RSpec.describe MessageTemplates::HookExecutionService do
         )
       end
 
-      it 'keeps the legacy job arguments for Captain V1' do
-        allow(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later)
+      # Each customer message schedules its own response a moment later; the job of the latest message in a burst answers.
+      it 'schedules the response a moment later with the responding message id for Captain V1' do
+        message = create(:message, conversation: conversation, message_type: :incoming, account: account)
 
-        create(:message, conversation: conversation, message_type: :incoming, account: account)
-
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:perform_later).with(conversation, assistant)
+        expect(Captain::Conversation::ResponseBuilderJob)
+          .to have_been_enqueued.with(conversation, assistant, message.id).at(a_value_within(1.second).of(3.seconds.from_now))
       end
 
       it 'passes the responding message id for Captain V2' do
         account.enable_features!(:captain_integration_v2)
-        allow(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later)
 
         message = create(:message, conversation: conversation, message_type: :incoming, account: account)
 
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:perform_later).with(conversation, assistant, message.id)
+        expect(Captain::Conversation::ResponseBuilderJob).to have_been_enqueued.with(conversation, assistant, message.id)
       end
 
       it 'does not lock or schedule a job for an email auto reply' do
         account.enable_features!(:captain_integration_v2)
-        allow(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later)
 
         customer_message = create(:message, conversation: conversation, message_type: :incoming, account: account)
         auto_reply = build(
@@ -53,8 +51,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
         )
         auto_reply.save!
 
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:perform_later).once
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:perform_later).with(conversation, assistant, customer_message.id)
+        expect(Captain::Conversation::ResponseBuilderJob).to have_been_enqueued.exactly(:once)
+        expect(Captain::Conversation::ResponseBuilderJob).to have_been_enqueued.with(conversation, assistant, customer_message.id)
         expect(conversation.messages.captain_response_triggering).to contain_exactly(customer_message)
         expect(conversation.messages.captain_response_triggering).not_to include(auto_reply)
       end
@@ -71,8 +69,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
         create(:message, :with_attachment, conversation: conversation, message_type: :incoming, account: account)
         create(:message, :with_attachment, conversation: conversation, message_type: :incoming, account: account)
 
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 2.seconds).twice
-        expect(Captain::Conversation::ResponseBuilderJob).not_to have_received(:set).with(wait: 3.seconds)
+        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 4.seconds).twice
+        expect(Captain::Conversation::ResponseBuilderJob).not_to have_received(:set).with(wait: 5.seconds)
       end
 
       it 'recalculates the wait from recent burst attachments for Captain V2' do
@@ -81,8 +79,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
         create(:message, :with_attachment, conversation: conversation, message_type: :incoming, account: account)
         create(:message, :with_attachment, conversation: conversation, message_type: :incoming, account: account)
 
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 2.seconds).once
-        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 3.seconds).once
+        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 4.seconds).once
+        expect(Captain::Conversation::ResponseBuilderJob).to have_received(:set).with(wait: 5.seconds).once
       end
     end
 
@@ -99,9 +97,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
       end
 
       it 'schedules captain response job outside business hours (Captain always responds when configured)' do
-        expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-        create(:message, conversation: conversation, message_type: :incoming, account: account)
+        expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+          .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
       end
 
       it 'performs captain handoff when quota is exceeded (OOO template will kick in after handoff)' do
@@ -132,9 +129,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
       end
 
       it 'schedules captain response job regardless of time' do
-        expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-        create(:message, conversation: conversation, message_type: :incoming, account: account)
+        expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+          .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
       end
 
       it 'records a conversation outcome when captain V2 is enabled' do
@@ -211,14 +207,14 @@ RSpec.describe MessageTemplates::HookExecutionService do
     end
 
     it 'does not schedule captain response job' do
-      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:perform_later)
+      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:set)
 
       create(:message, conversation: conversation, message_type: :incoming, account: account)
     end
   end
 
   it 'does not schedule Captain for inbox bot integrations' do
-    expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:perform_later)
+    expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:set)
     agent_bot_inbox = create(:agent_bot_inbox, inbox: inbox, agent_bot: create(:agent_bot, account: account))
     create(:message, conversation: conversation, message_type: :incoming, account: account)
 
@@ -233,7 +229,7 @@ RSpec.describe MessageTemplates::HookExecutionService do
     end
 
     it 'does not schedule captain response job' do
-      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:perform_later)
+      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:set)
 
       create(:message, conversation: conversation, message_type: :incoming, account: account)
     end
@@ -256,9 +252,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
     end
 
     it 'schedules captain response job' do
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
     end
   end
 
@@ -270,9 +265,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
                                                        }))
       contact.update!(additional_attributes: { 'country_code' => 'CA' })
 
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
     end
   end
 
@@ -293,9 +287,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
         closed_all_day: true
       )
 
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
     end
 
     it 'still schedules captain response job when business hours begin after captain took the conversation' do
@@ -310,9 +303,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
         closed_all_day: false
       )
 
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
     end
 
     it 'still schedules captain response job when both audience and schedule stop matching' do
@@ -327,15 +319,14 @@ RSpec.describe MessageTemplates::HookExecutionService do
         closed_all_day: true
       )
 
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(conversation, assistant)
-
-      create(:message, conversation: conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(conversation, assistant, kind_of(Integer))
     end
   end
 
   context 'when message is outgoing' do
     it 'does not schedule captain response job' do
-      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:perform_later)
+      expect(Captain::Conversation::ResponseBuilderJob).not_to receive(:set)
 
       create(:message, conversation: conversation, message_type: :outgoing, account: account)
     end
@@ -463,9 +454,8 @@ RSpec.describe MessageTemplates::HookExecutionService do
     let(:campaign_conversation) { create(:conversation, inbox: inbox, account: account, contact: contact, status: :pending, campaign: campaign) }
 
     it 'schedules captain response job for incoming messages on pending campaign conversations' do
-      expect(Captain::Conversation::ResponseBuilderJob).to receive(:perform_later).with(campaign_conversation, assistant)
-
-      create(:message, conversation: campaign_conversation, message_type: :incoming, account: account)
+      expect { create(:message, conversation: campaign_conversation, message_type: :incoming, account: account) }
+        .to have_enqueued_job(Captain::Conversation::ResponseBuilderJob).with(campaign_conversation, assistant, kind_of(Integer))
     end
 
     it 'does not send greeting template on campaign conversations' do
