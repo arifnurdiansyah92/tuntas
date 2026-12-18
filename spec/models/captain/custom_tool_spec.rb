@@ -461,6 +461,52 @@ RSpec.describe Captain::CustomTool, type: :model do
 
         expect(headers['X-Tuntas-Contact-Inbox-Verified']).to eq('false')
       end
+
+      it 'sends no WhatsApp number outside a WhatsApp inbox, even for a contact inbox made of digits' do
+        conversation.contact_inbox.update!(source_id: '6281234567890')
+        state[:channel_type] = 'Channel::WebWidget'
+        state[:conversation].merge!(inbox_id: conversation.inbox_id, contact_id: contact.id)
+
+        expect(tool.build_metadata_headers(state)).not_to have_key('X-Tuntas-Contact-Whatsapp')
+      end
+
+      context 'when the conversation is in a WhatsApp inbox' do
+        let(:whatsapp_inbox) { create(:channel_whatsapp, account: account, sync_templates: false, validate_provider_config: false).inbox }
+        let(:whatsapp_contact) { create(:contact, account: account, phone_number: '+6289999999999') }
+        let!(:lid_contact_inbox) { create(:contact_inbox, inbox: whatsapp_inbox, contact: whatsapp_contact, source_id: '123456789012345@lid') }
+        let!(:phone_contact_inbox) { create(:contact_inbox, inbox: whatsapp_inbox, contact: whatsapp_contact, source_id: '6281234567890') }
+        let(:whatsapp_state) do
+          {
+            account_id: account.id,
+            channel_type: 'Channel::Whatsapp',
+            conversation: { id: 1, display_id: 1, inbox_id: whatsapp_inbox.id, contact_id: whatsapp_contact.id },
+            contact_inbox: { id: lid_contact_inbox.id, hmac_verified: false },
+            contact: { id: whatsapp_contact.id, phone_number: whatsapp_contact.phone_number }
+          }
+        end
+
+        it 'sends the WhatsApp number of the contact even when the conversation sits on its LID identity' do
+          headers = tool.build_metadata_headers(whatsapp_state)
+
+          expect(headers['X-Tuntas-Contact-Whatsapp']).to eq('6281234567890')
+          expect(headers['X-Tuntas-Contact-Phone']).to eq('+6289999999999')
+        end
+
+        it 'prefers the number the conversation sits on' do
+          other_number = create(:contact_inbox, inbox: whatsapp_inbox, contact: whatsapp_contact, source_id: '6285555555555')
+          whatsapp_state[:contact_inbox][:id] = other_number.id
+
+          expect(tool.build_metadata_headers(whatsapp_state)['X-Tuntas-Contact-Whatsapp']).to eq('6285555555555')
+        end
+
+        it 'never falls back to the editable phone number or to another inbox' do
+          phone_contact_inbox.destroy!
+          create(:contact_inbox, inbox: create(:channel_whatsapp, account: account, sync_templates: false, validate_provider_config: false).inbox,
+                                 contact: whatsapp_contact, source_id: '6287777777777')
+
+          expect(tool.build_metadata_headers(whatsapp_state)).not_to have_key('X-Tuntas-Contact-Whatsapp')
+        end
+      end
     end
 
     describe '#to_tool_metadata' do

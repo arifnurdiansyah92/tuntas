@@ -55,8 +55,20 @@ module Captain::Toolable
       'X-Tuntas-Contact-Id' => state.dig(:contact, :id)&.to_s,
       'X-Tuntas-Contact-Email' => state.dig(:contact, :email).presence,
       'X-Tuntas-Contact-Phone' => state.dig(:contact, :phone_number).presence,
-      'X-Tuntas-Contact-Identifier' => verified_contact_identifier(state)
+      'X-Tuntas-Contact-Identifier' => verified_contact_identifier(state),
+      'X-Tuntas-Contact-Whatsapp' => whatsapp_number(state)
     }.compact
+  end
+
+  # The customer's WhatsApp number (digits only) as WhatsApp itself reported it: the digits source_id of the contact in
+  # this WhatsApp inbox, preferring the one the conversation sits on (the contact also has a "<lid>@lid" identity there).
+  # Unlike the contact's phone number, which can be edited, a tool can trust it as the customer's identity.
+  def whatsapp_number(state)
+    return unless state[:channel_type] == 'Channel::Whatsapp'
+
+    numbers = ContactInbox.where(inbox_id: state.dig(:conversation, :inbox_id), contact_id: state.dig(:conversation, :contact_id))
+                          .order(:id).pluck(:id, :source_id).to_h.select { |_id, source_id| source_id.match?(/\A\d+\z/) }
+    numbers[state.dig(:contact_inbox, :id)] || numbers.values.first
   end
 
   # The contact's identifier is what the website signed with the inbox HMAC (setUser). Only send it while that

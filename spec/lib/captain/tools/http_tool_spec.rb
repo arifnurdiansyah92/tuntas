@@ -354,6 +354,20 @@ RSpec.describe Captain::Tools::HttpTool, type: :model do
                 })
       end
 
+      it 'sends the WhatsApp number of a WhatsApp contact' do
+        whatsapp_inbox = create(:channel_whatsapp, account: account, sync_templates: false, validate_provider_config: false).inbox
+        contact_inbox = create(:contact_inbox, inbox: whatsapp_inbox, contact: contact, source_id: '6281234567890')
+        state = tool_context_with_state.state.merge(channel_type: 'Channel::Whatsapp', contact_inbox: { id: contact_inbox.id })
+        state[:conversation] = state[:conversation].merge(inbox_id: whatsapp_inbox.id, contact_id: contact.id)
+        stub_request(:get, 'https://example.com/api/data')
+          .with(headers: { 'X-Tuntas-Contact-Whatsapp' => '6281234567890' })
+          .to_return(status: 200, body: '{"success": true}')
+
+        tool.perform(Struct.new(:state).new(state))
+
+        expect(WebMock).to have_requested(:get, 'https://example.com/api/data').with(headers: { 'X-Tuntas-Contact-Whatsapp' => '6281234567890' })
+      end
+
       it 'handles missing contact in tool context' do
         tool_context_no_contact = Struct.new(:state).new({
                                                            account_id: account.id,
