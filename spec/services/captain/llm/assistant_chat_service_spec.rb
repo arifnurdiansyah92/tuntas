@@ -138,6 +138,13 @@ RSpec.describe Captain::Llm::AssistantChatService do
   describe 'response parsing' do
     before { allow(mock_chat).to receive(:ask).and_return(mock_response) }
 
+    # JSON mode keeps DeepSeek from calling the tools: it answers "aku cek dulu" instead.
+    it 'generates without JSON mode, so the model can call tools' do
+      reply_for('{"response": "Halo"}')
+
+      expect(mock_chat).not_to have_received(:with_params)
+    end
+
     def reply_for(content)
       allow(mock_response).to receive(:content).and_return(content)
       described_class.new(assistant: assistant, conversation: conversation)
@@ -309,7 +316,7 @@ RSpec.describe Captain::Llm::AssistantChatService do
     let(:empty) { instance_double(RubyLLM::Message, content: '{"reasoning": "nothing"}') }
     let(:answer) { instance_double(RubyLLM::Message, content: '{"response": "Pakai Authenticator ya."}') }
 
-    it 'asks once more, without JSON mode, before giving up' do
+    it 'asks once more before giving up' do
       allow(mock_chat).to receive(:ask).and_return(empty, answer)
 
       result = described_class.new(assistant: assistant, conversation: conversation)
@@ -317,7 +324,6 @@ RSpec.describe Captain::Llm::AssistantChatService do
 
       expect(result['response']).to eq('Pakai Authenticator ya.')
       expect(mock_chat).to have_received(:ask).twice
-      expect(mock_chat).to have_received(:with_params).with(response_format: { type: 'json_object' }).once
     end
 
     it 'uses a plain-text retry reply as the answer' do
