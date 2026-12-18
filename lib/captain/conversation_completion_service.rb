@@ -19,12 +19,13 @@ class Captain::ConversationCompletionService
     @conversation ||= account.conversations.find_by(display_id: conversation_display_id)
   end
 
+  # Without the WhatsApp app's automatic greeting: its "an admin will reply soon" reads as a follow-up still owed.
   def transcript_messages
     @transcript_messages ||= conversation.messages
                                          .where(message_type: [:incoming, :outgoing])
                                          .where(private: false)
                                          .order(:created_at)
-                                         .to_a
+                                         .reject(&:external_auto_reply?)
   end
 
   def evaluate

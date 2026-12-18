@@ -112,6 +112,19 @@ RSpec.describe Captain::Conversation::ResponseBuilderJob, type: :job do
         described_class.perform_now(conversation, assistant)
       end
 
+      it 'leaves the automatic greeting of the WhatsApp app out of the message history' do
+        greeting = build(:message, conversation: conversation, message_type: :outgoing, content: 'Pesan sudah kami terima',
+                                   content_attributes: { external_echo: true, external_auto_reply: true })
+        greeting.sender = nil
+        greeting.save!
+
+        expect(mock_llm_chat_service).to receive(:generate_response).with(
+          message_history: [{ content: 'Hello', role: 'user' }]
+        ).and_return({ 'response' => 'Hey, welcome to Captain Specs' })
+
+        described_class.perform_now(conversation, assistant)
+      end
+
       it 'increments usage response' do
         described_class.perform_now(conversation, assistant)
         account.reload

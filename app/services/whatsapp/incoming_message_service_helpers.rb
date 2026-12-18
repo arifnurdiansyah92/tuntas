@@ -1,4 +1,8 @@
 module Whatsapp::IncomingMessageServiceHelpers
+  # The WhatsApp Business app (or another device linked to the number) sends its greeting or away message on its own
+  # within a few seconds of a customer's message; nobody reads and types a reply that fast.
+  AUTO_REPLY_WINDOW = 5.seconds
+
   def download_attachment_file(attachment_payload)
     Down.download(inbox.channel.media_url(attachment_payload[:id]), headers: inbox.channel.api_headers)
   end
@@ -84,6 +88,23 @@ module Whatsapp::IncomingMessageServiceHelpers
       conversation: @conversation,
       source_id: @in_reply_to_external_id
     ).perform&.id
+  end
+
+  # WhatsApp's own time of the message; an echo is a message the business sent from its own WhatsApp app.
+  def external_attributes(message)
+    sent_at = message[:timestamp].presence&.to_i
+    attributes = { external_created_at: sent_at }.compact
+    return attributes unless outgoing_echo
+
+    attributes.merge(external_echo: true, external_auto_reply: (true if auto_reply_echo?(sent_at))).compact
+  end
+
+  # An echo sent within AUTO_REPLY_WINDOW of the customer's latest message is the app's automatic greeting or away
+  # message: it stays in the conversation, but it is not a human reply, so it does not take the conversation over from
+  # Tuntas AI (Message#human_response?). Both times come from WhatsApp, so a webhook that arrives late changes nothing.
+  def auto_reply_echo?(sent_at)
+    customer_sent_at = @conversation.messages.incoming.last&.content_attributes&.[]('external_created_at')
+    sent_at.present? && customer_sent_at.present? && (sent_at - customer_sent_at.to_i).between?(0, AUTO_REPLY_WINDOW.to_i)
   end
 
   def referral_attributes(message)

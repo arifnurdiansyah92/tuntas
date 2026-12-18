@@ -19,8 +19,11 @@ class Captain::Conversation::MessageHistoryBuilderService
     scope.where(message_type: types)
   end
 
+  # The WhatsApp app's automatic greeting is not the assistant's reply: it would be misread as one, and V1 answers the
+  # last entry, which has to stay the customer's message.
   def history_entry(message)
     return resolution_entry(message) if message.activity?
+    return if message.external_auto_reply?
 
     if message.incoming?
       { content: Captain::OpenAiMessageBuilderService.new(message: message).generate_content, role: 'user' }

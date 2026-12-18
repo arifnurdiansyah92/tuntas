@@ -90,6 +90,40 @@ RSpec.describe Webhooks::WhatsappWebEventsJob do
     expect(source_ids_of(message.conversation.contact)).to include('6281234567890')
   end
 
+  context 'when Tuntas AI answers the inbox' do
+    let(:greeting) do
+      contract('message_echo_text').tap do |payload|
+        payload['data']['message_echoes'][0].merge!('timestamp' => '1765260002',
+                                                    'text' => { 'body' => 'Pesan sudah kami terima, admin akan segera membalas.' })
+      end
+    end
+
+    before do
+      inbox.account.enable_features!('captain_integration')
+      create(:captain_inbox, inbox: inbox, captain_assistant: create(:captain_assistant, account: inbox.account))
+      described_class.perform_now(channel.id, contract('message_text'))
+    end
+
+    it 'keeps the chat with Tuntas AI when the phone sends its automatic greeting right after the customer' do
+      described_class.perform_now(channel.id, greeting)
+
+      echo = inbox.messages.find_by(source_id: '3EB0BEEF000000000003')
+      expect(echo).to have_attributes(message_type: 'outgoing', content: 'Pesan sudah kami terima, admin akan segera membalas.')
+      expect(echo.content_attributes).to include('external_echo' => true, 'external_auto_reply' => true,
+                                                 'external_created_at' => 1_765_260_002)
+      expect(inbox.messages.find_by(source_id: '3EB0A1B2C3D4E5F60718').content_attributes['external_created_at']).to eq(1_765_260_000)
+      expect(echo.conversation.reload.status).to eq('pending')
+    end
+
+    it 'hands the chat to the team when someone replies from the phone' do
+      described_class.perform_now(channel.id, contract('message_echo_text'))
+
+      echo = inbox.messages.find_by(source_id: '3EB0BEEF000000000003')
+      expect(echo.content_attributes).not_to have_key('external_auto_reply')
+      expect(echo.conversation.reload.status).to eq('open')
+    end
+  end
+
   it 'stores a message delivered twice only once' do
     2.times { described_class.perform_now(channel.id, contract('message_text')) }
 

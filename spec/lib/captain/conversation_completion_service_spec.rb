@@ -180,6 +180,24 @@ RSpec.describe Captain::ConversationCompletionService do
         expect(result[:complete]).to be false
       end
 
+      it 'leaves the automatic greeting of the WhatsApp app out of the transcript' do
+        create(:message, conversation: conversation, inbox: inbox, account: account, message_type: :incoming, content: 'Halo')
+        greeting = build(:message, conversation: conversation, inbox: inbox, account: account, message_type: :outgoing,
+                                   content: 'Pesan sudah kami terima, admin akan segera membalas.',
+                                   content_attributes: { external_echo: true, external_auto_reply: true })
+        greeting.sender = nil
+        greeting.save!
+
+        expect(mock_chat).to receive(:ask) do |content|
+          expect(content).to include('Customer: Halo')
+          expect(content).not_to include('admin akan segera membalas')
+
+          mock_response
+        end
+
+        service.perform
+      end
+
       it 'reuses computed message content while formatting the transcript' do
         content_for_llm_calls_by_message_id = Hash.new(0)
         allow_any_instance_of(Message).to receive(:content_for_llm).and_wrap_original do |method, *args| # rubocop:disable RSpec/AnyInstance

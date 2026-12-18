@@ -75,6 +75,20 @@ RSpec.describe Message do
       )
     end
 
+    it 'leaves the conversation to the assistant for an automatic reply of the WhatsApp app' do
+      message = build(
+        :message,
+        message_type: :outgoing,
+        conversation: conversation,
+        content_attributes: { external_echo: true, external_auto_reply: true }
+      )
+      message.sender = nil
+
+      expect { message.save! }.not_to have_enqueued_job(Conversations::ActivityMessageJob)
+      expect(conversation.reload).to have_attributes(status: 'pending', first_reply_created_at: nil)
+      expect(conversation.waiting_since).to be_present
+    end
+
     it 'does not mark the conversation open for private outgoing messages' do
       create(:message, message_type: :outgoing, conversation: conversation, private: true)
 
