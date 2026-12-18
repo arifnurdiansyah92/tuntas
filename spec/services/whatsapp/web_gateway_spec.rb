@@ -45,6 +45,30 @@ describe Whatsapp::WebGateway do
     end
   end
 
+  describe '#send_file' do
+    let(:image) { Rails.root.join('spec/assets/avatar.png') }
+
+    # Parsed back with Rack's strict multipart parser: a body the gateway (Go's ParseMultipartForm) would refuse
+    # does not come out field by field.
+    it 'sends the recipient, the caption and the file as a well-formed multipart body' do
+      sent = nil
+      stub_request(:post, 'http://wa-gateway:8090/sessions/abc/messages')
+        .with { |request| sent = request }
+        .to_return(status: 200, body: { id: '3EB0SENT' }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      id = File.open(image, 'rb') do |io|
+        described_class.new('abc').send_file(to: '6281234567890', io: io, filename: 'bukti.png', content_type: 'image/png', caption: 'Bukti transfer')
+      end
+
+      env = Rack::MockRequest.env_for('/', :method => 'POST', :input => sent.body, 'CONTENT_TYPE' => sent.headers['Content-Type'])
+      form = Rack::Request.new(env).POST
+      expect(id).to eq('3EB0SENT')
+      expect(form).to include('to' => '6281234567890', 'caption' => 'Bukti transfer')
+      expect(form['file']).to include(filename: 'bukti.png', type: 'image/png')
+      expect(form['file'][:tempfile].read).to eq(File.binread(image))
+    end
+  end
+
   describe '#status' do
     it 'raises a gateway_unavailable error when the gateway drops the connection mid-request' do
       stub_request(:get, 'http://wa-gateway:8090/sessions/abc').to_raise(EOFError)

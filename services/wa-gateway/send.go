@@ -74,24 +74,29 @@ func (e *apiError) Error() string { return e.code + ": " + e.message }
 // handleSend implements POST /sessions/{id}/messages.
 func (a *API) handleSend(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
+	// Rails only shows agents a generic "not sent", so every refusal is logged with its code (never the message text).
+	reject := func(status int, code, message string) {
+		slog.Warn("send rejected", "session", id, "status", status, "error", code, "message", message)
+		writeError(w, status, code, message)
+	}
 	s := a.mgr.session(id)
 	if s == nil {
-		writeError(w, http.StatusNotFound, "session_not_found", "unknown session")
+		reject(http.StatusNotFound, "session_not_found", "unknown session")
 		return
 	}
 	req, aerr := readSendRequest(w, r)
 	if aerr != nil {
-		writeError(w, aerr.status, aerr.code, aerr.message)
+		reject(aerr.status, aerr.code, aerr.message)
 		return
 	}
 	to, ok := parseRecipient(req.To)
 	if !ok {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_recipient", "to must be phone digits or <lid>@lid")
+		reject(http.StatusUnprocessableEntity, "invalid_recipient", "to must be phone digits or <lid>@lid")
 		return
 	}
 	cli, own := s.connectedClient()
 	if cli == nil {
-		writeError(w, http.StatusConflict, "not_connected", "the WhatsApp session is not connected")
+		reject(http.StatusConflict, "not_connected", "the WhatsApp session is not connected")
 		return
 	}
 	ctx := r.Context()
@@ -102,8 +107,7 @@ func (a *API) handleSend(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !allowed {
-		writeError(w, http.StatusUnprocessableEntity, "outside_window",
-			"the customer has not written in the last 24 hours")
+		reject(http.StatusUnprocessableEntity, "outside_window", "the customer has not written in the last 24 hours")
 		return
 	}
 

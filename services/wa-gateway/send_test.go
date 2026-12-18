@@ -5,10 +5,12 @@ import (
 	"context"
 	"encoding/binary"
 	"errors"
+	"log/slog"
 	"mime/multipart"
 	"net/http"
 	"net/textproto"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -256,6 +258,64 @@ func TestSendAttachments(t *testing.T) {
 	c.mu.Unlock()
 	if len(uploads) != 3 || uploads[0].mediaType != whatsmeow.MediaImage || uploads[1].mediaType != whatsmeow.MediaAudio || uploads[2].mediaType != whatsmeow.MediaDocument {
 		t.Fatalf("uploads = %+v", uploads)
+	}
+}
+
+// syncBuffer collects log lines written from any goroutine.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
+}
+
+func captureLogs(t *testing.T) *syncBuffer {
+	t.Helper()
+	logs := &syncBuffer{}
+	prev := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(logs, nil)))
+	t.Cleanup(func() { slog.SetDefault(prev) })
+	return logs
+}
+
+func TestRejectedSendsAreLogged(t *testing.T) {
+	h := newHarness(t)
+	h.pairSession(t, "s1", businessPhone)
+	logs := captureLogs(t)
+
+	// What httparty 0.24 streams for a file upload: no blank line after the header of a plain field.
+	body := "--b\r\nContent-Disposition: form-data; name=\"to\"\r\n" + customerPhone + "\r\n" +
+		"--b\r\nContent-Disposition: form-data; name=\"file\"; filename=\"a.jpg\"\r\nContent-Type: image/jpeg\r\n\r\njpeg\r\n--b--\r\n"
+	rec := h.do(t, http.MethodPost, "/sessions/s1/messages", strings.NewReader(body),
+		map[string]string{"Content-Type": "multipart/form-data; boundary=b"})
+	if got := decodeJSON(t, rec); rec.Code != http.StatusBadRequest || got["error"] != "invalid_request" {
+		t.Fatalf("malformed multipart: %d %v", rec.Code, got)
+	}
+	if got := sendJSON(t, h, "s1", `{"to":"6281234567890","text":"promo!"}`); got["error"] != "outside_window" {
+		t.Fatalf("outside window: %v", got)
+	}
+
+	out := logs.String()
+	if strings.Contains(out, customerPhone) {
+		t.Errorf("logs leak the recipient:\n%s", out)
+	}
+	for _, want := range []string{
+		`level=WARN msg="send rejected" session=s1 status=400 error=invalid_request message="invalid multipart body"`,
+		`level=WARN msg="send rejected" session=s1 status=422 error=outside_window`,
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("logs miss %q:\n%s", want, out)
+		}
 	}
 }
 

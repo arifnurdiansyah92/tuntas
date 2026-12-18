@@ -88,7 +88,11 @@ class Whatsapp::WebGateway
       options[:headers] = options[:headers].merge('Content-Type' => 'application/json')
       options[:body] = json.to_json
     elsif multipart
+      # httparty streams a body that holds a file, and its streaming writer (0.24) leaves out the blank line after the
+      # header of every plain field (to, caption), so the gateway refuses the whole request as an invalid multipart
+      # body. The buffered writer is correct; it holds the file in memory, which attachment size limits keep small.
       options[:multipart] = true
+      options[:stream_body] = false
       options[:body] = multipart
     end
 
