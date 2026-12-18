@@ -148,12 +148,9 @@ class Api::V1::Accounts::Captain::AssistantsController < Api::V1::Accounts::Capt
     ).perform
   end
 
+  # The same period, in the viewer's timezone, as the metrics the summary describes (#metrics).
   def summary_period
-    case params[:range].to_s
-    when 'this_month' then { label: 'this month' }
-    when 'last_month' then { label: 'last month' }
-    else { label: "the last #{%w[7 30 90].include?(params[:range].to_s) ? params[:range] : '7'} days" }
-    end
+    Captain::AssistantStatsBuilder.new(@assistant, params[:range], params[:timezone_offset]).period
   end
 
   def playground_response

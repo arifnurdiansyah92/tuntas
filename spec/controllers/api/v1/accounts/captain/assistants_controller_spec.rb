@@ -475,7 +475,6 @@ RSpec.describe 'Api::V1::Accounts::Captain::Assistants', type: :request do
 
     it 'caches the summary per viewer so one user never receives another user\'s greeting' do
       allow(summary_service).to receive(:perform).and_return({ message: 'Hi Alice' })
-      expect(Captain::AssistantStatsBuilder).not_to receive(:new)
 
       get_summary(alice)
       get_summary(alice) # served from Alice's cache, no regeneration
@@ -484,6 +483,30 @@ RSpec.describe 'Api::V1::Accounts::Captain::Assistants', type: :request do
       expect(response).to have_http_status(:success)
       expect(Captain::OverviewSummaryService).to have_received(:new).twice
       expect(Captain::OverviewSummaryService).to have_received(:new).with(hash_including(stats: summary_stats)).twice
+    end
+
+    it 'writes the summary for the period of the metrics, in the viewer timezone' do
+      account.enable_features!('captain_tasks')
+      prompt = nil
+      allow(Captain::OverviewSummaryService).to receive(:new).and_wrap_original do |original, **args|
+        original.call(**args).tap do |service|
+          allow(service).to receive(:make_api_call) do |messages:, **|
+            prompt = messages.first[:content]
+            { message: 'Halo Alice' }
+          end
+        end
+      end
+
+      travel_to Time.utc(2026, 12, 18, 20) do
+        get "/api/v1/accounts/#{account.id}/captain/assistants/#{assistant.id}/summary",
+            params: { range: '30', timezone_offset: 7, stats: summary_stats },
+            headers: alice.create_new_auth_token,
+            as: :json
+      end
+
+      expect(response).to have_http_status(:success)
+      expect(json_response[:message]).to eq('Halo Alice')
+      expect(prompt).to include('These stats cover the last 30 days (November 19, 2026 to December 19, 2026)')
     end
 
     it 'does not cache failures so a transient error is retried' do
