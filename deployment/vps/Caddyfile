@@ -17,3 +17,11 @@
 		header_up X-Forwarded-For {client_ip}
 	}
 }
+
+# IDFM League (github.com/arifnurdiansyah92/idfm) shares this server. Its own Caddy answers as `idfm` on this network
+# and splits the site and the API; here it only gets HTTPS and the visitor's address. Tuntas works without it.
+idfmleague.id {
+	reverse_proxy idfm:80 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}
