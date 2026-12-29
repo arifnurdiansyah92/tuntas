@@ -95,6 +95,17 @@ class Captain::Assistant < ApplicationRecord
     config['feature_citation'].present?
   end
 
+  # Extra instructions for one kind of inbox, keyed by channel type in the config. Set from the console;
+  # only the V1 pipeline (AssistantChatService) reads this and channel_excluded_tools.
+  def channel_instructions(inbox)
+    config.dig('channel_instructions', inbox&.channel_type).to_s
+  end
+
+  # Names of tools that make no sense in one kind of inbox, such as account tools where customers are anonymous.
+  def channel_excluded_tools(inbox)
+    Array(config.dig('channel_excluded_tools', inbox&.channel_type))
+  end
+
   # What the customer reads when Tuntas AI hands the conversation to a human: the message set on the
   # assistant (in the customer's language), else the standard one.
   def handoff_message

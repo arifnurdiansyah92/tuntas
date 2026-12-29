@@ -50,7 +50,7 @@ class Instagram::BaseMessageText < Instagram::WebhooksBaseService
 
   def unsend_message
     message_to_delete = @inbox.messages.find_by(
-      source_id: @messaging[:message][:mid]
+      source_id: Instagram::MessageId.aliases(@messaging[:message][:mid])
     )
     return if message_to_delete.blank?
 

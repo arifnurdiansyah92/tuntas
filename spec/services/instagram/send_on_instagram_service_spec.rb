@@ -135,6 +135,79 @@ describe Instagram::SendOnInstagramService do
         end
       end
 
+      context 'when the reply has a link' do
+        let(:message) do
+          create(:message, message_type: 'outgoing', content: "Cek harganya di sini:\nhttps://playfast.id/katalog", inbox: instagram_inbox,
+                           account: account, conversation: conversation)
+        end
+        let(:refused_buttons) do
+          error = { 'error' => { 'message' => 'Invalid message data', 'code' => 100 } }
+          instance_double(HTTParty::Response, success?: false, body: error.to_json, parsed_response: error)
+        end
+
+        let(:sent_messages) { [] }
+
+        def answer_with(*responses)
+          allow(HTTParty).to receive(:post) do |_url, options|
+            sent_messages << JSON.parse(options[:body])['message']
+            responses.many? ? responses.shift : responses.first
+          end
+        end
+
+        it 'sends the link as a button and keeps the stored message as written' do
+          answer_with(mock_response)
+          send_reply_service.perform
+
+          expect(sent_messages).to eq(
+            [{ 'attachment' => { 'type' => 'template', 'payload' => {
+              'template_type' => 'button', 'text' => 'Cek harganya di sini:',
+              'buttons' => [{ 'type' => 'web_url', 'url' => 'https://playfast.id/katalog', 'title' => 'playfast.id/katalog' }]
+            } } }]
+          )
+          expect(message.reload).to have_attributes(source_id: 'random_message_id', status: 'sent')
+          expect(message.content).to include('https://playfast.id/katalog')
+        end
+
+        it 'sends the link as text when Instagram refuses the button' do
+          answer_with(refused_buttons, mock_response)
+          send_reply_service.perform
+
+          expect(sent_messages.last).to eq('text' => "Cek harganya di sini:\nhttps://playfast.id/katalog")
+          expect(message.reload).to have_attributes(source_id: 'random_message_id', status: 'sent')
+        end
+
+        it 'marks the message failed when the text is refused too' do
+          allow(HTTParty).to receive(:post).and_return(refused_buttons)
+          send_reply_service.perform
+
+          expect(message.reload).to have_attributes(status: 'failed', external_error: '100 - Invalid message data')
+        end
+
+        it 'does not send again when the reply window is closed' do
+          error = { 'error' => { 'message' => 'Outside of allowed window', 'code' => 10 } }
+          allow(HTTParty).to receive(:post)
+            .and_return(instance_double(HTTParty::Response, success?: false, body: error.to_json, parsed_response: error))
+          send_reply_service.perform
+
+          expect(HTTParty).to have_received(:post).once
+          expect(message.reload.status).to eq('failed')
+        end
+      end
+
+      it 'sends text beyond the Instagram limit in parts and remembers every part' do
+        responses = %w[part-1 part-2].map do |id|
+          instance_double(HTTParty::Response, success?: true, body: '{}', parsed_response: { 'message_id' => id })
+        end
+        allow(HTTParty).to receive(:post).and_return(*responses)
+        message = create(:message, message_type: 'outgoing', content: 'halo ' * 300, inbox: instagram_inbox, account: account,
+                                   conversation: conversation)
+        described_class.new(message: message).perform
+
+        expect(HTTParty).to have_received(:post).twice
+        expect(message.reload.source_id).to eq('part-2')
+        expect(Instagram::MessageId.sent?('part-1')).to be true
+      end
+
       context 'when handling errors' do
         it 'handles HTTP errors' do
           message = create(:message, message_type: 'outgoing', inbox: instagram_inbox, account: account, conversation: conversation)

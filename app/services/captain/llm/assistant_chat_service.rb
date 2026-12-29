@@ -57,7 +57,12 @@ class Captain::Llm::AssistantChatService
     chat = Llm::Config.chat(model: model).with_temperature(temperature)
     chat = chat.with_instructions(system_prompt)
     chat = chat.on_end_message { |message| record_generation(chat, message) }
-    @assistant.send(:agent_tools).reduce(chat) { |current_chat, tool| current_chat.with_tool(wrap_tool(tool)) }
+    available_tools.reduce(chat) { |current_chat, tool| current_chat.with_tool(wrap_tool(tool)) }
+  end
+
+  def available_tools
+    excluded_tools = @assistant.channel_excluded_tools(@conversation&.inbox)
+    @assistant.send(:agent_tools).reject { |tool| excluded_tools.include?(tool.name) }
   end
 
   # The assistant's tools are Agents tools that take a tool context (the conversation, the contact and shared
@@ -116,7 +121,15 @@ class Captain::Llm::AssistantChatService
     )
     prompt += Captain::Llm::AssistantKnowledgePrompt.new(assistant: @assistant, query: @knowledge_query).to_s
     prompt += contact_information_section if @assistant.config['feature_contact_attributes']
-    prompt
+    prompt + channel_instructions_section
+  end
+
+  # Placed last so it outranks instructions and FAQs written for other channels.
+  def channel_instructions_section
+    instructions = @assistant.channel_instructions(@conversation&.inbox)
+    return '' if instructions.blank?
+
+    "\n[Channel Instructions]\nThese override everything above wherever they differ.\n#{instructions}\n"
   end
 
   # The customer's last few messages, so a short follow-up ("berapa harganya?") keeps its topic.

@@ -365,6 +365,22 @@ describe Webhooks::InstagramEventsJob do
         instagram_webhook.perform_now(messaging_seen_event[:entry])
       end
 
+      it 'handles a batch that starts with a read event' do
+        read_event = build(:messaging_seen_event).with_indifferent_access[:entry][0]
+        message_event = build(:instagram_message_create_event).with_indifferent_access[:entry][0]
+        read_event[:messaging] += message_event[:messaging]
+        instagram_webhook.perform_now([read_event])
+
+        expect(instagram_inbox.messages.count).to be 1
+      end
+
+      it 'ignores change events that are not messages' do
+        entry = { id: '1', changes: [{ field: 'comments', value: { id: '2', text: 'halo', from: { id: '3' } } }] }
+
+        expect { instagram_webhook.perform_now([entry]) }.not_to raise_error
+        expect(instagram_inbox.messages.count).to be 0
+      end
+
       it 'creates contact when Instagram API call returns `No matching Instagram user` (9010 error code)' do
         stub_request(:get, %r{https://graph\.instagram\.com/v22\.0/.*\?.*})
           .to_return(status: 401, body: { error: { message: 'No matching Instagram user', code: 9010 } }.to_json)

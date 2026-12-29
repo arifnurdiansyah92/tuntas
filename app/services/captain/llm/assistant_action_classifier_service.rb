@@ -20,7 +20,7 @@ class Captain::Llm::AssistantActionClassifierService
   private
 
   def custom_instructions
-    @assistant.config['instructions']
+    [@assistant.config['instructions'], @assistant.channel_instructions(@conversation&.inbox)].compact_blank.join("\n\n")
   end
 
   def classification_prompt(message_history, assistant_response)

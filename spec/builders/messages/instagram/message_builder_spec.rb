@@ -75,6 +75,46 @@ describe Messages::Instagram::MessageBuilder do
       expect(instagram_inbox.messages.count).to be 1
     end
 
+    context 'when an echo carries another id than the one stored' do
+      let(:messaging) { dm_params[:entry][0]['messaging'][0] }
+      let(:conversation) do
+        contact = create_instagram_contact_for_sender(messaging['sender']['id'], instagram_inbox)
+        create(:conversation, account: account, inbox: instagram_inbox, contact: contact)
+      end
+
+      it 'recognises the webhook form of the id Meta returned on sending' do
+        ids = JSON.parse(Rails.root.join('spec/fixtures/instagram/unified_login_message_ids.json').read)
+        create(:message, account: account, inbox: instagram_inbox, conversation: conversation, message_type: 'outgoing', source_id: ids['first_send'])
+
+        messaging[:message][:mid] = ids['first_echo']
+        described_class.new(messaging, instagram_inbox, outgoing_echo: true).perform
+
+        expect(instagram_inbox.messages.count).to be 1
+      end
+
+      it 'recognises an earlier part of a reply that was sent in parts' do
+        create(:message, account: account, inbox: instagram_inbox, conversation: conversation, message_type: 'outgoing', source_id: 'part-2')
+        Instagram::MessageId.remember_sent('part-1')
+
+        messaging[:message][:mid] = 'part-1'
+        described_class.new(messaging, instagram_inbox, outgoing_echo: true).perform
+
+        expect(instagram_inbox.messages.count).to be 1
+      end
+    end
+
+    it 'keeps the message when its attachment cannot be downloaded' do
+      messaging = dm_params[:entry][0]['messaging'][0]
+      create_instagram_contact_for_sender(messaging['sender']['id'], instagram_inbox)
+      messaging[:message][:attachments] = %w[media audio].map { |type| { type: type, payload: { url: 'https://www.example.com/expired' } } }
+      stub_request(:get, 'https://www.example.com/expired').to_return(status: 403)
+      described_class.new(messaging, instagram_inbox).perform
+
+      message = instagram_inbox.messages.last
+      expect(message.attachments.pluck(:file_type)).to match_array(%w[file audio])
+      expect(message.push_event_data[:attachments].size).to eq(2)
+    end
+
     it 'discards duplicate messages from webhook events with the same message_id' do
       messaging = dm_params[:entry][0]['messaging'][0]
       create_instagram_contact_for_sender(messaging['sender']['id'], instagram_inbox)

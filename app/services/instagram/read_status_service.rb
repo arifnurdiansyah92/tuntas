@@ -14,6 +14,6 @@ class Instagram::ReadStatusService
   def message
     return unless params[:read][:mid]
 
-    @message ||= @channel.inbox.messages.find_by(source_id: params[:read][:mid])
+    @message ||= @channel.inbox.messages.find_by(source_id: Instagram::MessageId.aliases(params[:read][:mid]))
   end
 end

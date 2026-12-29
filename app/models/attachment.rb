@@ -113,6 +113,9 @@ class Attachment < ApplicationRecord
   end
 
   def audio_metadata
+    # The recording could not be downloaded from the channel.
+    return { data_url: external_url.to_s, transcribed_text: '' } unless file.attached?
+
     audio_file_data = base_data.merge(file_metadata)
     audio_file_data.merge(
       {

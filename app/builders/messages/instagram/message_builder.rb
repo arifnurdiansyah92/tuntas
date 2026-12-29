@@ -5,6 +5,30 @@ class Messages::Instagram::MessageBuilder < Messages::Instagram::BaseMessageBuil
 
   private
 
+  def message_already_exists?
+    super || (@outgoing_echo && Instagram::MessageId.sent?(message_identifier))
+  end
+
+  def find_message_by_source_id(source_id)
+    return unless source_id
+
+    @message = Message.find_by(source_id: Instagram::MessageId.aliases(source_id))
+  end
+
+  def message_reply_attributes
+    source_id = super
+    return if source_id.blank?
+
+    @inbox.messages.find_by(source_id: Instagram::MessageId.aliases(source_id))&.source_id || source_id
+  end
+
+  # Meta's download links can fail; the customer's message is still worth keeping.
+  def attach_file(attachment, file_url)
+    super
+  rescue Down::Error => e
+    Rails.logger.warn("Failed to download Instagram attachment: #{e.message}")
+  end
+
   def get_story_object_from_source_id(source_id)
     url = "#{Instagram::GraphApi.base_url}/#{source_id}?fields=story,from&access_token=#{@inbox.channel.access_token}"
 

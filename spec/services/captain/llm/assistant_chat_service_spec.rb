@@ -407,4 +407,43 @@ RSpec.describe Captain::Llm::AssistantChatService do
       service.generate_response(message_history: [{ role: 'user', content: 'Hello' }])
     end
   end
+
+  describe 'channel instructions' do
+    before do
+      assistant.update!(config: assistant.config.merge('channel_instructions' => { 'Channel::Instagram' => 'One link per message.' }))
+      allow(mock_chat).to receive(:ask).and_return(mock_response)
+    end
+
+    def prompt_in(conversation)
+      prompt = nil
+      allow(mock_chat).to receive(:with_instructions) do |instructions|
+        prompt = instructions
+        mock_chat
+      end
+      described_class.new(assistant: assistant, conversation: conversation).generate_response(message_history: [{ role: 'user', content: 'Hello' }])
+      prompt
+    end
+
+    it 'closes the prompt with them in an inbox of that channel' do
+      instagram_inbox = create(:inbox, channel: create(:channel_instagram, account: account), account: account)
+      expect(prompt_in(create(:conversation, account: account, inbox: instagram_inbox))).to end_with("One link per message.\n")
+    end
+
+    it 'leaves other channels alone' do
+      expect(prompt_in(conversation)).not_to include('One link per message.')
+    end
+
+    it 'withholds the tools excluded for that channel only' do
+      assistant.update!(config: assistant.config.merge('channel_excluded_tools' => { 'Channel::Instagram' => ['custom_kick'] }))
+      tools = %w[custom_kick custom_search].map { |name| instance_double(Captain::Tools::HttpTool, name: name) }
+      allow(assistant).to receive(:agent_tools).and_return(tools)
+      instagram_inbox = create(:inbox, channel: create(:channel_instagram, account: account), account: account)
+      offered = lambda do |in_conversation|
+        described_class.new(assistant: assistant, conversation: in_conversation).send(:available_tools).map(&:name)
+      end
+
+      expect(offered.call(create(:conversation, account: account, inbox: instagram_inbox))).to eq(['custom_search'])
+      expect(offered.call(conversation)).to eq(%w[custom_kick custom_search])
+    end
+  end
 end

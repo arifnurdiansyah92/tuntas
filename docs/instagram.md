@@ -34,6 +34,29 @@ Super Admin > Settings > Instagram:
 Setelah itu: Settings > Inboxes > Add Inbox > Instagram. Mengganti app atau Configuration ID membuat inbox lama harus
 dihubungkan ulang.
 
+## Link di balasan
+
+Link (`https://…`) di balasan agen maupun Tuntas AI dikirim sebagai **tombol** resmi Instagram, maksimal tiga per pesan.
+Link yang berdiri di baris sendiri atau di akhir pesan hilang dari teks karena sudah menjadi tombol; di Tuntas pesannya
+tetap tampil seperti ditulis. Kalau Meta menolak tombolnya, link dikirim sebagai teks biasa. Tombol tidak tampil di
+Instagram versi web. Teks yang lebih panjang dari batas Instagram dipecah menjadi beberapa pesan; kalau pecahan kedua
+gagal lalu dikirim ulang dari Tuntas, pecahan pertama ikut terkirim lagi.
+
+## Tuntas AI di Instagram
+
+Asisten yang sama bisa dipakai di beberapa inbox. Perilaku khusus per kanal diatur lewat console, di `config` asisten,
+dan hanya dibaca pipeline V1:
+
+```ruby
+assistant.config['channel_instructions'] = { 'Channel::Instagram' => 'Maksimal satu link per pesan. …' }
+assistant.config['channel_excluded_tools'] = { 'Channel::Instagram' => ['custom_info_pelanggan'] }
+assistant.save!
+```
+
+Pelanggan Instagram tidak teridentifikasi, jadi tool yang butuh identitas sebaiknya dikecualikan. Balasan yang diketik di
+aplikasi Instagram, juga balasan otomatis Meta atau alat lain, dianggap balasan manusia: AI berhenti sampai percakapan
+diselesaikan. Matikan balasan otomatis lain di akun itu.
+
 ## Pindah domain
 
 Ganti `FRONTEND_URL`, lalu perbarui Redirect URL, Callback URL webhook, App domains, dan URL halaman legal di Meta.
@@ -46,3 +69,5 @@ Token yang sudah tersimpan tetap berlaku.
 - Webhook dijawab 401: App Secret di Tuntas bukan milik app yang mengirim webhook.
 - Kontak bernama `Unknown (IG: …)`: Meta menolak memberi profil pengirim. Pesannya tetap masuk; alasannya ada di log
   `InstagramUserFetchError`.
+- Balasan gagal dengan kode 10: pelanggan terakhir menulis lebih dari 24 jam lalu.
+- Log `Instagram refused link buttons`: Meta menolak tombol link; alasannya ada di baris itu.
