@@ -49,9 +49,10 @@ dc exec rails bundle exec rails c       # console
 ## DNS
 
 The same Caddy also serves `idfmleague.id` (IDFM League, deployed on its own to `/opt/idfm`), which joins the `tuntas_default` network
-as `idfm`. After changing the `Caddyfile`, run `dc exec caddy caddy reload --config /etc/caddy/Caddyfile`: a deploy copies it but does not reload.
+as `idfm`, and `jangkau.inkode.co.id` (Jangkau, `/opt/jangkau`), as `jangkau`. After changing the `Caddyfile`, run `dc exec caddy caddy reload --config /etc/caddy/Caddyfile`: a deploy copies it but does not reload.
 
 `tuntasai.id` (main) and `tuntas.inkode.co.id` are `A` records to `149.41.200.65`, proxied by Cloudflare (orange cloud).
 Keep the second: the playfast.id widget, its ticket integration and the mobile app still use it. Caddy still holds a
 Let's Encrypt certificate for the origin, so Cloudflare's SSL mode can be Full (strict). The Caddyfile trusts
 Cloudflare's address ranges for the visitor IP (`CF-Connecting-IP`); update them if Cloudflare publishes new ones.
+`jangkau.inkode.co.id` is an `A` record too, but DNS only, because Cloudflare refuses uploads above 100 MB.

@@ -25,3 +25,11 @@ idfmleague.id {
 		header_up X-Forwarded-For {client_ip}
 	}
 }
+
+# Jangkau (github.com/arifnurdiansyah92/jangkau) shares this server the same way, as `jangkau`. Not proxied by
+# Cloudflare, which would refuse videos above 100 MB.
+jangkau.inkode.co.id {
+	reverse_proxy jangkau:80 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}
