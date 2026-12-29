@@ -3,7 +3,7 @@
 # Table name: channel_instagram
 #
 #  id           :bigint           not null, primary key
-#  access_token :string           not null
+#  access_token :text             not null
 #  expires_at   :datetime
 #  created_at   :datetime         not null
 #  updated_at   :datetime         not null

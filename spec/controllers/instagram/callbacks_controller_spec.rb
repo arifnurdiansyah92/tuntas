@@ -70,14 +70,15 @@ RSpec.describe Instagram::CallbacksController do
     end
 
     context 'when the Meta app uses unified login' do
-      let(:access_token) { instance_double(OAuth2::AccessToken, token: 'system_user_token', expires_in: nil) }
+      let(:system_user_token) { "EAA#{'x' * 300}" }
+      let(:access_token) { instance_double(OAuth2::AccessToken, token: system_user_token, expires_in: nil) }
       let(:granted_accounts) { [{ id: '12345', username: 'test_user' }] }
 
       before do
         create(:installation_config, name: 'INSTAGRAM_CONFIGURATION_ID', value: '4628')
         allow(auth_code_object).to receive(:get_token).and_return(access_token)
         stub_request(:get, 'https://graph.facebook.com/v27.0/me/assigned_instagram_accounts')
-          .with(query: { fields: 'id,username', access_token: 'system_user_token' })
+          .with(query: { fields: 'id,username', access_token: system_user_token })
           .to_return(status: 200, body: { data: granted_accounts }.to_json)
         stub_request(:post, %r{\Ahttps://graph\.facebook\.com/v27\.0/\d+/subscribed_apps}).to_return(status: 200, body: '{"success":true}')
       end
@@ -88,9 +89,9 @@ RSpec.describe Instagram::CallbacksController do
         expect { get :show, params: valid_params }.to change(Inbox, :count).by(1)
 
         channel = Channel::Instagram.last
-        expect(channel).to have_attributes(instagram_id: '12345', access_token: 'system_user_token', expires_at: nil)
+        expect(channel).to have_attributes(instagram_id: '12345', access_token: system_user_token, expires_at: nil)
         expect(a_request(:post, 'https://graph.facebook.com/v27.0/12345/subscribed_apps')
-          .with(query: { subscribed_fields: 'messages,message_reactions,messaging_seen', access_token: 'system_user_token' })).to have_been_made
+          .with(query: { subscribed_fields: 'messages,message_reactions,messaging_seen', access_token: system_user_token })).to have_been_made
         expect(response).to redirect_to(app_instagram_inbox_agents_url(account_id: account.id, inbox_id: Inbox.last.id))
       end
 
@@ -102,7 +103,7 @@ RSpec.describe Instagram::CallbacksController do
 
           expect { get :show, params: valid_params }.to change(Inbox, :count).by(1)
 
-          expect(Channel::Instagram.find_by(instagram_id: '111').access_token).to eq('system_user_token')
+          expect(Channel::Instagram.find_by(instagram_id: '111').access_token).to eq(system_user_token)
           expect(response).to redirect_to(app_instagram_inbox_agents_url(account_id: account.id, inbox_id: Inbox.find_by(name: 'second').id))
         end
       end
