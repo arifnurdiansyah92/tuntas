@@ -610,6 +610,12 @@ Rails.application.routes.draw do
   end
 
   # ----------------------------------------------------------------------
+  # Public legal pages
+  get 'privacy-policy', to: 'legal#privacy_policy'
+  get 'terms-of-service', to: 'legal#terms_of_service'
+  get 'data-deletion', to: 'legal#data_deletion'
+
+  # ----------------------------------------------------------------------
   # Routes for channel integrations
   mount Facebook::Messenger::Server, at: 'bot'
   get 'webhooks/twitter', to: 'api/v1/webhooks#twitter_crc'

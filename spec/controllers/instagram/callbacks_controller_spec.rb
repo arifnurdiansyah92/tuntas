@@ -23,7 +23,7 @@ RSpec.describe Instagram::CallbacksController do
     allow(exception_tracker).to receive(:capture_exception)
 
     # Stub the exact request format that's being made
-    stub_request(:post, 'https://graph.instagram.com/v22.0/12345/subscribed_apps?access_token=long_lived_test_token&subscribed_fields%5B%5D=messages&subscribed_fields%5B%5D=message_reactions&subscribed_fields%5B%5D=messaging_seen')
+    stub_request(:post, 'https://graph.instagram.com/v22.0/12345/subscribed_apps?access_token=long_lived_test_token&subscribed_fields=messages,message_reactions,messaging_seen')
       .with(
         headers: {
           'Accept' => '*/*',
@@ -66,6 +66,67 @@ RSpec.describe Instagram::CallbacksController do
         expect(existing_channel.access_token).to eq('long_lived_test_token')
         expect(existing_channel.instagram_id).to eq('12345')
         expect(existing_channel.reauthorization_required?).to be false
+      end
+    end
+
+    context 'when the Meta app uses unified login' do
+      let(:access_token) { instance_double(OAuth2::AccessToken, token: 'system_user_token', expires_in: nil) }
+      let(:granted_accounts) { [{ id: '12345', username: 'test_user' }] }
+
+      before do
+        create(:installation_config, name: 'INSTAGRAM_CONFIGURATION_ID', value: '4628')
+        allow(auth_code_object).to receive(:get_token).and_return(access_token)
+        stub_request(:get, 'https://graph.facebook.com/v27.0/me/assigned_instagram_accounts')
+          .with(query: { fields: 'id,username', access_token: 'system_user_token' })
+          .to_return(status: 200, body: { data: granted_accounts }.to_json)
+        stub_request(:post, %r{\Ahttps://graph\.facebook\.com/v27\.0/\d+/subscribed_apps}).to_return(status: 200, body: '{"success":true}')
+      end
+
+      after { GlobalConfig.clear_cache }
+
+      it 'creates an inbox with the system-user token and subscribes it on graph.facebook.com' do
+        expect { get :show, params: valid_params }.to change(Inbox, :count).by(1)
+
+        channel = Channel::Instagram.last
+        expect(channel).to have_attributes(instagram_id: '12345', access_token: 'system_user_token', expires_at: nil)
+        expect(a_request(:post, 'https://graph.facebook.com/v27.0/12345/subscribed_apps')
+          .with(query: { subscribed_fields: 'messages,message_reactions,messaging_seen', access_token: 'system_user_token' })).to have_been_made
+        expect(response).to redirect_to(app_instagram_inbox_agents_url(account_id: account.id, inbox_id: Inbox.last.id))
+      end
+
+      context 'when an account granted earlier is listed too' do
+        let(:granted_accounts) { [{ id: '111', username: 'first' }, { id: '222', username: 'second' }] }
+
+        it 'renews the connected account and lands on the new one' do
+          create(:channel_instagram, account: account, instagram_id: '111', access_token: 'old_token')
+
+          expect { get :show, params: valid_params }.to change(Inbox, :count).by(1)
+
+          expect(Channel::Instagram.find_by(instagram_id: '111').access_token).to eq('system_user_token')
+          expect(response).to redirect_to(app_instagram_inbox_agents_url(account_id: account.id, inbox_id: Inbox.find_by(name: 'second').id))
+        end
+      end
+
+      context 'when Meta grants no account' do
+        let(:granted_accounts) { [] }
+
+        it 'explains what to select' do
+          expect { get :show, params: valid_params }.not_to change(Inbox, :count)
+
+          expect(response.location).to include({ error_message: I18n.t('errors.instagram.no_account_granted') }.to_query)
+        end
+      end
+
+      it 'shows the message of a Graph API error' do
+        body = { error: { message: 'Error validating client secret.', type: 'OAuthException', code: 1 } }.to_json
+        allow(auth_code_object).to receive(:get_token).and_raise(OAuth2::Error.new(OpenStruct.new(body: body, status: 400)))
+
+        get :show, params: valid_params
+
+        expect(response).to redirect_to(
+          app_new_instagram_inbox_url(account_id: account.id, error_type: 'OAuthException', code: 400,
+                                      error_message: 'Error validating client secret.')
+        )
       end
     end
 

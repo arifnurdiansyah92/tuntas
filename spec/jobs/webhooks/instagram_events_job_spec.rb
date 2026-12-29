@@ -382,6 +382,20 @@ describe Webhooks::InstagramEventsJob do
         expect(instagram_inbox.messages.count).to eq 1
         expect(instagram_inbox.messages.last.content_attributes['is_unsupported']).to be_nil
       end
+
+      it 'keeps the message of a customer whose profile Meta refuses to share' do
+        create(:installation_config, name: 'INSTAGRAM_CONFIGURATION_ID', value: '4628')
+        stub_request(:get, %r{https://graph\.facebook\.com/v27\.0/.*\?.*})
+          .to_return(status: 403, body: { error: { message: 'Application does not have permission for this action', code: 10 } }.to_json)
+
+        dm_event = build(:instagram_message_create_event).with_indifferent_access
+        instagram_webhook.perform_now(dm_event[:entry])
+
+        expect(instagram_inbox.contacts.last.name).to start_with('Unknown (IG:')
+        expect(instagram_inbox.messages.count).to eq 1
+      ensure
+        GlobalConfig.clear_cache
+      end
     end
   end
 end

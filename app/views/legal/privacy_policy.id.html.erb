@@ -1,0 +1,67 @@
+<p><%= @brand %> adalah layanan kotak masuk pelanggan yang dioperasikan oleh <strong><%= @entity %></strong> ("kami"). Bisnis memakai <%= @brand %> untuk menerima dan membalas pesan pelanggannya dari Instagram, WhatsApp, obrolan situs web, dan saluran lain. Kebijakan ini menjelaskan data apa yang diproses, untuk apa, dan bagaimana cara menghapusnya.</p>
+
+<h2>Peran kami</h2>
+<ul>
+  <li><strong>Untuk pesan pelanggan:</strong> bisnis yang Anda hubungi adalah pengendali data. Kami memprosesnya atas nama dan sesuai pengaturan bisnis tersebut.</li>
+  <li><strong>Untuk akun pengguna <%= @brand %></strong> (admin dan agen milik bisnis): kami adalah pengendali data.</li>
+</ul>
+
+<h2>Data yang diproses</h2>
+<ul>
+  <li><strong>Akun pengguna:</strong> nama, email, kata sandi dalam bentuk hash, foto profil, pengaturan, dan catatan aktivitas.</li>
+  <li><strong>Kontak pelanggan:</strong> nama, nama pengguna, nomor telepon, email, foto profil, ID pada saluran terkait, serta catatan yang ditambahkan bisnis.</li>
+  <li><strong>Percakapan:</strong> isi pesan, gambar dan lampiran, reaksi, waktu kirim, dan status baca.</li>
+  <li><strong>Data teknis:</strong> alamat IP, jenis peramban dan perangkat, halaman tempat obrolan dimulai, serta cookie untuk sesi login dan kelanjutan obrolan.</li>
+</ul>
+
+<h2>Data dari Instagram dan layanan Meta lain</h2>
+<p>Jika sebuah bisnis menghubungkan akun Instagram-nya, kami menerima lewat API resmi Meta:</p>
+<ul>
+  <li>ID dan nama pengguna akun Instagram bisnis, serta token akses untuk menghubungkannya;</li>
+  <li>pesan langsung yang dikirim kepada atau oleh akun itu, termasuk lampiran, balasan story, reaksi, dan status baca;</li>
+  <li>profil pengirim pesan yang disediakan Meta, seperti nama, nama pengguna, foto profil, jumlah pengikut, dan status saling mengikuti.</li>
+</ul>
+<p>Data ini hanya dipakai untuk menampilkan percakapan kepada bisnis tersebut dan mengirimkan balasannya. Kami tidak menjual data ini, tidak memakainya untuk iklan, dan tidak menggabungkannya antar bisnis.</p>
+
+<h2>Tujuan pemrosesan</h2>
+<ul>
+  <li>menerima, menampilkan, dan mengirim pesan;</li>
+  <li>membantu bisnis mengatur, menugaskan, dan melaporkan layanan pelanggannya;</li>
+  <li>menyiapkan jawaban otomatis jika bisnis mengaktifkan asisten AI;</li>
+  <li>mengirim notifikasi kepada agen;</li>
+  <li>menjaga keamanan, mencegah penyalahgunaan, dan memperbaiki gangguan;</li>
+  <li>memenuhi kewajiban hukum.</li>
+</ul>
+
+<h2>Asisten AI</h2>
+<p>Jika bisnis mengaktifkan asisten AI, isi percakapan yang diperlukan dikirim ke penyedia model AI untuk membuat jawaban, ringkasan, atau saran FAQ bagi bisnis itu sendiri. Kami tidak memakai isi percakapan untuk melatih model AI. Jawaban AI bisa keliru, dan percakapan dapat dialihkan ke petugas manusia.</p>
+
+<h2>Pihak yang menerima data</h2>
+<ul>
+  <li><strong>Bisnis yang Anda hubungi</strong> beserta agen yang diberinya akses.</li>
+  <li><strong>Platform saluran</strong> yang dipakai, misalnya Meta untuk Instagram dan WhatsApp.</li>
+  <li><strong>Penyedia infrastruktur:</strong> server kami berada di Jakarta, Indonesia, dan lalu lintas situs melewati jaringan Cloudflare.</li>
+  <li><strong>Penyedia model AI</strong>, hanya jika bisnis mengaktifkan asisten AI.</li>
+  <li><strong>Layanan notifikasi</strong> untuk aplikasi seluler dan peramban agen, termasuk layanan milik Google dan Apple.</li>
+  <li><strong>Layanan lain yang dihubungkan bisnis</strong> atas keputusannya sendiri.</li>
+  <li><strong>Pihak berwenang</strong>, jika diwajibkan oleh hukum.</li>
+</ul>
+<p>Sebagian penyedia tersebut dapat memproses data di luar Indonesia. Kami tidak menjual data pribadi.</p>
+
+<h2>Penyimpanan</h2>
+<p>Percakapan dan kontak disimpan selama akun bisnis aktif, atau sampai dihapus oleh bisnis atau atas permintaan Anda. Permintaan penghapusan yang sah kami selesaikan paling lambat 30 hari, kecuali untuk data yang wajib disimpan menurut hukum.</p>
+
+<h2>Keamanan</h2>
+<p>Koneksi ke layanan memakai HTTPS, dan akses ke percakapan dibatasi pada pengguna yang diberi izin oleh bisnis. Tidak ada sistem yang sepenuhnya bebas risiko. Jika terjadi kegagalan pelindungan data pribadi, kami memberi tahu pihak yang terdampak sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+
+<h2>Hak Anda</h2>
+<p>Anda dapat meminta akses, perbaikan, salinan, penghapusan, atau pembatasan pemrosesan data Anda, serta menarik persetujuan. Untuk percakapan dengan sebuah bisnis, Anda dapat menghubungi bisnis itu langsung atau menghubungi kami, dan kami akan meneruskannya. Langkah penghapusan ada di halaman <%= link_to 'Penghapusan Data', action: :data_deletion %>.</p>
+
+<h2>Anak-anak</h2>
+<p>Akun pengguna <%= @brand %> hanya untuk orang dewasa yang bekerja bagi sebuah bisnis. Jika Anda mengetahui data anak diproses tanpa izin orang tua atau wali, hubungi kami agar dapat ditindaklanjuti.</p>
+
+<h2>Perubahan</h2>
+<p>Jika kebijakan ini berubah, versi terbaru dan tanggalnya dimuat di halaman ini.</p>
+
+<h2>Kontak</h2>
+<p><%= @entity %><br><%= mail_to @contact_email %></p>

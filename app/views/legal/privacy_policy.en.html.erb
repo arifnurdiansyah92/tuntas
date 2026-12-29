@@ -1,0 +1,67 @@
+<p><%= @brand %> is a customer inbox service operated by <strong><%= @entity %></strong> ("we"). Businesses use <%= @brand %> to receive and answer their customers' messages from Instagram, WhatsApp, website chat and other channels. This policy explains what data is processed, why, and how to have it deleted.</p>
+
+<h2>Our role</h2>
+<ul>
+  <li><strong>For customer messages:</strong> the business you contact is the data controller. We process the data on its behalf and according to its settings.</li>
+  <li><strong>For <%= @brand %> user accounts</strong> (a business's admins and agents): we are the data controller.</li>
+</ul>
+
+<h2>Data we process</h2>
+<ul>
+  <li><strong>User accounts:</strong> name, email, hashed password, profile picture, settings and activity records.</li>
+  <li><strong>Customer contacts:</strong> name, username, phone number, email, profile picture, the ID on the channel used, and notes added by the business.</li>
+  <li><strong>Conversations:</strong> message content, images and attachments, reactions, timestamps and read status.</li>
+  <li><strong>Technical data:</strong> IP address, browser and device type, the page where a chat started, and cookies for login sessions and chat continuity.</li>
+</ul>
+
+<h2>Data from Instagram and other Meta services</h2>
+<p>When a business connects its Instagram account, we receive through Meta's official API:</p>
+<ul>
+  <li>the ID and username of the business's Instagram account, and an access token to connect it;</li>
+  <li>direct messages sent to or by that account, including attachments, story replies, reactions and read status;</li>
+  <li>the message sender's profile as provided by Meta, such as name, username, profile picture, follower count and whether the two accounts follow each other.</li>
+</ul>
+<p>This data is used only to show the conversation to that business and to deliver its replies. We do not sell it, use it for advertising, or combine it across businesses.</p>
+
+<h2>Why we process data</h2>
+<ul>
+  <li>to receive, display and send messages;</li>
+  <li>to help businesses organise, assign and report on their customer service;</li>
+  <li>to prepare automatic answers when a business turns on the AI assistant;</li>
+  <li>to notify agents;</li>
+  <li>to keep the service secure, prevent abuse and fix faults;</li>
+  <li>to meet legal obligations.</li>
+</ul>
+
+<h2>AI assistant</h2>
+<p>When a business turns on the AI assistant, the conversation content it needs is sent to an AI model provider to produce answers, summaries or FAQ suggestions for that same business. We do not use conversation content to train AI models. AI answers can be wrong, and a conversation can be handed over to a person.</p>
+
+<h2>Who receives data</h2>
+<ul>
+  <li><strong>The business you contact</strong> and the agents it gives access to.</li>
+  <li><strong>The channel's platform</strong>, for example Meta for Instagram and WhatsApp.</li>
+  <li><strong>Infrastructure providers:</strong> our server is located in Jakarta, Indonesia, and web traffic passes through Cloudflare's network.</li>
+  <li><strong>An AI model provider</strong>, only when the business turns on the AI assistant.</li>
+  <li><strong>Notification services</strong> for agents' mobile apps and browsers, including those run by Google and Apple.</li>
+  <li><strong>Other services the business connects</strong> by its own choice.</li>
+  <li><strong>Authorities</strong>, when the law requires it.</li>
+</ul>
+<p>Some of these providers may process data outside Indonesia. We do not sell personal data.</p>
+
+<h2>Retention</h2>
+<p>Conversations and contacts are kept while the business's account is active, or until the business deletes them or you ask for deletion. We complete valid deletion requests within 30 days, except for data the law requires us to keep.</p>
+
+<h2>Security</h2>
+<p>Connections to the service use HTTPS, and access to conversations is limited to users authorised by the business. No system is entirely free of risk. If a personal data breach occurs, we notify those affected as required by Indonesia's Law No. 27 of 2022 on Personal Data Protection.</p>
+
+<h2>Your rights</h2>
+<p>You can ask for access to, correction of, a copy of, deletion of, or restricted processing of your data, and withdraw consent. For conversations with a business, you can contact that business directly or contact us and we will pass the request on. The steps for deletion are on the <%= link_to 'Data Deletion', action: :data_deletion, locale: 'en' %> page.</p>
+
+<h2>Children</h2>
+<p><%= @brand %> user accounts are only for adults working for a business. If you know that a child's data is being processed without the consent of a parent or guardian, contact us so we can act on it.</p>
+
+<h2>Changes</h2>
+<p>When this policy changes, the latest version and its date appear on this page.</p>
+
+<h2>Contact</h2>
+<p><%= @entity %><br><%= mail_to @contact_email %></p>

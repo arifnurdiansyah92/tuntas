@@ -1,0 +1,21 @@
+<p>This page explains how to have your data deleted from <%= @brand %>, including data that came from Instagram and other Meta services.</p>
+
+<h2>If you messaged a business</h2>
+<ol>
+  <li>Email <%= mail_to @contact_email, nil, subject: 'Data deletion request' %> with the subject "Data deletion request".</li>
+  <li>Tell us which business you contacted, the channel you used (for example Instagram), and the username, phone number or email you used there.</li>
+  <li>We check that the request really comes from you, then delete the contact, its conversations and attachments together with that business.</li>
+</ol>
+<p>You can also ask the business directly. Its admins can delete a contact and its conversations from <%= @brand %>.</p>
+
+<h2>If you connected a business Instagram account</h2>
+<ol>
+  <li>In <%= @brand %>, open Settings &gt; Inboxes and delete the Instagram inbox. Its access token, conversations and messages are deleted with it.</li>
+  <li>To withdraw the permission on Meta's side, open the settings of your Instagram account or business portfolio, find the <%= @brand %> app and remove it.</li>
+</ol>
+
+<h2>If you want to delete your <%= @brand %> account</h2>
+<p>Email <%= mail_to @contact_email %> from the registered address. A request to delete a whole business account must come from its admin.</p>
+
+<h2>How long it takes</h2>
+<p>We complete valid requests within 30 days and confirm by email. Data the law requires us to keep is excluded, and we will tell you if that applies. Messages stored in your own Instagram or WhatsApp are not affected.</p>

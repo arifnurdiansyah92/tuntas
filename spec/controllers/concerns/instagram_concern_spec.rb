@@ -10,6 +10,7 @@ RSpec.describe InstagramConcern do
   let(:access_token) { 'access_token' }
 
   before do
+    allow(GlobalConfigService).to receive(:load).with('INSTAGRAM_CONFIGURATION_ID', nil).and_return(nil)
     allow(GlobalConfigService).to receive(:load).with('INSTAGRAM_APP_ID', nil).and_return(client_id)
     allow(GlobalConfigService).to receive(:load).with('INSTAGRAM_APP_SECRET', nil).and_return(client_secret)
     allow(Rails.logger).to receive(:error)
@@ -27,6 +28,21 @@ RSpec.describe InstagramConcern do
       expect(client.options[:token_url]).to eq('https://api.instagram.com/oauth/access_token')
       expect(client.options[:auth_scheme]).to eq(:request_body)
       expect(client.options[:token_method]).to eq(:post)
+    end
+
+    it 'uses the Facebook dialog and Graph API when a configuration ID is set', :aggregate_failures do
+      allow(GlobalConfigService).to receive(:load).with('INSTAGRAM_CONFIGURATION_ID', nil).and_return('4628')
+      stub_request(:get, 'https://graph.facebook.com/v27.0/oauth/access_token')
+        .with(query: hash_including('client_id' => client_id, 'client_secret' => client_secret, 'code' => 'abc', 'redirect_uri' => 'https://x.test/cb'))
+        .to_return(status: 200, body: { access_token: 'system_user_token', token_type: 'bearer' }.to_json,
+                   headers: { 'Content-Type' => 'application/json' })
+
+      client = dummy_instance.instagram_client
+
+      expect(client.options[:authorize_url]).to eq('https://www.facebook.com/v27.0/dialog/oauth')
+      token = client.auth_code.get_token('abc', redirect_uri: 'https://x.test/cb')
+      expect(token.token).to eq('system_user_token')
+      expect(token.expires_in).to be_nil
     end
   end
 

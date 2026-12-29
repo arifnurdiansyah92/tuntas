@@ -73,6 +73,11 @@ en:
     sessions:
       cannot_revoke_current: You cannot revoke the current session.
 
+  legal:
+    privacy_policy: Privacy Policy
+    terms_of_service: Terms of Service
+    data_deletion: Data Deletion
+    last_updated: 'Last updated: 29 December 2026'
   errors:
     account:
       not_authorized: You are not authorized to access this account
@@ -81,6 +86,8 @@ en:
         invalid: is not a valid timezone
       support_email:
         invalid: is not a valid email address
+    instagram:
+      no_account_granted: Meta did not grant any Instagram account. Connect again and select your Instagram professional account when Meta asks which accounts to share.
     validations:
       presence: must not be blank
     webhook:

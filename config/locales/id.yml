@@ -57,6 +57,11 @@ id:
   profile_settings:
     sessions:
       cannot_revoke_current: You cannot revoke the current session.
+  legal:
+    privacy_policy: Kebijakan Privasi
+    terms_of_service: Syarat Layanan
+    data_deletion: Penghapusan Data
+    last_updated: 'Terakhir diperbarui: 29 Desember 2026'
   errors:
     account:
       not_authorized: You are not authorized to access this account
@@ -65,6 +70,8 @@ id:
         invalid: is not a valid timezone
       support_email:
         invalid: is not a valid email address
+    instagram:
+      no_account_granted: Meta tidak memberikan akses ke akun Instagram mana pun. Hubungkan lagi, lalu pilih akun Instagram profesional Anda saat Meta menanyakan akun yang dibagikan.
     validations:
       presence: tidak boleh kosong
     webhook:

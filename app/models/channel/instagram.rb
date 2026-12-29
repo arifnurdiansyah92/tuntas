@@ -4,7 +4,7 @@
 #
 #  id           :bigint           not null, primary key
 #  access_token :string           not null
-#  expires_at   :datetime         not null
+#  expires_at   :datetime
 #  created_at   :datetime         not null
 #  updated_at   :datetime         not null
 #  account_id   :integer          not null
@@ -44,13 +44,15 @@ class Channel::Instagram < ApplicationRecord
 
   def subscribe
     # ref https://developers.facebook.com/docs/instagram-platform/webhooks#enable-subscriptions
-    HTTParty.post(
-      "https://graph.instagram.com/v22.0/#{instagram_id}/subscribed_apps",
+    response = HTTParty.post(
+      "#{Instagram::GraphApi.base_url}/#{instagram_id}/subscribed_apps",
       query: {
-        subscribed_fields: %w[messages message_reactions messaging_seen],
+        subscribed_fields: 'messages,message_reactions,messaging_seen',
         access_token: access_token
       }
     )
+    # Without the subscription no message ever arrives, so leave a trace.
+    Rails.logger.error("Instagram webhook subscription failed for #{instagram_id}: #{response.body}") unless response.success?
   rescue StandardError => e
     Rails.logger.debug { "Rescued: #{e.inspect}" }
     true
@@ -58,7 +60,7 @@ class Channel::Instagram < ApplicationRecord
 
   def unsubscribe
     HTTParty.delete(
-      "https://graph.instagram.com/v22.0/#{instagram_id}/subscribed_apps",
+      "#{Instagram::GraphApi.base_url}/#{instagram_id}/subscribed_apps",
       query: {
         access_token: access_token
       }
@@ -70,6 +72,9 @@ class Channel::Instagram < ApplicationRecord
   end
 
   def access_token
+    # System-user tokens are not refreshed; once one stops working the API answers 190 and the inbox asks to reconnect.
+    return self[:access_token] if Instagram::GraphApi.unified_login?
+
     Instagram::RefreshOauthTokenService.new(channel: self).access_token
   end
 end

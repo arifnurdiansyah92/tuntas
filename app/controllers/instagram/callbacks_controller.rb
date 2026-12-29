@@ -27,8 +27,9 @@ class Instagram::CallbacksController < ApplicationController
       grant_type: 'authorization_code'
     )
 
-    @long_lived_token_response = exchange_for_long_lived_token(@response.token)
-    inbox, already_exists = find_or_create_inbox
+    results = connected_accounts.map { |user_details| find_or_create_inbox(user_details) }
+    # Unified login lists every account granted so far; land on the one that was just added.
+    inbox, already_exists = results.find { |_inbox, existed| !existed } || results.first
 
     return redirect_to app_onboarding_inbox_setup_url(account_id: account_id) if return_to == 'onboarding'
 
@@ -36,6 +37,20 @@ class Instagram::CallbacksController < ApplicationController
       redirect_to app_instagram_inbox_settings_url(account_id: account_id, inbox_id: inbox.id)
     else
       redirect_to app_instagram_inbox_agents_url(account_id: account_id, inbox_id: inbox.id)
+    end
+  end
+
+  # Loads the token to store and the Instagram accounts it is for.
+  def connected_accounts
+    if Instagram::GraphApi.unified_login?
+      @token_details = { 'access_token' => @response.token, 'expires_in' => @response.expires_in }
+      accounts = fetch_assigned_instagram_accounts(@response.token)
+      raise I18n.t('errors.instagram.no_account_granted', locale: account.locale) if accounts.empty?
+
+      accounts
+    else
+      @token_details = exchange_for_long_lived_token(@response.token)
+      [fetch_instagram_user_details(@token_details['access_token'])]
     end
   end
 
@@ -62,8 +77,12 @@ class Instagram::CallbacksController < ApplicationController
     if error.is_a?(OAuth2::Error)
       begin
         # Instagram returns JSON error response which we parse to extract error details
-        JSON.parse(error.message)
-      rescue JSON::ParseError
+        details = JSON.parse(error.body)
+        # graph.facebook.com (unified login) nests them under `error`
+        return details if details['error'].blank?
+
+        { 'error_type' => details['error']['type'], 'code' => 400, 'error_message' => details['error']['message'] }
+      rescue JSON::ParserError
         # Fall back to a generic OAuth error if JSON parsing fails
         { 'error_type' => 'OAuthException', 'code' => 400, 'error_message' => error.message }
       end
@@ -99,8 +118,7 @@ class Instagram::CallbacksController < ApplicationController
     )
   end
 
-  def find_or_create_inbox
-    user_details = fetch_instagram_user_details(@long_lived_token_response['access_token'])
+  def find_or_create_inbox(user_details)
     channel_instagram = find_channel_by_instagram_id(user_details['user_id'].to_s)
     channel_exists = channel_instagram.present?
 
@@ -122,11 +140,9 @@ class Instagram::CallbacksController < ApplicationController
   end
 
   def update_channel(channel_instagram, user_details)
-    expires_at = Time.current + @long_lived_token_response['expires_in'].seconds
-
     channel_instagram.update!(
-      access_token: @long_lived_token_response['access_token'],
-      expires_at: expires_at
+      access_token: @token_details['access_token'],
+      expires_at: token_expires_at
     )
 
     # Update inbox name if username changed
@@ -136,13 +152,11 @@ class Instagram::CallbacksController < ApplicationController
 
   def create_channel_with_inbox(user_details)
     ActiveRecord::Base.transaction do
-      expires_at = Time.current + @long_lived_token_response['expires_in'].seconds
-
       channel_instagram = Channel::Instagram.create!(
-        access_token: @long_lived_token_response['access_token'],
+        access_token: @token_details['access_token'],
         instagram_id: user_details['user_id'].to_s,
         account: account,
-        expires_at: expires_at
+        expires_at: token_expires_at
       )
 
       account.inboxes.create!(
@@ -153,6 +167,12 @@ class Instagram::CallbacksController < ApplicationController
 
       channel_instagram
     end
+  end
+
+  # A system-user token can be set to never expire; it then comes without a lifetime.
+  def token_expires_at
+    lifetime = @token_details['expires_in'].to_i
+    Time.current + lifetime.seconds if lifetime.positive?
   end
 
   def account_id

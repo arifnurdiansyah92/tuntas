@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= t("legal.#{action_name}") %> | <%= @brand %></title>
+    <%= vite_client_tag %>
+    <%= vite_javascript_tag 'legal' %>
+  </head>
+  <body class="font-sans antialiased bg-n-background text-n-slate-12">
+    <div class="max-w-3xl px-5 py-8 mx-auto sm:py-12">
+      <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-n-weak">
+        <img src="<%= @logo %>" alt="<%= @brand %>" class="h-7">
+        <nav class="flex gap-4 text-sm">
+          <%= link_to 'Bahasa Indonesia', url_for(locale: nil), class: (I18n.locale == :id ? 'font-semibold' : 'underline') %>
+          <%= link_to 'English', url_for(locale: 'en'), class: (I18n.locale == :en ? 'font-semibold' : 'underline') %>
+        </nav>
+      </header>
+      <main class="py-8 prose max-w-none prose-headings:text-n-slate-12 prose-headings:font-semibold text-n-slate-12 prose-a:text-n-slate-12 prose-strong:text-n-slate-12">
+        <h1><%= t("legal.#{action_name}") %></h1>
+        <p class="text-sm text-n-slate-11"><%= t('legal.last_updated') %></p>
+        <%= yield %>
+      </main>
+      <footer class="flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm border-t border-n-weak">
+        <% %w[privacy_policy terms_of_service data_deletion].each do |page| %>
+          <%= link_to t("legal.#{page}"), { action: page, locale: params[:locale].presence }, class: 'underline' %>
+        <% end %>
+      </footer>
+    </div>
+  </body>
+</html>

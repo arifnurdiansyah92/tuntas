@@ -2,6 +2,8 @@ module InstagramConcern
   extend ActiveSupport::Concern
 
   def instagram_client
+    return unified_login_client if Instagram::GraphApi.unified_login?
+
     ::OAuth2::Client.new(
       client_id,
       client_secret,
@@ -16,6 +18,21 @@ module InstagramConcern
   end
 
   private
+
+  # The app ID and secret are the Meta app's own (App settings > Basic), not the Instagram app's.
+  def unified_login_client
+    ::OAuth2::Client.new(
+      client_id,
+      client_secret,
+      {
+        site: 'https://graph.facebook.com',
+        authorize_url: "https://www.facebook.com/#{Instagram::GraphApi::UNIFIED_LOGIN_VERSION}/dialog/oauth",
+        token_url: "#{Instagram::GraphApi.base_url}/oauth/access_token",
+        auth_scheme: :request_body,
+        token_method: :get
+      }
+    )
+  end
 
   def client_id
     GlobalConfigService.load('INSTAGRAM_APP_ID', nil)
@@ -45,6 +62,15 @@ module InstagramConcern
     }
 
     make_api_request(endpoint, params, 'Failed to fetch Instagram user details')
+  end
+
+  # Unified login: the token belongs to a system user, and the person picks the Instagram accounts it may use.
+  def fetch_assigned_instagram_accounts(access_token)
+    endpoint = "#{Instagram::GraphApi.base_url}/me/assigned_instagram_accounts"
+    params = { fields: 'id,username', access_token: access_token }
+
+    accounts = make_api_request(endpoint, params, 'Failed to fetch Instagram accounts')['data']
+    accounts.map { |instagram_account| { 'user_id' => instagram_account['id'], 'username' => instagram_account['username'] } }
   end
 
   def make_api_request(endpoint, params, error_prefix)

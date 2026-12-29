@@ -1,0 +1,43 @@
+<p>These terms apply to the use of <%= @brand %>, a service operated by <strong><%= @entity %></strong> ("we"). By using <%= @brand %> you accept them for yourself and for the business you represent.</p>
+
+<h2>The service</h2>
+<p><%= @brand %> brings customer messages from several channels into one inbox, with a help center, automation, reports and an AI assistant. The features available depend on the account's settings and the channels connected.</p>
+
+<h2>Accounts</h2>
+<ul>
+  <li>Provide accurate details and keep your password confidential.</li>
+  <li>A business's admins are responsible for the users they give access to.</li>
+  <li>Tell us promptly about any unauthorised access.</li>
+</ul>
+
+<h2>Responsibilities of the business</h2>
+<ul>
+  <li>Have a lawful basis for processing customer data and inform customers about it.</li>
+  <li>Connect only accounts and numbers it is entitled to use.</li>
+  <li>Follow the rules of each channel, including Meta's terms for Instagram and WhatsApp.</li>
+  <li>Review the FAQs, documents and instructions the AI assistant uses.</li>
+</ul>
+
+<h2>Prohibited use</h2>
+<p><%= @brand %> may not be used for spam, fraud, impersonation, unlawful content, collecting data without permission, or attempts to disrupt or break the security of the service.</p>
+
+<h2>Third-party services</h2>
+<p>Channels such as Instagram and WhatsApp are run by others under their own terms. They may change or end access at any time, which can affect <%= @brand %> features.</p>
+
+<h2>AI assistant</h2>
+<p>AI answers are generated automatically and can be wrong. The business remains responsible for the answers given to its customers and should review them regularly.</p>
+
+<h2>Data</h2>
+<p>Customer data remains that of the business and its customers. We process it as described in the <%= link_to 'Privacy Policy', action: :privacy_policy, locale: 'en' %>.</p>
+
+<h2>Availability and termination</h2>
+<p>We work to keep the service running but do not guarantee that it is free of interruptions. We may restrict accounts that break these terms or endanger other users. A business can stop at any time and request deletion of its data through the <%= link_to 'Data Deletion', action: :data_deletion, locale: 'en' %> page.</p>
+
+<h2>Limit of liability</h2>
+<p>To the extent the law allows, we are not liable for indirect losses, such as lost profit, arising from use or interruption of the service. This does not reduce rights that cannot be waived by law.</p>
+
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of the Republic of Indonesia. Disputes are first addressed through good-faith discussion.</p>
+
+<h2>Changes and contact</h2>
+<p>The latest version of these terms and its date are always on this page. Send questions to <%= mail_to @contact_email %>.</p>

@@ -43,13 +43,22 @@
   display_title: 'Brand Name'
   description: 'The name that would be used in emails and the widget'
 - name: TERMS_URL
-  value: 'https://tuntas.id/terms-of-service'
+  value: '/terms-of-service'
   display_title: 'Terms URL'
   description: 'The terms of service URL displayed in Signup Page'
 - name: PRIVACY_URL
-  value: 'https://tuntas.id/privacy-policy'
+  value: '/privacy-policy'
   display_title: 'Privacy URL'
   description: 'The privacy policy URL displayed in the app'
+- name: LEGAL_ENTITY_NAME
+  value: 'Inkode'
+  display_title: 'Legal Entity Name'
+  description: 'The operator named on the privacy policy, terms and data deletion pages'
+  locked: false
+- name: LEGAL_CONTACT_EMAIL
+  display_title: 'Legal Contact Email'
+  description: 'The address on the legal pages for privacy questions and deletion requests. It must receive email.'
+  locked: false
 - name: DISPLAY_MANIFEST
   value: false
   display_title: 'Tuntas Metadata'
@@ -446,12 +455,17 @@
 # ------- Instagram Channel Related Config ------- #
 - name: INSTAGRAM_APP_ID
   display_title: 'Instagram App ID'
+  description: 'With unified login: the Meta app ID from App settings > Basic. With Instagram login: the Instagram app ID.'
   locked: false
 - name: INSTAGRAM_APP_SECRET
   display_title: 'Instagram App Secret'
-  description: 'The App Secret used for Instagram authentication'
+  description: 'The secret that belongs to the app ID above'
   locked: false
   type: secret
+- name: INSTAGRAM_CONFIGURATION_ID
+  display_title: 'Instagram Configuration ID'
+  description: 'The Facebook Login for Business configuration of a Meta app that uses unified login (every newer app). Leave empty for an older app with Instagram login. After changing it, reconnect existing Instagram inboxes.'
+  locked: false
 - name: INSTAGRAM_VERIFY_TOKEN
   display_title: 'Instagram Verify Token'
   description: 'The verify token used for Instagram Webhook'

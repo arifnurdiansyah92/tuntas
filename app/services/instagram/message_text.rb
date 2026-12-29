@@ -8,7 +8,7 @@ class Instagram::MessageText < Instagram::BaseMessageText
 
   def fetch_instagram_user(ig_scope_id)
     fields = 'name,username,profile_pic,follower_count,is_user_follow_business,is_business_follow_user,is_verified_user'
-    url = "#{base_uri}/#{ig_scope_id}?fields=#{fields}&access_token=#{@inbox.channel.access_token}"
+    url = "#{Instagram::GraphApi.base_url}/#{ig_scope_id}?fields=#{fields}&access_token=#{@inbox.channel.access_token}"
 
     response = HTTParty.get(url)
 
@@ -70,13 +70,8 @@ class Instagram::MessageText < Instagram::BaseMessageText
     exception = StandardError.new("#{error_message} (Code: #{error_code}, IG Scope ID: #{ig_scope_id})")
     TuntasExceptionTracker.new(exception, account: @inbox.account).capture_exception
 
-    # Explicitly return empty hash for any unhandled error codes
-    # This prevents the exception tracker result from being returned
-    {}
-  end
-
-  def base_uri
-    "https://graph.instagram.com/#{GlobalConfigService.load('INSTAGRAM_API_VERSION', 'v22.0')}"
+    # A customer's message matters more than their profile: keep it under an unknown contact.
+    agent_message_via_echo? ? {} : unknown_user(ig_scope_id)
   end
 
   def create_message

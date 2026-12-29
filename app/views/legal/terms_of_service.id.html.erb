@@ -1,0 +1,43 @@
+<p>Syarat ini berlaku untuk penggunaan <%= @brand %>, layanan yang dioperasikan oleh <strong><%= @entity %></strong> ("kami"). Dengan memakai <%= @brand %>, Anda menyetujuinya atas nama diri sendiri dan bisnis yang Anda wakili.</p>
+
+<h2>Layanan</h2>
+<p><%= @brand %> menyatukan pesan pelanggan dari berbagai saluran ke satu kotak masuk, dengan pusat bantuan, otomatisasi, laporan, dan asisten AI. Fitur yang tersedia bergantung pada pengaturan akun dan saluran yang dihubungkan.</p>
+
+<h2>Akun</h2>
+<ul>
+  <li>Berikan data yang benar dan jaga kerahasiaan kata sandi.</li>
+  <li>Admin bisnis bertanggung jawab atas pengguna yang diberinya akses.</li>
+  <li>Segera beri tahu kami jika ada akses tanpa izin.</li>
+</ul>
+
+<h2>Tanggung jawab bisnis</h2>
+<ul>
+  <li>Memiliki dasar yang sah untuk memproses data pelanggan dan memberi tahu mereka tentang pemrosesan itu.</li>
+  <li>Hanya menghubungkan akun dan nomor yang menjadi haknya.</li>
+  <li>Mematuhi aturan setiap saluran, termasuk ketentuan Meta untuk Instagram dan WhatsApp.</li>
+  <li>Memeriksa isi FAQ, dokumen, dan instruksi yang dipakai asisten AI.</li>
+</ul>
+
+<h2>Larangan</h2>
+<p><%= @brand %> tidak boleh dipakai untuk spam, penipuan, penyamaran, penyebaran konten melanggar hukum, pengumpulan data tanpa izin, atau upaya mengganggu maupun menembus keamanan layanan.</p>
+
+<h2>Layanan pihak ketiga</h2>
+<p>Saluran seperti Instagram dan WhatsApp dikelola pihak lain dan tunduk pada syarat mereka. Mereka dapat mengubah atau menghentikan akses kapan saja, dan hal itu bisa memengaruhi fitur <%= @brand %>.</p>
+
+<h2>Asisten AI</h2>
+<p>Jawaban AI dibuat otomatis dan bisa keliru. Bisnis tetap bertanggung jawab atas jawaban yang diberikan kepada pelanggannya dan sebaiknya memantaunya secara berkala.</p>
+
+<h2>Data</h2>
+<p>Data pelanggan tetap milik bisnis dan pelanggannya. Kami memprosesnya sesuai <%= link_to 'Kebijakan Privasi', action: :privacy_policy %>.</p>
+
+<h2>Ketersediaan dan penghentian</h2>
+<p>Kami berupaya menjaga layanan tetap berjalan, tetapi tidak menjamin bebas gangguan. Kami dapat membatasi akun yang melanggar syarat ini atau membahayakan pengguna lain. Bisnis dapat berhenti kapan saja dan meminta penghapusan datanya lewat halaman <%= link_to 'Penghapusan Data', action: :data_deletion %>.</p>
+
+<h2>Batas tanggung jawab</h2>
+<p>Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian tidak langsung, seperti kehilangan keuntungan, yang timbul dari penggunaan atau gangguan layanan. Ketentuan ini tidak mengurangi hak yang tidak dapat dikesampingkan menurut hukum.</p>
+
+<h2>Hukum yang berlaku</h2>
+<p>Syarat ini tunduk pada hukum Republik Indonesia. Perselisihan diupayakan selesai lewat musyawarah terlebih dahulu.</p>
+
+<h2>Perubahan dan kontak</h2>
+<p>Versi terbaru syarat ini beserta tanggalnya selalu dimuat di halaman ini. Pertanyaan dapat dikirim ke <%= mail_to @contact_email %>.</p>

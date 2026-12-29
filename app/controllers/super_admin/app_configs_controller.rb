@@ -9,7 +9,8 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
     'email' => %w[MAILER_INBOUND_EMAIL_DOMAIN ACCOUNT_EMAILS_LIMIT ACCOUNT_EMAILS_PLAN_LIMITS],
     'linear' => %w[LINEAR_CLIENT_ID LINEAR_CLIENT_SECRET],
     'slack' => %w[SLACK_CLIENT_ID SLACK_CLIENT_SECRET],
-    'instagram' => %w[INSTAGRAM_APP_ID INSTAGRAM_APP_SECRET INSTAGRAM_VERIFY_TOKEN INSTAGRAM_API_VERSION ENABLE_INSTAGRAM_CHANNEL_HUMAN_AGENT],
+    'instagram' => %w[INSTAGRAM_APP_ID INSTAGRAM_APP_SECRET INSTAGRAM_CONFIGURATION_ID INSTAGRAM_VERIFY_TOKEN INSTAGRAM_API_VERSION
+                      ENABLE_INSTAGRAM_CHANNEL_HUMAN_AGENT],
     'tiktok' => %w[TIKTOK_APP_ID TIKTOK_APP_SECRET TIKTOK_API_VERSION],
     'whatsapp_embedded' => %w[WHATSAPP_APP_ID WHATSAPP_APP_SECRET WHATSAPP_CONFIGURATION_ID WHATSAPP_API_VERSION],
     'notion' => %w[NOTION_CLIENT_ID NOTION_CLIENT_SECRET],
@@ -19,7 +20,7 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
                     CAPTAIN_FIRECRAWL_API_KEY],
     'saml' => %w[ENABLE_SAML_SSO_LOGIN],
     'custom_branding' => %w[INSTALLATION_NAME LOGO_THUMBNAIL LOGO LOGO_DARK BRAND_NAME BRAND_URL WIDGET_BRAND_URL
-                            TERMS_URL PRIVACY_URL DISPLAY_MANIFEST]
+                            TERMS_URL PRIVACY_URL LEGAL_ENTITY_NAME LEGAL_CONTACT_EMAIL DISPLAY_MANIFEST]
   }.freeze
   # Model fields that become dropdowns once the connection check lists the endpoint's models, with the label
   # of their empty (use the default) option.

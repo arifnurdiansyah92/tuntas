@@ -16,6 +16,16 @@ RSpec.describe Channel::Instagram do
     expect(channel.name).to eq('Instagram')
   end
 
+  it 'returns a system-user token as is when the Meta app uses unified login' do
+    channel
+    create(:installation_config, name: 'INSTAGRAM_CONFIGURATION_ID', value: '4628')
+    channel.update!(expires_at: nil)
+
+    expect(channel.access_token).to eq(channel[:access_token])
+  ensure
+    GlobalConfig.clear_cache
+  end
+
   describe 'concerns' do
     it_behaves_like 'reauthorizable'
 
