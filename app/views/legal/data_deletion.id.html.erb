@@ -1,21 +1,22 @@
-<p>Halaman ini menjelaskan cara menghapus data Anda dari <%= @brand %>, termasuk data yang berasal dari Instagram dan layanan Meta lain.</p>
+<p>Halaman ini menjelaskan cara menghapus data Anda dari <%= @brand %>, termasuk data yang berasal dari Instagram, layanan Meta lain, dan TikTok.</p>
 
 <h2>Jika Anda mengirim pesan ke sebuah bisnis</h2>
 <ol>
   <li>Kirim email ke <%= mail_to @contact_email, nil, subject: 'Permintaan hapus data' %> dengan subjek "Permintaan hapus data".</li>
-  <li>Sebutkan nama bisnis yang Anda hubungi, saluran yang dipakai (misalnya Instagram), serta nama pengguna, nomor telepon, atau email yang Anda pakai di sana.</li>
+  <li>Sebutkan nama bisnis yang Anda hubungi, saluran yang dipakai (misalnya Instagram atau TikTok), serta nama pengguna, nomor telepon, atau email yang Anda pakai di sana.</li>
   <li>Kami memastikan permintaan itu benar dari Anda, lalu menghapus kontak, percakapan, dan lampirannya bersama bisnis terkait.</li>
 </ol>
 <p>Anda juga bisa meminta langsung kepada bisnis tersebut. Admin bisnis dapat menghapus kontak beserta percakapannya dari <%= @brand %>.</p>
 
-<h2>Jika Anda menghubungkan akun Instagram bisnis</h2>
+<h2>Jika Anda menghubungkan akun Instagram atau TikTok bisnis</h2>
 <ol>
-  <li>Di <%= @brand %>, buka Pengaturan &gt; Inbox, lalu hapus inbox Instagram. Token akses, percakapan, dan pesan di inbox itu ikut terhapus.</li>
+  <li>Di <%= @brand %>, buka Pengaturan &gt; Inbox, lalu hapus inbox Instagram atau TikTok itu. Token akses, percakapan, dan pesan di inbox itu ikut terhapus.</li>
   <li>Untuk mencabut izin dari sisi Meta, buka pengaturan akun Instagram atau portofolio bisnis Anda, cari aplikasi <%= @brand %>, lalu hapus.</li>
+  <li>Untuk mencabut izin dari sisi TikTok, buka pengaturan keamanan dan izin aplikasi di akun TikTok Anda, cari <%= @brand %>, lalu hapus aksesnya.</li>
 </ol>
 
 <h2>Jika Anda ingin menghapus akun <%= @brand %></h2>
 <p>Kirim email dari alamat yang terdaftar ke <%= mail_to @contact_email %>. Untuk menghapus seluruh akun bisnis, permintaan harus datang dari adminnya.</p>
 
 <h2>Waktu proses</h2>
-<p>Kami menyelesaikan permintaan yang sah paling lambat 30 hari dan mengabari Anda lewat email. Data yang wajib disimpan menurut hukum dikecualikan, dan kami akan menyebutkannya jika ada. Pesan yang tersimpan di Instagram atau WhatsApp Anda sendiri tidak ikut terhapus.</p>
+<p>Kami menyelesaikan permintaan yang sah paling lambat 30 hari dan mengabari Anda lewat email. Data yang wajib disimpan menurut hukum dikecualikan, dan kami akan menyebutkannya jika ada. Pesan yang tersimpan di Instagram, TikTok, atau WhatsApp Anda sendiri tidak ikut terhapus.</p>
