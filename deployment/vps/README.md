@@ -21,7 +21,7 @@ to `ghcr.io/arifnurdiansyah92/tuntas` and rolls it out here over SSH.
 
 | File | Source |
 |---|---|
-| `.env` | Created once on the server (secrets generated there, `chmod 600`); never in git. `TUNTAS_DOMAIN` is the Caddy site. |
+| `.env` | Created once on the server (secrets generated there, `chmod 600`); never in git. `TUNTAS_DOMAIN` lists the Caddy sites, comma separated; `FRONTEND_URL` is the main one. |
 | `docker-compose.production.yaml`, `compose.override.yaml`, `Caddyfile`, `deploy.sh` | Copied from the repo by each deploy. |
 | `.deployed-image` | The image the last successful deploy rolled out. |
 | `.deployed-gateway-image` | The WhatsApp QR gateway image the last successful deploy rolled out (rollbacks reuse it). |
@@ -51,6 +51,7 @@ dc exec rails bundle exec rails c       # console
 The same Caddy also serves `idfmleague.id` (IDFM League, deployed on its own to `/opt/idfm`), which joins the `tuntas_default` network
 as `idfm`. After changing the `Caddyfile`, run `dc exec caddy caddy reload --config /etc/caddy/Caddyfile`: a deploy copies it but does not reload.
 
-`tuntas.inkode.co.id` is an `A` record to `149.41.200.65`, proxied by Cloudflare (orange cloud). Caddy still holds a
+`tuntasai.id` (main) and `tuntas.inkode.co.id` are `A` records to `149.41.200.65`, proxied by Cloudflare (orange cloud).
+Keep the second: the playfast.id widget, its ticket integration and the mobile app still use it. Caddy still holds a
 Let's Encrypt certificate for the origin, so Cloudflare's SSL mode can be Full (strict). The Caddyfile trusts
 Cloudflare's address ranges for the visitor IP (`CF-Connecting-IP`); update them if Cloudflare publishes new ones.
